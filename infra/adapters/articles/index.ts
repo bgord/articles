@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
+import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
 import { ListUnreadArticlesQuery } from "./list-unread-articles.adapter";
 import { createMetatagsScraper } from "./metatags-scraper.adapter";
 
@@ -16,6 +17,7 @@ type Dependencies = {
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
     GetArticleUrlForOwnerCountQuery,
+    ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery,
     MetatagsScraper: createMetatagsScraper(Env, deps),
     ArticleRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Articles.Aggregates.Article }, deps),
