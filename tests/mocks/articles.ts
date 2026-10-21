@@ -141,3 +141,8 @@ export const GenericArticleHomepageOpenedEvent = {
   name: "ARTICLE_OPENED_EVENT",
   payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.homepage, requesterId: userId },
 } satisfies Articles.Events.ArticleOpenedEventType;
+
+export const articleOwnership = {
+  status: Articles.VO.ArticleStatusEnum.unread,
+  userId,
+} satisfies Articles.Queries.ArticleOwnership;

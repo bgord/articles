@@ -44,7 +44,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
 
   Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_OPEN_COMMAND,
-    ArticlesCommandHandlers.handleArticleOpenCommand({ ...deps, repo: Adapters.Articles.ArticleRepository }),
+    ArticlesCommandHandlers.handleArticleOpenCommand({
+      ...deps,
+      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+    }),
   );
 
   Tools.CommandBus.on(

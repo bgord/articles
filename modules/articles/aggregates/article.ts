@@ -10,8 +10,7 @@ export type ArticleEventType =
   | Events.ArticleAddedEventType
   | Events.ArticleReadEventType
   | Events.ArticleDismissedEventType
-  | Events.ArticleRestoredEventType
-  | Events.ArticleOpenedEventType;
+  | Events.ArticleRestoredEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -118,19 +117,6 @@ export class Article {
     this.record(event);
   }
 
-  open(target: VO.ArticleOpenTargetType, requesterId: Auth.VO.UserIdType) {
-    Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
-
-    const event = bg.event(
-      Events.ArticleOpenedEvent,
-      Article.getSignalsStream(this.id),
-      { articleId: this.id, target, requesterId },
-      this.deps,
-    );
-
-    this.pending.push(event);
-  }
-
   pullEvents(): ReadonlyArray<ArticleEventType> {
     const events = [...this.pending];
 
@@ -173,9 +159,5 @@ export class Article {
 
   static getStream(id: VO.ArticleIdType): bg.EventStreamType {
     return v.parse(bg.EventStream, `article_${id}`);
-  }
-
-  static getSignalsStream(id: VO.ArticleIdType): bg.EventStreamType {
-    return v.parse(bg.EventStream, `article_signals_${id}`);
   }
 }
