@@ -38,7 +38,11 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
 
     return {
       title: this.clip(Articles.VO.ArticleTitle, tags.get("og:title"), ArticleTitleMax),
-      description: this.clip(Articles.VO.ArticleDescription, tags.get("og:description"), ArticleDescriptionMax),
+      description: this.clip(
+        Articles.VO.ArticleDescription,
+        tags.get("og:description"),
+        ArticleDescriptionMax,
+      ),
     };
   }
 
