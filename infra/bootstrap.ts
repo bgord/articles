@@ -1,3 +1,4 @@
+import { createArticlesAdapters } from "+infra/adapters/articles";
 import { createAuthAdapters } from "+infra/adapters/auth";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createSystemAdapters } from "+infra/adapters/system";
@@ -14,6 +15,7 @@ export async function bootstrap() {
 
   const Auth = createAuthAdapters();
   const Preferences = createPreferencesAdapters();
+  const Articles = createArticlesAdapters({ ...System, ...Tools });
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
@@ -24,7 +26,7 @@ export async function bootstrap() {
 
   return {
     Env,
-    Adapters: { Auth, Preferences, System },
+    Adapters: { Auth, Preferences, System, Articles },
     Tools: { ...Tools, JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner },
   };
 }
