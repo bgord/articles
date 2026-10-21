@@ -1,13 +1,13 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { and, eq, sql } from "drizzle-orm";
-import * as Articles from "+articles";
+import { eq, sql } from "drizzle-orm";
+import type * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Statistics from "+statistics";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-type Dependencies = { Clock: bg.ClockPort };
+type Dependencies = { Clock: bg.ClockPort; GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ };
 
 class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
   constructor(private readonly deps: Dependencies) {}
@@ -25,13 +25,7 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
         })
         .from(Schema.statisticsDaily)
         .where(eq(Schema.statisticsDaily.userId, userId)),
-      db.$count(
-        Schema.articles,
-        and(
-          eq(Schema.articles.userId, userId),
-          eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
-        ),
-      ),
+      this.deps.GetUnreadArticleCountOHQ.execute(userId),
     ]);
 
     const added = tools.Int.nonNegative(totals?.added ?? 0);
@@ -42,7 +36,7 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
       read: tools.Int.nonNegative(totals?.read ?? 0),
       dismissed: tools.Int.nonNegative(totals?.dismissed ?? 0),
       delivered: tools.Int.nonNegative(totals?.delivered ?? 0),
-      unread: tools.Int.nonNegative(unread),
+      unread,
       addedPerDay: new Statistics.Services.StatisticsAddedPerDayCalculator(
         added,
         totals?.firstDay ?? null,

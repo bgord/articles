@@ -7,7 +7,11 @@ import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/eve
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { WeeklySummarySentEventType, WeeklySummarySkippedEventType } from "+notifications/events";
+import type {
+  UnreadReminderSentEventType,
+  WeeklySummarySentEventType,
+  WeeklySummarySkippedEventType,
+} from "+notifications/events";
 import type {
   ProfileAvatarRemovedEventType,
   ProfileAvatarUpdatedEventType,
@@ -34,7 +38,8 @@ export type AcceptedEventType =
   | ArticleEventType
   | ArticleOpenedEventType
   | WeeklySummarySentEventType
-  | WeeklySummarySkippedEventType;
+  | WeeklySummarySkippedEventType
+  | UnreadReminderSentEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,

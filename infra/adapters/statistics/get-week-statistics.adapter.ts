@@ -19,9 +19,7 @@ class GetWeekStatisticsQueryDrizzle implements Statistics.Queries.GetWeekStatist
         delivered: sql<number>`coalesce(sum(${Schema.statisticsDaily.delivered}), 0)`,
       })
       .from(Schema.statisticsDaily)
-      .where(
-        and(eq(Schema.statisticsDaily.userId, userId), between(Schema.statisticsDaily.day, start, end)),
-      );
+      .where(and(eq(Schema.statisticsDaily.userId, userId), between(Schema.statisticsDaily.day, start, end)));
 
     return {
       added: tools.Int.nonNegative(totals?.added ?? 0),

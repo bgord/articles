@@ -80,12 +80,14 @@ modules/
 │   │   ├── article-title-not-blacklisted.ts
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
+│   ├── open-host-queries
 │   ├── ports
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
 │   ├── queries
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-url-for-owner-count.ts
+│   │   ├── get-unread-article-count.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -126,35 +128,77 @@ modules/
 │       ├── password.ts
 │       └── user-id.ts
 ├── languages.ts
+├── notifications
+│   ├── events
+│   │   ├── UNREAD_REMINDER_SENT_EVENT.ts
+│   │   ├── WEEKLY_SUMMARY_SENT_EVENT.ts
+│   │   └── WEEKLY_SUMMARY_SKIPPED_EVENT.ts
+│   ├── invariants
+│   │   ├── unread-reminder-schedule.ts
+│   │   └── weekly-summary-schedule.ts
+│   ├── job-handlers
+│   │   ├── unread-reminder-compose-job.handler.ts
+│   │   └── weekly-summary-compose-job.handler.ts
+│   ├── jobs
+│   │   ├── UNREAD_REMINDER_COMPOSE_JOB.ts
+│   │   └── WEEKLY_SUMMARY_COMPOSE_JOB.ts
+│   ├── policies
+│   │   ├── unread-reminder-scheduler.ts
+│   │   └── weekly-summary-scheduler.ts
+│   ├── queries
+│   │   ├── get-weekly-summary-status.ts
+│   ├── services
+│   │   ├── unread-reminder-notification.ts
+│   │   ├── weekly-summary-locales.ts
+│   │   ├── weekly-summary-notification.ts
+│   │   ├── weekly-summary-range.ts
+│   │   └── weekly-summary-totals.ts
+│   └── value-objects
+│       ├── unread-reminder-stream.ts
+│       ├── weekly-summary-status.ts
+│       └── weekly-summary-stream.ts
 ├── preferences
 │   ├── command-handlers
 │   │   ├── handleRemoveProfileAvatarCommand.ts
+│   │   ├── handleUnreadReminderSetCommand.ts
 │   │   ├── handleUpdateProfileAvatarCommand.ts
 │   │   ├── handleWeeklySummarySetCommand.ts
 │   ├── commands
 │   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
+│   │   ├── UNREAD_REMINDER_SET_COMMAND.ts
 │   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
 │   │   └── WEEKLY_SUMMARY_SET_COMMAND.ts
 │   ├── events
 │   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
 │   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
+│   │   ├── UNREAD_REMINDER_SET_EVENT.ts
 │   │   └── WEEKLY_SUMMARY_SET_EVENT.ts
 │   ├── invariants
 │   │   ├── profile-avatar-constraints.ts
+│   │   ├── unread-reminder-has-changed.ts
 │   │   └── weekly-summary-has-changed.ts
+│   ├── open-host-queries
+│   │   ├── unread-reminder.ts
+│   │   └── weekly-summary.ts
 │   ├── policies
 │   │   ├── profile-avatar-eraser.ts
+│   │   ├── set-default-unread-reminder.ts
 │   │   ├── set-default-user-language.ts
 │   │   └── set-default-weekly-summary.ts
 │   ├── queries
+│   │   ├── get-unread-reminder.ts
 │   │   ├── get-weekly-summary.ts
 │   └── value-objects
 │       ├── profile-avatar.ts
+│       ├── unread-reminder-options.ts
+│       ├── unread-reminder.ts
 │       ├── weekly-summary-options.ts
 │       └── weekly-summary.ts
 ├── statistics
+│   ├── open-host-queries
 │   ├── queries
 │   │   ├── get-statistics.ts
+│   │   ├── get-week-statistics.ts
 │   └── services
 │       └── statistics-added-per-day-calculator.ts
 └── supported-languages.ts
@@ -175,9 +219,11 @@ app/
 │   ├── error-handler.ts
 │   ├── preferences
 │   │   ├── get-profile-avatar.ts
+│   │   ├── get-unread-reminder.ts
 │   │   ├── get-weekly-summary.ts
 │   │   ├── remove-profile-avatar.ts
 │   │   ├── update-profile-avatar.ts
+│   │   ├── update-unread-reminder.ts
 │   │   ├── update-user-language.ts
 │   │   └── update-weekly-summary.ts
 │   └── statistics
@@ -192,6 +238,7 @@ infra/
 │   ├── articles
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
@@ -200,12 +247,16 @@ infra/
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
+│   ├── notifications
+│   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
+│   │   ├── get-unread-reminder.adapter.ts
 │   │   ├── get-weekly-summary.adapter.ts
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
+│   │   ├── get-week-statistics.adapter.ts
 │   └── system
 │       ├── atomic-file-writer.adapter.ts
 │       ├── certificate-inspector.adapter.ts
@@ -250,13 +301,15 @@ infra/
 │   ├── render.ts
 │   ├── templates
 │   │   ├── call-to-action.tsx
+│   │   └── weekly-summary.tsx
 │   └── theme.ts
 ├── env.ts
 ├── projections
 │   ├── articles.projector.ts
 │   ├── preferences.projector.ts
 │   ├── profile-avatars.projector.ts
-│   └── statistics.projector.ts
+│   ├── statistics.projector.ts
+│   └── weekly-summaries.projector.ts
 ├── register-command-handlers.ts
 ├── register-cron-tasks.ts
 ├── register-event-handlers.ts

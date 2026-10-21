@@ -1,5 +1,9 @@
 {
   "app.name": "raok",
+  "notifications.unread_reminder.cta": "Open raok",
+  "notifications.unread_reminder.intro": "You have {{count}} unread articles waiting in raok.",
+  "notifications.unread_reminder.note": "You get this in the morning when 10 or more articles are unread. Turn it off in your profile.",
+  "notifications.unread_reminder.subject": "{{count}} unread articles in raok",
   "notifications.weekly_summary.added.label": "added",
   "notifications.weekly_summary.delivered.label": "delivered",
   "notifications.weekly_summary.dismissed.label": "dismissed",

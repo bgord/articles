@@ -3,7 +3,10 @@ import type * as VO from "+preferences/value-objects";
 
 class UnreadReminderHasChangedError extends Error {}
 
-type UnreadReminderHasChangedConfigType = { current: VO.UnreadReminderType; candidate: VO.UnreadReminderType };
+type UnreadReminderHasChangedConfigType = {
+  current: VO.UnreadReminderType;
+  candidate: VO.UnreadReminderType;
+};
 
 class UnreadReminderHasChangedFactory extends bg.Invariant<UnreadReminderHasChangedConfigType> {
   passes(config: UnreadReminderHasChangedConfigType) {

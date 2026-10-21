@@ -29,6 +29,50 @@ export const GenericHourHasPassedEventMondaySixAM = {
   payload: { timestamp: mondaySixAM.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
 
+const sevenAM = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-06T07:00:00Z"));
+export const unreadReminderDayIsoId = tools.Day.fromTimestamp(sevenAM).toIsoId();
+
+export const GenericHourHasPassedEventSevenAM = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: passageOfTimeStream,
+  version: 1,
+  commit,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: sevenAM.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+export const GenericUnreadReminderComposeJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "UNREAD_REMINDER_COMPOSE_JOB",
+  revision: revision.value,
+  payload: { userId, dayIsoId: unreadReminderDayIsoId },
+} satisfies Notifications.Jobs.UnreadReminderComposeJobType;
+
+export const unreadArticleCount = tools.Int.nonNegative(10);
+export const unreadArticleCountBelowThreshold = tools.Int.nonNegative(9);
+
+export const GenericUnreadReminderSentEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Notifications.VO.UnreadReminderStream.of(userId, unreadReminderDayIsoId),
+  version: 1,
+  commit,
+  name: "UNREAD_REMINDER_SENT_EVENT",
+  payload: { userId, dayIsoId: unreadReminderDayIsoId, count: unreadArticleCount },
+} satisfies Notifications.Events.UnreadReminderSentEventType;
+
+export const unreadReminderNotificationContent: Auth.Services.CallToActionNotificationContent = {
+  intro: "You have 10 unread articles waiting in raok.",
+  cta: "Open raok",
+  url: "http://localhost:3000",
+  note: "You get this in the morning when 10 or more articles are unread. Turn it off in your profile.",
+};
+
 export const GenericWeeklySummaryComposeJob = {
   id: expectAnyId,
   correlationId,

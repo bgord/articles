@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import type * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Notifications from "+notifications";
 import type * as Preferences from "+preferences";
@@ -17,16 +18,23 @@ type Dependencies = {
   Mailer: bg.MailerPort;
   TranslationsProvider: bg.TranslationsProviderPort;
   EventStore: bg.EventStorePort<
-    Notifications.Events.WeeklySummarySentEventType | Notifications.Events.WeeklySummarySkippedEventType
+    | Notifications.Events.WeeklySummarySentEventType
+    | Notifications.Events.WeeklySummarySkippedEventType
+    | Notifications.Events.UnreadReminderSentEventType
   >;
   GetWeeklySummaryStatusQuery: Notifications.Queries.GetWeeklySummaryStatus;
   WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
+  UnreadReminderOHQ: Preferences.OHQ.UnreadReminderOHQ;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
   UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<LanguagesType>;
   GetWeekStatisticsOHQ: Statistics.OHQ.GetWeekStatisticsOHQ;
+  GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
 };
 
-type AcceptedJob = bg.System.Jobs.SendEmailJobType | Notifications.Jobs.WeeklySummaryComposeJobType;
+type AcceptedJob =
+  | bg.System.Jobs.SendEmailJobType
+  | Notifications.Jobs.WeeklySummaryComposeJobType
+  | Notifications.Jobs.UnreadReminderComposeJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -35,6 +43,10 @@ const retry = new bg.JobRetryPolicyCompositeStrategy([
 
 const WeeklySummaryEmailRenderer: Notifications.Services.WeeklySummaryEmailRenderer = {
   render: (content) => Emails.renderEmail(Emails.WeeklySummaryEmail, content),
+};
+
+const UnreadReminderEmailRenderer: Notifications.Services.UnreadReminderEmailRenderer = {
+  render: (content) => Emails.renderEmail(Emails.CallToActionEmail, content),
 };
 
 export async function createJobQueue(
@@ -63,6 +75,14 @@ export async function createJobQueue(
       handler: Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
         { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
         { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
+      ),
+    },
+    [Notifications.Jobs.UNREAD_REMINDER_COMPOSE_JOB]: {
+      schema: Notifications.Jobs.UnreadReminderComposeJobSchema,
+      retry,
+      handler: Notifications.JobHandlers.UnreadReminderComposeJobHandler(
+        { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
+        { ...deps, JobDispatcher, UnreadReminderEmailRenderer },
       ),
     },
   });

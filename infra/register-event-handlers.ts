@@ -20,4 +20,8 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
   });
+  new Notifications.Policies.UnreadReminderScheduler({
+    ...deps,
+    UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
+  });
 }

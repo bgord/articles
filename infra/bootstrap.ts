@@ -18,7 +18,10 @@ export async function bootstrap() {
   const Auth = createAuthAdapters();
   const Preferences = createPreferencesAdapters();
   const Articles = createArticlesAdapters(Env, { ...System, ...Tools });
-  const Statistics = createStatisticsAdapters(System);
+  const Statistics = createStatisticsAdapters({
+    ...System,
+    GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
+  });
   const Notifications = createNotificationsAdapters();
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
@@ -26,9 +29,11 @@ export async function bootstrap() {
     ...Tools,
     GetWeeklySummaryStatusQuery: Notifications.GetWeeklySummaryStatusQuery,
     WeeklySummaryOHQ: Preferences.GetWeeklySummaryQuery,
+    UnreadReminderOHQ: Preferences.GetUnreadReminderQuery,
     UserContactOHQ: Auth.UserContactOHQ,
     UserLanguageOHQ: Preferences.UserLanguageOHQ,
     GetWeekStatisticsOHQ: Statistics.GetWeekStatisticsQuery,
+    GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
   });
 
   return {

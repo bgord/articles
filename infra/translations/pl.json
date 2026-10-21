@@ -1,5 +1,9 @@
 {
   "app.name": "raok",
+  "notifications.unread_reminder.cta": "Otwórz raok",
+  "notifications.unread_reminder.intro": "Masz {{count}} nieprzeczytanych artykułów w raok.",
+  "notifications.unread_reminder.note": "Dostajesz to rano, gdy masz co najmniej 10 nieprzeczytanych artykułów. Wyłącz w swoim profilu.",
+  "notifications.unread_reminder.subject": "{{count}} nieprzeczytanych artykułów w raok",
   "notifications.weekly_summary.added.label": "dodane",
   "notifications.weekly_summary.delivered.label": "dostarczone",
   "notifications.weekly_summary.dismissed.label": "odrzucone",
