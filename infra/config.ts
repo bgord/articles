@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
 
-export const name = "koar";
+export const name = "raok";
 
 export const hostname = v.parse(bg.Hostname, `${name}.bgord.space`);
 export const host = `https://${hostname}`;

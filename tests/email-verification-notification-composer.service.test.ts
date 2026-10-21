@@ -13,9 +13,9 @@ describe("EmailVerificationNotificationComposer", async () => {
     const notification = composer.compose(v.parse(tools.UrlWithoutSlash, "http://example.com"));
 
     expect(notification).toEqual({
-      subject: v.parse(bg.MailerSubject, "Verify your Workouts account"),
+      subject: v.parse(bg.MailerSubject, "Verify your raok account"),
       content: {
-        intro: "Thanks for signing up. Confirm this email address to finish creating your Workouts account.",
+        intro: "Thanks for signing up. Confirm this email address to finish creating your raok account.",
         cta: "Verify email",
         url: "http://example.com/?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Fauth%2Flogin",
         note: "The link expires in 1 hour. If you didn't create an account, you can ignore this email.",

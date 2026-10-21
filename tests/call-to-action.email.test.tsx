@@ -21,6 +21,6 @@ describe("CallToActionEmail", () => {
     expect(html).toContain(">Note</p>");
     expect(html).toContain("Button not working? Paste this into your browser:");
     expect(html).toContain(">http://example.com/reset?token=abc&amp;x=1</a>");
-    expect(html).toContain(">— Workouts</p>");
+    expect(html).toContain(">— raok</p>");
   });
 });

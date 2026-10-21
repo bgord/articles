@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
-import type * as Measurements from "+measurements";
-import * as Notifications from "+notifications";
-import type * as Preferences from "+preferences";
 import type { SupportedLanguages } from "+supported-languages";
-import type * as Workouts from "+workouts";
-import * as Emails from "+infra/emails";
 import type { EnvironmentResultType } from "+infra/env";
 
 type LanguagesType = (typeof SupportedLanguages)[number];
@@ -17,27 +12,16 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   Mailer: bg.MailerPort;
   TranslationsProvider: bg.TranslationsProviderPort;
-  EventStore: bg.EventStorePort<
-    Notifications.Events.WeeklySummarySentEventType | Notifications.Events.WeeklySummarySkippedEventType
-  >;
-  GetWeeklySummaryStatusQuery: Notifications.Queries.GetWeeklySummaryStatus;
-  WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
   UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<LanguagesType>;
-  ListWeekCompletedWorkoutsOHQ: Workouts.OHQ.ListWeekCompletedWorkoutsOHQ;
-  ListBodyWeightMeasurementsOHQ: Measurements.OHQ.ListBodyWeightMeasurementsOHQ;
 };
 
-type AcceptedJob = bg.System.Jobs.SendEmailJobType | Notifications.Jobs.WeeklySummaryComposeJobType;
+type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
   new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
 ]);
-
-const WeeklySummaryEmailRenderer: Notifications.Services.WeeklySummaryEmailRenderer = {
-  render: (content) => Emails.renderEmail(Emails.WeeklySummaryEmail, content),
-};
 
 export async function createJobQueue(
   Env: EnvironmentResultType,
@@ -51,21 +35,11 @@ export async function createJobQueue(
   const store = new bg.JobQueueSqliteStore({ database: "jobs.db" });
   await new bg.JobRecovererSqliteAdapter({ db: store.db }).recover();
 
-  const JobDispatcher: bg.JobDispatcherPort<AcceptedJob> = { enqueue: (job) => JobQueue.enqueue(job) };
-
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
       handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
-    },
-    [Notifications.Jobs.WEEKLY_SUMMARY_COMPOSE_JOB]: {
-      schema: Notifications.Jobs.WeeklySummaryComposeJobSchema,
-      retry,
-      handler: Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
-        { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
-        { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
-      ),
     },
   });
 

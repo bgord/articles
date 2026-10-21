@@ -11,9 +11,9 @@ export class EmailVerificationNotificationComposer {
     callbackUrl.searchParams.set("callbackURL", `${this.BETTER_AUTH_URL}/auth/login`);
 
     return {
-      subject: v.parse(bg.MailerSubject, "Verify your Workouts account"),
+      subject: v.parse(bg.MailerSubject, "Verify your raok account"),
       content: {
-        intro: "Thanks for signing up. Confirm this email address to finish creating your Workouts account.",
+        intro: "Thanks for signing up. Confirm this email address to finish creating your raok account.",
         cta: "Verify email",
         url: callbackUrl.toString(),
         note: "The link expires in 1 hour. If you didn't create an account, you can ignore this email.",

@@ -34,7 +34,7 @@ export function Logo() {
           <td style={styles.bar} />
           <td style={styles.gap} />
           <td style={styles.bar} />
-          <td style={styles.word}>Workouts</td>
+          <td style={styles.word}>raok</td>
         </tr>
       </tbody>
     </table>

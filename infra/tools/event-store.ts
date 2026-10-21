@@ -2,47 +2,10 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
-import type {
-  ExerciseAddedEventType,
-  ExerciseCategoryAddedEventType,
-  ExerciseCategoryAssignedEventType,
-  ExerciseCategoryDeletedEventType,
-  ExerciseCategoryRenamedEventType,
-  ExerciseCategoryRoleSetEventType,
-  ExerciseCategoryUnassignedEventType,
-  ExerciseDeletedEventType,
-  ExerciseImageChangedEventType,
-  ExerciseLoadStepSetEventType,
-  ExerciseUpdatedEventType,
-} from "+exercises/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type {
-  BodyPartDefinedEventType,
-  BodyPartDeletedEventType,
-  BodyPartDescriptionSetEventType,
-  BodyPartMeasuredEventType,
-  BodyPartMeasurementCorrectedEventType,
-  BodyPartMeasurementRemovedEventType,
-  BodyPartRenamedEventType,
-  BodyWeightMeasuredEventType,
-  BodyWeightMeasurementCorrectedEventType,
-  BodyWeightMeasurementRemovedEventType,
-  BodyWeightReferenceSetEventType,
-  DailyStepsGoalSetEventType,
-  DailyStepsRecordedEventType,
-  DailyStepsRemovedEventType,
-} from "+measurements/events";
-import type { WeeklySummarySentEventType, WeeklySummarySkippedEventType } from "+notifications/events";
-import type { PlanEventType } from "+plans/aggregates";
-import type {
-  ProfileAvatarRemovedEventType,
-  ProfileAvatarUpdatedEventType,
-  WeeklySummarySetEventType,
-} from "+preferences/events";
-import type { WorkoutEventType } from "+workouts/aggregates";
-import { EventUpcaster } from "./event-upcaster";
+import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEventType>;
@@ -55,39 +18,9 @@ export type AcceptedEventType =
   | bg.System.Events.SecurityViolationDetectedEventType
   | AccountCreatedEventType
   | AccountDeletedEventType
-  | ExerciseAddedEventType
-  | ExerciseUpdatedEventType
-  | ExerciseImageChangedEventType
-  | ExerciseLoadStepSetEventType
-  | ExerciseDeletedEventType
-  | ExerciseCategoryAddedEventType
-  | ExerciseCategoryRenamedEventType
-  | ExerciseCategoryDeletedEventType
-  | ExerciseCategoryAssignedEventType
-  | ExerciseCategoryRoleSetEventType
-  | ExerciseCategoryUnassignedEventType
-  | PlanEventType
-  | WorkoutEventType
   | bg.Preferences.Events.UserLanguageSetEventType
   | ProfileAvatarUpdatedEventType
-  | ProfileAvatarRemovedEventType
-  | WeeklySummarySetEventType
-  | BodyPartDeletedEventType
-  | BodyPartDefinedEventType
-  | BodyPartMeasuredEventType
-  | BodyPartMeasurementCorrectedEventType
-  | BodyPartMeasurementRemovedEventType
-  | BodyPartRenamedEventType
-  | BodyPartDescriptionSetEventType
-  | BodyWeightMeasuredEventType
-  | BodyWeightMeasurementCorrectedEventType
-  | BodyWeightMeasurementRemovedEventType
-  | BodyWeightReferenceSetEventType
-  | DailyStepsGoalSetEventType
-  | DailyStepsRecordedEventType
-  | DailyStepsRemovedEventType
-  | WeeklySummarySentEventType
-  | WeeklySummarySkippedEventType;
+  | ProfileAvatarRemovedEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,
@@ -156,7 +89,6 @@ export function createEventStore(
     finderLast,
     inserter,
     serializer,
-    upcaster: EventUpcaster,
   });
 
   const EventStoreDispatching = new bg.EventStoreDispatchingAdapter<AcceptedEventType>({
@@ -176,7 +108,6 @@ export function createEventStore(
       finderLast,
       inserter: new bg.EventInserterNoopAdapter(),
       serializer,
-      upcaster: EventUpcaster,
     }),
     [bg.NodeEnvironmentEnum.staging]: EventStoreWithLogger,
     [bg.NodeEnvironmentEnum.production]: EventStoreWithLogger,

@@ -14,11 +14,11 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "color-scheme", content: "dark" },
-      { title: "koar" },
+      { title: "raok" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Workouts" },
+      { name: "apple-mobile-web-app-title", content: "raok" },
     ],
     links: [
       { rel: "apple-touch-icon", href: "/public/apple-touch-icon.png" },

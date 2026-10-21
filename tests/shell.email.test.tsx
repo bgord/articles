@@ -5,7 +5,7 @@ describe("Emails.Shell", () => {
   test("renders the shell around the content", async () => {
     const html = await Emails.renderEmail(Emails.Shell, {
       preview: "Preview",
-      signature: "— Workouts",
+      signature: "— raok",
       children: (
         <>
           <Emails.Eyebrow>Eyebrow</Emails.Eyebrow>
@@ -24,7 +24,7 @@ describe("Emails.Shell", () => {
     expect(html).toContain('<html dir="ltr" lang="en">');
     expect(html).toContain(">Preview<");
     expect(html).toContain(`background:${Emails.theme.color.accent}`);
-    expect(html).toContain(">Workouts</td>");
+    expect(html).toContain(">raok</td>");
     expect(html).toContain(`max-width:${Emails.theme.width.card}`);
     expect(html).toContain(">Eyebrow</p>");
     expect(html).toContain(">Title</p>");
@@ -32,13 +32,13 @@ describe("Emails.Shell", () => {
     expect(html).toContain('href="http://example.com/?token=abc&amp;x=1"');
     expect(html).toContain(">Heading</p>");
     expect(html).toContain(">link</a>");
-    expect(html).toContain(">— Workouts</p>");
+    expect(html).toContain(">— raok</p>");
     expect(html).not.toContain("<b>bold</b>");
   });
 
   test("style overrides merge with the defaults", async () => {
     const html = await Emails.renderEmail(Emails.Shell, {
-      signature: "— Workouts",
+      signature: "— raok",
       children: <Emails.Paragraph style={{ color: "#000000" }}>Intro</Emails.Paragraph>,
     });
 
