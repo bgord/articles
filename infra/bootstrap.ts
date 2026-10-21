@@ -15,7 +15,7 @@ export async function bootstrap() {
 
   const Auth = createAuthAdapters();
   const Preferences = createPreferencesAdapters();
-  const Articles = createArticlesAdapters({ ...System, ...Tools });
+  const Articles = createArticlesAdapters(Env, { ...System, ...Tools });
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,

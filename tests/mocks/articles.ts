@@ -93,3 +93,14 @@ export const articleListItem = {
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;
+
+export const articleHtml = `<html><head><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
+
+export const articleHtmlWithoutMetatags = "<html><head><title>Untitled</title></head><body></body></html>";
+
+export const articleHtmlBlankMetatags =
+  '<html><head><meta property="og:title" content="   "><meta property="og:description" content=" "></head></html>';
+
+export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
+
+export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };

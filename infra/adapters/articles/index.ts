@@ -1,17 +1,21 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
+import type { EnvironmentResultType } from "+infra/env";
 import { ListUnreadArticlesQuery } from "./list-unread-articles.adapter";
+import { createMetatagsScraper } from "./metatags-scraper.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Aggregates.ArticleEventType>;
+  TimeoutRunner: bg.TimeoutRunnerPort;
 };
 
-export function createArticlesAdapters(deps: Dependencies) {
+export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
     ListUnreadArticlesQuery,
+    MetatagsScraper: createMetatagsScraper(Env, deps),
     ArticleRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Articles.Aggregates.Article }, deps),
   };
 }
