@@ -23,6 +23,8 @@
       "+auth/*": ["./modules/auth/*"],
       "+articles": ["./modules/articles/index"],
       "+articles/*": ["./modules/articles/*"],
+      "+notifications": ["./modules/notifications/index"],
+      "+notifications/*": ["./modules/notifications/*"],
       "+statistics": ["./modules/statistics/index"],
       "+statistics/*": ["./modules/statistics/*"],
       "+system": ["./modules/system/index"],
