@@ -115,3 +115,5 @@ export const articleTitleTokens = [
 export const articleTitleBlacklist = [v.parse(Articles.VO.ArticleTitleToken, "kubernetes")];
 
 export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleToken, "cat")];
+
+export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;

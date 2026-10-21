@@ -21,23 +21,29 @@ type Dependencies = {
   ListArticleTitleBlacklistQuery: Articles.Queries.ListArticleTitleBlacklist;
 };
 
+const uniqueness: Record<
+  ArticleSourceOptions,
+  {
+    status: ArticleStatusEnum | undefined;
+    invariant: typeof ArticleUrlIsUnique | typeof ArticleUrlIsUniqueAmongUnread;
+  }
+> = {
+  [ArticleSourceOptions.web]: { status: ArticleStatusEnum.unread, invariant: ArticleUrlIsUniqueAmongUnread },
+  [ArticleSourceOptions.rss]: { status: undefined, invariant: ArticleUrlIsUnique },
+};
+
 export const handleArticleAddCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleAddCommandType) => {
     const url = ArticleUrl.fromString(command.payload.url, deps.ArticleUrlNormalizer);
+    const { status, invariant } = uniqueness[command.payload.source];
 
-    if (command.payload.source === ArticleSourceOptions.rss) {
-      const count = await deps.GetArticleUrlForOwnerCountQuery.execute(command.payload.userId, url.get());
+    const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
+      command.payload.userId,
+      url.get(),
+      status,
+    );
 
-      ArticleUrlIsUnique.enforce({ count });
-    } else {
-      const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
-        command.payload.userId,
-        url.get(),
-        ArticleStatusEnum.unread,
-      );
-
-      ArticleUrlIsUniqueAmongUnread.enforce({ count });
-    }
+    invariant.enforce({ count });
 
     const metatags = await deps.MetatagsScraper.scrape(url);
     const blacklist = await deps.ListArticleTitleBlacklistQuery.execute(command.payload.userId);

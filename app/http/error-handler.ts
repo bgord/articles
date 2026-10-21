@@ -11,6 +11,8 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
     message: "unsupported.language",
     status: 400,
   },
+  [Articles.Ports.MetatagsScraperError.NotFound]: { message: "article.not.found", status: 400 },
+  [Articles.Ports.MetatagsScraperError.NotHtml]: { message: "article.not.html", status: 400 },
   [tools.RevisionError.Mismatch]: { message: "revision.mismatch", status: 412 },
   [tools.RevisionError.Missing]: { message: "revision.missing", status: 428 },
 });
@@ -18,6 +20,7 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
 const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
 const validation = new bg.ErrorClassifierValidationStrategy([
+  Articles.VO.ArticleUrlValueError,
   bg.HashValueError,
   bg.UUIDError,
   tools.DayIsoIdError,
