@@ -114,6 +114,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleAdd(deps)),
   );
+  articles.post(
+    "/:articleId/open",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleOpen(deps)),
+  );
   articles.patch(
     "/:articleId/read",
     Tools.ShieldCaptcha.handle(),

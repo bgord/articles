@@ -55,16 +55,21 @@ modules/
 │   ├── aggregates
 │   │   ├── article.ts
 │   ├── command-handlers
+│   │   ├── handleArticleAddCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleOpenCommand.ts
 │   │   ├── handleArticleReadCommand.ts
 │   │   ├── handleArticleRestoreCommand.ts
 │   ├── commands
+│   │   ├── ARTICLE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_OPEN_COMMAND.ts
 │   │   ├── ARTICLE_READ_COMMAND.ts
 │   │   ├── ARTICLE_RESTORE_COMMAND.ts
 │   ├── events
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_OPENED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
 │   │   ├── ARTICLE_RESTORED_EVENT.ts
 │   ├── invariants
@@ -72,6 +77,7 @@ modules/
 │   │   ├── article-exists.ts
 │   │   ├── article-is-dismissed.ts
 │   │   ├── article-is-unread.ts
+│   │   ├── article-title-not-blacklisted.ts
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
 │   ├── ports
@@ -79,8 +85,10 @@ modules/
 │   │   └── metatags-scraper.ts
 │   ├── queries
 │   │   ├── get-article-url-for-owner-count.ts
+│   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
+│   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
@@ -88,9 +96,13 @@ modules/
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
 │       ├── article-id.ts
+│       ├── article-open-target-options.ts
+│       ├── article-open-target.ts
 │       ├── article-source-options.ts
 │       ├── article-source.ts
 │       ├── article-status.ts
+│       ├── article-title-token.ts
+│       ├── article-title-token.validation.ts
 │       ├── article-title.ts
 │       ├── article-title.validation.ts
 │       ├── article-url-value.ts
@@ -138,8 +150,10 @@ modules/
 app/
 ├── http
 │   ├── articles
+│   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
 │   │   ├── article-list-unread.ts
+│   │   ├── article-open.ts
 │   │   ├── article-read.ts
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
@@ -157,6 +171,7 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts

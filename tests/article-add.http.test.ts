@@ -16,7 +16,6 @@ describe(`POST ${url}`, async () => {
   const server = createServer(di);
 
   test("validation - AccessDeniedAuthShieldError", async () => {
-
     const response = await server.request(url, { method: "POST" }, mocks.ip);
 
     await testcases.assertAuthResponse(response);
@@ -180,9 +179,7 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
-    spies
-      .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
-      .mockResolvedValue({});
+    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({});
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistMatching);

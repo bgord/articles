@@ -10,6 +10,8 @@ export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14
 
 const articleStream = v.parse(bg.EventStream, `article_${articleId}`);
 
+const articleSignalsStream = v.parse(bg.EventStream, `article_signals_${articleId}`);
+
 export const articleUrl = Articles.VO.ArticleUrl.fromString(
   "https://example.com/autumn-comfort-cat-photos",
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
@@ -117,3 +119,25 @@ export const articleTitleBlacklist = [v.parse(Articles.VO.ArticleTitleToken, "ku
 export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleToken, "cat")];
 
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
+
+export const GenericArticleOpenedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleSignalsStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_OPENED_EVENT",
+  payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.article, requesterId: userId },
+} satisfies Articles.Events.ArticleOpenedEventType;
+
+export const GenericArticleHomepageOpenedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleSignalsStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_OPENED_EVENT",
+  payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.homepage, requesterId: userId },
+} satisfies Articles.Events.ArticleOpenedEventType;
