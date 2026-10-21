@@ -1,5 +1,6 @@
 // cspell:disable
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import { userId } from "./auth";
@@ -82,3 +83,13 @@ export const GenericArticleRestoredEvent = {
   name: "ARTICLE_RESTORED_EVENT",
   payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleRestoredEventType;
+
+export const articleListItem = {
+  id: articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
+  source: Articles.VO.ArticleSourceOptions.web,
+  revision: v.parse(tools.RevisionValue, 0),
+  createdAt: T0.ms,
+} satisfies Articles.Queries.ArticleListItem;
