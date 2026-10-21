@@ -172,7 +172,6 @@ infra/
 │   ├── event-bus.ts
 │   ├── event-handler.ts
 │   ├── event-store.ts
-│   ├── event-upcaster.ts
 │   ├── hash-content.strategy.ts
 │   ├── job-queue.adapter.ts
 │   ├── prerequisites.ts

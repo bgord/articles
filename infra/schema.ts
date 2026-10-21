@@ -23,9 +23,7 @@ export const events = sqliteTable(
   {
     id: identifier<bg.UUIDType>(),
     correlationId: text("correlationId").notNull().$type<bg.CorrelationIdType>(),
-    createdAt: integer("createdAt")
-      .default(sql`now`)
-      .notNull(),
+    createdAt: integer("createdAt").default(sql`now`).notNull(),
     name: text("name").notNull(),
     stream: text("stream").notNull().$type<bg.EventStreamType>(),
     version: integer("version").notNull(),
@@ -49,7 +47,7 @@ export const userPreferences = sqliteTable(
       .references(() => users.id, { onDelete: "cascade" })
       .$type<UserIdType>(),
     // NOTE: length 2 is a legacy artifact of passing SupportedLanguages here; kept to avoid DDL drift
-    preference: text("preference", { length: 2, enum: ["language", "weekly_summary"] }).notNull(),
+    preference: text("preference", { length: 2, enum: ["language"] }).notNull(),
     value: text("value").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
   },
