@@ -198,6 +198,7 @@ infra/
 │   └── theme.ts
 ├── env.ts
 ├── projections
+│   ├── articles.projector.ts
 │   ├── preferences.projector.ts
 │   └── profile-avatars.projector.ts
 ├── register-command-handlers.ts

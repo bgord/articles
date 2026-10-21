@@ -8,6 +8,13 @@
       "when": 1792616613639,
       "tag": "0000_ordinary_nehzno",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1792619035184,
+      "tag": "0001_fine_natasha_romanoff",
+      "breakpoints": true
     }
   ]
 }

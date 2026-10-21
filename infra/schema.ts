@@ -4,6 +4,12 @@ import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
+import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
+import { ArticleSourceOptions } from "../modules/articles/value-objects/article-source-options";
+import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
+import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
+import type { ArticleUrlValueType } from "../modules/articles/value-objects/article-url-value";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
 
 const id = text("id", { length: 36 })
@@ -17,6 +23,14 @@ const identifier = <T extends string>() =>
     .$type<T>();
 
 const timestamp = (name: string) => integer(name, { mode: "number" }).$type<tools.TimestampValueType>();
+
+const toEnumList = (value: Record<string, string>) => {
+  const [first, ...rest] = Object.keys(value);
+
+  if (first === undefined) throw new Error("Enum list cannot be empty");
+
+  return { enum: [first, ...rest] satisfies [string, ...ReadonlyArray<string>] };
+};
 
 export const events = sqliteTable(
   "events",
@@ -151,3 +165,20 @@ export const verifications = sqliteTable("verifications", {
   // biome-ignore lint: lint/style/noRestrictedGlobals
   updatedAt: integer("updated_at", { mode: "timestamp" }).$defaultFn(() => new Date()),
 });
+
+export const articles = sqliteTable(
+  "articles",
+  {
+    id: identifier<ArticleIdType>(),
+    url: text("url").notNull().$type<ArticleUrlValueType>(),
+    title: text("title").$type<ArticleTitleType>(),
+    description: text("description").$type<ArticleDescriptionType>(),
+    source: text("source", toEnumList(ArticleSourceOptions)).notNull().$type<ArticleSourceOptions>(),
+    status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    createdAt: timestamp("createdAt").notNull(),
+    updatedAt: timestamp("updatedAt").notNull(),
+  },
+  (table) => [index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt)],
+);
