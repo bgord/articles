@@ -54,6 +54,14 @@ modules/
 ├── articles
 │   ├── aggregates
 │   │   ├── article.ts
+│   ├── command-handlers
+│   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleReadCommand.ts
+│   │   ├── handleArticleRestoreCommand.ts
+│   ├── commands
+│   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_READ_COMMAND.ts
+│   │   ├── ARTICLE_RESTORE_COMMAND.ts
 │   ├── events
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
@@ -64,6 +72,8 @@ modules/
 │   │   ├── article-exists.ts
 │   │   ├── article-is-dismissed.ts
 │   │   ├── article-is-unread.ts
+│   ├── ports
+│   │   ├── article-repository.ts
 │   ├── services
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
@@ -134,6 +144,7 @@ app/
 ```
 infra/
 ├── adapters
+│   ├── articles
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
