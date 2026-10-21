@@ -52,6 +52,8 @@ bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --inpu
 ```
 modules/
 ├── articles
+│   ├── aggregates
+│   │   ├── article.ts
 │   ├── events
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts

@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
-import type {
-  ArticleAddedEventType,
-  ArticleDismissedEventType,
-  ArticleReadEventType,
-  ArticleRestoredEventType,
-} from "+articles/events";
+import type { ArticleEventType } from "+articles/aggregates";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
@@ -27,10 +22,7 @@ export type AcceptedEventType =
   | bg.Preferences.Events.UserLanguageSetEventType
   | ProfileAvatarUpdatedEventType
   | ProfileAvatarRemovedEventType
-  | ArticleAddedEventType
-  | ArticleReadEventType
-  | ArticleDismissedEventType
-  | ArticleRestoredEventType;
+  | ArticleEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,
