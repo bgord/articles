@@ -12,6 +12,7 @@ import type { ArticleTitleType } from "../modules/articles/value-objects/article
 import type { ArticleTitleTokenType } from "../modules/articles/value-objects/article-title-token";
 import type { ArticleUrlValueType } from "../modules/articles/value-objects/article-url-value";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
+import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -210,4 +211,16 @@ export const statisticsDaily = sqliteTable(
     delivered: integer("delivered").notNull().default(0),
   },
   (table) => [uniqueIndex("statistics_daily_userId_day_uidx").on(table.userId, table.day)],
+);
+
+export const weeklySummaries = sqliteTable(
+  "weekly_summaries",
+  {
+    id,
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    weekIsoId: text("weekIsoId").notNull().$type<tools.WeekIsoIdType>(),
+    status: text("status", toEnumList(WeeklySummaryStatusEnum)).notNull().$type<WeeklySummaryStatusEnum>(),
+    createdAt: timestamp("createdAt").notNull(),
+  },
+  (table) => [uniqueIndex("weekly_summaries_userId_weekIsoId_uidx").on(table.userId, table.weekIsoId)],
 );
