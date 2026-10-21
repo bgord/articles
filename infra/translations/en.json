@@ -1,3 +1,13 @@
 {
-  "app.name": "raok"
+  "app.name": "raok",
+  "notifications.weekly_summary.added.label": "added",
+  "notifications.weekly_summary.delivered.label": "delivered",
+  "notifications.weekly_summary.dismissed.label": "dismissed",
+  "notifications.weekly_summary.footer.after": ".",
+  "notifications.weekly_summary.footer.before": "You get this every Monday. Turn it off in your ",
+  "notifications.weekly_summary.footer.link": "profile",
+  "notifications.weekly_summary.opened.label": "opened",
+  "notifications.weekly_summary.read.label": "read",
+  "notifications.weekly_summary.signature": "— raok",
+  "notifications.weekly_summary.subject": "Your week in raok · {{range}}"
 }
