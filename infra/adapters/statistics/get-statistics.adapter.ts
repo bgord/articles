@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import { and, eq, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
-import type * as Statistics from "+statistics";
+import * as Statistics from "+statistics";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -43,15 +43,12 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
       dismissed: tools.Int.nonNegative(totals?.dismissed ?? 0),
       delivered: tools.Int.nonNegative(totals?.delivered ?? 0),
       unread: tools.Int.nonNegative(unread),
-      addedPerDay: totals?.firstDay ? this.getAddedPerDay(added, totals.firstDay) : null,
+      addedPerDay: new Statistics.Services.StatisticsAddedPerDayCalculator(
+        added,
+        totals?.firstDay ?? null,
+        this.deps.Clock.now(),
+      ).calculate(),
     };
-  }
-
-  private getAddedPerDay(added: tools.IntegerNonNegativeType, firstDay: tools.DayIsoIdType) {
-    const today = tools.Day.fromTimestamp(this.deps.Clock.now());
-    const days = today.getStart().difference(tools.Day.fromIsoId(firstDay).getStart()).days + 1;
-
-    return tools.Int.nonNegative(Math.round(added / days));
   }
 }
 

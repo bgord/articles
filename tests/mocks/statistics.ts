@@ -1,14 +1,17 @@
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import type * as Statistics from "+statistics";
 
+export const statisticsFirstDay = v.parse(tools.DayIsoId, "2024-12-02");
+
 export const statistics = {
-  added: tools.Int.nonNegative(62501),
-  opened: tools.Int.nonNegative(6328),
-  read: tools.Int.nonNegative(6246),
-  dismissed: tools.Int.nonNegative(56026),
-  delivered: tools.Int.nonNegative(127),
-  unread: tools.Int.nonNegative(102),
-  addedPerDay: tools.Int.nonNegative(45),
+  added: tools.Int.nonNegative(310),
+  opened: tools.Int.nonNegative(40),
+  read: tools.Int.nonNegative(35),
+  dismissed: tools.Int.nonNegative(250),
+  delivered: tools.Int.nonNegative(5),
+  unread: tools.Int.nonNegative(20),
+  addedPerDay: tools.Int.nonNegative(10),
 } satisfies Statistics.Queries.StatisticsGetResponse;
 
 export const statisticsEmpty = {
