@@ -1,5 +1,7 @@
 import * as bg from "@bgord/bun";
 import { languages } from "+languages";
+import * as ArticlesCommandHandlers from "+articles/command-handlers";
+import * as ArticlesCommands from "+articles/commands";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
@@ -24,5 +26,27 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     PreferencesCommands.REMOVE_PROFILE_AVATAR_COMMAND,
     PreferencesCommandHandlers.handleRemoveProfileAvatarCommand(deps),
+  );
+
+  // Articles ===============================================================
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_READ_COMMAND,
+    ArticlesCommandHandlers.handleArticleReadCommand({ ...deps, repo: Adapters.Articles.ArticleRepository }),
+  );
+
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_DISMISS_COMMAND,
+    ArticlesCommandHandlers.handleArticleDismissCommand({
+      ...deps,
+      repo: Adapters.Articles.ArticleRepository,
+    }),
+  );
+
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_RESTORE_COMMAND,
+    ArticlesCommandHandlers.handleArticleRestoreCommand({
+      ...deps,
+      repo: Adapters.Articles.ArticleRepository,
+    }),
   );
 }
