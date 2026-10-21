@@ -104,6 +104,29 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   // =============================
 
+  // Articles ====================
+  const articles = new Hono<infra.Config>();
+
+  articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  articles.patch(
+    "/:articleId/read",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleRead(deps)),
+  );
+  articles.patch(
+    "/:articleId/dismiss",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleDismiss(deps)),
+  );
+  articles.patch(
+    "/:articleId/restore",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleRestore(deps)),
+  );
+
+  server.route("/articles", articles);
+  // =============================
+
   // Auth ========================
   server.on(["POST", "GET"], "/auth/*", async (c) => {
     const response = await Tools.Auth.config.handler(c.req.raw);

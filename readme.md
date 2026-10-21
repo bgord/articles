@@ -131,6 +131,10 @@ modules/
 ```
 app/
 ├── http
+│   ├── articles
+│   │   ├── article-dismiss.ts
+│   │   ├── article-read.ts
+│   │   ├── article-restore.ts
 │   ├── error-handler.ts
 │   └── preferences
 │       ├── get-profile-avatar.ts
