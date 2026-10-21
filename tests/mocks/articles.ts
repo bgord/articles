@@ -104,3 +104,14 @@ export const articleHtmlBlankMetatags =
 export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
 
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
+
+export const articleTitleTokens = [
+  v.parse(Articles.VO.ArticleTitleToken, "autumn"),
+  v.parse(Articles.VO.ArticleTitleToken, "comfort"),
+  v.parse(Articles.VO.ArticleTitleToken, "cat"),
+  v.parse(Articles.VO.ArticleTitleToken, "photos"),
+];
+
+export const articleTitleBlacklist = [v.parse(Articles.VO.ArticleTitleToken, "kubernetes")];
+
+export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleToken, "cat")];
