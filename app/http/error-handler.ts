@@ -1,0 +1,54 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import type hono from "hono";
+import * as Preferences from "+preferences";
+
+type Dependencies = { Logger: bg.LoggerPort };
+
+const messages = new bg.ErrorClassifierMessageMapStrategy({
+  [bg.Preferences.CommandHandlers.HandleSetUserLanguageCommandError.Missing]: {
+    message: "unsupported.language",
+    status: 400,
+  },
+  [tools.RevisionError.Mismatch]: { message: "revision.mismatch", status: 412 },
+  [tools.RevisionError.Missing]: { message: "revision.missing", status: 428 },
+});
+
+const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
+
+const validation = new bg.ErrorClassifierValidationStrategy([
+  bg.HashValueError,
+  bg.UUIDError,
+  tools.DayIsoIdError,
+  tools.ExtensionError,
+  tools.HeightMillimetersError,
+  tools.IntegerNonNegativeError,
+  tools.IntegerPositiveError,
+  tools.LanguageError,
+  tools.ObjectKeyError,
+  tools.TimestampValueError,
+  tools.WeightGramsError,
+]);
+
+const invariants = new bg.ErrorClassifierInvariantStrategy([
+  Preferences.Invariants,
+  bg.Preferences.Invariants,
+]);
+
+export class ErrorHandler {
+  static handle: (deps: Dependencies) => hono.ErrorHandler = (deps) =>
+    new bg.ErrorHonoHandler(
+      [
+        messages,
+        http,
+        // Stryker disable next-line StringLiteral
+        new bg.ErrorClassifierWithLoggerStrategy({ operation: "validation" }, { inner: validation, ...deps }),
+        new bg.ErrorClassifierWithLoggerStrategy(
+          // Stryker disable next-line StringLiteral
+          { operation: "domain_error" },
+          { inner: invariants, ...deps },
+        ),
+      ],
+      deps,
+    ).handle();
+}
