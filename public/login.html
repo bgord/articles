@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Workouts" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Workouts" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+
+    <link rel="preload" as="style" href="/public/main.min.css" />
+    <link rel="stylesheet" href="/public/main.min.css" />
+    <link rel="preload" as="style" href="/public/custom.css" />
+    <link rel="stylesheet" href="/public/custom.css" />
+
+    <title>Workouts</title>
+  </head>
+
+  <body data-mx="auto">
+    <header data-bcb="alpha-subtle" data-bsb="solid" data-bwb="hairline">
+      <div
+        data-cross="center"
+        data-disp="flex"
+        data-height="100%"
+        data-maxw="md"
+        data-mx="auto"
+        data-px="3"
+        data-main="center"
+        data-width="100%"
+        style="height: 70px"
+      >
+        <div
+          data-color="brand-500"
+          data-cross="center"
+          data-disp="flex"
+          data-fs="2xl"
+          data-fw="bold"
+          data-gap="2"
+          data-lh="none"
+          data-ls="wider"
+          data-transform="uppercase"
+        >
+          <svg aria-hidden data-shrink="0" fill="currentColor" height="0.92em" viewBox="0 0 55 92" width="0.55em">
+            <rect height="92" width="12.5" x="0" />
+            <rect height="92" width="12.5" x="21" />
+            <rect height="92" width="12.5" x="42" />
+          </svg>
+
+          <a href="/">Workouts</a>
+        </div>
+      </div>
+    </header>
+
+    <main
+      data-maxw="md"
+      data-mx="auto"
+      data-pb="16"
+      data-pt="12"
+      data-px="3"
+      data-stack="y"
+      data-width="100%"
+    >
+      <form
+        id="login"
+        class="c-card"
+        action="/api/auth/sign-in/email"
+        method="post"
+        data-gap="6"
+        data-mx="auto"
+        data-p="4"
+        data-status="initial"
+        data-width="100%"
+        style="max-width: 400px"
+      >
+        <h1 data-color="neutral-0" data-fs="2xl" data-fw="black" data-md-fs="xl">Login</h1>
+
+        <div data-gap="4" data-stack="y">
+          <div data-gap="1-5" data-stack="y">
+            <label class="c-label" for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="c-input"
+              autofocus
+              required
+              placeholder="user@example.com"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+            />
+          </div>
+
+          <div data-gap="1-5" data-stack="y">
+            <label class="c-label" for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              class="c-input"
+              type="password"
+              required
+              placeholder="*********"
+              autocomplete="current-password"
+              enterkeyhint="send"
+            />
+          </div>
+        </div>
+
+        <div data-gap="3" data-stack="y">
+          <button data-when="initial error" class="c-button" data-variant="primary" type="submit">
+            Sign in
+          </button>
+          <button data-when="pending success" class="c-button" data-variant="primary" type="submit" disabled>
+            Signing in...
+          </button>
+
+          <output
+            data-when="error"
+            aria-live="assertive"
+            data-color="danger-400"
+            data-fs="sm"
+          >
+            Something went wrong
+          </output>
+
+          <a class="c-link" data-fs="sm" data-mx="auto" href="/public/forgot-password.html">
+            Forgot password?
+          </a>
+        </div>
+
+        <div class="c-card-footer" data-fs="sm" data-gap="2" data-main="center">
+          <span data-color="neutral-400">Do not have an account?</span>
+          <a class="c-link" href="/public/register.html">Register</a>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const form = document.querySelector("#login");
+      form.dataset.status = "initial";
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (form.dataset.status === "pending") return;
+        if (!form.reportValidity()) return;
+
+        form.dataset.status = "pending";
+
+        try {
+          const data = new FormData(form);
+
+          const response = await fetch(form.action, {
+            method: form.method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(data)),
+            credentials: "include",
+          });
+
+          if (response.ok) {
+            form.reset();
+            form.dataset.status = "success";
+            location.replace("/");
+          } else {
+            form.dataset.status = "error";
+          }
+        } catch {
+          form.dataset.status = "error";
+        }
+      });
+    </script>
+  </body>
+</html>
