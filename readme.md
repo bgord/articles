@@ -51,6 +51,18 @@ bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --inpu
 
 ```
 modules/
+├── articles
+│   └── value-objects
+│       ├── article-description.ts
+│       ├── article-description.validation.ts
+│       ├── article-id.ts
+│       ├── article-source-options.ts
+│       ├── article-source.ts
+│       ├── article-status.ts
+│       ├── article-title.ts
+│       ├── article-title.validation.ts
+│       ├── article-url.ts
+│       ├── article-url.validation.ts
 ├── auth
 │   ├── events
 │   │   ├── ACCOUNT_CREATED_EVENT.ts

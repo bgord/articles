@@ -21,6 +21,8 @@
       "+supported-languages": ["./modules/supported-languages.ts"],
       "+auth": ["./modules/auth/index"],
       "+auth/*": ["./modules/auth/*"],
+      "+articles": ["./modules/articles/index"],
+      "+articles/*": ["./modules/articles/*"],
       "+system": ["./modules/system/index"],
       "+system/*": ["./modules/system/*"],
       "+preferences": ["./modules/preferences/index"],
