@@ -146,3 +146,9 @@ export const articleOwnership = {
   status: Articles.VO.ArticleStatusEnum.unread,
   userId,
 } satisfies Articles.Queries.ArticleOwnership;
+
+export const articleHtmlEncodedMetatags =
+  '<html><head><meta property="og:title" content="Cats &amp; dogs"><meta property="og:description" content="It&#39;s &quot;fine&quot;"></head></html>';
+
+export const articleHtmlUnknownEntities =
+  '<html><head><meta property="og:title" content="&copy; 2026 &#x2014; &#99999999;"></head></html>';

@@ -10,6 +10,22 @@ type Dependencies = { TimeoutRunner: bg.TimeoutRunnerPort };
 export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.MetatagsScraperPort {
   static readonly TIMEOUT = tools.Duration.Seconds(5);
 
+  static readonly ENTITIES: Record<string, string> = {
+    amp: "&",
+    lt: "<",
+    gt: ">",
+    quot: '"',
+    apos: "'",
+    nbsp: " ",
+    rsquo: "’",
+    lsquo: "‘",
+    rdquo: "”",
+    ldquo: "“",
+    mdash: "—",
+    ndash: "–",
+    hellip: "…",
+  };
+
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
@@ -57,8 +73,20 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
     if (value === undefined) return undefined;
 
-    const result = v.safeParse(schema, value.trim().slice(0, max));
+    const result = v.safeParse(schema, this.decode(value).trim().slice(0, max));
 
     return result.success ? result.output : undefined;
+  }
+
+  private decode(value: string): string {
+    return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
+      if (!code.startsWith("#")) return MetatagsScraperHtmlRewriterAdapter.ENTITIES[code] ?? entity;
+
+      const point = /^#x/i.test(code)
+        ? Number.parseInt(code.slice(2), 16)
+        : Number.parseInt(code.slice(1), 10);
+
+      return point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+    });
   }
 }

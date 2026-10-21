@@ -51,6 +51,32 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     });
   });
 
+  test("happy path - html entities decoded", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(
+      new Response(mocks.articleHtmlEncodedMetatags, { headers: mocks.htmlHeaders }),
+    );
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: v.parse(Articles.VO.ArticleTitle, "Cats & dogs"),
+      description: v.parse(Articles.VO.ArticleDescription, 'It\'s "fine"'),
+    });
+  });
+
+  test("happy path - unknown entities kept", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(
+      new Response(mocks.articleHtmlUnknownEntities, { headers: mocks.htmlHeaders }),
+    );
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: v.parse(Articles.VO.ArticleTitle, "&copy; 2026 — &#99999999;"),
+      description: undefined,
+    });
+  });
+
   test("not found", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 404 }));
 
