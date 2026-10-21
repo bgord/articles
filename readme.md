@@ -74,6 +74,8 @@ modules/
 │   │   ├── article-is-unread.ts
 │   ├── ports
 │   │   ├── article-repository.ts
+│   ├── queries
+│   │   └── list-unread-articles.ts
 │   ├── services
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
@@ -133,6 +135,7 @@ app/
 ├── http
 │   ├── articles
 │   │   ├── article-dismiss.ts
+│   │   ├── article-list-unread.ts
 │   │   ├── article-read.ts
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
@@ -149,6 +152,7 @@ app/
 infra/
 ├── adapters
 │   ├── articles
+│   │   └── list-unread-articles.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
