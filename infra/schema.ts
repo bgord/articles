@@ -196,3 +196,18 @@ export const titleBlacklist = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.token] })],
 );
+
+export const statisticsDaily = sqliteTable(
+  "statistics_daily",
+  {
+    id,
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    day: text("day").notNull().$type<tools.DayIsoIdType>(),
+    added: integer("added").notNull().default(0),
+    opened: integer("opened").notNull().default(0),
+    read: integer("read").notNull().default(0),
+    dismissed: integer("dismissed").notNull().default(0),
+    delivered: integer("delivered").notNull().default(0),
+  },
+  (table) => [uniqueIndex("statistics_daily_userId_day_uidx").on(table.userId, table.day)],
+);
