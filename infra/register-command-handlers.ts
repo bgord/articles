@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import { languages } from "+languages";
 import * as ArticlesCommandHandlers from "+articles/command-handlers";
 import * as ArticlesCommands from "+articles/commands";
+import * as ArticlesServices from "+articles/services";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
@@ -29,6 +30,18 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   // Articles ===============================================================
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_ADD_COMMAND,
+    ArticlesCommandHandlers.handleArticleAddCommand({
+      ...deps,
+      repo: Adapters.Articles.ArticleRepository,
+      MetatagsScraper: Adapters.Articles.MetatagsScraper,
+      ArticleUrlNormalizer: new ArticlesServices.ArticleUrlNormalizerMarketingParamsStrategy(),
+      GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
+      ListArticleTitleBlacklistQuery: Adapters.Articles.ListArticleTitleBlacklistQuery,
+    }),
+  );
+
   Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_READ_COMMAND,
     ArticlesCommandHandlers.handleArticleReadCommand({ ...deps, repo: Adapters.Articles.ArticleRepository }),

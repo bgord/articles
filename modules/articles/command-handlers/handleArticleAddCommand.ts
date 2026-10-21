@@ -1,0 +1,58 @@
+import type * as bg from "@bgord/bun";
+import type * as Articles from "+articles";
+import { Article } from "../aggregates/article";
+import { ArticleTitleNotBlacklisted } from "../invariants/article-title-not-blacklisted";
+import { ArticleUrlIsUnique } from "../invariants/article-url-is-unique";
+import { ArticleUrlIsUniqueAmongUnread } from "../invariants/article-url-is-unique-among-unread";
+import { ArticleTitleTokenizer } from "../services/article-title-tokenizer";
+import type { ArticleUrlNormalizerStrategy } from "../services/article-url-normalizer.strategy";
+import { ArticleSourceOptions } from "../value-objects/article-source-options";
+import { ArticleStatusEnum } from "../value-objects/article-status";
+import { ArticleUrl } from "../value-objects/article-url";
+
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+  repo: Articles.Ports.ArticleRepositoryPort;
+  MetatagsScraper: Articles.Ports.MetatagsScraperPort;
+  ArticleUrlNormalizer: ArticleUrlNormalizerStrategy;
+  GetArticleUrlForOwnerCountQuery: Articles.Queries.GetArticleUrlForOwnerCount;
+  ListArticleTitleBlacklistQuery: Articles.Queries.ListArticleTitleBlacklist;
+};
+
+export const handleArticleAddCommand =
+  (deps: Dependencies) => async (command: Articles.Commands.ArticleAddCommandType) => {
+    const url = ArticleUrl.fromString(command.payload.url, deps.ArticleUrlNormalizer);
+
+    if (command.payload.source === ArticleSourceOptions.rss) {
+      const count = await deps.GetArticleUrlForOwnerCountQuery.execute(command.payload.userId, url.get());
+
+      ArticleUrlIsUnique.enforce({ count });
+    } else {
+      const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
+        command.payload.userId,
+        url.get(),
+        ArticleStatusEnum.unread,
+      );
+
+      ArticleUrlIsUniqueAmongUnread.enforce({ count });
+    }
+
+    const metatags = await deps.MetatagsScraper.scrape(url);
+    const blacklist = await deps.ListArticleTitleBlacklistQuery.execute(command.payload.userId);
+
+    ArticleTitleNotBlacklisted.enforce({ tokens: ArticleTitleTokenizer.tokenize(metatags.title), blacklist });
+
+    const article = Article.add(
+      command.payload.articleId,
+      url,
+      metatags.title,
+      metatags.description,
+      command.payload.source,
+      command.payload.userId,
+      deps,
+    );
+
+    await deps.repo.save(article);
+  };

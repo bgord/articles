@@ -8,6 +8,7 @@ type AcceptedCommand =
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType
+  | ArticlesCommands.ArticleAddCommandType
   | ArticlesCommands.ArticleReadCommandType
   | ArticlesCommands.ArticleDismissCommandType
   | ArticlesCommands.ArticleRestoreCommandType;
