@@ -130,22 +130,33 @@ modules/
 │   ├── command-handlers
 │   │   ├── handleRemoveProfileAvatarCommand.ts
 │   │   ├── handleUpdateProfileAvatarCommand.ts
+│   │   ├── handleWeeklySummarySetCommand.ts
 │   ├── commands
 │   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
-│   │   └── UPDATE_PROFILE_AVATAR_COMMAND.ts
+│   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
+│   │   └── WEEKLY_SUMMARY_SET_COMMAND.ts
 │   ├── events
 │   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
-│   │   └── PROFILE_AVATAR_UPDATED_EVENT.ts
+│   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
+│   │   └── WEEKLY_SUMMARY_SET_EVENT.ts
 │   ├── invariants
-│   │   └── profile-avatar-constraints.ts
+│   │   ├── profile-avatar-constraints.ts
+│   │   └── weekly-summary-has-changed.ts
 │   ├── policies
 │   │   ├── profile-avatar-eraser.ts
-│   │   └── set-default-user-language.ts
+│   │   ├── set-default-user-language.ts
+│   │   └── set-default-weekly-summary.ts
+│   ├── queries
+│   │   ├── get-weekly-summary.ts
 │   └── value-objects
-│       └── profile-avatar.ts
+│       ├── profile-avatar.ts
+│       ├── weekly-summary-options.ts
+│       └── weekly-summary.ts
 ├── statistics
-│   └── queries
-│       ├── get-statistics.ts
+│   ├── queries
+│   │   ├── get-statistics.ts
+│   └── services
+│       └── statistics-added-per-day-calculator.ts
 └── supported-languages.ts
 ```
 
@@ -164,9 +175,11 @@ app/
 │   ├── error-handler.ts
 │   ├── preferences
 │   │   ├── get-profile-avatar.ts
+│   │   ├── get-weekly-summary.ts
 │   │   ├── remove-profile-avatar.ts
 │   │   ├── update-profile-avatar.ts
-│   │   └── update-user-language.ts
+│   │   ├── update-user-language.ts
+│   │   └── update-weekly-summary.ts
 │   └── statistics
 │       └── statistics-get.ts
 ```
@@ -188,6 +201,7 @@ infra/
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
 │   ├── preferences
+│   │   ├── get-weekly-summary.adapter.ts
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── statistics
