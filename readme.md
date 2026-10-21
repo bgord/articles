@@ -84,6 +84,7 @@ modules/
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
 │   ├── queries
+│   │   ├── get-article-ownership.ts
 │   │   ├── get-article-url-for-owner-count.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
@@ -98,6 +99,7 @@ modules/
 │       ├── article-id.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
+│       ├── article-signals-stream.ts
 │       ├── article-source-options.ts
 │       ├── article-source.ts
 │       ├── article-status.ts
@@ -170,6 +172,7 @@ app/
 infra/
 ├── adapters
 │   ├── articles
+│   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts

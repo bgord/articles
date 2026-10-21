@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
+import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
 import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
 import { ListUnreadArticlesQuery } from "./list-unread-articles.adapter";
@@ -16,6 +17,7 @@ type Dependencies = {
 
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
+    GetArticleOwnershipQuery,
     GetArticleUrlForOwnerCountQuery,
     ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery,

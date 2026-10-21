@@ -1,3 +1,4 @@
+export * from "./get-article-ownership";
 export * from "./get-article-url-for-owner-count";
 export * from "./list-article-title-blacklist";
 export * from "./list-unread-articles";
