@@ -1,0 +1,4 @@
+export enum ArticleOpenTargetOptions {
+  article = "article",
+  homepage = "homepage",
+}
