@@ -1,13 +1,33 @@
 // cspell:disable
+import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import * as Notifications from "+notifications";
 import type * as Statistics from "+statistics";
 import { email, userId } from "./auth";
-import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
+import {
+  commit,
+  correlationId,
+  expectAnyId,
+  hourHasPassedTimestamp,
+  passageOfTimeStream,
+  revision,
+  T0,
+} from "./shared";
 
 const mondaySixAM = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-06T06:00:00Z"));
 export const previousWeekIsoId = tools.Week.fromTimestamp(mondaySixAM).previous().toIsoId();
+
+export const GenericHourHasPassedEventMondaySixAM = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: passageOfTimeStream,
+  version: 1,
+  commit,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: mondaySixAM.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
 
 export const GenericWeeklySummaryComposeJob = {
   id: expectAnyId,
@@ -87,3 +107,14 @@ export const weeklySummaryNotificationContent: Notifications.Services.WeeklySumm
   },
   signature: "— raok",
 };
+
+export const GenericHourHasPassedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: passageOfTimeStream,
+  version: 1,
+  commit,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: hourHasPassedTimestamp.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;

@@ -24,8 +24,11 @@ export async function bootstrap() {
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
     ...Tools,
+    GetWeeklySummaryStatusQuery: Notifications.GetWeeklySummaryStatusQuery,
+    WeeklySummaryOHQ: Preferences.GetWeeklySummaryQuery,
     UserContactOHQ: Auth.UserContactOHQ,
     UserLanguageOHQ: Preferences.UserLanguageOHQ,
+    GetWeekStatisticsOHQ: Statistics.GetWeekStatisticsQuery,
   });
 
   return {
