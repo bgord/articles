@@ -57,6 +57,11 @@ modules/
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
 │   │   ├── ARTICLE_RESTORED_EVENT.ts
+│   ├── invariants
+│   │   ├── article-belongs-to-user.ts
+│   │   ├── article-exists.ts
+│   │   ├── article-is-dismissed.ts
+│   │   ├── article-is-unread.ts
 │   ├── services
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
