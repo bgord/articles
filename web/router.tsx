@@ -1,0 +1,78 @@
+// fallow-ignore-file circular-dependencies
+import * as bg from "@bgord/ui";
+import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
+import { Avatar, I18N, Session } from "./api";
+import { NotFound } from "./not-found";
+import { Dashboard as DashboardPage } from "./pages/dashboard";
+import { Shell } from "./shell";
+
+type RouterContext = { request: Request | null; nonce: string; assetVersion: string };
+
+export const rootRoute = createRootRouteWithContext<RouterContext>()({
+  head: ({ match }: { match: { context: RouterContext } }) => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "color-scheme", content: "dark" },
+      { title: "koar" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Workouts" },
+    ],
+    links: [
+      { rel: "apple-touch-icon", href: "/public/apple-touch-icon.png" },
+      ...bg.CSS(bg.AssetVersion.url("/public/main.min.css", match.context.assetVersion)),
+      ...bg.CSS(bg.AssetVersion.url("/public/custom.css", match.context.assetVersion)),
+    ],
+    scripts: [
+      { children: bg.TimeZone.script },
+      bg.JS(bg.AssetVersion.url("/public/entry-client.js", match.context.assetVersion)),
+    ],
+  }),
+  component: Shell,
+  staleTime: Number.POSITIVE_INFINITY,
+  loader: async ({ context }) => {
+    const [session, i18n, avatarEtag] = await Promise.all([
+      Session.get(context.request),
+      I18N.get(context.request),
+      Avatar.getEtag(context.request),
+    ]);
+    const timeZone = bg.TimeZone.get(context.request);
+
+    /* v8 ignore next */
+    if (!(session && i18n)) throw redirect({ href: "/public/login.html", reloadDocument: true });
+
+    return { session, i18n, avatarEtag, timeZone };
+  },
+  notFoundComponent: NotFound,
+});
+
+export const dashboardRoute = createRoute({
+  path: "/",
+  getParentRoute: () => rootRoute,
+  component: DashboardPage,
+});
+
+const routeTree = rootRoute.addChildren([dashboardRoute]);
+
+export function createRouter(context: RouterContext) {
+  return new Router({
+    routeTree,
+    context,
+    defaultPreload: "intent",
+    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? [] : false) },
+    scrollRestoration: true,
+    ssr: { nonce: context.nonce },
+    dehydrate: () => ({ assetVersion: context.assetVersion }),
+    hydrate: (dehydrated) => {
+      context.assetVersion = dehydrated.assetVersion;
+    },
+  });
+}
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: ReturnType<typeof createRouter>;
+  }
+}
