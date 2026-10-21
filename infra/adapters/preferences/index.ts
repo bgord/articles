@@ -1,3 +1,4 @@
+import { GetUnreadReminderQuery } from "./get-unread-reminder.adapter";
 import { GetWeeklySummaryQuery } from "./get-weekly-summary.adapter";
 import { createUserLanguageOHQ } from "./user-language-ohq.adapter";
 import { UserLanguageQuery } from "./user-language-query.adapter";
@@ -7,5 +8,6 @@ export function createPreferencesAdapters() {
     UserLanguageQuery,
     UserLanguageOHQ: createUserLanguageOHQ({ UserLanguageQuery }),
     GetWeeklySummaryQuery,
+    GetUnreadReminderQuery,
   };
 }

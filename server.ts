@@ -87,6 +87,19 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.Auth.ShieldAuth.verify,
     bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateWeeklySummary(deps)),
   );
+  server.get(
+    "/preferences/unread-reminder/get",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.GetUnreadReminder(Adapters.Preferences)),
+  );
+  server.post(
+    "/preferences/unread-reminder/update",
+    Tools.ShieldCaptcha.handle(),
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateUnreadReminder(deps)),
+  );
   server.post(
     "/preferences/profile-avatar/update",
     Tools.ShieldCaptcha.handle(),

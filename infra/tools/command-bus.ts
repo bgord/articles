@@ -9,6 +9,7 @@ type AcceptedCommand =
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType
   | PreferencesCommands.WeeklySummarySetCommandType
+  | PreferencesCommands.UnreadReminderSetCommandType
   | ArticlesCommands.ArticleAddCommandType
   | ArticlesCommands.ArticleOpenCommandType
   | ArticlesCommands.ArticleReadCommandType

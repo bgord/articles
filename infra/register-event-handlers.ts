@@ -15,6 +15,7 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
   new Preferences.Policies.ProfileAvatarEraser(deps);
   new Preferences.Policies.SetDefaultWeeklySummary(deps);
+  new Preferences.Policies.SetDefaultUnreadReminder(deps);
   new Notifications.Policies.WeeklySummaryScheduler({
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,

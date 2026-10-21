@@ -55,6 +55,28 @@ export const GenericWeeklySummarySetOffEvent = {
   payload: { userId, weeklySummary: Preferences.VO.WeeklySummaryOptions.off },
 } satisfies Preferences.Events.WeeklySummarySetEventType;
 
+export const GenericUnreadReminderSetOnEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: preferencesStream,
+  version: 1,
+  commit,
+  name: "UNREAD_REMINDER_SET_EVENT",
+  payload: { userId, unreadReminder: Preferences.VO.UnreadReminderOptions.on },
+} satisfies Preferences.Events.UnreadReminderSetEventType;
+
+export const GenericUnreadReminderSetOffEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: preferencesStream,
+  version: 1,
+  commit,
+  name: "UNREAD_REMINDER_SET_EVENT",
+  payload: { userId, unreadReminder: Preferences.VO.UnreadReminderOptions.off },
+} satisfies Preferences.Events.UnreadReminderSetEventType;
+
 export const GenericProfileAvatarUpdatedEvent = {
   id: expectAnyId,
   correlationId,

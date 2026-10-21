@@ -11,6 +11,7 @@ import type { WeeklySummarySentEventType, WeeklySummarySkippedEventType } from "
 import type {
   ProfileAvatarRemovedEventType,
   ProfileAvatarUpdatedEventType,
+  UnreadReminderSetEventType,
   WeeklySummarySetEventType,
 } from "+preferences/events";
 
@@ -29,6 +30,7 @@ export type AcceptedEventType =
   | ProfileAvatarUpdatedEventType
   | ProfileAvatarRemovedEventType
   | WeeklySummarySetEventType
+  | UnreadReminderSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
   | WeeklySummarySentEventType

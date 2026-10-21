@@ -37,6 +37,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
 
+  Tools.CommandBus.on(
+    PreferencesCommands.UNREAD_REMINDER_SET_COMMAND,
+    PreferencesCommandHandlers.handleUnreadReminderSetCommand({
+      ...deps,
+      GetUnreadReminderQuery: Adapters.Preferences.GetUnreadReminderQuery,
+    }),
+  );
+
   // Articles ===============================================================
   Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_ADD_COMMAND,
