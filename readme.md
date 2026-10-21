@@ -72,9 +72,13 @@ modules/
 │   │   ├── article-exists.ts
 │   │   ├── article-is-dismissed.ts
 │   │   ├── article-is-unread.ts
+│   │   ├── article-url-is-unique-among-unread.ts
+│   │   ├── article-url-is-unique.ts
 │   ├── ports
 │   │   ├── article-repository.ts
+│   │   └── metatags-scraper.ts
 │   ├── queries
+│   │   ├── get-article-url-for-owner-count.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
 │   │   ├── article-url-normalizer-all-params.strategy.ts
@@ -152,7 +156,11 @@ app/
 infra/
 ├── adapters
 │   ├── articles
-│   │   └── list-unread-articles.adapter.ts
+│   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── list-unread-articles.adapter.ts
+│   │   ├── metatags-scraper-html-rewriter.adapter.ts
+│   │   ├── metatags-scraper-noop.adapter.ts
+│   │   └── metatags-scraper.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
