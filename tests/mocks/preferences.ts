@@ -3,7 +3,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { languages } from "+languages";
-import type * as Preferences from "+preferences";
+import * as Preferences from "+preferences";
 import { userId } from "./auth";
 import { commit, correlationId, etag, expectAnyId, T0 } from "./shared";
 
@@ -32,6 +32,28 @@ export const GenericUserLanguageSetEventPL = {
   name: "USER_LANGUAGE_SET_EVENT",
   payload: { userId, language: languages.supported.pl },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
+
+export const GenericWeeklySummarySetOnEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: preferencesStream,
+  version: 1,
+  commit,
+  name: "WEEKLY_SUMMARY_SET_EVENT",
+  payload: { userId, weeklySummary: Preferences.VO.WeeklySummaryOptions.on },
+} satisfies Preferences.Events.WeeklySummarySetEventType;
+
+export const GenericWeeklySummarySetOffEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: preferencesStream,
+  version: 1,
+  commit,
+  name: "WEEKLY_SUMMARY_SET_EVENT",
+  payload: { userId, weeklySummary: Preferences.VO.WeeklySummaryOptions.off },
+} satisfies Preferences.Events.WeeklySummarySetEventType;
 
 export const GenericProfileAvatarUpdatedEvent = {
   id: expectAnyId,

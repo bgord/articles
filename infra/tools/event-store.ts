@@ -7,7 +7,11 @@ import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/eve
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
+import type {
+  ProfileAvatarRemovedEventType,
+  ProfileAvatarUpdatedEventType,
+  WeeklySummarySetEventType,
+} from "+preferences/events";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEventType>;
@@ -23,6 +27,7 @@ export type AcceptedEventType =
   | bg.Preferences.Events.UserLanguageSetEventType
   | ProfileAvatarUpdatedEventType
   | ProfileAvatarRemovedEventType
+  | WeeklySummarySetEventType
   | ArticleEventType
   | ArticleOpenedEventType;
 

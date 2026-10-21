@@ -19,7 +19,9 @@ describe(`GET ${url}`, async () => {
   test("happy path", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(spyOn(di.Adapters.Statistics.GetStatisticsQuery, "execute").mockResolvedValue(mocks.statistics));
+    spies.use(
+      spyOn(di.Adapters.Statistics.GetStatisticsQuery, "execute").mockResolvedValue(mocks.statistics),
+    );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();

@@ -29,6 +29,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     PreferencesCommandHandlers.handleRemoveProfileAvatarCommand(deps),
   );
 
+  Tools.CommandBus.on(
+    PreferencesCommands.WEEKLY_SUMMARY_SET_COMMAND,
+    PreferencesCommandHandlers.handleWeeklySummarySetCommand({
+      ...deps,
+      GetWeeklySummaryQuery: Adapters.Preferences.GetWeeklySummaryQuery,
+    }),
+  );
+
   // Articles ===============================================================
   Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_ADD_COMMAND,
