@@ -52,6 +52,11 @@ bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --inpu
 ```
 modules/
 ├── articles
+│   ├── events
+│   │   ├── ARTICLE_ADDED_EVENT.ts
+│   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_READ_EVENT.ts
+│   │   ├── ARTICLE_RESTORED_EVENT.ts
 │   ├── services
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
