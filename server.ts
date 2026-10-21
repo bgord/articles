@@ -138,6 +138,15 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.route("/articles", articles);
   // =============================
 
+  // Statistics ==================
+  server.get(
+    "/statistics",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsGet(Adapters.Statistics)),
+  );
+  // =============================
+
   // Auth ========================
   server.on(["POST", "GET"], "/auth/*", async (c) => {
     const response = await Tools.Auth.config.handler(c.req.raw);
