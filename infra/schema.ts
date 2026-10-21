@@ -180,5 +180,8 @@ export const articles = sqliteTable(
     createdAt: timestamp("createdAt").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
   },
-  (table) => [index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt)],
+  (table) => [
+    index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt),
+    index("articles_userId_url_idx").on(table.userId, table.url),
+  ],
 );
