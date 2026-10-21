@@ -3,12 +3,13 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { relations, sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
 import { ArticleSourceOptions } from "../modules/articles/value-objects/article-source-options";
 import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
 import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
+import type { ArticleTitleTokenType } from "../modules/articles/value-objects/article-title-token";
 import type { ArticleUrlValueType } from "../modules/articles/value-objects/article-url-value";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
 
@@ -184,4 +185,14 @@ export const articles = sqliteTable(
     index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt),
     index("articles_userId_url_idx").on(table.userId, table.url),
   ],
+);
+
+export const titleBlacklist = sqliteTable(
+  "title_blacklist",
+  {
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    token: text("token").notNull().$type<ArticleTitleTokenType>(),
+    createdAt: timestamp("createdAt").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.token] })],
 );
