@@ -143,6 +143,9 @@ modules/
 │   │   └── set-default-user-language.ts
 │   └── value-objects
 │       └── profile-avatar.ts
+├── statistics
+│   └── queries
+│       ├── get-statistics.ts
 └── supported-languages.ts
 ```
 
@@ -159,11 +162,13 @@ app/
 │   │   ├── article-read.ts
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
-│   └── preferences
-│       ├── get-profile-avatar.ts
-│       ├── remove-profile-avatar.ts
-│       ├── update-profile-avatar.ts
-│       └── update-user-language.ts
+│   ├── preferences
+│   │   ├── get-profile-avatar.ts
+│   │   ├── remove-profile-avatar.ts
+│   │   ├── update-profile-avatar.ts
+│   │   └── update-user-language.ts
+│   └── statistics
+│       └── statistics-get.ts
 ```
 
 ## Infra:
@@ -185,6 +190,8 @@ infra/
 │   ├── preferences
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
+│   ├── statistics
+│   │   ├── get-statistics.adapter.ts
 │   └── system
 │       ├── atomic-file-writer.adapter.ts
 │       ├── certificate-inspector.adapter.ts
@@ -234,7 +241,8 @@ infra/
 ├── projections
 │   ├── articles.projector.ts
 │   ├── preferences.projector.ts
-│   └── profile-avatars.projector.ts
+│   ├── profile-avatars.projector.ts
+│   └── statistics.projector.ts
 ├── register-command-handlers.ts
 ├── register-cron-tasks.ts
 ├── register-event-handlers.ts
