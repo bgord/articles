@@ -20,6 +20,7 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
 const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
 const validation = new bg.ErrorClassifierValidationStrategy([
+  Articles.VO.ArticleOpenTargetError,
   Articles.VO.ArticleUrlValueError,
   bg.HashValueError,
   bg.UUIDError,
