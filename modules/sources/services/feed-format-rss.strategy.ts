@@ -1,0 +1,31 @@
+import * as v from "valibot";
+import type * as Ports from "+sources/ports";
+import * as VO from "+sources/value-objects";
+import type { FeedFormatStrategy } from "./feed-format.strategy";
+
+const RssDocument = v.object({
+  rss: v.object({ channel: v.object({ item: v.optional(v.array(v.unknown()), []) }) }),
+});
+
+const RssItem = v.object({
+  link: v.array(v.string()),
+  pubDate: v.fallback(v.optional(VO.FeedItemPublishedAt), undefined),
+});
+
+export class FeedFormatRssStrategy implements FeedFormatStrategy {
+  read(document: unknown): ReadonlyArray<Ports.FeedItemType> | null {
+    const rss = v.safeParse(RssDocument, document);
+
+    if (!rss.success) return null;
+
+    return rss.output.rss.channel.item.flatMap((item) => this.item(item));
+  }
+
+  private item(input: unknown): Array<Ports.FeedItemType> {
+    const item = v.safeParse(RssItem, input);
+
+    if (!(item.success && item.output.link[0])) return [];
+
+    return [{ url: item.output.link[0], publishedAt: item.output.pubDate }];
+  }
+}
