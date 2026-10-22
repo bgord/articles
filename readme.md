@@ -135,6 +135,8 @@ modules/
 │       ├── article-url.ts
 │       ├── article-url.validation.ts
 ├── assessments
+│   ├── open-host-queries
+│   │   └── list-article-interests.ts
 │   ├── ports
 │   │   ├── article-interest-repository.ts
 │   │   └── interest-model.ts

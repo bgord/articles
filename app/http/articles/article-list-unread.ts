@@ -1,7 +1,11 @@
 import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
+import type * as Assessments from "+assessments";
 
-type Dependencies = { ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles };
+type Dependencies = {
+  ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
+  ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
+};
 
 export const ArticleListUnread =
   (deps: Dependencies): bg.EndpointPort =>
@@ -9,6 +13,15 @@ export const ArticleListUnread =
     const userId = context.identity.authenticatedUserId();
 
     const articles = await deps.ListUnreadArticlesQuery.execute(userId);
+    const interests = await deps.ListArticleInterestsOHQ.execute(
+      userId,
+      articles.data.map((article) => article.id),
+    );
 
-    return Response.json(articles);
+    const data = articles.data.map((article) => ({
+      ...article,
+      interest: interests.get(article.id) ?? null,
+    }));
+
+    return Response.json({ data });
   };

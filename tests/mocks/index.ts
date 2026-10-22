@@ -1,4 +1,5 @@
 export * from "./articles";
+export * from "./assessments";
 export * from "./auth";
 export * from "./newspapers";
 export * from "./notifications";
