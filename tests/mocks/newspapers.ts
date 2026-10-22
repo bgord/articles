@@ -144,3 +144,5 @@ export const GenericNewspaperFailedEvent = {
   name: "NEWSPAPER_FAILED_EVENT",
   payload: { newspaperId, userId },
 } satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const newspaperReservationWindowStart = T0.subtract(tools.Duration.Minutes(10));

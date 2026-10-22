@@ -140,7 +140,8 @@ modules/
 │   │   └── NEWSPAPER_SENT_EVENT.ts
 │   ├── invariants
 │   │   ├── newspaper-article-count.ts
-│   │   └── newspaper-articles-are-distinct.ts
+│   │   ├── newspaper-articles-are-distinct.ts
+│   │   └── newspaper-articles-are-not-reserved.ts
 │   ├── job-handlers
 │   │   └── newspaper-send-job.handler.ts
 │   ├── jobs
@@ -149,8 +150,10 @@ modules/
 │   │   ├── article-content-reader.ts
 │   ├── queries
 │   │   ├── get-newspaper-to-send.ts
+│   │   ├── get-reserved-article-count.ts
 │   ├── services
 │   │   ├── newspaper-file.ts
+│   │   ├── newspaper-reservation-window.ts
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
@@ -340,6 +343,7 @@ infra/
 │   │   ├── article-content-reader-readability.adapter.ts
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
+│   │   ├── get-reserved-article-count.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences

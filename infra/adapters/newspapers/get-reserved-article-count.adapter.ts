@@ -1,7 +1,7 @@
 import * as tools from "@bgord/tools";
 import { and, countDistinct, eq, gt, inArray } from "drizzle-orm";
-import type * as ArticlesVO from "+articles/value-objects";
 import * as Newspapers from "+newspapers";
+import type * as ArticlesVO from "+articles/value-objects";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
