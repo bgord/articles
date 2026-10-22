@@ -1,7 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as NewspapersEvents from "+newspapers/events";
 import { ArticleDeliverCommand, type ArticleDeliverCommandType } from "../commands/ARTICLE_DELIVER_COMMAND";
-import { ArticleIsUnread } from "../invariants/article-is-unread";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<NewspapersEvents.NewspaperSentEventType>;
@@ -9,7 +8,6 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<ArticleDeliverCommandType>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  Logger: bg.LoggerPort;
 };
 
 export class ArticleDeliverer {
@@ -32,29 +30,7 @@ export class ArticleDeliverer {
         this.deps,
       );
 
-      try {
-        await this.deps.CommandBus.emit(command);
-      } catch (error) {
-        if (error instanceof Error && error.message === ArticleIsUnread.message) {
-          this.deps.Logger.info({
-            message: `Article delivery skipped: ${error.message}`,
-            component: "articles",
-            operation: "article_deliverer_on_newspaper_sent_event",
-            correlationId: event.correlationId,
-            metadata: { newspaperId: event.payload.newspaperId, articleId },
-          });
-          continue;
-        }
-
-        this.deps.Logger.error({
-          message: "Article delivery failed",
-          component: "articles",
-          operation: "article_deliverer_on_newspaper_sent_event",
-          error,
-          correlationId: event.correlationId,
-          metadata: { newspaperId: event.payload.newspaperId, articleId },
-        });
-      }
+      await this.deps.CommandBus.emit(command);
     }
   }
 }

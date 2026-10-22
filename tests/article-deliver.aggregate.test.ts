@@ -20,42 +20,6 @@ describe("Article.deliver", async () => {
     );
   });
 
-  test("ArticleIsUnread - read", () => {
-    const article = Articles.Aggregates.Article.build(
-      mocks.articleId,
-      [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent],
-      deps,
-    );
-
-    expect(() => article.deliver(mocks.newspaperId, mocks.userId)).toThrow(
-      Articles.Invariants.ArticleIsUnread.error,
-    );
-  });
-
-  test("ArticleIsUnread - dismissed", () => {
-    const article = Articles.Aggregates.Article.build(
-      mocks.articleId,
-      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent],
-      deps,
-    );
-
-    expect(() => article.deliver(mocks.newspaperId, mocks.userId)).toThrow(
-      Articles.Invariants.ArticleIsUnread.error,
-    );
-  });
-
-  test("ArticleIsUnread - delivered", () => {
-    const article = Articles.Aggregates.Article.build(
-      mocks.articleId,
-      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent],
-      deps,
-    );
-
-    expect(() => article.deliver(mocks.newspaperId, mocks.userId)).toThrow(
-      Articles.Invariants.ArticleIsUnread.error,
-    );
-  });
-
   test("happy path", async () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
@@ -82,5 +46,41 @@ describe("Article.deliver", async () => {
     );
 
     expect(article.pullEvents()).toEqual([mocks.GenericArticleDeliveredEvent]);
+  });
+
+  test("happy path - read", () => {
+    const article = Articles.Aggregates.Article.build(
+      mocks.articleId,
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent],
+      deps,
+    );
+
+    article.deliver(mocks.newspaperId, mocks.userId);
+
+    expect(article.pullEvents()).toEqual([]);
+  });
+
+  test("happy path - dismissed", () => {
+    const article = Articles.Aggregates.Article.build(
+      mocks.articleId,
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent],
+      deps,
+    );
+
+    article.deliver(mocks.newspaperId, mocks.userId);
+
+    expect(article.pullEvents()).toEqual([]);
+  });
+
+  test("happy path - delivered", () => {
+    const article = Articles.Aggregates.Article.build(
+      mocks.articleId,
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent],
+      deps,
+    );
+
+    article.deliver(mocks.newspaperId, mocks.userId);
+
+    expect(article.pullEvents()).toEqual([]);
   });
 });

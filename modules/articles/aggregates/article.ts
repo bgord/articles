@@ -122,7 +122,7 @@ export class Article {
 
   deliver(newspaperId: NewspapersVO.NewspaperIdType, requesterId: Auth.VO.UserIdType) {
     Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
-    Invariants.ArticleIsUnread.enforce({ status: this.status });
+    if (this.status !== VO.ArticleStatusEnum.unread) return;
 
     const event = bg.event(
       Events.ArticleDeliveredEvent,
