@@ -17,6 +17,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleReadCommandType
   | ArticlesCommands.ArticleDismissCommandType
   | ArticlesCommands.ArticleRestoreCommandType
+  | ArticlesCommands.ArticleDeliverCommandType
   | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType;
 

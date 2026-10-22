@@ -98,6 +98,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
 
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_DELIVER_COMMAND,
+    ArticlesCommandHandlers.handleArticleDeliverCommand({
+      ...deps,
+      repo: Adapters.Articles.ArticleRepository,
+    }),
+  );
+
   // Sources ================================================================
   Tools.CommandBus.on(
     SourcesCommands.SOURCE_ADD_COMMAND,
