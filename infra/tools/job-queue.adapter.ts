@@ -44,6 +44,7 @@ type Dependencies = {
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
   InterestModel: Assessments.Ports.InterestModelPort;
   ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
+  ListInterestTrainingSamplesQuery: Assessments.Queries.ListInterestTrainingSamples;
 };
 
 type AcceptedJob =
@@ -52,7 +53,8 @@ type AcceptedJob =
   | Notifications.Jobs.UnreadReminderComposeJobType
   | Sources.Jobs.SourceCrawlJobType
   | Newspapers.Jobs.NewspaperSendJobType
-  | Assessments.Jobs.ArticleInterestPredictJobType;
+  | Assessments.Jobs.ArticleInterestPredictJobType
+  | Assessments.Jobs.InterestModelTrainJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -120,6 +122,11 @@ export async function createJobQueue(
       schema: Assessments.Jobs.ArticleInterestPredictJobSchema,
       retry,
       handler: JobHandler.handle(Assessments.JobHandlers.ArticleInterestPredictJobHandler(deps)),
+    },
+    [Assessments.Jobs.INTEREST_MODEL_TRAIN_JOB]: {
+      schema: Assessments.Jobs.InterestModelTrainJobSchema,
+      retry: new bg.JobRetryPolicyNoopStrategy(),
+      handler: JobHandler.handle(Assessments.JobHandlers.InterestModelTrainJobHandler(deps)),
     },
   });
 
