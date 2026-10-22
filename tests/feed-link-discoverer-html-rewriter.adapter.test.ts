@@ -1,10 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";
+import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
 
 const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({
-  TimeoutRunner: new bg.TimeoutRunnerNoopAdapter(),
+  WebPageFetcher: new WebPageFetcherBareAdapter(),
 });
 
 describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {

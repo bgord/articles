@@ -1,10 +1,11 @@
 import * as bg from "@bgord/bun";
 import type * as Newspapers from "+newspapers";
 import type { EnvironmentResultType } from "+infra/env";
+import type * as System from "+system";
 import { ArticleContentReaderNoopAdapter } from "./article-content-reader-noop.adapter";
 import { ArticleContentReaderReadabilityAdapter } from "./article-content-reader-readability.adapter";
 
-type Dependencies = { TimeoutRunner: bg.TimeoutRunnerPort };
+type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
 
 export function createArticleContentReader(
   Env: EnvironmentResultType,

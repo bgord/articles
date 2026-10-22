@@ -1,9 +1,9 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as bg from "@bgord/bun";
 import { FeedReaderFastXmlParserAdapter } from "+infra/adapters/sources/feed-reader-fast-xml-parser.adapter";
+import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
 
-const adapter = new FeedReaderFastXmlParserAdapter({ TimeoutRunner: new bg.TimeoutRunnerNoopAdapter() });
+const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher: new WebPageFetcherBareAdapter() });
 
 describe("FeedReaderFastXmlParserAdapter", () => {
   test("happy path - rss", async () => {

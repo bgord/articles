@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Sources from "+sources";
 import type { EnvironmentResultType } from "+infra/env";
+import type * as System from "+system";
 import { createFeedLinkDiscoverer } from "./feed-link-discoverer.adapter";
 import { createFeedReader } from "./feed-reader.adapter";
 import { GetActiveSourceQuery } from "./get-active-source.adapter";
@@ -14,7 +15,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Sources.Aggregates.SourceEventType>;
-  TimeoutRunner: bg.TimeoutRunnerPort;
+  WebPageFetcher: System.Ports.WebPageFetcherPort;
 };
 
 export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependencies) {

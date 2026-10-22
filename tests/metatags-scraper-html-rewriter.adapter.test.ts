@@ -1,11 +1,11 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import { MetatagsScraperHtmlRewriterAdapter } from "+infra/adapters/articles/metatags-scraper-html-rewriter.adapter";
+import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
 
-const adapter = new MetatagsScraperHtmlRewriterAdapter({ TimeoutRunner: new bg.TimeoutRunnerNoopAdapter() });
+const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher: new WebPageFetcherBareAdapter() });
 
 describe("MetatagsScraperHtmlRewriterAdapter", () => {
   test("happy path", async () => {

@@ -1,16 +1,13 @@
 /* cSpell:disable */
-import type * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
+import type * as System from "+system";
 import { ArticleDescriptionMax } from "+articles/value-objects/article-description.validation";
 import { ArticleTitleMax } from "+articles/value-objects/article-title.validation";
 
-type Dependencies = { TimeoutRunner: bg.TimeoutRunnerPort };
+type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
 
 export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.MetatagsScraperPort {
-  static readonly TIMEOUT = tools.Duration.Seconds(5);
-
   static readonly ENTITIES: Record<string, string> = {
     amp: "&",
     lt: "<",
@@ -30,7 +27,7 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
-    const response = await this.fetch(url);
+    const response = await this.deps.WebPageFetcher.fetch(url.get()).catch(() => null);
 
     if (!response) return {};
     if (response.status === 404) throw new Error(Articles.Ports.MetatagsScraperError.NotFound);
@@ -61,14 +58,6 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         ArticleDescriptionMax,
       ),
     };
-  }
-
-  private async fetch(url: Articles.VO.ArticleUrl): Promise<Response | null> {
-    try {
-      return await this.deps.TimeoutRunner.run(fetch(url.get()), MetatagsScraperHtmlRewriterAdapter.TIMEOUT);
-    } catch {
-      return null;
-    }
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {

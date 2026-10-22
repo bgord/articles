@@ -1,10 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as bg from "@bgord/bun";
 import { ArticleContentReaderReadabilityAdapter } from "+infra/adapters/newspapers/article-content-reader-readability.adapter";
+import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
 
 const adapter = new ArticleContentReaderReadabilityAdapter({
-  TimeoutRunner: new bg.TimeoutRunnerNoopAdapter(),
+  WebPageFetcher: new WebPageFetcherBareAdapter(),
 });
 
 describe("ArticleContentReaderReadabilityAdapter", () => {

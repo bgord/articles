@@ -1,12 +1,9 @@
-import type * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type * as Sources from "+sources";
+import type * as System from "+system";
 
-type Dependencies = { TimeoutRunner: bg.TimeoutRunnerPort };
+type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
 
 export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.FeedLinkDiscovererPort {
-  static readonly TIMEOUT = tools.Duration.Seconds(5);
-
   static readonly SELECTOR = [
     'link[rel="alternate"][type="application/rss+xml"]',
     'link[rel="alternate"][type="application/atom+xml"]',
@@ -15,7 +12,7 @@ export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.Feed
   constructor(private readonly deps: Dependencies) {}
 
   async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
-    const response = await this.fetch(url);
+    const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
 
     if (!response?.ok) return [];
     if (!response.headers.get("content-type")?.includes("text/html")) return [];
@@ -34,13 +31,5 @@ export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.Feed
       .arrayBuffer();
 
     return links;
-  }
-
-  private async fetch(url: Sources.VO.SourceUrlType): Promise<Response | null> {
-    try {
-      return await this.deps.TimeoutRunner.run(fetch(url), FeedLinkDiscovererHtmlRewriterAdapter.TIMEOUT);
-    } catch {
-      return null;
-    }
   }
 }

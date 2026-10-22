@@ -1,10 +1,11 @@
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
 import type { EnvironmentResultType } from "+infra/env";
+import type * as System from "+system";
 import { FeedLinkDiscovererHtmlRewriterAdapter } from "./feed-link-discoverer-html-rewriter.adapter";
 import { FeedLinkDiscovererNoopAdapter } from "./feed-link-discoverer-noop.adapter";
 
-type Dependencies = { TimeoutRunner: bg.TimeoutRunnerPort };
+type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
 
 export function createFeedLinkDiscoverer(
   Env: EnvironmentResultType,
