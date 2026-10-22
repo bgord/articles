@@ -200,6 +200,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const newspapers = new Hono<infra.Config>();
 
   newspapers.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  newspapers.get("/", bg.EndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperList(Adapters.Newspapers)));
   newspapers.post(
     "/send",
     Tools.ShieldCaptcha.handle(),

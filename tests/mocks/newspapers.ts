@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
-import { anotherArticleId, articleId, articleStream, articleUrl } from "./articles";
+import { anotherArticleId, articleId, articleStream, articleTitle, articleUrl } from "./articles";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -170,3 +170,17 @@ export const GenericNewspaperScheduledEvent = {
 export const newspaperCreatedAtFresh = T0.subtract(tools.Duration.Minutes(9)).ms;
 
 export const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
+
+export const newspaperListItem = {
+  id: newspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.sent,
+  createdAt: T0.ms,
+  articles: [
+    {
+      id: articleId,
+      url: articleUrl.get(),
+      title: articleTitle,
+      status: Articles.VO.ArticleStatusEnum.delivered,
+    },
+  ],
+} satisfies Newspapers.Queries.NewspaperListItem;
