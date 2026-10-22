@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as Articles from "+articles";
 import * as Preferences from "+preferences";
+import * as Sources from "+sources";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
@@ -40,6 +41,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
 const invariants = new bg.ErrorClassifierInvariantStrategy([
   Preferences.Invariants,
   Articles.Invariants,
+  Sources.Invariants,
   bg.Preferences.Invariants,
 ]);
 
