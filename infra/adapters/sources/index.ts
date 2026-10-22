@@ -6,6 +6,7 @@ import { createFeedReader } from "./feed-reader.adapter";
 import { GetActiveSourceQuery } from "./get-active-source.adapter";
 import { GetSourceUrlForOwnerCountQuery } from "./get-source-url-for-owner-count.adapter";
 import { ListActiveSourceIdsQuery } from "./list-active-source-ids.adapter";
+import { ListSourceArticlesQuery } from "./list-source-articles.adapter";
 import { createListSourcesQuery } from "./list-sources.adapter";
 
 type Dependencies = {
@@ -23,6 +24,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     GetActiveSourceQuery,
     GetSourceUrlForOwnerCountQuery,
     ListActiveSourceIdsQuery,
+    ListSourceArticlesQuery,
     ListSourcesQuery: createListSourcesQuery(deps),
     SourceRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Sources.Aggregates.Source }, deps),
   };

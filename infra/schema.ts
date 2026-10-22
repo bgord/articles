@@ -200,7 +200,7 @@ export const articles = sqliteTable(
       table.id,
     ),
     index("articles_userId_url_idx").on(table.userId, table.url),
-    index("articles_sourceId_idx").on(table.sourceId),
+    index("articles_sourceId_createdAt_id_idx").on(table.sourceId, table.createdAt, table.id),
   ],
 );
 
