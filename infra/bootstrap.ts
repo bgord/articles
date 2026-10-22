@@ -2,6 +2,7 @@ import { createArticlesAdapters } from "+infra/adapters/articles";
 import { createAuthAdapters } from "+infra/adapters/auth";
 import { createNotificationsAdapters } from "+infra/adapters/notifications";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
+import { createSourcesAdapters } from "+infra/adapters/sources";
 import { createStatisticsAdapters } from "+infra/adapters/statistics";
 import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
@@ -23,6 +24,7 @@ export async function bootstrap() {
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
   });
   const Notifications = createNotificationsAdapters();
+  const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
@@ -38,7 +40,7 @@ export async function bootstrap() {
 
   return {
     Env,
-    Adapters: { Auth, Preferences, System, Articles, Statistics, Notifications },
+    Adapters: { Auth, Preferences, System, Articles, Statistics, Notifications, Sources },
     Tools: { ...Tools, JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner },
   };
 }
