@@ -24,7 +24,6 @@ export class ArticleDeliverer {
 
   async onNewspaperSentEvent(event: NewspapersEvents.NewspaperSentEventType) {
     for (const articleId of event.payload.articleIds) {
-      const metadata = { newspaperId: event.payload.newspaperId, articleId };
       const command = bg.command(
         ArticleDeliverCommand,
         {
@@ -42,7 +41,7 @@ export class ArticleDeliverer {
             component: "articles",
             operation: "article_deliverer_on_newspaper_sent_event",
             correlationId: event.correlationId,
-            metadata,
+            metadata: { newspaperId: event.payload.newspaperId, articleId },
           });
           continue;
         }
@@ -53,7 +52,7 @@ export class ArticleDeliverer {
           operation: "article_deliverer_on_newspaper_sent_event",
           error,
           correlationId: event.correlationId,
-          metadata,
+          metadata: { newspaperId: event.payload.newspaperId, articleId },
         });
       }
     }

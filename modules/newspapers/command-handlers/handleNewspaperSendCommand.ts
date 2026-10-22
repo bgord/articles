@@ -26,32 +26,35 @@ type Dependencies = {
 
 export const handleNewspaperSendCommand =
   (deps: Dependencies) => async (command: Newspapers.Commands.NewspaperSendCommandType) => {
-    const { newspaperId, articleIds, userId } = command.payload;
+    NewspaperArticleCount.enforce({ count: tools.Int.nonNegative(command.payload.articleIds.length) });
+    NewspaperArticlesAreDistinct.enforce({ articleIds: command.payload.articleIds });
 
-    NewspaperArticleCount.enforce({ count: tools.Int.nonNegative(articleIds.length) });
-    NewspaperArticlesAreDistinct.enforce({ articleIds });
-
-    for (const articleId of articleIds) {
+    for (const articleId of command.payload.articleIds) {
       const { article } = ArticlesInvariants.ArticleOwnershipExists.enforce({
         article: await deps.GetArticleOwnershipQuery.execute(articleId),
       });
-      ArticlesInvariants.ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: userId });
+      ArticlesInvariants.ArticleBelongsToUser.enforce({
+        userId: article.userId,
+        requesterId: command.payload.userId,
+      });
       ArticlesInvariants.ArticleIsUnread.enforce({ status: article.status });
     }
 
     const since = new NewspaperReservationWindow(deps.Clock.now()).start();
-    const reserved = await deps.GetReservedArticleCountQuery.execute(articleIds, since);
+    const reserved = await deps.GetReservedArticleCountQuery.execute(command.payload.articleIds, since);
     NewspaperArticlesAreNotReserved.enforce({ count: reserved });
 
-    NewspaperDeliveryEmailIsSet.enforce({ email: await deps.NewspaperDeliveryEmailOHQ.execute(userId) });
+    NewspaperDeliveryEmailIsSet.enforce({
+      email: await deps.NewspaperDeliveryEmailOHQ.execute(command.payload.userId),
+    });
 
     const event = bg.event(
       NewspaperScheduledEvent,
-      NewspaperStream.of(newspaperId),
-      { newspaperId, articleIds, userId },
+      NewspaperStream.of(command.payload.newspaperId),
+      command.payload,
       deps,
     );
-    const job = bg.job(NewspaperSendJobSchema, { newspaperId }, deps);
+    const job = bg.job(NewspaperSendJobSchema, { newspaperId: command.payload.newspaperId }, deps);
 
     await deps.EventStore.save([event]);
     await deps.JobDispatcher.enqueue(job);

@@ -30,7 +30,6 @@ export const SourceCrawlJobHandler =
     const items = await deps.FeedReader.read(source.url);
 
     for (const item of items.filter((item) => window.includes(item))) {
-      const metadata = { sourceId: job.payload.sourceId, url: item.url };
       const url = v.safeParse(Articles.VO.ArticleUrlValue, item.url);
 
       if (!url.success) {
@@ -38,17 +37,16 @@ export const SourceCrawlJobHandler =
           message: "Source crawl item skipped: invalid url",
           component: "sources",
           operation: "source_crawl_job_handler",
-          metadata,
+          metadata: { sourceId: job.payload.sourceId, url: item.url },
         });
         continue;
       }
 
-      const articleId = v.parse(Articles.VO.ArticleId, deps.IdProvider.generate());
       const command = bg.command(
         Articles.Commands.ArticleAddCommand,
         {
           payload: {
-            articleId,
+            articleId: v.parse(Articles.VO.ArticleId, deps.IdProvider.generate()),
             url: url.output,
             source: { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: job.payload.sourceId },
             userId: source.userId,
@@ -65,7 +63,7 @@ export const SourceCrawlJobHandler =
             message: `Source crawl item skipped: ${error.message}`,
             component: "sources",
             operation: "source_crawl_job_handler",
-            metadata,
+            metadata: { sourceId: job.payload.sourceId, url: item.url },
           });
           continue;
         }
@@ -75,7 +73,7 @@ export const SourceCrawlJobHandler =
           component: "sources",
           operation: "source_crawl_job_handler",
           error,
-          metadata,
+          metadata: { sourceId: job.payload.sourceId, url: item.url },
         });
       }
     }
