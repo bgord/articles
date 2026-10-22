@@ -134,6 +134,13 @@ modules/
 │       ├── article-url-value.ts
 │       ├── article-url.ts
 │       ├── article-url.validation.ts
+├── assessments
+│   ├── ports
+│   │   └── interest-model.ts
+│   └── value-objects
+│       ├── interest-label.ts
+│       ├── interest-model-version.ts
+│       └── probability.ts
 ├── auth
 │   ├── events
 │   │   ├── ACCOUNT_CREATED_EVENT.ts
@@ -378,6 +385,9 @@ infra/
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   └── metatags-scraper.adapter.ts
+│   ├── assessments
+│   │   ├── interest-model-noop.adapter.ts
+│   │   └── interest-model.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts

@@ -23,6 +23,8 @@
       "+auth/*": ["./modules/auth/*"],
       "+articles": ["./modules/articles/index"],
       "+articles/*": ["./modules/articles/*"],
+      "+assessments": ["./modules/assessments/index"],
+      "+assessments/*": ["./modules/assessments/*"],
       "+newspapers": ["./modules/newspapers/index"],
       "+newspapers/*": ["./modules/newspapers/*"],
       "+notifications": ["./modules/notifications/index"],
