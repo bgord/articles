@@ -139,9 +139,12 @@ modules/
 │   ├── invariants
 │   │   ├── newspaper-article-count.ts
 │   │   └── newspaper-articles-are-distinct.ts
+│   ├── services
+│   │   └── reading-time.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
 │       ├── newspaper-id.ts
+│       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
 ├── notifications
 │   ├── events
@@ -391,6 +394,7 @@ infra/
 ├── env.ts
 ├── projections
 │   ├── articles.projector.ts
+│   ├── newspapers.projector.ts
 │   ├── preferences.projector.ts
 │   ├── profile-avatars.projector.ts
 │   ├── sources.projector.ts
