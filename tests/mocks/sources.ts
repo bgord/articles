@@ -187,6 +187,34 @@ export const sourceArticleCountsEmpty = {
   delivered: tools.Int.nonNegative(0),
 } satisfies Sources.Services.SourceArticleCounts;
 
+export const sourceArticleCountsAllDismissedAtThreshold = {
+  total: tools.Int.nonNegative(10),
+  unread: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsAllDismissedBelowThreshold = {
+  total: tools.Int.nonNegative(12),
+  unread: tools.Int.nonNegative(3),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsReadRoundedToZero = {
+  total: tools.Int.nonNegative(201),
+  unread: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(1),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsDelivered = {
+  total: tools.Int.nonNegative(12),
+  unread: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(1),
+} satisfies Sources.Services.SourceArticleCounts;
+
 export const sourceListItem = {
   id: sourceId,
   url: sourceUrl,
@@ -194,7 +222,7 @@ export const sourceListItem = {
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),
   recent: tools.Int.nonNegative(8),
-  alarm: false,
+  alarms: { quality: false },
 } satisfies Sources.Queries.SourceListItem;
 
 export const sourceCrawlWindowItem = {

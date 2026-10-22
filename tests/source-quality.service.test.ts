@@ -16,6 +16,12 @@ describe("SourceQuality", () => {
     expect(quality.value()).toEqual(tools.Int.nonNegative(33));
   });
 
+  test("value - happy path - rounded to zero", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsReadRoundedToZero);
+
+    expect(quality.value()).toEqual(tools.Int.nonNegative(0));
+  });
+
   test("value - happy path - all dismissed", () => {
     const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed);
 
@@ -37,24 +43,30 @@ describe("SourceQuality", () => {
   test("isAlarming - happy path", () => {
     const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed);
 
-    expect(quality.isAlarming(tools.Int.nonNegative(11))).toEqual(true);
+    expect(quality.isAlarming()).toEqual(true);
   });
 
-  test("isAlarming - recent at threshold", () => {
-    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed);
+  test("isAlarming - happy path - considered at threshold", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissedAtThreshold);
 
-    expect(quality.isAlarming(tools.Int.nonNegative(10))).toEqual(false);
+    expect(quality.isAlarming()).toEqual(true);
   });
 
-  test("isAlarming - quality above zero", () => {
-    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
+  test("isAlarming - considered below threshold", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissedBelowThreshold);
 
-    expect(quality.isAlarming(tools.Int.nonNegative(11))).toEqual(false);
+    expect(quality.isAlarming()).toEqual(false);
   });
 
-  test("isAlarming - nothing considered", () => {
-    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllUnread);
+  test("isAlarming - read rounded to zero", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsReadRoundedToZero);
 
-    expect(quality.isAlarming(tools.Int.nonNegative(11))).toEqual(false);
+    expect(quality.isAlarming()).toEqual(false);
+  });
+
+  test("isAlarming - delivered", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsDelivered);
+
+    expect(quality.isAlarming()).toEqual(false);
   });
 });

@@ -57,7 +57,6 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           read: tools.Int.nonNegative(source.read),
           delivered: tools.Int.nonNegative(source.delivered),
         });
-        const recent = tools.Int.nonNegative(source.recent);
 
         return {
           id: source.id,
@@ -65,8 +64,8 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.value(),
-          recent,
-          alarm: quality.isAlarming(recent),
+          recent: tools.Int.nonNegative(source.recent),
+          alarms: { quality: quality.isAlarming() },
         };
       }),
     };

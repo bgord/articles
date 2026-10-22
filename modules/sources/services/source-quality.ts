@@ -8,7 +8,9 @@ export type SourceArticleCounts = {
 };
 
 export class SourceQuality {
-  static readonly ALARM_RECENT_THRESHOLD = 10;
+  static readonly WINDOW = tools.Duration.Days(90);
+
+  static readonly ALARM_CONSIDERED_THRESHOLD = 10;
 
   constructor(private readonly counts: SourceArticleCounts) {}
 
@@ -20,7 +22,10 @@ export class SourceQuality {
     return tools.Int.nonNegative(tools.Percentage.of(this.counts.read + this.counts.delivered, considered));
   }
 
-  isAlarming(recent: tools.IntegerNonNegativeType): boolean {
-    return this.value() === 0 && recent > SourceQuality.ALARM_RECENT_THRESHOLD;
+  isAlarming(): boolean {
+    const considered = this.counts.total - this.counts.unread;
+    const kept = this.counts.read + this.counts.delivered;
+
+    return considered >= SourceQuality.ALARM_CONSIDERED_THRESHOLD && kept === 0;
   }
 }
