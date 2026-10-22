@@ -8,6 +8,7 @@ export const FeedItemPublishedAtError = {
 
 export const FeedItemPublishedAt = v.pipe(
   v.string(FeedItemPublishedAtError.Type),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
   v.transform((value) => Date.parse(value)),
   v.check((value) => !Number.isNaN(value), FeedItemPublishedAtError.Invalid),
   tools.TimestampValue,

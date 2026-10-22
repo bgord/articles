@@ -45,14 +45,14 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       limit: config.limit + 1,
     });
 
-    const entries = articles
-      .slice(0, config.limit)
-      .map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
+    const entries = articles.slice(0, config.limit).map(
+      ({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
         ...article,
         source: rssSource
           ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: rssSource.id, url: rssSource.url }
           : { type: Articles.VO.ArticleSourceTypeEnum.web },
-      }));
+      }),
+    );
     const last = entries.at(-1);
     const next = articles.length > config.limit && last ? { updatedAt: last.updatedAt, id: last.id } : null;
 
