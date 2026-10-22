@@ -48,6 +48,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
 
+  Tools.CommandBus.on(
+    PreferencesCommands.NEWSPAPER_DELIVERY_EMAIL_SET_COMMAND,
+    PreferencesCommandHandlers.handleNewspaperDeliveryEmailSetCommand({
+      ...deps,
+      GetNewspaperDeliveryEmailQuery: Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+    }),
+  );
+
   // Articles ===============================================================
   Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_ADD_COMMAND,

@@ -11,6 +11,7 @@ type AcceptedCommand =
   | PreferencesCommands.RemoveProfileAvatarCommandType
   | PreferencesCommands.WeeklySummarySetCommandType
   | PreferencesCommands.UnreadReminderSetCommandType
+  | PreferencesCommands.NewspaperDeliveryEmailSetCommandType
   | ArticlesCommands.ArticleAddCommandType
   | ArticlesCommands.ArticleOpenCommandType
   | ArticlesCommands.ArticleReadCommandType

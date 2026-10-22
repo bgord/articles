@@ -100,6 +100,19 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.Auth.ShieldAuth.verify,
     bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateUnreadReminder(deps)),
   );
+  server.get(
+    "/preferences/newspaper-delivery-email/get",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.GetNewspaperDeliveryEmail(Adapters.Preferences)),
+  );
+  server.post(
+    "/preferences/newspaper-delivery-email/update",
+    Tools.ShieldCaptcha.handle(),
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateNewspaperDeliveryEmail(deps)),
+  );
   server.post(
     "/preferences/profile-avatar/update",
     Tools.ShieldCaptcha.handle(),

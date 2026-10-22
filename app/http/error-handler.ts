@@ -24,6 +24,7 @@ const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionEr
 const validation = new bg.ErrorClassifierValidationStrategy([
   Articles.VO.ArticleOpenTargetError,
   Articles.VO.ArticleUrlValueError,
+  Preferences.VO.NewspaperDeliveryEmailError,
   Preferences.VO.UnreadReminderError,
   Preferences.VO.WeeklySummaryError,
   Sources.VO.SourceUrlError,

@@ -13,6 +13,7 @@ import type {
   WeeklySummarySkippedEventType,
 } from "+notifications/events";
 import type {
+  NewspaperDeliveryEmailSetEventType,
   ProfileAvatarRemovedEventType,
   ProfileAvatarUpdatedEventType,
   UnreadReminderSetEventType,
@@ -36,6 +37,7 @@ export type AcceptedEventType =
   | ProfileAvatarRemovedEventType
   | WeeklySummarySetEventType
   | UnreadReminderSetEventType
+  | NewspaperDeliveryEmailSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
   | SourceEventType

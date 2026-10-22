@@ -11,6 +11,13 @@ export const profileAvatarObjectKey = v.parse(tools.ObjectKey, `users/${userId}/
 
 const preferencesStream = v.parse(bg.EventStream, `preferences_${userId}`);
 
+export const newspaperDeliveryEmail = v.parse(Preferences.VO.NewspaperDeliveryEmail, "reader@kindle.com");
+
+export const anotherNewspaperDeliveryEmail = v.parse(
+  Preferences.VO.NewspaperDeliveryEmail,
+  "reader@pbsync.com",
+);
+
 export const GenericUserLanguageSetEvent = {
   id: expectAnyId,
   correlationId,
@@ -76,6 +83,17 @@ export const GenericUnreadReminderSetOffEvent = {
   name: "UNREAD_REMINDER_SET_EVENT",
   payload: { userId, unreadReminder: Preferences.VO.UnreadReminderOptions.off },
 } satisfies Preferences.Events.UnreadReminderSetEventType;
+
+export const GenericNewspaperDeliveryEmailSetEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: preferencesStream,
+  version: 1,
+  commit,
+  name: "NEWSPAPER_DELIVERY_EMAIL_SET_EVENT",
+  payload: { userId, newspaperDeliveryEmail },
+} satisfies Preferences.Events.NewspaperDeliveryEmailSetEventType;
 
 export const GenericProfileAvatarUpdatedEvent = {
   id: expectAnyId,
