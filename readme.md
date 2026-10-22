@@ -56,12 +56,14 @@ modules/
 │   │   ├── article.ts
 │   ├── command-handlers
 │   │   ├── handleArticleAddCommand.ts
+│   │   ├── handleArticleDeliverCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
 │   │   ├── handleArticleOpenCommand.ts
 │   │   ├── handleArticleReadCommand.ts
 │   │   ├── handleArticleRestoreCommand.ts
 │   ├── commands
 │   │   ├── ARTICLE_ADD_COMMAND.ts
+│   │   ├── ARTICLE_DELIVER_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
 │   │   ├── ARTICLE_OPEN_COMMAND.ts
 │   │   ├── ARTICLE_READ_COMMAND.ts
@@ -130,8 +132,17 @@ modules/
 │       └── user-id.ts
 ├── languages.ts
 ├── newspapers
+│   ├── events
+│   │   ├── NEWSPAPER_FAILED_EVENT.ts
+│   │   ├── NEWSPAPER_SCHEDULED_EVENT.ts
+│   │   └── NEWSPAPER_SENT_EVENT.ts
+│   ├── invariants
+│   │   ├── newspaper-article-count.ts
+│   │   └── newspaper-articles-are-distinct.ts
 │   └── value-objects
-│       └── newspaper-id.ts
+│       ├── newspaper-article-count.ts
+│       ├── newspaper-id.ts
+│       └── newspaper-stream.ts
 ├── notifications
 │   ├── events
 │   │   ├── UNREAD_REMINDER_SENT_EVENT.ts

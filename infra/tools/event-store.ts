@@ -8,6 +8,11 @@ import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
 import type {
+  NewspaperFailedEventType,
+  NewspaperScheduledEventType,
+  NewspaperSentEventType,
+} from "+newspapers/events";
+import type {
   UnreadReminderSentEventType,
   WeeklySummarySentEventType,
   WeeklySummarySkippedEventType,
@@ -41,6 +46,9 @@ export type AcceptedEventType =
   | ArticleEventType
   | ArticleOpenedEventType
   | SourceEventType
+  | NewspaperScheduledEventType
+  | NewspaperSentEventType
+  | NewspaperFailedEventType
   | WeeklySummarySentEventType
   | WeeklySummarySkippedEventType
   | UnreadReminderSentEventType;
