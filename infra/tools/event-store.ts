@@ -2,7 +2,11 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { ArticleEventType } from "+articles/aggregates";
-import type { ArticleOpenedEventType } from "+articles/events";
+import type {
+  ArticleOpenedEventType,
+  ArticleTitleBlacklistTokenAddedEventType,
+  ArticleTitleBlacklistTokenRemovedEventType,
+} from "+articles/events";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
@@ -45,6 +49,8 @@ export type AcceptedEventType =
   | NewspaperDeliveryEmailSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
+  | ArticleTitleBlacklistTokenAddedEventType
+  | ArticleTitleBlacklistTokenRemovedEventType
   | SourceEventType
   | NewspaperScheduledEventType
   | NewspaperSentEventType

@@ -1,3 +1,4 @@
+export * from "./article-title-blacklist.projector";
 export * from "./articles.projector";
 export * from "./newspapers.projector";
 export * from "./preferences.projector";

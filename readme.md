@@ -75,6 +75,8 @@ modules/
 │   │   ├── ARTICLE_OPENED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
 │   │   ├── ARTICLE_RESTORED_EVENT.ts
+│   │   ├── ARTICLE_TITLE_BLACKLIST_TOKEN_ADDED_EVENT.ts
+│   │   ├── ARTICLE_TITLE_BLACKLIST_TOKEN_REMOVED_EVENT.ts
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
@@ -105,6 +107,8 @@ modules/
 │   └── value-objects
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-page-limit.ts
+│       ├── article-archive-search.ts
+│       ├── article-archive-search.validation.ts
 │       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
@@ -115,6 +119,7 @@ modules/
 │       ├── article-source-type.ts
 │       ├── article-source.ts
 │       ├── article-status.ts
+│       ├── article-title-blacklist-stream.ts
 │       ├── article-title-token.ts
 │       ├── article-title-token.validation.ts
 │       ├── article-title.ts
@@ -432,6 +437,7 @@ infra/
 │   └── theme.ts
 ├── env.ts
 ├── projections
+│   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
 │   ├── newspapers.projector.ts
 │   ├── preferences.projector.ts
