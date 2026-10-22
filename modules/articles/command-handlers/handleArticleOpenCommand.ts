@@ -2,9 +2,8 @@ import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { ArticleOpenedEvent } from "../events/ARTICLE_OPENED_EVENT";
 import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
-import { ArticleExists } from "../invariants/article-exists";
+import { ArticleOwnershipExists } from "../invariants/article-ownership-exists";
 import { ArticleSignalsStream } from "../value-objects/article-signals-stream";
-import { ArticleStatusEnum } from "../value-objects/article-status";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -16,10 +15,10 @@ type Dependencies = {
 
 export const handleArticleOpenCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleOpenCommandType) => {
-    const article = await deps.GetArticleOwnershipQuery.execute(command.payload.articleId);
-
-    ArticleExists.enforce({ status: article?.status ?? ArticleStatusEnum.initial });
-    ArticleBelongsToUser.enforce({ userId: article?.userId, requesterId: command.payload.requesterId });
+    const { article } = ArticleOwnershipExists.enforce({
+      article: await deps.GetArticleOwnershipQuery.execute(command.payload.articleId),
+    });
+    ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: command.payload.requesterId });
 
     const event = bg.event(
       ArticleOpenedEvent,

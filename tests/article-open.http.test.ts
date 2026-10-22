@@ -49,7 +49,7 @@ describe("POST /api/articles/:articleId/open", async () => {
     await testcases.assertErrorResponse(response, 400, "article.open.target.invalid");
   });
 
-  test("ArticleExists", async () => {
+  test("ArticleOwnershipExists", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

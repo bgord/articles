@@ -4,6 +4,8 @@ import * as ArticlesCommandHandlers from "+articles/command-handlers";
 import * as ArticlesCommands from "+articles/commands";
 import * as ArticlesServices from "+articles/services";
 import type { BootstrapType } from "+infra/bootstrap";
+import * as NewspapersCommandHandlers from "+newspapers/command-handlers";
+import * as NewspapersCommands from "+newspapers/commands";
 import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
 import * as SourcesCommandHandlers from "+sources/command-handlers";
@@ -120,5 +122,16 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     SourcesCommands.SOURCE_REMOVE_COMMAND,
     SourcesCommandHandlers.handleSourceRemoveCommand({ ...deps, repo: Adapters.Sources.SourceRepository }),
+  );
+
+  // Newspapers =============================================================
+  Tools.CommandBus.on(
+    NewspapersCommands.NEWSPAPER_SEND_COMMAND,
+    NewspapersCommandHandlers.handleNewspaperSendCommand({
+      ...deps,
+      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+      GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
+      NewspaperDeliveryEmailOHQ: Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+    }),
   );
 }

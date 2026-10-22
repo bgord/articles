@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import type * as ArticlesCommands from "+articles/commands";
+import type * as NewspapersCommands from "+newspapers/commands";
 import type * as PreferencesCommands from "+preferences/commands";
 import type * as SourcesCommands from "+sources/commands";
 
@@ -19,7 +20,8 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleRestoreCommandType
   | ArticlesCommands.ArticleDeliverCommandType
   | SourcesCommands.SourceAddCommandType
-  | SourcesCommands.SourceRemoveCommandType;
+  | SourcesCommands.SourceRemoveCommandType
+  | NewspapersCommands.NewspaperSendCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {
   const emittery = new bg.CommandBusEmitteryAdapter<AcceptedCommand>();
