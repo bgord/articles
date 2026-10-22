@@ -2,8 +2,8 @@
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 import type * as Newspapers from "+newspapers";
-import type * as ArticlesVO from "+articles/value-objects";
 import type * as System from "+system";
+import type * as ArticlesVO from "+articles/value-objects";
 
 type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
 

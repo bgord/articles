@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
-import type { EnvironmentResultType } from "+infra/env";
 import type * as System from "+system";
+import type { EnvironmentResultType } from "+infra/env";
 import { FeedReaderFastXmlParserAdapter } from "./feed-reader-fast-xml-parser.adapter";
 import { FeedReaderNoopAdapter } from "./feed-reader-noop.adapter";
 

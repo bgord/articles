@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Sources from "+sources";
-import type { EnvironmentResultType } from "+infra/env";
 import type * as System from "+system";
+import type { EnvironmentResultType } from "+infra/env";
 import { createFeedLinkDiscoverer } from "./feed-link-discoverer.adapter";
 import { createFeedReader } from "./feed-reader.adapter";
 import { GetActiveSourceQuery } from "./get-active-source.adapter";

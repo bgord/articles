@@ -12,6 +12,7 @@
         "@tanstack/react-router": "1.170.41",
         "better-auth": "1.7.7",
         "drizzle-orm": "0.45.4",
+        "entities": "7.0.1",
         "fast-xml-parser": "5.11.2",
         "linkedom": "0.18.13",
         "lucide-react": "1.52.0",

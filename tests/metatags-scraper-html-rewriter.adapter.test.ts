@@ -64,7 +64,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     });
   });
 
-  test("happy path - unknown entities kept", async () => {
+  test("happy path - named and out of range entities decoded", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(
       new Response(mocks.articleHtmlUnknownEntities, { headers: mocks.htmlHeaders }),
     );
@@ -72,7 +72,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     const result = await adapter.scrape(mocks.articleUrl);
 
     expect(result).toEqual({
-      title: v.parse(Articles.VO.ArticleTitle, "&copy; 2026 — &#99999999;"),
+      title: v.parse(Articles.VO.ArticleTitle, "© 2026 — �"),
       description: undefined,
     });
   });
