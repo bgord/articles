@@ -3,6 +3,7 @@ import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type * as System from "+system";
 import type { EnvironmentResultType } from "+infra/env";
+import { GetArticleContentQuery } from "./get-article-content.adapter";
 import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleTitleBlacklistTokenCountQuery } from "./get-article-title-blacklist-token-count.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
@@ -22,6 +23,7 @@ type Dependencies = {
 
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
+    GetArticleContentQuery,
     GetArticleOwnershipQuery,
     GetArticleTitleBlacklistTokenCountQuery,
     GetArticleUrlForOwnerCountQuery,

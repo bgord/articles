@@ -99,6 +99,7 @@ modules/
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
 │   ├── queries
+│   │   ├── get-article-content.ts
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
@@ -380,6 +381,7 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── article-list-source.ts
+│   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
