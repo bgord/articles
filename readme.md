@@ -151,6 +151,7 @@ modules/
 │   │   └── list-article-interests.ts
 │   ├── services
 │   │   ├── article-interest-text.ts
+│   │   └── interest-labeler.ts
 │   └── value-objects
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
