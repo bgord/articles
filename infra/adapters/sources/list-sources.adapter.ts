@@ -3,9 +3,9 @@ import * as tools from "@bgord/tools";
 import { and, desc, eq, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
+import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import * as Sources from "+sources";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -44,10 +44,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         ),
       )
       .where(
-        and(
-          eq(Schema.sources.userId, userId),
-          eq(Schema.sources.status, Sources.VO.SourceStatusEnum.active),
-        ),
+        and(eq(Schema.sources.userId, userId), eq(Schema.sources.status, Sources.VO.SourceStatusEnum.active)),
       )
       .groupBy(Schema.sources.id)
       .orderBy(desc(Schema.sources.createdAt));
