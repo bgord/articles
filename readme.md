@@ -216,11 +216,15 @@ modules/
 │   │   ├── feed-reader.ts
 │   │   └── source-repository.ts
 │   ├── queries
+│   │   ├── get-active-source.ts
 │   │   ├── get-source-url-for-owner-count.ts
+│   │   ├── list-active-source-ids.ts
+│   │   └── list-sources.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   └── source-url-resolver.ts
 │   └── value-objects
@@ -262,6 +266,8 @@ app/
 │   │   ├── update-user-language.ts
 │   │   └── update-weekly-summary.ts
 │   ├── sources
+│   │   ├── source-add.ts
+│   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
 │       └── statistics-get.ts
@@ -298,7 +304,10 @@ infra/
 │   │   ├── feed-reader-fast-xml-parser.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
+│   │   ├── get-active-source.adapter.ts
 │   │   ├── get-source-url-for-owner-count.adapter.ts
+│   │   ├── list-active-source-ids.adapter.ts
+│   │   └── list-sources.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
