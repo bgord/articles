@@ -16,7 +16,8 @@ export async function bootstrap() {
   const Env = await EnvironmentLoader.load();
 
   const System = await createSystemAdapters(Env);
-  const Tools = await createTools(Env, System);
+  const Assessments = createAssessmentsAdapters(Env, System);
+  const Tools = await createTools(Env, { ...System, InterestModel: Assessments.InterestModel });
 
   const Auth = createAuthAdapters();
   const Preferences = createPreferencesAdapters();
@@ -28,7 +29,6 @@ export async function bootstrap() {
   const Notifications = createNotificationsAdapters();
   const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
   const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
-  const Assessments = createAssessmentsAdapters(Env, System);
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,

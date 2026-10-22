@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import type * as Assessments from "+assessments";
 import { languages } from "+languages";
 import { hostname } from "+infra/config";
 import { sqlite } from "+infra/db";
@@ -20,6 +21,7 @@ type Dependencies = {
   Sleeper: bg.SleeperPort;
   TimeoutRunner: bg.TimeoutRunnerPort;
   FileInspection: bg.FileInspectionPort;
+  InterestModel: Assessments.Ports.InterestModelPort;
 };
 
 export function createPrerequisites(
@@ -96,6 +98,11 @@ export function createPrerequisites(
         enabled: production,
         decorators: [withFailSafe, withRetry, withTimeout],
       }),
+      new bg.Prerequisite(
+        "interest-model",
+        { verify: () => deps.InterestModel.verify(), kind: "interest-model" },
+        { enabled: production, decorators: [withFailSafe, withRetry, withTimeout] },
+      ),
       new bg.Prerequisite("user", new bg.PrerequisiteVerifierRunningUserAdapter({ username: "bgord" }), {
         enabled: production,
       }),

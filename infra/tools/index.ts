@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import type * as Assessments from "+assessments";
 import type { EnvironmentResultType } from "+infra/env";
 import { createBuildInfoConfig } from "./build-info-config.adapter";
 import { createCommandBus } from "./command-bus";
@@ -30,6 +31,7 @@ type Dependencies = {
   Sleeper: bg.SleeperPort;
   TimeoutRunner: bg.TimeoutRunnerPort;
   FileInspection: bg.FileInspectionPort;
+  InterestModel: Assessments.Ports.InterestModelPort;
 };
 
 export async function createTools(Env: EnvironmentResultType, deps: Dependencies) {
