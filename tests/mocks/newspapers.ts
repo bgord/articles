@@ -166,3 +166,7 @@ export const GenericNewspaperScheduledEvent = {
   name: "NEWSPAPER_SCHEDULED_EVENT",
   payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
 } satisfies Newspapers.Events.NewspaperScheduledEventType;
+
+export const newspaperCreatedAtFresh = T0.subtract(tools.Duration.Minutes(9)).ms;
+
+export const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
