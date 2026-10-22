@@ -126,6 +126,18 @@ export const articleListItem = {
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;
 
+export const articleContent = {
+  userId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
+} satisfies Articles.Queries.ArticleContent;
+
+export const articleContentWithoutTitle = {
+  ...articleContent,
+  title: null,
+} satisfies Articles.Queries.ArticleContent;
+
 export const articleArchiveItem = {
   ...articleListItem,
   status: Articles.VO.ArticleStatusEnum.read,

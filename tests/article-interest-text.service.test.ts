@@ -1,0 +1,51 @@
+import { describe, expect, test } from "bun:test";
+import * as v from "valibot";
+import * as Articles from "+articles";
+import * as Assessments from "+assessments";
+import * as mocks from "./mocks";
+
+describe("ArticleInterestText", () => {
+  test("happy path", () => {
+    const article = {
+      url: mocks.articleUrl.get(),
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+    };
+
+    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+      `example.com — Autumn comfort cat photos. ${mocks.articleDescription}`,
+    );
+  });
+
+  test("without description", () => {
+    const article = { url: mocks.articleUrl.get(), title: mocks.articleTitle, description: null };
+
+    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+      "example.com — Autumn comfort cat photos",
+    );
+  });
+
+  test("without title", () => {
+    const article = { url: mocks.articleUrl.get(), title: null, description: mocks.articleDescription };
+
+    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(null);
+  });
+
+  test("strips www", () => {
+    const url = v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/autumn-comfort-cat-photos");
+    const article = { url, title: mocks.articleTitle, description: null };
+
+    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+      "example.com — Autumn comfort cat photos",
+    );
+  });
+
+  test("keeps other subdomains", () => {
+    const url = v.parse(Articles.VO.ArticleUrlValue, "https://blog.example.com/autumn-comfort-cat-photos");
+    const article = { url, title: mocks.articleTitle, description: null };
+
+    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+      "blog.example.com — Autumn comfort cat photos",
+    );
+  });
+});

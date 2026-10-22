@@ -3,7 +3,7 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { relations, sql } from "drizzle-orm";
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
 import { ArticleSourceTypeEnum } from "../modules/articles/value-objects/article-source-type";
@@ -11,6 +11,8 @@ import { ArticleStatusEnum } from "../modules/articles/value-objects/article-sta
 import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
 import type { ArticleTitleTokenType } from "../modules/articles/value-objects/article-title-token";
 import type { ArticleUrlValueType } from "../modules/articles/value-objects/article-url-value";
+import type { InterestModelVersionType } from "../modules/assessments/value-objects/interest-model-version";
+import type { ProbabilityType } from "../modules/assessments/value-objects/probability";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
 import type { NewspaperIdType } from "../modules/newspapers/value-objects/newspaper-id";
 import { NewspaperStatusEnum } from "../modules/newspapers/value-objects/newspaper-status";
@@ -285,4 +287,26 @@ export const newspaperArticles = sqliteTable(
     primaryKey({ columns: [table.newspaperId, table.articleId] }),
     index("newspaper_articles_articleId_idx").on(table.articleId),
   ],
+);
+
+export const articleInterests = sqliteTable(
+  "article_interests",
+  {
+    articleId: text("articleId", { length: 36 }).primaryKey().$type<ArticleIdType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    probability: real("probability").notNull().$type<ProbabilityType>(),
+    modelVersion: integer("modelVersion").notNull().$type<InterestModelVersionType>(),
+    predictedAt: timestamp("predictedAt").notNull(),
+  },
+  (table) => [index("article_interests_userId_idx").on(table.userId)],
+);
+
+export const articleOpens = sqliteTable(
+  "article_opens",
+  {
+    articleId: text("articleId", { length: 36 }).primaryKey().$type<ArticleIdType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    firstOpenedAt: timestamp("firstOpenedAt").notNull(),
+  },
+  (table) => [index("article_opens_userId_idx").on(table.userId)],
 );

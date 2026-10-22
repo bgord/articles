@@ -1,4 +1,5 @@
 import { createArticlesAdapters } from "+infra/adapters/articles";
+import { createAssessmentsAdapters } from "+infra/adapters/assessments";
 import { createAuthAdapters } from "+infra/adapters/auth";
 import { createNewspapersAdapters } from "+infra/adapters/newspapers";
 import { createNotificationsAdapters } from "+infra/adapters/notifications";
@@ -27,6 +28,7 @@ export async function bootstrap() {
   const Notifications = createNotificationsAdapters();
   const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
   const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
+  const Assessments = createAssessmentsAdapters(Env, System);
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
@@ -43,11 +45,25 @@ export async function bootstrap() {
     ArticleContentReader: Newspapers.ArticleContentReader,
     GetNewspaperToSendQuery: Newspapers.GetNewspaperToSendQuery,
     NewspaperDeliveryEmailOHQ: Preferences.GetNewspaperDeliveryEmailQuery,
+    GetArticleContentOHQ: Articles.GetArticleContentQuery,
+    InterestModel: Assessments.InterestModel,
+    ArticleInterestRepository: Assessments.ArticleInterestRepository,
+    ListInterestTrainingSamplesQuery: Assessments.ListInterestTrainingSamplesQuery,
   });
 
   return {
     Env,
-    Adapters: { Auth, Preferences, System, Articles, Statistics, Notifications, Sources, Newspapers },
+    Adapters: {
+      Auth,
+      Preferences,
+      System,
+      Articles,
+      Statistics,
+      Notifications,
+      Sources,
+      Newspapers,
+      Assessments,
+    },
     Tools: { ...Tools, JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner },
   };
 }

@@ -147,10 +147,23 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const articles = new Hono<infra.Config>();
 
   articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
-  articles.get("/unread", bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleListUnread(Adapters.Articles)));
+  articles.get(
+    "/unread",
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Articles.ArticleListUnread({
+        ...Adapters.Articles,
+        ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
+      }),
+    ),
+  );
   articles.query(
     "/archive",
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleListArchive(Adapters.Articles)),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Articles.ArticleListArchive({
+        ...Adapters.Articles,
+        ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
+      }),
+    ),
   );
   articles.post(
     "/add",

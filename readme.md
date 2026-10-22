@@ -99,6 +99,7 @@ modules/
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
 │   ├── queries
+│   │   ├── get-article-content.ts
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
@@ -134,6 +135,35 @@ modules/
 │       ├── article-url-value.ts
 │       ├── article-url.ts
 │       ├── article-url.validation.ts
+├── assessments
+│   ├── invariants
+│   │   ├── interest-model-has-enough-samples.ts
+│   │   └── interest-model-training-schedule.ts
+│   ├── job-handlers
+│   │   ├── article-interest-predict-job.handler.ts
+│   │   └── interest-model-train-job.handler.ts
+│   ├── jobs
+│   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
+│   │   └── INTEREST_MODEL_TRAIN_JOB.ts
+│   ├── open-host-queries
+│   │   └── list-article-interests.ts
+│   ├── policies
+│   │   ├── article-interest-prediction-scheduler.ts
+│   │   └── interest-model-training-scheduler.ts
+│   ├── ports
+│   │   ├── article-interest-repository.ts
+│   │   └── interest-model.ts
+│   ├── queries
+│   │   ├── list-article-interests.ts
+│   │   └── list-interest-training-samples.ts
+│   ├── services
+│   │   ├── article-interest-text.ts
+│   │   ├── interest-labeler.ts
+│   │   └── interest-training-set.ts
+│   └── value-objects
+│       ├── interest-label.ts
+│       ├── interest-model-version.ts
+│       └── probability.ts
 ├── auth
 │   ├── events
 │   │   ├── ACCOUNT_CREATED_EVENT.ts
@@ -368,6 +398,7 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── article-list-source.ts
+│   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
@@ -378,6 +409,12 @@ infra/
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   └── metatags-scraper.adapter.ts
+│   ├── assessments
+│   │   ├── article-interest-repository.adapter.ts
+│   │   ├── interest-model-noop.adapter.ts
+│   │   ├── interest-model.adapter.ts
+│   │   ├── list-article-interests.adapter.ts
+│   │   └── list-interest-training-samples.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
@@ -466,6 +503,7 @@ infra/
 ├── projections
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
+│   ├── assessments.projector.ts
 │   ├── newspapers.projector.ts
 │   ├── preferences.projector.ts
 │   ├── profile-avatars.projector.ts

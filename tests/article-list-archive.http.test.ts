@@ -78,30 +78,61 @@ describe(`QUERY ${url}`, async () => {
   });
 
   test("happy path", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using listArchivedArticles = spyOn(
-      di.Adapters.Articles.ListArchivedArticlesQuery,
-      "execute",
-    ).mockResolvedValue(mocks.articleArchiveResponse);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    const listArchivedArticles = spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    const interests = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
 
     expect(response.status).toEqual(200);
-    expect(await response.json()).toEqual(mocks.articleArchiveResponse);
+    expect(await response.json()).toEqual(mocks.articleArchiveInterestResponse);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
       search: undefined,
       before: undefined,
       limit: tools.Int.positive(20),
     });
+    expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+  });
+
+  test("happy path - without interest", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual(mocks.articleArchiveWithoutInterestResponse);
   });
 
   test("happy path - status", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using listArchivedArticles = spyOn(
-      di.Adapters.Articles.ListArchivedArticlesQuery,
-      "execute",
-    ).mockResolvedValue(mocks.articleArchiveResponse);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    const listArchivedArticles = spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const response = await server.request(
       url,
@@ -119,11 +150,16 @@ describe(`QUERY ${url}`, async () => {
   });
 
   test("happy path - search", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using listArchivedArticles = spyOn(
-      di.Adapters.Articles.ListArchivedArticlesQuery,
-      "execute",
-    ).mockResolvedValue(mocks.articleArchiveResponse);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    const listArchivedArticles = spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const response = await server.request(
       url,
@@ -141,11 +177,16 @@ describe(`QUERY ${url}`, async () => {
   });
 
   test("happy path - before", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using listArchivedArticles = spyOn(
-      di.Adapters.Articles.ListArchivedArticlesQuery,
-      "execute",
-    ).mockResolvedValue(mocks.articleArchiveResponse);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    const listArchivedArticles = spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const response = await server.request(
       url,
@@ -169,6 +210,9 @@ describe(`QUERY ${url}`, async () => {
       spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue({
         data: { entries: [], next: null },
       }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);

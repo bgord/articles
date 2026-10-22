@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Articles from "+articles";
+import * as Assessments from "+assessments";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
 import * as Notifications from "+notifications";
@@ -40,6 +41,10 @@ type Dependencies = {
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
   GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
+  GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
+  InterestModel: Assessments.Ports.InterestModelPort;
+  ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
+  ListInterestTrainingSamplesQuery: Assessments.Queries.ListInterestTrainingSamples;
 };
 
 type AcceptedJob =
@@ -47,7 +52,9 @@ type AcceptedJob =
   | Notifications.Jobs.WeeklySummaryComposeJobType
   | Notifications.Jobs.UnreadReminderComposeJobType
   | Sources.Jobs.SourceCrawlJobType
-  | Newspapers.Jobs.NewspaperSendJobType;
+  | Newspapers.Jobs.NewspaperSendJobType
+  | Assessments.Jobs.ArticleInterestPredictJobType
+  | Assessments.Jobs.InterestModelTrainJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -110,6 +117,16 @@ export async function createJobQueue(
       handler: JobHandler.handle(
         Newspapers.JobHandlers.NewspaperSendJobHandler({ EMAIL_FROM: Env.EMAIL_FROM }, deps),
       ),
+    },
+    [Assessments.Jobs.ARTICLE_INTEREST_PREDICT_JOB]: {
+      schema: Assessments.Jobs.ArticleInterestPredictJobSchema,
+      retry,
+      handler: JobHandler.handle(Assessments.JobHandlers.ArticleInterestPredictJobHandler(deps)),
+    },
+    [Assessments.Jobs.INTEREST_MODEL_TRAIN_JOB]: {
+      schema: Assessments.Jobs.InterestModelTrainJobSchema,
+      retry: new bg.JobRetryPolicyNoopStrategy(),
+      handler: JobHandler.handle(Assessments.JobHandlers.InterestModelTrainJobHandler(deps)),
     },
   });
 
