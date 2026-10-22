@@ -180,6 +180,17 @@ export const GenericArticleTitleBlacklistTokenAddedEvent = {
   payload: { token: articleTitleBlacklistToken, userId },
 } satisfies Articles.Events.ArticleTitleBlacklistTokenAddedEventType;
 
+export const GenericArticleTitleBlacklistTokenRemovedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleTitleBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_TITLE_BLACKLIST_TOKEN_REMOVED_EVENT",
+  payload: { token: articleTitleBlacklistToken, userId },
+} satisfies Articles.Events.ArticleTitleBlacklistTokenRemovedEventType;
+
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 
 export const GenericArticleOpenedEvent = {

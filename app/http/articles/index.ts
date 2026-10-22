@@ -6,3 +6,4 @@ export * from "./article-open";
 export * from "./article-read";
 export * from "./article-restore";
 export * from "./article-title-blacklist-token-add";
+export * from "./article-title-blacklist-token-remove";
