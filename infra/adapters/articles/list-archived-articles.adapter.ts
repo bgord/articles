@@ -1,8 +1,7 @@
-import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
+import { and, eq, inArray, lt, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
-import * as Schema from "+infra/schema";
 
 class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles {
   async execute(
@@ -13,43 +12,47 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
 
     const pattern = config.search ? `%${config.search.replace(/[\\%_]/g, "\\$&")}%` : undefined;
 
-    const search = pattern
-      ? or(
-          sql`${Schema.articles.title} like ${pattern} escape '\\'`,
-          sql`${Schema.articles.url} like ${pattern} escape '\\'`,
-        )
-      : undefined;
+    const articles = await db.query.articles.findMany({
+      columns: {
+        id: true,
+        url: true,
+        title: true,
+        description: true,
+        status: true,
+        revision: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      with: { rssSource: { columns: { id: true, url: true } } },
+      where: (articles) =>
+        and(
+          eq(articles.userId, userId),
+          inArray(articles.status, statuses),
+          pattern
+            ? or(
+                sql`${articles.title} like ${pattern} escape '\\'`,
+                sql`${articles.url} like ${pattern} escape '\\'`,
+              )
+            : undefined,
+          config.before
+            ? or(
+                lt(articles.updatedAt, config.before.updatedAt),
+                and(eq(articles.updatedAt, config.before.updatedAt), lt(articles.id, config.before.id)),
+              )
+            : undefined,
+        ),
+      orderBy: (articles, { desc }) => [desc(articles.updatedAt), desc(articles.id)],
+      limit: config.limit + 1,
+    });
 
-    const before = config.before
-      ? or(
-          lt(Schema.articles.updatedAt, config.before.updatedAt),
-          and(
-            eq(Schema.articles.updatedAt, config.before.updatedAt),
-            lt(Schema.articles.id, config.before.id),
-          ),
-        )
-      : undefined;
-
-    const articles = await db
-      .select({
-        id: Schema.articles.id,
-        url: Schema.articles.url,
-        title: Schema.articles.title,
-        description: Schema.articles.description,
-        source: Schema.articles.source,
-        status: Schema.articles.status,
-        revision: Schema.articles.revision,
-        createdAt: Schema.articles.createdAt,
-        updatedAt: Schema.articles.updatedAt,
-      })
-      .from(Schema.articles)
-      .where(
-        and(eq(Schema.articles.userId, userId), inArray(Schema.articles.status, statuses), search, before),
-      )
-      .orderBy(desc(Schema.articles.updatedAt), desc(Schema.articles.id))
-      .limit(config.limit + 1);
-
-    const entries = articles.slice(0, config.limit);
+    const entries = articles
+      .slice(0, config.limit)
+      .map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
+        ...article,
+        source: rssSource
+          ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: rssSource.id, url: rssSource.url }
+          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+      }));
     const last = entries.at(-1);
     const next = articles.length > config.limit && last ? { updatedAt: last.updatedAt, id: last.id } : null;
 

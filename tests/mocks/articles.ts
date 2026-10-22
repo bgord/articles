@@ -122,7 +122,7 @@ export const articleListItem = {
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
-  source: Articles.VO.ArticleSourceTypeEnum.web,
+  source: { type: Articles.VO.ArticleSourceTypeEnum.web },
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;

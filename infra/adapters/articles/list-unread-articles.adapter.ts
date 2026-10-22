@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import { and, desc, eq, gt, notExists } from "drizzle-orm";
+import { and, eq, gt } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
@@ -14,39 +14,38 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
   async execute(userId: Auth.VO.UserIdType): Promise<Articles.Queries.ArticleListResponse> {
     const since = new Newspapers.Services.NewspaperReservationWindow(this.deps.Clock.now()).start();
 
-    const reserved = db
-      .select({ articleId: Schema.newspaperArticles.articleId })
-      .from(Schema.newspaperArticles)
-      .innerJoin(Schema.newspapers, eq(Schema.newspapers.id, Schema.newspaperArticles.newspaperId))
-      .where(
+    const articles = await db.query.articles.findMany({
+      columns: { id: true, url: true, title: true, description: true, revision: true, createdAt: true },
+      with: { rssSource: { columns: { id: true, url: true } } },
+      where: (articles, { notExists }) =>
         and(
-          eq(Schema.newspaperArticles.articleId, Schema.articles.id),
-          eq(Schema.newspapers.status, Newspapers.VO.NewspaperStatusEnum.scheduled),
-          gt(Schema.newspapers.createdAt, since.ms),
+          eq(articles.userId, userId),
+          eq(articles.status, Articles.VO.ArticleStatusEnum.unread),
+          notExists(
+            db
+              .select({ articleId: Schema.newspaperArticles.articleId })
+              .from(Schema.newspaperArticles)
+              .innerJoin(Schema.newspapers, eq(Schema.newspapers.id, Schema.newspaperArticles.newspaperId))
+              .where(
+                and(
+                  eq(Schema.newspaperArticles.articleId, articles.id),
+                  eq(Schema.newspapers.status, Newspapers.VO.NewspaperStatusEnum.scheduled),
+                  gt(Schema.newspapers.createdAt, since.ms),
+                ),
+              ),
+          ),
         ),
-      );
+      orderBy: (articles, { desc }) => desc(articles.createdAt),
+    });
 
-    const articles = await db
-      .select({
-        id: Schema.articles.id,
-        url: Schema.articles.url,
-        title: Schema.articles.title,
-        description: Schema.articles.description,
-        source: Schema.articles.source,
-        revision: Schema.articles.revision,
-        createdAt: Schema.articles.createdAt,
-      })
-      .from(Schema.articles)
-      .where(
-        and(
-          eq(Schema.articles.userId, userId),
-          eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
-          notExists(reserved),
-        ),
-      )
-      .orderBy(desc(Schema.articles.createdAt));
-
-    return { data: articles };
+    return {
+      data: articles.map(({ rssSource, ...article }) => ({
+        ...article,
+        source: rssSource
+          ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: rssSource.id, url: rssSource.url }
+          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+      })),
+    };
   }
 }
 

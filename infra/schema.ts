@@ -204,6 +204,10 @@ export const articles = sqliteTable(
   ],
 );
 
+export const articlesRelations = relations(articles, ({ one }) => ({
+  rssSource: one(sources, { fields: [articles.sourceId], references: [sources.id] }),
+}));
+
 export const sources = sqliteTable(
   "sources",
   {
