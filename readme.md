@@ -212,6 +212,8 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── source-url-candidates.ts
+│   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts
 │       ├── source-id.ts
