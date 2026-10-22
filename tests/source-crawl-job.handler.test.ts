@@ -1,0 +1,203 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as Sources from "+sources";
+import { bootstrap } from "+infra/bootstrap";
+import { registerCommandHandlers } from "+infra/register-command-handlers";
+import * as mocks from "./mocks";
+
+describe("SourceCrawlJobHandler", async () => {
+  const di = await bootstrap();
+  registerCommandHandlers(di);
+
+  const handler = Sources.JobHandlers.SourceCrawlJobHandler({
+    ...di.Adapters.System,
+    ...di.Tools,
+    FeedReader: di.Adapters.Sources.FeedReader,
+    GetActiveSourceQuery: di.Adapters.Sources.GetActiveSourceQuery,
+  });
+
+  test("source not active", async () => {
+    using _ = spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute").mockResolvedValue(null);
+    using read = spyOn(di.Adapters.Sources.FeedReader, "read");
+
+    await handler(mocks.GenericSourceCrawlJob);
+
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  test("feed unreadable", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockRejectedValue(
+        new Error(Sources.Ports.FeedReaderError.Unreadable),
+      ),
+    );
+
+    await expect(() => handler(mocks.GenericSourceCrawlJob)).toThrow("source.feed.unreadable");
+  });
+
+  test("outside window", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([
+        mocks.sourceCrawlWindowItemTooOld,
+        mocks.sourceCrawlWindowItemTomorrow,
+        mocks.sourceCrawlWindowItemUndated,
+      ]),
+    );
+    using emit = spyOn(di.Tools.CommandBus, "emit");
+
+    await handler(mocks.GenericSourceCrawlJob);
+
+    expect(emit).not.toHaveBeenCalled();
+  });
+
+  test("invalid item url", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies
+      .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
+      .mockResolvedValue([mocks.sourceCrawlWindowItemInvalidUrl]);
+    using emit = spyOn(di.Tools.CommandBus, "emit");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await handler(mocks.GenericSourceCrawlJob);
+
+    expect(emit).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Source crawl item skipped: invalid url" }),
+    );
+  });
+
+  test("ArticleUrlIsUnique", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    const count = spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(1),
+      ),
+    );
+    using scrape = spyOn(di.Adapters.Articles.MetatagsScraper, "scrape");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
+    expect(scrape).not.toHaveBeenCalled();
+    expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Source crawl item skipped: article.url.is.unique" }),
+    );
+  });
+
+  test("ArticleTitleNotBlacklisted", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
+        title: mocks.articleTitle,
+        description: mocks.articleDescription,
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleTitleBlacklistMatching,
+      ),
+    );
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Source crawl item skipped: article.title.not.blacklisted" }),
+    );
+  });
+
+  test("unexpected rejection - next item", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([
+        mocks.sourceCrawlWindowItem,
+        mocks.sourceCrawlWindowItemAnother,
+      ]),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    const scrape = spies.use(
+      spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockRejectedValue(new Error("network")),
+    );
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(scrape).toHaveBeenCalledTimes(2);
+    expect(loggerError).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Source crawl item failed" }),
+    );
+  });
+
+  test("happy path", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([
+        mocks.sourceCrawlWindowItem,
+        mocks.sourceCrawlWindowItemTooOld,
+      ]),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
+        title: mocks.articleTitle,
+        description: mocks.articleDescription,
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleTitleBlacklist,
+      ),
+    );
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(eventStoreSave).toHaveBeenCalledTimes(1);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssEvent]);
+  });
+});

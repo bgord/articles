@@ -4,7 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Sources from "+sources";
 import { userId } from "./auth";
-import { commit, correlationId, expectAnyId, T0 } from "./shared";
+import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
 export const sourceId = v.parse(Sources.VO.SourceId, "8c2d4f1a-6b3e-4a7c-9d5f-1e2a3b4c5d6e");
 
@@ -223,3 +223,24 @@ export const sourceCrawlWindowItemTomorrow = {
 } satisfies Sources.Ports.FeedItemType;
 
 export const sourceCrawlWindowItemUndated = { url: sourceFeedItemUrl } satisfies Sources.Ports.FeedItemType;
+
+export const GenericSourceCrawlJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "SOURCE_CRAWL_JOB",
+  revision: revision.value,
+  payload: { sourceId },
+} satisfies Sources.Jobs.SourceCrawlJobType;
+
+export const activeSource = { url: sourceUrl, userId } satisfies Sources.Queries.ActiveSource;
+
+export const sourceCrawlWindowItemAnother = {
+  url: sourceFeedItemAnotherUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemInvalidUrl = {
+  url: "not a url",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;

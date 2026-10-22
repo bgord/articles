@@ -211,6 +211,10 @@ modules/
 │   │   ├── source-exists.ts
 │   │   ├── source-is-active.ts
 │   │   └── source-url-is-unique.ts
+│   ├── job-handlers
+│   │   └── source-crawl-job.handler.ts
+│   ├── jobs
+│   │   └── SOURCE_CRAWL_JOB.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
@@ -224,6 +228,7 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   └── source-url-resolver.ts
