@@ -1,5 +1,6 @@
 // cSpell:ignore ollama
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import type * as Assessments from "+assessments";
 import type { EnvironmentResultType } from "+infra/env";
 import { InterestModelNoopAdapter } from "./interest-model-noop.adapter";
@@ -10,9 +11,10 @@ const config = {
   embedder: "granite-embedding:278m",
   dimensions: 768,
   database: "interest-model.db",
+  budget: tools.Size.fromMB(400),
 };
 
-type Dependencies = { TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
+type Dependencies = { Clock: bg.ClockPort; TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
 
 export function createInterestModel(
   Env: EnvironmentResultType,

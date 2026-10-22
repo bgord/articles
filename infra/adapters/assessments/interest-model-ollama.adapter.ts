@@ -20,11 +20,11 @@ type InterestModelRow = { version: number; embedder: string; weights: Uint8Array
 
 const BATCH = 32;
 const HOLDOUT_EVERY = 5;
-const EPOCHS = 200;
-const LEARNING_RATE = 0.1;
+const EPOCHS = 500;
+const LEARNING_RATE = 1;
 const L2 = 0.0001;
 const GATE = 0.65;
-const YIELD_EVERY = 1000;
+const YIELD_EVERY = 2000;
 
 export class InterestModelOllamaAdapter implements Assessments.Ports.InterestModelPort {
   private readonly db: Database;
@@ -74,30 +74,25 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
 
     this.db.query("DELETE FROM interest_embeddings WHERE embedder != ?").run(this.config.embedder);
 
-    const rows = await Promise.all(
-      samples.map(async (sample) => {
-        const hash = await this.hash(sample.text);
-
-        return {
-          text: sample.text,
-          hash,
-          positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
-          holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
-        };
-      }),
-    );
-
-    const matrix = new Float32Array(rows.length * dimensions);
+    const rows: Array<{ positive: boolean; holdout: boolean }> = [];
+    const matrix = new Float32Array(samples.length * dimensions);
+    const bytes = new Uint8Array(matrix.buffer);
     const missing = new Map<string, { text: string; indexes: Array<number> }>();
 
-    for (const [index, row] of rows.entries()) {
-      const cached = this.cached(row.hash);
+    for (const [index, sample] of samples.entries()) {
+      const hash = await this.hash(sample.text);
+      const cached = this.cachedBytes(hash);
 
-      if (cached) matrix.set(cached, index * dimensions);
+      rows.push({
+        positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
+        holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
+      });
+
+      if (cached) bytes.set(cached, index * dimensions * Float32Array.BYTES_PER_ELEMENT);
       else {
-        const entry = missing.get(row.hash) ?? { text: row.text, indexes: [] };
+        const entry = missing.get(hash) ?? { text: sample.text, indexes: [] };
         entry.indexes.push(index);
-        missing.set(row.hash, entry);
+        missing.set(hash, entry);
       }
 
       if (index % YIELD_EVERY === 0) await Bun.sleep(0);
@@ -212,13 +207,19 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
   }
 
   private cached(hash: string): Float32Array | null {
+    const blob = this.cachedBytes(hash);
+
+    return blob ? this.fromBlob(blob) : null;
+  }
+
+  private cachedBytes(hash: string): Uint8Array | null {
     const row = this.db
       .query<{ vector: Uint8Array }, [string, string]>(
         "SELECT vector FROM interest_embeddings WHERE embedder = ? AND textHash = ?",
       )
       .get(this.config.embedder, hash);
 
-    return row ? this.fromBlob(row.vector) : null;
+    return row?.vector ?? null;
   }
 
   private cache(hash: string, vector: Float32Array): void {
@@ -282,17 +283,21 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
     const mean = new Float64Array(dimensions);
     const deviation = new Float64Array(dimensions);
 
-    for (const row of rows) {
+    for (const [position, row] of rows.entries()) {
       for (let j = 0; j < dimensions; j++) {
         mean[j] = (mean[j] as number) + (matrix[row.index * dimensions + j] as number) / rows.length;
       }
+
+      if (position % YIELD_EVERY === 0) await Bun.sleep(0);
     }
-    for (const row of rows) {
+    for (const [position, row] of rows.entries()) {
       for (let j = 0; j < dimensions; j++) {
         const difference = (matrix[row.index * dimensions + j] as number) - (mean[j] as number);
 
         deviation[j] = (deviation[j] as number) + difference ** 2 / rows.length;
       }
+
+      if (position % YIELD_EVERY === 0) await Bun.sleep(0);
     }
     for (let j = 0; j < dimensions; j++) deviation[j] = Math.sqrt(deviation[j] as number) || 1;
 
@@ -312,7 +317,7 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
       gradient.fill(0);
       let errors = 0;
 
-      for (const row of rows) {
+      for (const [position, row] of rows.entries()) {
         const start = row.index * dimensions;
         let score = offset;
 
@@ -326,6 +331,8 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
         for (let j = 0; j < dimensions; j++) {
           gradient[j] = (gradient[j] as number) + error * (matrix[start + j] as number);
         }
+
+        if (position % YIELD_EVERY === 0) await Bun.sleep(0);
       }
 
       for (let j = 0; j < dimensions; j++) {
@@ -336,8 +343,6 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
         weights[j] = weight - LEARNING_RATE * (step / rows.length + L2 * weight);
       }
       bias -= (LEARNING_RATE * errors) / rows.length;
-
-      await Bun.sleep(0);
     }
 
     offset = bias;

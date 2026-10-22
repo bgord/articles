@@ -73,7 +73,7 @@ export function createPrerequisites(
       ),
       new bg.Prerequisite(
         "memory-consumption",
-        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(300) }),
+        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(768) }),
         { decorators: [withRetry] },
       ),
       new bg.Prerequisite(
@@ -177,7 +177,7 @@ export function createPrerequisites(
       ),
       new bg.Prerequisite(
         "memory-consumption",
-        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(300) }),
+        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(768) }),
       ),
       new bg.Prerequisite("ram", new bg.PrerequisiteVerifierRamAdapter({ minimum: tools.Size.fromMB(128) })),
       new bg.Prerequisite("sqlite", new bg.PrerequisiteVerifierSQLiteConnectionAdapter({ sqlite })),
