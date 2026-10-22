@@ -19,6 +19,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleDismissCommandType
   | ArticlesCommands.ArticleRestoreCommandType
   | ArticlesCommands.ArticleDeliverCommandType
+  | ArticlesCommands.ArticleTitleBlacklistTokenAddCommandType
   | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType
   | NewspapersCommands.NewspaperSendCommandType;

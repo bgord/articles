@@ -108,6 +108,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
 
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_TITLE_BLACKLIST_TOKEN_ADD_COMMAND,
+    ArticlesCommandHandlers.handleArticleTitleBlacklistTokenAddCommand({
+      ...deps,
+      GetArticleTitleBlacklistTokenCountQuery: Adapters.Articles.GetArticleTitleBlacklistTokenCountQuery,
+    }),
+  );
+
   // Sources ================================================================
   Tools.CommandBus.on(
     SourcesCommands.SOURCE_ADD_COMMAND,

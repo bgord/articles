@@ -165,6 +165,21 @@ export const articleTitleBlacklist = [v.parse(Articles.VO.ArticleTitleToken, "ku
 
 export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleToken, "cat")];
 
+export const articleTitleBlacklistToken = v.parse(Articles.VO.ArticleTitleToken, "kubernetes");
+
+const articleTitleBlacklistStream = v.parse(bg.EventStream, `article_title_blacklist_${userId}`);
+
+export const GenericArticleTitleBlacklistTokenAddedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleTitleBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_TITLE_BLACKLIST_TOKEN_ADDED_EVENT",
+  payload: { token: articleTitleBlacklistToken, userId },
+} satisfies Articles.Events.ArticleTitleBlacklistTokenAddedEventType;
+
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 
 export const GenericArticleOpenedEvent = {
