@@ -1,4 +1,5 @@
 import * as Articles from "+articles";
+import * as Assessments from "+assessments";
 import { languages } from "+languages";
 import * as Notifications from "+notifications";
 import * as Preferences from "+preferences";
@@ -31,4 +32,5 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ListActiveSourceIdsQuery: Adapters.Sources.ListActiveSourceIdsQuery,
   });
   new Articles.Policies.ArticleDeliverer(deps);
+  new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
 }

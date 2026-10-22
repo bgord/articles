@@ -142,6 +142,8 @@ modules/
 │   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
 │   ├── open-host-queries
 │   │   └── list-article-interests.ts
+│   ├── policies
+│   │   ├── article-interest-prediction-scheduler.ts
 │   ├── ports
 │   │   ├── article-interest-repository.ts
 │   │   └── interest-model.ts
