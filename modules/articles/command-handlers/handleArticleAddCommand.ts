@@ -6,7 +6,7 @@ import { ArticleUrlIsUnique } from "../invariants/article-url-is-unique";
 import { ArticleUrlIsUniqueAmongUnread } from "../invariants/article-url-is-unique-among-unread";
 import { ArticleTitleTokenizer } from "../services/article-title-tokenizer";
 import type { ArticleUrlNormalizerStrategy } from "../services/article-url-normalizer.strategy";
-import { ArticleSourceOptions } from "../value-objects/article-source-options";
+import { ArticleSourceTypeEnum } from "../value-objects/article-source-type";
 import { ArticleStatusEnum } from "../value-objects/article-status";
 import { ArticleUrl } from "../value-objects/article-url";
 
@@ -22,20 +22,20 @@ type Dependencies = {
 };
 
 const uniqueness: Record<
-  ArticleSourceOptions,
+  ArticleSourceTypeEnum,
   {
     status: ArticleStatusEnum | undefined;
     invariant: typeof ArticleUrlIsUnique | typeof ArticleUrlIsUniqueAmongUnread;
   }
 > = {
-  [ArticleSourceOptions.web]: { status: ArticleStatusEnum.unread, invariant: ArticleUrlIsUniqueAmongUnread },
-  [ArticleSourceOptions.rss]: { status: undefined, invariant: ArticleUrlIsUnique },
+  [ArticleSourceTypeEnum.web]: { status: ArticleStatusEnum.unread, invariant: ArticleUrlIsUniqueAmongUnread },
+  [ArticleSourceTypeEnum.rss]: { status: undefined, invariant: ArticleUrlIsUnique },
 };
 
 export const handleArticleAddCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleAddCommandType) => {
     const url = ArticleUrl.fromString(command.payload.url, deps.ArticleUrlNormalizer);
-    const { status, invariant } = uniqueness[command.payload.source];
+    const { status, invariant } = uniqueness[command.payload.source.type];
 
     const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
       command.payload.userId,

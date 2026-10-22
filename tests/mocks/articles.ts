@@ -5,6 +5,7 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
+import { sourceId } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -24,6 +25,15 @@ export const articleDescription = v.parse(
   "Writing at the end of the world, from Iceland",
 );
 
+export const articleSourceWeb = {
+  type: Articles.VO.ArticleSourceTypeEnum.web,
+} satisfies Articles.VO.ArticleSourceType;
+
+export const articleSourceRss = {
+  type: Articles.VO.ArticleSourceTypeEnum.rss,
+  sourceId,
+} satisfies Articles.VO.ArticleSourceType;
+
 export const GenericArticleAddedEvent = {
   id: expectAnyId,
   correlationId,
@@ -37,7 +47,25 @@ export const GenericArticleAddedEvent = {
     url: articleUrl.get(),
     title: articleTitle,
     description: articleDescription,
-    source: Articles.VO.ArticleSourceOptions.web,
+    source: articleSourceWeb,
+    userId,
+  },
+} satisfies Articles.Events.ArticleAddedEventType;
+
+export const GenericArticleAddedFromRssEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_ADDED_EVENT",
+  payload: {
+    articleId,
+    url: articleUrl.get(),
+    title: articleTitle,
+    description: articleDescription,
+    source: articleSourceRss,
     userId,
   },
 } satisfies Articles.Events.ArticleAddedEventType;
@@ -50,7 +78,7 @@ export const GenericArticleAddedWithoutMetadataEvent = {
   version: 1,
   commit,
   name: "ARTICLE_ADDED_EVENT",
-  payload: { articleId, url: articleUrl.get(), source: Articles.VO.ArticleSourceOptions.web, userId },
+  payload: { articleId, url: articleUrl.get(), source: articleSourceWeb, userId },
 } satisfies Articles.Events.ArticleAddedEventType;
 
 export const GenericArticleReadEvent = {
@@ -91,7 +119,7 @@ export const articleListItem = {
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
-  source: Articles.VO.ArticleSourceOptions.web,
+  source: Articles.VO.ArticleSourceTypeEnum.web,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;

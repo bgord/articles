@@ -6,13 +6,14 @@ import { relations, sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
-import { ArticleSourceOptions } from "../modules/articles/value-objects/article-source-options";
+import { ArticleSourceTypeEnum } from "../modules/articles/value-objects/article-source-type";
 import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
 import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
 import type { ArticleTitleTokenType } from "../modules/articles/value-objects/article-title-token";
 import type { ArticleUrlValueType } from "../modules/articles/value-objects/article-url-value";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
 import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
+import type { SourceIdType } from "../modules/sources/value-objects/source-id";
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -178,7 +179,8 @@ export const articles = sqliteTable(
     url: text("url").notNull().$type<ArticleUrlValueType>(),
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
-    source: text("source", toEnumList(ArticleSourceOptions)).notNull().$type<ArticleSourceOptions>(),
+    source: text("source", toEnumList(ArticleSourceTypeEnum)).notNull().$type<ArticleSourceTypeEnum>(),
+    sourceId: text("sourceId", { length: 36 }).$type<SourceIdType>(),
     status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),

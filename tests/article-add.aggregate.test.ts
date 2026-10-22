@@ -15,7 +15,7 @@ describe("Article.add", async () => {
         mocks.articleUrl,
         mocks.articleTitle,
         mocks.articleDescription,
-        Articles.VO.ArticleSourceOptions.web,
+        mocks.articleSourceWeb,
         mocks.userId,
         deps,
       );
@@ -31,12 +31,28 @@ describe("Article.add", async () => {
         mocks.articleUrl,
         undefined,
         undefined,
-        Articles.VO.ArticleSourceOptions.web,
+        mocks.articleSourceWeb,
         mocks.userId,
         deps,
       );
 
       expect(article.pullEvents()).toEqual([mocks.GenericArticleAddedWithoutMetadataEvent]);
+    });
+  });
+
+  test("happy path - rss", async () => {
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => {
+      const article = Articles.Aggregates.Article.add(
+        mocks.articleId,
+        mocks.articleUrl,
+        mocks.articleTitle,
+        mocks.articleDescription,
+        mocks.articleSourceRss,
+        mocks.userId,
+        deps,
+      );
+
+      expect(article.pullEvents()).toEqual([mocks.GenericArticleAddedFromRssEvent]);
     });
   });
 });

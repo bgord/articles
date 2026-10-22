@@ -7,7 +7,7 @@ export type ArticleListItem = {
   url: VO.ArticleUrlValueType;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
-  source: VO.ArticleSourceOptions;
+  source: VO.ArticleSourceTypeEnum;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
 };

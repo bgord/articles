@@ -41,7 +41,11 @@ export class ArticlesProjector {
       url: event.payload.url,
       title: event.payload.title,
       description: event.payload.description,
-      source: event.payload.source,
+      source: event.payload.source.type,
+      sourceId:
+        event.payload.source.type === Articles.VO.ArticleSourceTypeEnum.rss
+          ? event.payload.source.sourceId
+          : null,
       status: Articles.VO.ArticleStatusEnum.unread,
       revision: event.revision ?? tools.Revision.INITIAL,
       userId: event.payload.userId,

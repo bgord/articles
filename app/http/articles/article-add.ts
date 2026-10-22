@@ -19,7 +19,7 @@ export const ArticleAdd =
 
     const command = bg.command(
       Articles.Commands.ArticleAddCommand,
-      { payload: { articleId, url, source: Articles.VO.ArticleSourceOptions.web, userId } },
+      { payload: { articleId, url, source: { type: Articles.VO.ArticleSourceTypeEnum.web }, userId } },
       deps,
     );
 
