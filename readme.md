@@ -412,6 +412,7 @@ infra/
 │   ├── assessments
 │   │   ├── article-interest-repository.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
+│   │   ├── interest-model-ollama.adapter.ts
 │   │   ├── interest-model.adapter.ts
 │   │   ├── list-article-interests.adapter.ts
 │   │   └── list-interest-training-samples.adapter.ts
