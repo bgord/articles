@@ -10,14 +10,12 @@ import * as Schema from "+infra/schema";
 type Dependencies = { Clock: bg.ClockPort };
 
 class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
-  static readonly RECENT = tools.Duration.Days(30);
-
   constructor(private readonly deps: Dependencies) {}
 
   async execute(userId: Auth.VO.UserIdType): Promise<Sources.Queries.SourceListResponse> {
     const now = this.deps.Clock.now();
     const qualitySince = now.subtract(Sources.Services.SourceQuality.WINDOW).ms;
-    const recentSince = now.subtract(ListSourcesQueryDrizzle.RECENT).ms;
+    const recentSince = now.subtract(Sources.VO.SourceRecentWindow).ms;
 
     const sources = await db
       .select({
