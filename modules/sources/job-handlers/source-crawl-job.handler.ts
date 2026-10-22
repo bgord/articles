@@ -26,7 +26,7 @@ export const SourceCrawlJobHandler =
     const source = await deps.GetActiveSourceQuery.execute(job.payload.sourceId);
     if (!source) return;
 
-    const window = new SourceCrawlWindow(deps.Clock.now());
+    const window = new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt);
     const items = await deps.FeedReader.read(source.url);
 
     for (const item of items.filter((item) => window.includes(item))) {

@@ -3,7 +3,7 @@ import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
 describe("SourceCrawlWindow", () => {
-  const crawlWindow = new Sources.Services.SourceCrawlWindow(mocks.T0);
+  const crawlWindow = new Sources.Services.SourceCrawlWindow(mocks.T0, null);
 
   test("happy path", () => {
     expect(crawlWindow.includes(mocks.sourceCrawlWindowItem)).toEqual(true);
@@ -27,5 +27,17 @@ describe("SourceCrawlWindow", () => {
 
   test("undated", () => {
     expect(crawlWindow.includes(mocks.sourceCrawlWindowItemUndated)).toEqual(false);
+  });
+
+  test("happy path - within slack", () => {
+    const processedWindow = new Sources.Services.SourceCrawlWindow(mocks.T0, mocks.sourceLastAddedAt);
+
+    expect(processedWindow.includes(mocks.sourceCrawlWindowItemWithinSlack)).toEqual(true);
+  });
+
+  test("before last added", () => {
+    const processedWindow = new Sources.Services.SourceCrawlWindow(mocks.T0, mocks.sourceLastAddedAt);
+
+    expect(processedWindow.includes(mocks.sourceCrawlWindowItemBeforeLastAdded)).toEqual(false);
   });
 });

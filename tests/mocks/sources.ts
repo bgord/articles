@@ -253,6 +253,18 @@ export const sourceCrawlWindowItemTomorrow = {
 
 export const sourceCrawlWindowItemUndated = { url: sourceFeedItemUrl } satisfies Sources.Ports.FeedItemType;
 
+export const sourceLastAddedAt = T0.subtract(tools.Duration.Days(10)).ms;
+
+export const sourceCrawlWindowItemWithinSlack = {
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(11)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemBeforeLastAdded = {
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(11)).subtract(tools.Duration.Ms(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
 export const GenericSourceCrawlJob = {
   id: expectAnyId,
   correlationId,
@@ -262,7 +274,11 @@ export const GenericSourceCrawlJob = {
   payload: { sourceId },
 } satisfies Sources.Jobs.SourceCrawlJobType;
 
-export const activeSource = { url: sourceUrl, userId } satisfies Sources.Queries.ActiveSource;
+export const activeSource = {
+  url: sourceUrl,
+  userId,
+  lastAddedAt: null,
+} satisfies Sources.Queries.ActiveSource;
 
 export const sourceCrawlWindowItemAnother = {
   url: sourceFeedItemAnotherUrl,
