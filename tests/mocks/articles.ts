@@ -10,6 +10,8 @@ import { sourceId } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
+export const anotherArticleId = v.parse(Articles.VO.ArticleId, "4c1a7b9f-3d82-4e6b-8f25-8a9b2d3e4f5c");
+
 const articleStream = v.parse(bg.EventStream, `article_${articleId}`);
 
 const articleSignalsStream = v.parse(bg.EventStream, `article_signals_${articleId}`);
