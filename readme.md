@@ -197,6 +197,10 @@ modules/
 ├── sources
 │   ├── aggregates
 │   │   └── source.ts
+│   ├── command-handlers
+│   │   ├── handleSourceRemoveCommand.ts
+│   ├── commands
+│   │   └── SOURCE_REMOVE_COMMAND.ts
 │   ├── events
 │   │   ├── SOURCE_ADDED_EVENT.ts
 │   │   └── SOURCE_REMOVED_EVENT.ts

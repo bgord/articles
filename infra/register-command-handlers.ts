@@ -6,6 +6,8 @@ import * as ArticlesServices from "+articles/services";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
+import * as SourcesCommandHandlers from "+sources/command-handlers";
+import * as SourcesCommands from "+sources/commands";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
@@ -85,5 +87,11 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       ...deps,
       repo: Adapters.Articles.ArticleRepository,
     }),
+  );
+
+  // Sources ================================================================
+  Tools.CommandBus.on(
+    SourcesCommands.SOURCE_REMOVE_COMMAND,
+    SourcesCommandHandlers.handleSourceRemoveCommand({ ...deps, repo: Adapters.Sources.SourceRepository }),
   );
 }

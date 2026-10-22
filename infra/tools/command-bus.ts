@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as ArticlesCommands from "+articles/commands";
 import type * as PreferencesCommands from "+preferences/commands";
+import type * as SourcesCommands from "+sources/commands";
 
 type Dependencies = { Logger: bg.LoggerPort; Clock: bg.ClockPort };
 
@@ -14,7 +15,8 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleOpenCommandType
   | ArticlesCommands.ArticleReadCommandType
   | ArticlesCommands.ArticleDismissCommandType
-  | ArticlesCommands.ArticleRestoreCommandType;
+  | ArticlesCommands.ArticleRestoreCommandType
+  | SourcesCommands.SourceRemoveCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {
   const emittery = new bg.CommandBusEmitteryAdapter<AcceptedCommand>();
