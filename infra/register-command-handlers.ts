@@ -1,3 +1,4 @@
+// cSpell:ignore metatags
 import * as bg from "@bgord/bun";
 import { languages } from "+languages";
 import * as ArticlesCommandHandlers from "+articles/command-handlers";

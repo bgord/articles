@@ -54,7 +54,6 @@ export const events = sqliteTable(
   },
   (table) => [
     index("stream_idx").on(table.stream),
-    // cspell:disable-next-line
     uniqueIndex("stream_revision_uidx").on(table.stream, table.revision),
   ],
 );

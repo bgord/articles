@@ -1,3 +1,4 @@
+// cSpell:ignore metatags
 import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { Article } from "../aggregates/article";

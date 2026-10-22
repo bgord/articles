@@ -28,6 +28,6 @@ describe("ArticleTitleToken", () => {
   });
 
   test("rejects whitespace", () => {
-    expect(() => v.parse(Articles.VO.ArticleTitleToken, "elon musk")).toThrow("article.title.token.invalid");
+    expect(() => v.parse(Articles.VO.ArticleTitleToken, "John Doe")).toThrow("article.title.token.invalid");
   });
 });
