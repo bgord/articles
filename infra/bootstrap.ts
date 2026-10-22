@@ -45,6 +45,9 @@ export async function bootstrap() {
     ArticleContentReader: Newspapers.ArticleContentReader,
     GetNewspaperToSendQuery: Newspapers.GetNewspaperToSendQuery,
     NewspaperDeliveryEmailOHQ: Preferences.GetNewspaperDeliveryEmailQuery,
+    GetArticleContentOHQ: Articles.GetArticleContentQuery,
+    InterestModel: Assessments.InterestModel,
+    ArticleInterestRepository: Assessments.ArticleInterestRepository,
   });
 
   return {

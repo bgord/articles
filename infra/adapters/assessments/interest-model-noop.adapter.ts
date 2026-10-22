@@ -12,7 +12,7 @@ export class InterestModelNoopAdapter implements Assessments.Ports.InterestModel
 
   async predict(
     _userId: Auth.VO.UserIdType,
-    _texts: ReadonlyArray<string>,
+    _text: string,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     return null;
   }
