@@ -1,5 +1,11 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
+import { anotherArticleId, articleId, articleStream, articleUrl } from "./articles";
+import { userId } from "./auth";
+import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
 export const newspaperId = v.parse(Newspapers.VO.NewspaperId, "5e7a9c1b-3d2f-4b6e-8a0c-2f4d6b8e0a1c");
 
@@ -59,3 +65,76 @@ export const articlePageReadable = {
   html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}</p><p>${articlePageParagraph}</p></article></DIV>`,
   text: articlePageParagraph.repeat(2),
 } satisfies Newspapers.Services.ReadableArticle;
+
+const newspaperStream = Newspapers.VO.NewspaperStream.of(newspaperId);
+
+export const anotherArticleUrl = v.parse(Articles.VO.ArticleUrlValue, "https://example.com/short-note");
+
+export const GenericArticleDeliveredEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_DELIVERED_EVENT",
+  payload: { articleId, newspaperId, requesterId: userId },
+} satisfies Articles.Events.ArticleDeliveredEventType;
+
+export const GenericNewspaperSendJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "NEWSPAPER_SEND_JOB",
+  revision: revision.value,
+  payload: { newspaperId },
+} satisfies Newspapers.Jobs.NewspaperSendJobType;
+
+export const newspaperToSend = {
+  userId,
+  createdAt: T0.ms,
+  articles: [
+    { articleId, url: articleUrl.get() },
+    { articleId: anotherArticleId, url: anotherArticleUrl },
+  ],
+} satisfies Newspapers.Queries.NewspaperToSend;
+
+export const newspaperMailTo = v.parse(tools.Email, "reader@kindle.com");
+
+export const newspaperMailMessage = {
+  subject: v.parse(bg.MailerSubject, "raok · 2025/01/01 00:00"),
+  html: v.parse(bg.MailerContentHtml, "Sent from raok."),
+};
+
+export const newspaperMailAttachment = {
+  filename: newspaperFileFilename,
+  content: newspaperFileHtml,
+  contentType: "text/html",
+};
+
+export const GenericNewspaperSentEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: newspaperStream,
+  version: 1,
+  commit,
+  name: "NEWSPAPER_SENT_EVENT",
+  payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
+} satisfies Newspapers.Events.NewspaperSentEventType;
+
+export const GenericNewspaperSentEventPartial = {
+  ...GenericNewspaperSentEvent,
+  payload: { newspaperId, articleIds: [articleId], userId },
+} satisfies Newspapers.Events.NewspaperSentEventType;
+
+export const GenericNewspaperFailedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: newspaperStream,
+  version: 1,
+  commit,
+  name: "NEWSPAPER_FAILED_EVENT",
+  payload: { newspaperId, userId },
+} satisfies Newspapers.Events.NewspaperFailedEventType;

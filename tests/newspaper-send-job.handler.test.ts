@@ -1,0 +1,168 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
+import * as Newspapers from "+newspapers";
+import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
+
+describe("NewspaperSendJobHandler", async () => {
+  const di = await bootstrap();
+
+  const handler = Newspapers.JobHandlers.NewspaperSendJobHandler(
+    { EMAIL_FROM: di.Env.EMAIL_FROM },
+    {
+      ...di.Adapters.System,
+      ...di.Tools,
+      ArticleContentReader: di.Adapters.Newspapers.ArticleContentReader,
+      GetNewspaperToSendQuery: di.Adapters.Newspapers.GetNewspaperToSendQuery,
+      NewspaperDeliveryEmailOHQ: di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+    },
+  );
+
+  test("newspaper not scheduled", async () => {
+    using _ = spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(null);
+    using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await handler(mocks.GenericNewspaperSendJob);
+
+    expect(read).not.toHaveBeenCalled();
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("delivery email missing", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(null),
+    );
+    using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(read).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.delivery.email.missing" }),
+    );
+  });
+
+  test("nothing readable", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+    spies.use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read").mockResolvedValue(null));
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(send).not.toHaveBeenCalled();
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.nothing.readable" }),
+    );
+  });
+
+  test("mailer error", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Newspapers.ArticleContentReader, "read").mockResolvedValue(mocks.readableArticle),
+    );
+    spies.use(spyOn(di.Adapters.System.Mailer, "send").mockRejectedValue(new Error("smtp")));
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ message: "Newspaper send failed" }));
+  });
+
+  test("happy path", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+    spies
+      .use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read"))
+      .mockResolvedValueOnce(mocks.readableArticle)
+      .mockResolvedValueOnce(mocks.anotherReadableArticle);
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(send).toHaveBeenCalledWith(
+      new bg.MailerTemplate(
+        { from: di.Env.EMAIL_FROM, to: mocks.newspaperMailTo },
+        mocks.newspaperMailMessage,
+        [mocks.newspaperMailAttachment],
+      ),
+    );
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperSentEvent]);
+    expect(eventStoreSave.mock.invocationCallOrder[0]).toBeGreaterThan(send.mock.invocationCallOrder[0]!);
+  });
+
+  test("happy path - unreadable article skipped", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+    spies
+      .use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read"))
+      .mockResolvedValueOnce(mocks.readableArticle)
+      .mockResolvedValueOnce(null);
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperSentEventPartial]);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Newspaper article skipped: not readable" }),
+    );
+  });
+});
