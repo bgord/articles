@@ -29,6 +29,25 @@ describe("NewspaperSendJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("NewspaperIsNotStalled", async () => {
+    using _ = spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+      mocks.newspaperToSendStalled,
+    );
+    using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
+
+    expect(read).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.is.not.stalled" }),
+    );
+  });
+
   test("NewspaperDeliveryEmailIsSet", async () => {
     using spies = new DisposableStack();
     spies.use(
@@ -103,6 +122,32 @@ describe("NewspaperSendJobHandler", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
     expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ message: "Newspaper send failed" }));
+  });
+
+  test("event store error - after mail sent", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
+        mocks.newspaperToSend,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Newspapers.ArticleContentReader, "read").mockResolvedValue(mocks.readableArticle),
+    );
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockRejectedValue(new Error("db"));
+
+    await expect(() =>
+      bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob)),
+    ).toThrow("db");
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(eventStoreSave).toHaveBeenCalledTimes(1);
   });
 
   test("happy path", async () => {
