@@ -5,7 +5,7 @@ import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
 import { GetUnreadArticleCountQuery } from "./get-unread-article-count.adapter";
 import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
-import { ListUnreadArticlesQuery } from "./list-unread-articles.adapter";
+import { createListUnreadArticlesQuery } from "./list-unread-articles.adapter";
 import { createMetatagsScraper } from "./metatags-scraper.adapter";
 
 type Dependencies = {
@@ -22,7 +22,7 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     GetArticleUrlForOwnerCountQuery,
     GetUnreadArticleCountQuery,
     ListArticleTitleBlacklistQuery,
-    ListUnreadArticlesQuery,
+    ListUnreadArticlesQuery: createListUnreadArticlesQuery(deps),
     MetatagsScraper: createMetatagsScraper(Env, deps),
     ArticleRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Articles.Aggregates.Article }, deps),
   };
