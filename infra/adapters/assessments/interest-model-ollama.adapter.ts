@@ -11,11 +11,20 @@ export type InterestModelOllamaAdapterConfig = {
   embedder: string;
   dimensions: number;
   database: string;
+  budget: tools.Size;
 };
 
-type Dependencies = { TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
+type Dependencies = { Clock: bg.ClockPort; TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
 
 type InterestModelRow = { version: number; embedder: string; weights: Uint8Array; bias: number };
+
+const BATCH = 32;
+const HOLDOUT_EVERY = 5;
+const EPOCHS = 200;
+const LEARNING_RATE = 0.1;
+const L2 = 0.0001;
+const GATE = 0.65;
+const YIELD_EVERY = 1000;
 
 export class InterestModelOllamaAdapter implements Assessments.Ports.InterestModelPort {
   private readonly db: Database;
@@ -55,10 +64,102 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
   }
 
   async train(
-    _userId: Auth.VO.UserIdType,
-    _samples: ReadonlyArray<Assessments.Ports.InterestTrainingSample>,
+    userId: Auth.VO.UserIdType,
+    samples: ReadonlyArray<Assessments.Ports.InterestTrainingSample>,
   ): Promise<Assessments.Ports.InterestModelTraining | null> {
-    throw new Error("Not implemented");
+    const dimensions = this.config.dimensions;
+    const size = tools.Size.fromBytes(samples.length * dimensions * Float32Array.BYTES_PER_ELEMENT);
+
+    if (!size.isSmallerThan(this.config.budget)) throw new Error("Interest model training over budget");
+
+    this.db.query("DELETE FROM interest_embeddings WHERE embedder != ?").run(this.config.embedder);
+
+    const rows = await Promise.all(
+      samples.map(async (sample) => {
+        const hash = await this.hash(sample.text);
+
+        return {
+          text: sample.text,
+          hash,
+          positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
+          holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
+        };
+      }),
+    );
+
+    const matrix = new Float32Array(rows.length * dimensions);
+    const missing = new Map<string, { text: string; indexes: Array<number> }>();
+
+    for (const [index, row] of rows.entries()) {
+      const cached = this.cached(row.hash);
+
+      if (cached) matrix.set(cached, index * dimensions);
+      else {
+        const entry = missing.get(row.hash) ?? { text: row.text, indexes: [] };
+        entry.indexes.push(index);
+        missing.set(row.hash, entry);
+      }
+
+      if (index % YIELD_EVERY === 0) await Bun.sleep(0);
+    }
+
+    const entries = [...missing.entries()];
+
+    for (let start = 0; start < entries.length; start += BATCH) {
+      const batch = entries.slice(start, start + BATCH);
+      const vectors = await this.embed(batch.map(([, entry]) => entry.text));
+
+      this.db.transaction(() => {
+        for (const [position, [hash, entry]] of batch.entries()) {
+          const vector = vectors[position] as Float32Array;
+
+          this.cache(hash, vector);
+          for (const index of entry.indexes) matrix.set(vector, index * dimensions);
+        }
+      })();
+    }
+
+    const training = rows.flatMap((row, index) => (row.holdout ? [] : [{ index, positive: row.positive }]));
+    const holdout = rows.flatMap((row, index) => (row.holdout ? [{ index, positive: row.positive }] : []));
+
+    const model = await this.fit(matrix, training);
+    const auc = v.parse(
+      Assessments.VO.Probability,
+      this.auc(
+        holdout.map((row) => ({
+          positive: row.positive,
+          score: this.score(model, matrix.subarray(row.index * dimensions, (row.index + 1) * dimensions)),
+        })),
+      ),
+    );
+
+    if (auc < GATE) return { auc, activated: false };
+
+    const positives = rows.filter((row) => row.positive).length;
+
+    this.db.transaction(() => {
+      const latest = this.db
+        .query<{ version: number | null }, [string]>(
+          "SELECT max(version) AS version FROM interest_models WHERE userId = ?",
+        )
+        .get(userId);
+
+      this.db
+        .query("INSERT INTO interest_models VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .run(
+          userId,
+          (latest?.version ?? 0) + 1,
+          this.config.embedder,
+          new Uint8Array(model.weights.buffer),
+          model.bias,
+          auc,
+          positives,
+          rows.length - positives,
+          this.deps.Clock.now().ms,
+        );
+    })();
+
+    return { auc, activated: true };
   }
 
   async predict(
@@ -75,11 +176,15 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
     if (!model) return null;
     if (model.embedder !== this.config.embedder) return null;
 
-    const vector = await this.vector(text);
-    const weights = new Float32Array(model.weights.slice().buffer);
+    const hash = await this.hash(text);
+    let vector = this.cached(hash);
 
-    let score = model.bias;
-    for (let i = 0; i < weights.length; i++) score += (weights[i] as number) * (vector[i] as number);
+    if (!vector) {
+      vector = (await this.embed([text]))[0] as Float32Array;
+      this.cache(hash, vector);
+    }
+
+    const score = this.score({ weights: this.fromBlob(model.weights), bias: model.bias }, vector);
 
     return {
       version: v.parse(Assessments.VO.InterestModelVersion, model.version),
@@ -102,33 +207,37 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
     }
   }
 
-  private async vector(text: string): Promise<Float32Array> {
-    const textHash = (await this.HashContent.hash(text)).get();
+  private async hash(text: string): Promise<string> {
+    return (await this.HashContent.hash(text)).get();
+  }
 
-    const cached = this.db
+  private cached(hash: string): Float32Array | null {
+    const row = this.db
       .query<{ vector: Uint8Array }, [string, string]>(
         "SELECT vector FROM interest_embeddings WHERE embedder = ? AND textHash = ?",
       )
-      .get(this.config.embedder, textHash);
+      .get(this.config.embedder, hash);
 
-    if (cached) return new Float32Array(cached.vector.slice().buffer);
-
-    const vector = await this.embed(text);
-
-    this.db
-      .query("INSERT OR REPLACE INTO interest_embeddings (embedder, textHash, vector) VALUES (?, ?, ?)")
-      .run(this.config.embedder, textHash, new Uint8Array(vector.buffer));
-
-    return vector;
+    return row ? this.fromBlob(row.vector) : null;
   }
 
-  private async embed(text: string): Promise<Float32Array> {
+  private cache(hash: string, vector: Float32Array): void {
+    this.db
+      .query("INSERT OR REPLACE INTO interest_embeddings (embedder, textHash, vector) VALUES (?, ?, ?)")
+      .run(this.config.embedder, hash, new Uint8Array(vector.buffer));
+  }
+
+  private fromBlob(blob: Uint8Array): Float32Array {
+    return new Float32Array(blob.slice().buffer);
+  }
+
+  private async embed(texts: ReadonlyArray<string>): Promise<Array<Float32Array>> {
     const response = await this.deps.TimeoutCancellableRunner.cancellable(
       (signal) =>
         fetch(`${this.config.url}/api/embed`, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ model: this.config.embedder, input: [text] }),
+          body: JSON.stringify({ model: this.config.embedder, input: texts }),
           signal,
         }),
       tools.Duration.Seconds(60),
@@ -136,16 +245,135 @@ export class InterestModelOllamaAdapter implements Assessments.Ports.InterestMod
 
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    const {
-      embeddings: [embedding],
-    } = v.parse(
+    const { embeddings } = v.parse(
       v.object({
-        embeddings: v.strictTuple([v.pipe(v.array(v.number()), v.length(this.config.dimensions))]),
+        embeddings: v.pipe(
+          v.array(v.pipe(v.array(v.number()), v.length(this.config.dimensions))),
+          v.length(texts.length),
+        ),
       }),
       await response.json(),
     );
-    const norm = Math.hypot(...embedding);
 
-    return Float32Array.from(embedding, (value) => value / norm);
+    return embeddings.map((embedding) => {
+      const norm = Math.hypot(...embedding);
+
+      return Float32Array.from(embedding, (value) => value / norm);
+    });
+  }
+
+  private score(model: { weights: Float32Array; bias: number }, vector: Float32Array): number {
+    let score = model.bias;
+
+    for (let j = 0; j < model.weights.length; j++) {
+      score += (model.weights[j] as number) * (vector[j] as number);
+    }
+
+    return score;
+  }
+
+  // Logistic regression on standardised features, full-batch gradient descent. The standardisation is folded
+  // into the returned weights and bias, so scoring takes the raw (L2-normalised) vector.
+  private async fit(
+    matrix: Float32Array,
+    rows: ReadonlyArray<{ index: number; positive: boolean }>,
+  ): Promise<{ weights: Float32Array; bias: number }> {
+    const dimensions = this.config.dimensions;
+    const mean = new Float64Array(dimensions);
+    const deviation = new Float64Array(dimensions);
+
+    for (const row of rows) {
+      for (let j = 0; j < dimensions; j++) {
+        mean[j] = (mean[j] as number) + (matrix[row.index * dimensions + j] as number) / rows.length;
+      }
+    }
+    for (const row of rows) {
+      for (let j = 0; j < dimensions; j++) {
+        const difference = (matrix[row.index * dimensions + j] as number) - (mean[j] as number);
+
+        deviation[j] = (deviation[j] as number) + difference ** 2 / rows.length;
+      }
+    }
+    for (let j = 0; j < dimensions; j++) deviation[j] = Math.sqrt(deviation[j] as number) || 1;
+
+    const weights = new Float64Array(dimensions);
+    const effective = new Float64Array(dimensions);
+    const gradient = new Float64Array(dimensions);
+    let bias = 0;
+    let offset = 0;
+
+    for (let epoch = 0; epoch < EPOCHS; epoch++) {
+      offset = bias;
+      for (let j = 0; j < dimensions; j++) {
+        effective[j] = (weights[j] as number) / (deviation[j] as number);
+        offset -= (effective[j] as number) * (mean[j] as number);
+      }
+
+      gradient.fill(0);
+      let errors = 0;
+
+      for (const row of rows) {
+        const start = row.index * dimensions;
+        let score = offset;
+
+        for (let j = 0; j < dimensions; j++) {
+          score += (effective[j] as number) * (matrix[start + j] as number);
+        }
+
+        const error = 1 / (1 + Math.exp(-score)) - (row.positive ? 1 : 0);
+
+        errors += error;
+        for (let j = 0; j < dimensions; j++) {
+          gradient[j] = (gradient[j] as number) + error * (matrix[start + j] as number);
+        }
+      }
+
+      for (let j = 0; j < dimensions; j++) {
+        const step = ((gradient[j] as number) - (mean[j] as number) * errors) / (deviation[j] as number);
+
+        const weight = weights[j] as number;
+
+        weights[j] = weight - LEARNING_RATE * (step / rows.length + L2 * weight);
+      }
+      bias -= (LEARNING_RATE * errors) / rows.length;
+
+      await Bun.sleep(0);
+    }
+
+    offset = bias;
+    for (let j = 0; j < dimensions; j++) {
+      effective[j] = (weights[j] as number) / (deviation[j] as number);
+      offset -= (effective[j] as number) * (mean[j] as number);
+    }
+
+    return { weights: Float32Array.from(effective), bias: offset };
+  }
+
+  // Mann-Whitney U: rank the scores, tied scores share their average rank (a tie counts as 0.5).
+  private auc(scored: ReadonlyArray<{ positive: boolean; score: number }>): number {
+    const groups = new Map<number, { count: number; positives: number }>();
+
+    for (const item of scored.toSorted((a, b) => a.score - b.score)) {
+      const group = groups.get(item.score) ?? { count: 0, positives: 0 };
+
+      group.count += 1;
+      group.positives += item.positive ? 1 : 0;
+      groups.set(item.score, group);
+    }
+
+    const positives = scored.filter((item) => item.positive).length;
+    const negatives = scored.length - positives;
+
+    if (positives === 0 || negatives === 0) throw new Error("Interest model holdout misses a label");
+
+    let rank = 0;
+    let positiveRanks = 0;
+
+    for (const group of groups.values()) {
+      positiveRanks += (rank + (group.count + 1) / 2) * group.positives;
+      rank += group.count;
+    }
+
+    return (positiveRanks - (positives * (positives + 1)) / 2) / (positives * negatives);
   }
 }

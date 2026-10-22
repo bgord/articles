@@ -134,3 +134,57 @@ export const GenericHourHasPassedEventSundayThreeAM = {
   ...GenericHourHasPassedEvent,
   payload: { timestamp: sundayThreeAM.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
+
+export const interestModelOllamaConfig = {
+  url: "http://127.0.0.1:11434",
+  embedder: "embedder:1",
+  dimensions: 3,
+  database: ":memory:",
+  budget: tools.Size.fromMB(1),
+};
+
+export const interestModelOllamaConfigTightBudget = {
+  ...interestModelOllamaConfig,
+  budget: tools.Size.fromBytes(384),
+};
+
+export const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
+  text: `positive ${index}`,
+  label: Assessments.VO.InterestLabelEnum.positive,
+}));
+
+export const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
+  text: `negative ${index}`,
+  label: Assessments.VO.InterestLabelEnum.negative,
+}));
+
+export const interestModelSamples = [...interestModelPositiveSamples, ...interestModelNegativeSamples];
+
+export const interestModelSamplesHoldoutWithoutPositives = [
+  ...interestModelPositiveSamples.slice(0, 3),
+  ...interestModelNegativeSamples,
+];
+
+export const interestModelEmbeddings = {
+  embeddings: [...Array(16).fill([3, 0, 0]), ...Array(16).fill([0, 4, 0])],
+};
+
+export const interestModelEmbeddingsTied = { embeddings: Array(32).fill([1, 1, 0]) };
+
+export const interestModelEmbeddingsHoldoutWithoutPositives = {
+  embeddings: [...Array(3).fill([3, 0, 0]), ...Array(16).fill([0, 4, 0])],
+};
+
+export const interestModelEmbeddingPositive = { embeddings: [[3, 0, 0]] };
+
+export const interestModelTrainingActivated = {
+  auc: v.parse(Assessments.VO.Probability, 1),
+  activated: true,
+} satisfies Assessments.Ports.InterestModelTraining;
+
+export const interestModelTrainingRejected = {
+  auc: v.parse(Assessments.VO.Probability, 0.5),
+  activated: false,
+} satisfies Assessments.Ports.InterestModelTraining;
+
+export const interestModelVersionSecond = v.parse(Assessments.VO.InterestModelVersion, 2);
