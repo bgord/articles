@@ -28,7 +28,7 @@ export async function bootstrap() {
   const Notifications = createNotificationsAdapters();
   const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
   const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
-  const Assessments = createAssessmentsAdapters(Env);
+  const Assessments = createAssessmentsAdapters(Env, System);
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
