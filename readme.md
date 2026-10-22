@@ -165,7 +165,7 @@ modules/
 │   │   ├── newspaper-articles-are-not-reserved.ts
 │   │   ├── newspaper-delivery-email-is-set.ts
 │   │   ├── newspaper-has-readable-articles.ts
-│   │   └── newspaper-is-not-stalled.ts
+│   │   └── newspaper-is-within-reservation-window.ts
 │   ├── job-handlers
 │   │   └── newspaper-send-job.handler.ts
 │   ├── jobs

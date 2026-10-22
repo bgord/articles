@@ -8,13 +8,16 @@ import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
-import { NewspaperIsNotStalled } from "../invariants/newspaper-is-not-stalled";
-import { NewspaperEffectiveStatus } from "../services/newspaper-effective-status";
+import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
 import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
-import { NewspaperStatusEnum } from "../value-objects/newspaper-status";
+import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
-const EXPECTED_FAILURES = [NewspaperIsNotStalled, NewspaperDeliveryEmailIsSet, NewspaperHasReadableArticles];
+const EXPECTED_FAILURES = [
+  NewspaperIsWithinReservationWindow,
+  NewspaperDeliveryEmailIsSet,
+  NewspaperHasReadableArticles,
+];
 
 type Config = { EMAIL_FROM: tools.EmailType };
 
@@ -42,11 +45,9 @@ export const NewspaperSendJobHandler =
     const readable: Array<{ articleId: ArticlesVO.ArticleIdType; content: ReadableArticle }> = [];
 
     try {
-      NewspaperIsNotStalled.enforce({
-        status: new NewspaperEffectiveStatus(deps.Clock.now()).of(
-          NewspaperStatusEnum.scheduled,
-          newspaper.createdAt,
-        ),
+      NewspaperIsWithinReservationWindow.enforce({
+        createdAt: tools.Timestamp.fromValueSafe(newspaper.createdAt),
+        start: new NewspaperReservationWindow(deps.Clock.now()).start(),
       });
 
       const { email } = NewspaperDeliveryEmailIsSet.enforce({

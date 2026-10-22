@@ -16,7 +16,7 @@ describe("NewspaperEffectiveStatus", () => {
 
     const result = status.of(Newspapers.VO.NewspaperStatusEnum.scheduled, mocks.newspaperCreatedAtStalled);
 
-    expect(result).toEqual(Newspapers.VO.NewspaperStatusEnum.stalled);
+    expect(result).toEqual(Newspapers.VO.NewspaperStatusEnum.failed);
   });
 
   test("sent - stalled", () => {

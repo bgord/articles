@@ -29,9 +29,9 @@ describe("NewspaperSendJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("NewspaperIsNotStalled", async () => {
+  test("NewspaperIsWithinReservationWindow", async () => {
     using _ = spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-      mocks.newspaperToSendStalled,
+      mocks.newspaperToSendExpired,
     );
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using send = spyOn(di.Adapters.System.Mailer, "send");
@@ -44,7 +44,7 @@ describe("NewspaperSendJobHandler", async () => {
     expect(send).not.toHaveBeenCalled();
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Newspaper send failed: newspaper.is.not.stalled" }),
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.is.within.reservation.window" }),
     );
   });
 

@@ -171,7 +171,7 @@ export const newspaperCreatedAtFresh = T0.subtract(tools.Duration.Minutes(9)).ms
 
 export const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
 
-export const newspaperToSendStalled = {
+export const newspaperToSendExpired = {
   ...newspaperToSend,
   createdAt: newspaperCreatedAtStalled,
 } satisfies Newspapers.Queries.NewspaperToSend;
