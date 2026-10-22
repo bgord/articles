@@ -196,6 +196,19 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.route("/sources", sources);
   // =============================
 
+  // Newspapers ==================
+  const newspapers = new Hono<infra.Config>();
+
+  newspapers.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  newspapers.post(
+    "/send",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperSend(deps)),
+  );
+
+  server.route("/newspapers", newspapers);
+  // =============================
+
   // Statistics ==================
   server.get(
     "/statistics",

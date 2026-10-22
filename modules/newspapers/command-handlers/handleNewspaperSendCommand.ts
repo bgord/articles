@@ -1,9 +1,9 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Articles from "+articles";
-import * as ArticlesInvariants from "+articles/invariants";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
+import * as ArticlesInvariants from "+articles/invariants";
 import { NewspaperScheduledEvent } from "../events/NEWSPAPER_SCHEDULED_EVENT";
 import { NewspaperArticleCount } from "../invariants/newspaper-article-count";
 import { NewspaperArticlesAreDistinct } from "../invariants/newspaper-articles-are-distinct";

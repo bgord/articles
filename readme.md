@@ -80,6 +80,7 @@ modules/
 │   │   ├── article-exists.ts
 │   │   ├── article-is-dismissed.ts
 │   │   ├── article-is-unread.ts
+│   │   ├── article-ownership-exists.ts
 │   │   ├── article-title-not-blacklisted.ts
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
@@ -134,6 +135,10 @@ modules/
 │       └── user-id.ts
 ├── languages.ts
 ├── newspapers
+│   ├── command-handlers
+│   │   ├── handleNewspaperSendCommand.ts
+│   ├── commands
+│   │   └── NEWSPAPER_SEND_COMMAND.ts
 │   ├── events
 │   │   ├── NEWSPAPER_FAILED_EVENT.ts
 │   │   ├── NEWSPAPER_SCHEDULED_EVENT.ts
@@ -141,7 +146,8 @@ modules/
 │   ├── invariants
 │   │   ├── newspaper-article-count.ts
 │   │   ├── newspaper-articles-are-distinct.ts
-│   │   └── newspaper-articles-are-not-reserved.ts
+│   │   ├── newspaper-articles-are-not-reserved.ts
+│   │   └── newspaper-delivery-email-is-set.ts
 │   ├── job-handlers
 │   │   └── newspaper-send-job.handler.ts
 │   ├── jobs
@@ -302,6 +308,8 @@ app/
 │   │   ├── article-read.ts
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
+│   ├── newspapers
+│   │   └── newspaper-send.ts
 │   ├── preferences
 │   │   ├── get-newspaper-delivery-email.ts
 │   │   ├── get-profile-avatar.ts

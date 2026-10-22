@@ -177,6 +177,16 @@ export const articleOwnership = {
   userId,
 } satisfies Articles.Queries.ArticleOwnership;
 
+export const articleOwnershipRead = {
+  status: Articles.VO.ArticleStatusEnum.read,
+  userId,
+} satisfies Articles.Queries.ArticleOwnership;
+
+export const articleOwnershipDismissed = {
+  status: Articles.VO.ArticleStatusEnum.dismissed,
+  userId,
+} satisfies Articles.Queries.ArticleOwnership;
+
 export const articleHtmlEncodedMetatags =
   '<html><head><meta property="og:title" content="Cats &amp; dogs"><meta property="og:description" content="It&#39;s &quot;fine&quot;"></head></html>';
 

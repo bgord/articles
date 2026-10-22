@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as Articles from "+articles";
+import * as Newspapers from "+newspapers";
 import * as Preferences from "+preferences";
 import * as Sources from "+sources";
 
@@ -45,6 +46,7 @@ const invariants = new bg.ErrorClassifierInvariantStrategy([
   Preferences.Invariants,
   Articles.Invariants,
   Sources.Invariants,
+  Newspapers.Invariants,
   bg.Preferences.Invariants,
 ]);
 

@@ -146,3 +146,23 @@ export const GenericNewspaperFailedEvent = {
 } satisfies Newspapers.Events.NewspaperFailedEventType;
 
 export const newspaperReservationWindowStart = T0.subtract(tools.Duration.Minutes(10));
+
+export const newspaperArticleIdsAboveMax = [
+  "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b",
+  "4c1a7b9f-3d82-4e6b-8f25-8a9b2d3e4f5c",
+  "5d2b8c0a-4e93-4f7c-9a36-9b0c3e4f5a6d",
+  "6e3c9d1b-5fa4-4a8d-8b47-0c1d4f5a6b7e",
+  "7f4d0e2c-6ab5-4b9e-9c58-1d2e5a6b7c8f",
+  "8a5e1f3d-7bc6-4caf-8d69-2e3f6b7c8d9a",
+];
+
+export const GenericNewspaperScheduledEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: newspaperStream,
+  version: 1,
+  commit,
+  name: "NEWSPAPER_SCHEDULED_EVENT",
+  payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
+} satisfies Newspapers.Events.NewspaperScheduledEventType;
