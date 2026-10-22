@@ -5,6 +5,7 @@ import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { toArticleListSource } from "./article-list-source";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -41,9 +42,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     return {
       data: articles.map(({ rssSource, ...article }) => ({
         ...article,
-        source: rssSource
-          ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: rssSource.id, url: rssSource.url }
-          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+        source: toArticleListSource(rssSource),
       })),
     };
   }

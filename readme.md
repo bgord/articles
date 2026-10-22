@@ -363,6 +363,7 @@ app/
 infra/
 ├── adapters
 │   ├── articles
+│   │   ├── article-list-source.ts
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
