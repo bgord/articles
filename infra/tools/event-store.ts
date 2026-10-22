@@ -18,6 +18,7 @@ import type {
   UnreadReminderSetEventType,
   WeeklySummarySetEventType,
 } from "+preferences/events";
+import type { SourceEventType } from "+sources/aggregates";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEventType>;
@@ -37,6 +38,7 @@ export type AcceptedEventType =
   | UnreadReminderSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
+  | SourceEventType
   | WeeklySummarySentEventType
   | WeeklySummarySkippedEventType
   | UnreadReminderSentEventType;
