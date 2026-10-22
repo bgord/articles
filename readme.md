@@ -341,6 +341,7 @@ infra/
 │   ├── articles.projector.ts
 │   ├── preferences.projector.ts
 │   ├── profile-avatars.projector.ts
+│   ├── sources.projector.ts
 │   ├── statistics.projector.ts
 │   └── weekly-summaries.projector.ts
 ├── register-command-handlers.ts

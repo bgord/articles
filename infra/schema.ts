@@ -14,6 +14,8 @@ import type { ArticleUrlValueType } from "../modules/articles/value-objects/arti
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
 import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
 import type { SourceIdType } from "../modules/sources/value-objects/source-id";
+import { SourceStatusEnum } from "../modules/sources/value-objects/source-status";
+import type { SourceUrlType } from "../modules/sources/value-objects/source-url";
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -191,6 +193,20 @@ export const articles = sqliteTable(
     index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt),
     index("articles_userId_url_idx").on(table.userId, table.url),
   ],
+);
+
+export const sources = sqliteTable(
+  "sources",
+  {
+    id: identifier<SourceIdType>(),
+    url: text("url").notNull().$type<SourceUrlType>(),
+    status: text("status", toEnumList(SourceStatusEnum)).notNull().$type<SourceStatusEnum>(),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    createdAt: timestamp("createdAt").notNull(),
+    updatedAt: timestamp("updatedAt").notNull(),
+  },
+  (table) => [index("sources_userId_status_idx").on(table.userId, table.status)],
 );
 
 export const titleBlacklist = sqliteTable(
