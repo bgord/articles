@@ -1,3 +1,4 @@
+// cSpell:ignore metatags
 import type * as Articles from "+articles";
 
 export class MetatagsScraperNoopAdapter implements Articles.Ports.MetatagsScraperPort {
