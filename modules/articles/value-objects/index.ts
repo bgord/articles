@@ -1,5 +1,6 @@
 export * from "./article-archive-cursor";
 export * from "./article-archive-page-limit";
+export * from "./article-archive-search";
 export * from "./article-archive-status";
 export * from "./article-description";
 export * from "./article-id";

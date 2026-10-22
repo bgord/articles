@@ -15,6 +15,7 @@ export type ArticleArchivePage = {
 
 export type ArticleArchivePageConfig = {
   status?: VO.ArticleArchiveStatusType;
+  search?: VO.ArticleArchiveSearchType;
   before?: VO.ArticleArchiveCursorType;
   limit: tools.IntegerPositiveType;
 };
