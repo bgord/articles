@@ -15,9 +15,10 @@ export class WebPageFetcherWithTimeoutAdapter implements System.Ports.WebPageFet
   ) {}
 
   async fetch(url: string): Promise<Response> {
-    return this.deps.TimeoutCancellableRunner.cancellable(
-      (signal) => this.deps.inner.fetch(url, signal),
-      this.config.timeout,
-    );
+    return this.deps.TimeoutCancellableRunner.cancellable(async (signal) => {
+      const response = await this.deps.inner.fetch(url, signal);
+
+      return new Response(await response.arrayBuffer(), { status: response.status, headers: response.headers });
+    }, this.config.timeout);
   }
 }
