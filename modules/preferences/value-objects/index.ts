@@ -1,3 +1,4 @@
+export * from "./newspaper-delivery-email";
 export * from "./profile-avatar";
 export * from "./unread-reminder";
 export * from "./unread-reminder-options";
