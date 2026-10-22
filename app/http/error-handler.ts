@@ -14,6 +14,7 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
   },
   [Articles.Ports.MetatagsScraperError.NotFound]: { message: "article.not.found", status: 400 },
   [Articles.Ports.MetatagsScraperError.NotHtml]: { message: "article.not.html", status: 400 },
+  [Sources.Services.SourceUrlResolverError.Unresolvable]: { message: "source.url.unresolvable", status: 400 },
   [tools.RevisionError.Mismatch]: { message: "revision.mismatch", status: 412 },
   [tools.RevisionError.Missing]: { message: "revision.missing", status: 428 },
 });
@@ -25,6 +26,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   Articles.VO.ArticleUrlValueError,
   Preferences.VO.UnreadReminderError,
   Preferences.VO.WeeklySummaryError,
+  Sources.VO.SourceUrlError,
   bg.HashValueError,
   bg.UUIDError,
   tools.DayIsoIdError,

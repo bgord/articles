@@ -168,6 +168,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const sources = new Hono<infra.Config>();
 
   sources.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  sources.post(
+    "/add",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceAdd(deps)),
+  );
   sources.patch(
     "/:sourceId/remove",
     Tools.ShieldCaptcha.handle(),
