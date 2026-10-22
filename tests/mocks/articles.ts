@@ -167,6 +167,19 @@ export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleTo
 
 export const articleTitleBlacklistToken = v.parse(Articles.VO.ArticleTitleToken, "kubernetes");
 
+export const articleTitleBlacklistItem = {
+  token: articleTitleBlacklistToken,
+  createdAt: T0.ms,
+} satisfies Articles.Queries.ArticleTitleBlacklistItem;
+
+export const articleTitleBlacklistResponse = {
+  data: [articleTitleBlacklistItem],
+} satisfies Articles.Queries.ArticleTitleBlacklistResponse;
+
+export const articleTitleBlacklistMatchingResponse = {
+  data: [{ token: v.parse(Articles.VO.ArticleTitleToken, "cat"), createdAt: T0.ms }],
+} satisfies Articles.Queries.ArticleTitleBlacklistResponse;
+
 const articleTitleBlacklistStream = v.parse(bg.EventStream, `article_title_blacklist_${userId}`);
 
 export const GenericArticleTitleBlacklistTokenAddedEvent = {

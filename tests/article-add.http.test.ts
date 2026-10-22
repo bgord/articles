@@ -125,7 +125,7 @@ describe(`POST ${url}`, async () => {
       .mockResolvedValue({ title: mocks.articleTitle, description: mocks.articleDescription });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
-      .mockResolvedValue(mocks.articleTitleBlacklistMatching);
+      .mockResolvedValue(mocks.articleTitleBlacklistMatchingResponse);
 
     const response = await server.request(
       url,
@@ -154,7 +154,7 @@ describe(`POST ${url}`, async () => {
       .mockResolvedValue({ title: mocks.articleTitle, description: mocks.articleDescription });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
-      .mockResolvedValue(mocks.articleTitleBlacklist);
+      .mockResolvedValue(mocks.articleTitleBlacklistResponse);
 
     const response = await server.request(
       url,
@@ -182,7 +182,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({});
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
-      .mockResolvedValue(mocks.articleTitleBlacklistMatching);
+      .mockResolvedValue(mocks.articleTitleBlacklistMatchingResponse);
 
     const response = await server.request(
       url,
@@ -212,7 +212,7 @@ describe(`POST ${url}`, async () => {
       .mockResolvedValue({ title: mocks.articleTitle, description: mocks.articleDescription });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
-      .mockResolvedValue(mocks.articleTitleBlacklist);
+      .mockResolvedValue(mocks.articleTitleBlacklistResponse);
 
     const response = await server.request(
       url,

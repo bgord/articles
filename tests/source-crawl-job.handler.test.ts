@@ -122,7 +122,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     spies.use(
       spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
-        mocks.articleTitleBlacklistMatching,
+        mocks.articleTitleBlacklistMatchingResponse,
       ),
     );
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -190,7 +190,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     spies.use(
       spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
-        mocks.articleTitleBlacklist,
+        mocks.articleTitleBlacklistResponse,
       ),
     );
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");

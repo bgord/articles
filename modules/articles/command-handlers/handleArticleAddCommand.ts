@@ -48,7 +48,10 @@ export const handleArticleAddCommand =
     const metatags = await deps.MetatagsScraper.scrape(url);
     const blacklist = await deps.ListArticleTitleBlacklistQuery.execute(command.payload.userId);
 
-    ArticleTitleNotBlacklisted.enforce({ tokens: ArticleTitleTokenizer.tokenize(metatags.title), blacklist });
+    ArticleTitleNotBlacklisted.enforce({
+      tokens: ArticleTitleTokenizer.tokenize(metatags.title),
+      blacklist: blacklist.data.map((item) => item.token),
+    });
 
     const article = Article.add(
       command.payload.articleId,
