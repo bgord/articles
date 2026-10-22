@@ -140,6 +140,7 @@ modules/
 │   │   ├── newspaper-article-count.ts
 │   │   └── newspaper-articles-are-distinct.ts
 │   ├── services
+│   │   ├── newspaper-file.ts
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts

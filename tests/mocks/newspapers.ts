@@ -37,3 +37,5 @@ export const newspaperFileHtml = [
     "<div><p>Brief.</p></div>",
   "</body></html>",
 ].join("\n");
+
+export const newspaperFileFilename = "raok-2025-01-01-0000.html";
