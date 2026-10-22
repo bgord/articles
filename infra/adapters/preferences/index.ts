@@ -1,3 +1,4 @@
+import { GetNewspaperDeliveryEmailQuery } from "./get-newspaper-delivery-email.adapter";
 import { GetUnreadReminderQuery } from "./get-unread-reminder.adapter";
 import { GetWeeklySummaryQuery } from "./get-weekly-summary.adapter";
 import { createUserLanguageOHQ } from "./user-language-ohq.adapter";
@@ -9,5 +10,6 @@ export function createPreferencesAdapters() {
     UserLanguageOHQ: createUserLanguageOHQ({ UserLanguageQuery }),
     GetWeeklySummaryQuery,
     GetUnreadReminderQuery,
+    GetNewspaperDeliveryEmailQuery,
   };
 }
