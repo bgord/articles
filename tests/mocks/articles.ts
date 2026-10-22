@@ -3,6 +3,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
+import type * as Sources from "+sources";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
 import { sourceId } from "./sources";
@@ -131,6 +132,18 @@ export const articleArchiveItem = {
   status: Articles.VO.ArticleStatusEnum.read,
   updatedAt: T0.ms,
 } satisfies Articles.Queries.ArticleArchiveItem;
+
+export const sourceArticleListItem = {
+  id: articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  status: Articles.VO.ArticleStatusEnum.dismissed,
+  createdAt: T0.ms,
+} satisfies Sources.Queries.SourceArticleListItem;
+
+export const sourceArticleListResponse = {
+  data: [sourceArticleListItem],
+} satisfies Sources.Queries.SourceArticleListResponse;
 
 export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
   updatedAt: T0.ms,

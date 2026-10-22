@@ -200,6 +200,10 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   sources.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   sources.get("/", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceList(Adapters.Sources)));
+  sources.get(
+    "/:sourceId/articles",
+    bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceArticleList(Adapters.Sources)),
+  );
   sources.post(
     "/add",
     Tools.ShieldCaptcha.handle(),
