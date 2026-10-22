@@ -143,6 +143,8 @@ modules/
 │   │   └── interest-model.ts
 │   ├── queries
 │   │   └── list-article-interests.ts
+│   ├── services
+│   │   ├── article-interest-text.ts
 │   └── value-objects
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
