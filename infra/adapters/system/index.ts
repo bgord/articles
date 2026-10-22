@@ -22,7 +22,9 @@ import { createSecureKeyGenerator } from "./secure-key-generator";
 import { createSleeper } from "./sleeper.adapter";
 import { createTemporaryFile } from "./temporary-file.adapter";
 import { createTimekeeper } from "./timekeeper.adapter";
+import { createTimeoutCancellableRunner } from "./timeout-cancellable-runner.adapter";
 import { createTimeoutRunner } from "./timeout-runner.adapter";
+import { createWebPageFetcher } from "./web-page-fetcher.adapter";
 
 export async function createSystemAdapters(Env: EnvironmentResultType) {
   const Clock = createClock(Env);
@@ -32,6 +34,7 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
   const AtomicFileWriter = createAtomicFileWriter({ FileCleaner, FileRenamer, FileWriter, NonceProvider });
   const Sleeper = createSleeper(Env);
   const TimeoutRunner = createTimeoutRunner(Env);
+  const TimeoutCancellableRunner = createTimeoutCancellableRunner(Env);
   const Mailer = await createMailer(Env, { Logger, Clock, Sleeper, TimeoutRunner });
   const Timekeeper = createTimekeeper(Env, { Clock });
   const FileInspection = createFileInspection(Env);
@@ -60,6 +63,8 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
     }),
     Sleeper,
     TimeoutRunner,
+    TimeoutCancellableRunner,
+    WebPageFetcher: createWebPageFetcher({ TimeoutCancellableRunner }),
     SecureKeyGenerator: createSecureKeyGenerator(Env),
     RemoteFileStorage: createRemoteFileStorage(Env, {
       AtomicFileWriter,
