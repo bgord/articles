@@ -196,3 +196,30 @@ export const sourceListItem = {
   recent: tools.Int.nonNegative(8),
   alarm: false,
 } satisfies Sources.Queries.SourceListItem;
+
+export const sourceCrawlWindowItem = {
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemOldest = {
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(90)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemTooOld = {
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(90)).subtract(tools.Duration.Ms(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemEndOfToday = {
+  url: sourceFeedItemUrl,
+  publishedAt: tools.Day.fromTimestamp(T0).getEnd().ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemTomorrow = {
+  url: sourceFeedItemUrl,
+  publishedAt: tools.Day.fromTimestamp(T0).next().getStart().ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemUndated = { url: sourceFeedItemUrl } satisfies Sources.Ports.FeedItemType;
