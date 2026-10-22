@@ -32,7 +32,7 @@ export const anotherReadableArticle = {
 export const newspaperFileHtml = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
-  "<title>raok · 2025/01/01 00:00</title>",
+  "<title>raok - 2025/01/01 00:00</title>",
   "</head><body>",
   "<p>Total reading time: 4 min</p>",
   '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
@@ -108,7 +108,7 @@ export const newspaperToSend = {
 export const newspaperMailTo = v.parse(tools.Email, "reader@kindle.com");
 
 export const newspaperMailMessage = {
-  subject: v.parse(bg.MailerSubject, "raok · 2025/01/01 00:00"),
+  subject: v.parse(bg.MailerSubject, "raok - 2025/01/01 00:00"),
   html: v.parse(bg.MailerContentHtml, "Sent from raok."),
 };
 

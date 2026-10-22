@@ -22,7 +22,7 @@ export class NewspaperFile extends bg.FileDraft {
       NewspaperFile.MIME,
     );
 
-    this.title = `raok · ${datetime}`;
+    this.title = `raok - ${datetime}`;
   }
 
   async create() {
