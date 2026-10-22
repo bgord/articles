@@ -208,6 +208,7 @@ modules/
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
+│   │   └── source-repository.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
