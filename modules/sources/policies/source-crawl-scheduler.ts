@@ -11,7 +11,6 @@ type Dependencies = {
   JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  Logger: bg.LoggerPort;
   ListActiveSourceIdsQuery: Sources.Queries.ListActiveSourceIds;
 };
 
@@ -25,24 +24,13 @@ export class SourceCrawlScheduler {
   }
   // Stryker restore all
 
-  async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
+  async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
     const sourceIds = await this.deps.ListActiveSourceIdsQuery.execute();
 
     for (const sourceId of sourceIds) {
       const job = bg.job(SourceCrawlJobSchema, { sourceId }, this.deps);
 
-      try {
-        await this.deps.JobDispatcher.enqueue(job);
-      } catch (error) {
-        this.deps.Logger.error({
-          message: "Source crawl job enqueue failed",
-          component: "sources",
-          operation: "source_crawl_scheduler_on_hour_has_passed_event",
-          error,
-          correlationId: event.correlationId,
-          metadata: { sourceId },
-        });
-      }
+      await this.deps.JobDispatcher.enqueue(job);
     }
   }
 }
