@@ -141,8 +141,10 @@ modules/
 │   │   └── interest-model-training-schedule.ts
 │   ├── job-handlers
 │   │   ├── article-interest-predict-job.handler.ts
+│   │   └── interest-model-train-job.handler.ts
 │   ├── jobs
 │   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
+│   │   └── INTEREST_MODEL_TRAIN_JOB.ts
 │   ├── open-host-queries
 │   │   └── list-article-interests.ts
 │   ├── policies
@@ -155,7 +157,8 @@ modules/
 │   │   └── list-interest-training-samples.ts
 │   ├── services
 │   │   ├── article-interest-text.ts
-│   │   └── interest-labeler.ts
+│   │   ├── interest-labeler.ts
+│   │   └── interest-training-set.ts
 │   └── value-objects
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
