@@ -137,6 +137,7 @@ modules/
 │       ├── article-url.validation.ts
 ├── assessments
 │   ├── invariants
+│   │   ├── interest-model-has-enough-samples.ts
 │   │   └── interest-model-training-schedule.ts
 │   ├── job-handlers
 │   │   ├── article-interest-predict-job.handler.ts
