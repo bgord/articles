@@ -11,6 +11,7 @@ export * from "./article-source";
 export * from "./article-source-type";
 export * from "./article-status";
 export * from "./article-title";
+export * from "./article-title-blacklist-stream";
 export * from "./article-title-token";
 export * from "./article-url";
 export * from "./article-url-value";
