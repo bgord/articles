@@ -4,6 +4,7 @@ import type * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Notifications from "+notifications";
 import type * as Preferences from "+preferences";
+import * as Sources from "+sources";
 import type * as Statistics from "+statistics";
 import type { SupportedLanguages } from "+supported-languages";
 import * as Emails from "+infra/emails";
@@ -29,12 +30,17 @@ type Dependencies = {
   UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<LanguagesType>;
   GetWeekStatisticsOHQ: Statistics.OHQ.GetWeekStatisticsOHQ;
   GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
+  CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;
+  Logger: bg.LoggerPort;
+  FeedReader: Sources.Ports.FeedReaderPort;
+  GetActiveSourceQuery: Sources.Queries.GetActiveSource;
 };
 
 type AcceptedJob =
   | bg.System.Jobs.SendEmailJobType
   | Notifications.Jobs.WeeklySummaryComposeJobType
-  | Notifications.Jobs.UnreadReminderComposeJobType;
+  | Notifications.Jobs.UnreadReminderComposeJobType
+  | Sources.Jobs.SourceCrawlJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -84,6 +90,11 @@ export async function createJobQueue(
         { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
         { ...deps, JobDispatcher, UnreadReminderEmailRenderer },
       ),
+    },
+    [Sources.Jobs.SOURCE_CRAWL_JOB]: {
+      schema: Sources.Jobs.SourceCrawlJobSchema,
+      retry: new bg.JobRetryPolicyNoopStrategy(),
+      handler: Sources.JobHandlers.SourceCrawlJobHandler(deps),
     },
   });
 

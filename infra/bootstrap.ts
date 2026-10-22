@@ -36,6 +36,8 @@ export async function bootstrap() {
     UserLanguageOHQ: Preferences.UserLanguageOHQ,
     GetWeekStatisticsOHQ: Statistics.GetWeekStatisticsQuery,
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
+    FeedReader: Sources.FeedReader,
+    GetActiveSourceQuery: Sources.GetActiveSourceQuery,
   });
 
   return {

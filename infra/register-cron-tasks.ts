@@ -15,7 +15,7 @@ export function registerCronTasks({ Tools, Adapters }: BootstrapType) {
       {
         label: "Job queue worker",
         cron: bg.CronExpressionSchedules.EVERY_MINUTE,
-        limit: tools.Int.positive(1),
+        limit: tools.Int.positive(10),
       },
       { JobQueue: Tools.JobQueue },
     ),

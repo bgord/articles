@@ -1,6 +1,7 @@
 import { languages } from "+languages";
 import * as Notifications from "+notifications";
 import * as Preferences from "+preferences";
+import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
 import { registerProjectors } from "+infra/register-projectors";
@@ -23,5 +24,9 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
   new Notifications.Policies.UnreadReminderScheduler({
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
+  });
+  new Sources.Policies.SourceCrawlScheduler({
+    ...deps,
+    ListActiveSourceIdsQuery: Adapters.Sources.ListActiveSourceIdsQuery,
   });
 }
