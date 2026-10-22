@@ -30,6 +30,15 @@ describe("ArticleUrl", () => {
     ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article"));
   });
 
+  test("happy path - fragment removed", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromString(
+        "https://example.com/article?id=1#comments",
+        new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+      ).get(),
+    ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article?id=1"));
+  });
+
   test("rejects invalid", () => {
     expect(() =>
       Articles.VO.ArticleUrl.fromString(

@@ -7,6 +7,7 @@ export class ArticleUrl {
 
   static fromString(candidate: string, normalizer: ArticleUrlNormalizerStrategy): ArticleUrl {
     const url = new URL(v.parse(ArticleUrlValue, candidate));
+    url.hash = "";
 
     return new ArticleUrl(v.parse(ArticleUrlValue, normalizer.normalize(url).toString()));
   }
