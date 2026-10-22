@@ -109,3 +109,13 @@ export const sourceFeedHtmlDocument = { html: { head: { title: "Example" }, body
 export const sourceFeedHtml = "<html><head><title>Example</title></head><body></body></html>";
 
 export const sourceFeedMalformed = "not xml <<<";
+
+export const sourcePageUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/blog");
+
+export const sourcePageAtomUrl = "https://example.com/atom.xml";
+
+export const sourcePageHtml = `<html><head><link rel="stylesheet" href="/style.css"><link rel="alternate" hreflang="pl" href="https://example.com/pl"><link rel="alternate" type="application/rss+xml" href="${sourceUrl}"><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head><body></body></html>`;
+
+export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type="application/rss+xml" href="http://["><link rel="alternate" type="application/rss+xml" href=""><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head></html>`;
+
+export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";

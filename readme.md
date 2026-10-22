@@ -206,6 +206,7 @@ modules/
 │   │   ├── source-is-active.ts
 │   │   └── source-url-is-unique.ts
 │   ├── ports
+│   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
@@ -278,6 +279,9 @@ infra/
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── sources
+│   │   ├── feed-link-discoverer-html-rewriter.adapter.ts
+│   │   ├── feed-link-discoverer-noop.adapter.ts
+│   │   ├── feed-link-discoverer.adapter.ts
 │   │   ├── feed-reader-fast-xml-parser.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
