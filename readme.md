@@ -148,7 +148,8 @@ modules/
 │   │   ├── article-interest-repository.ts
 │   │   └── interest-model.ts
 │   ├── queries
-│   │   └── list-article-interests.ts
+│   │   ├── list-article-interests.ts
+│   │   └── list-interest-training-samples.ts
 │   ├── services
 │   │   ├── article-interest-text.ts
 │   │   └── interest-labeler.ts
@@ -405,7 +406,8 @@ infra/
 │   │   ├── article-interest-repository.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
 │   │   ├── interest-model.adapter.ts
-│   │   └── list-article-interests.adapter.ts
+│   │   ├── list-article-interests.adapter.ts
+│   │   └── list-interest-training-samples.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts

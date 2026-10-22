@@ -3,6 +3,7 @@ import type { EnvironmentResultType } from "+infra/env";
 import { createArticleInterestRepository } from "./article-interest-repository.adapter";
 import { createInterestModel } from "./interest-model.adapter";
 import { ListArticleInterestsQuery } from "./list-article-interests.adapter";
+import { ListInterestTrainingSamplesQuery } from "./list-interest-training-samples.adapter";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -11,5 +12,6 @@ export function createAssessmentsAdapters(Env: EnvironmentResultType, deps: Depe
     InterestModel: createInterestModel(Env),
     ArticleInterestRepository: createArticleInterestRepository(deps),
     ListArticleInterestsQuery,
+    ListInterestTrainingSamplesQuery,
   };
 }
