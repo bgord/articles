@@ -102,7 +102,7 @@ modules/
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
 │       ├── article-signals-stream.ts
-│       ├── article-source-options.ts
+│       ├── article-source-type.ts
 │       ├── article-source.ts
 │       ├── article-status.ts
 │       ├── article-title-token.ts
@@ -205,7 +205,14 @@ modules/
 │   │   ├── source-exists.ts
 │   │   ├── source-is-active.ts
 │   │   └── source-url-is-unique.ts
+│   ├── ports
+│   │   ├── feed-reader.ts
+│   ├── services
+│   │   ├── feed-format-atom.strategy.ts
+│   │   ├── feed-format-rss.strategy.ts
+│   │   ├── feed-format.strategy.ts
 │   └── value-objects
+│       ├── feed-item-published-at.ts
 │       ├── source-id.ts
 │       ├── source-status.ts
 │       ├── source-url.ts
@@ -270,6 +277,10 @@ infra/
 │   │   ├── get-weekly-summary.adapter.ts
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
+│   ├── sources
+│   │   ├── feed-reader-fast-xml-parser.adapter.ts
+│   │   ├── feed-reader-noop.adapter.ts
+│   │   ├── feed-reader.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
