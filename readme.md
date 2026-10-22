@@ -141,6 +141,8 @@ modules/
 │   │   └── newspaper-articles-are-distinct.ts
 │   ├── ports
 │   │   ├── article-content-reader.ts
+│   ├── queries
+│   │   ├── get-newspaper-to-send.ts
 │   ├── services
 │   │   ├── newspaper-file.ts
 │   │   └── reading-time.ts
@@ -203,6 +205,7 @@ modules/
 │   │   ├── unread-reminder-has-changed.ts
 │   │   └── weekly-summary-has-changed.ts
 │   ├── open-host-queries
+│   │   ├── newspaper-delivery-email.ts
 │   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
 │   ├── policies
@@ -330,6 +333,7 @@ infra/
 │   │   ├── article-content-reader-noop.adapter.ts
 │   │   ├── article-content-reader-readability.adapter.ts
 │   │   ├── article-content-reader.adapter.ts
+│   │   ├── get-newspaper-to-send.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
