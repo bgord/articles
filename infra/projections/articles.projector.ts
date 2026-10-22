@@ -30,6 +30,10 @@ export class ArticlesProjector {
       deps.EventHandler.handle(this.onArticleRestoredEvent.bind(this)),
     );
     deps.EventBus.on(
+      Articles.Events.ARTICLE_DELIVERED_EVENT,
+      deps.EventHandler.handle(this.onArticleDeliveredEvent.bind(this)),
+    );
+    deps.EventBus.on(
       Auth.Events.ACCOUNT_DELETED_EVENT,
       deps.EventHandler.handle(this.onAccountDeletedEvent.bind(this)),
     );
@@ -91,6 +95,22 @@ export class ArticlesProjector {
       .update(Schema.articles)
       .set({
         status: Articles.VO.ArticleStatusEnum.unread,
+        revision: event.revision,
+        updatedAt: event.createdAt,
+      })
+      .where(
+        and(
+          eq(Schema.articles.id, event.payload.articleId),
+          eq(Schema.articles.userId, event.payload.requesterId),
+        ),
+      );
+  }
+
+  async onArticleDeliveredEvent(event: Articles.Events.ArticleDeliveredEventType) {
+    await db
+      .update(Schema.articles)
+      .set({
+        status: Articles.VO.ArticleStatusEnum.delivered,
         revision: event.revision,
         updatedAt: event.createdAt,
       })

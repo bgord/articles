@@ -12,6 +12,7 @@ type Dependencies = {
     | Articles.Events.ArticleOpenedEventType
     | Articles.Events.ArticleReadEventType
     | Articles.Events.ArticleDismissedEventType
+    | Articles.Events.ArticleDeliveredEventType
     | Auth.Events.AccountDeletedEventType
   >;
   EventHandler: bg.EventHandlerStrategy;
@@ -34,6 +35,10 @@ export class StatisticsProjector {
     deps.EventBus.on(
       Articles.Events.ARTICLE_DISMISSED_EVENT,
       deps.EventHandler.handle(this.onArticleDismissedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Articles.Events.ARTICLE_DELIVERED_EVENT,
+      deps.EventHandler.handle(this.onArticleDeliveredEvent.bind(this)),
     );
     deps.EventBus.on(
       Auth.Events.ACCOUNT_DELETED_EVENT,
@@ -94,6 +99,20 @@ export class StatisticsProjector {
       .onConflictDoUpdate({
         target: [Schema.statisticsDaily.userId, Schema.statisticsDaily.day],
         set: { dismissed: sql`${Schema.statisticsDaily.dismissed} + 1` },
+      });
+  }
+
+  async onArticleDeliveredEvent(event: Articles.Events.ArticleDeliveredEventType) {
+    await db
+      .insert(Schema.statisticsDaily)
+      .values({
+        userId: event.payload.requesterId,
+        day: tools.Day.fromTimestampValue(event.createdAt).toIsoId(),
+        delivered: 1,
+      })
+      .onConflictDoUpdate({
+        target: [Schema.statisticsDaily.userId, Schema.statisticsDaily.day],
+        set: { delivered: sql`${Schema.statisticsDaily.delivered} + 1` },
       });
   }
 
