@@ -4,6 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import { userId } from "./auth";
+import { newspaperId } from "./newspapers";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
 import { sourceId } from "./sources";
 
@@ -113,6 +114,17 @@ export const GenericArticleRestoredEvent = {
   name: "ARTICLE_RESTORED_EVENT",
   payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleRestoredEventType;
+
+export const GenericArticleDeliveredEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_DELIVERED_EVENT",
+  payload: { articleId, newspaperId, requesterId: userId },
+} satisfies Articles.Events.ArticleDeliveredEventType;
 
 export const articleListItem = {
   id: articleId,

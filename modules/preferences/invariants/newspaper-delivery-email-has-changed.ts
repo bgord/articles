@@ -8,9 +8,7 @@ type NewspaperDeliveryEmailHasChangedConfigType = {
   candidate: VO.NewspaperDeliveryEmailType;
 };
 
-class NewspaperDeliveryEmailHasChangedFactory extends bg.Invariant<
-  NewspaperDeliveryEmailHasChangedConfigType
-> {
+class NewspaperDeliveryEmailHasChangedFactory extends bg.Invariant<NewspaperDeliveryEmailHasChangedConfigType> {
   passes(config: NewspaperDeliveryEmailHasChangedConfigType) {
     return config.current !== config.candidate;
   }

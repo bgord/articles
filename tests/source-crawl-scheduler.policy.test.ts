@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import { bootstrap } from "+infra/bootstrap";
 import * as Sources from "+sources";
+import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
 describe("SourceCrawlScheduler", async () => {

@@ -5,12 +5,14 @@ import type * as Auth from "+auth";
 import * as Events from "+articles/events";
 import * as Invariants from "+articles/invariants";
 import * as VO from "+articles/value-objects";
+import type * as NewspapersVO from "+newspapers/value-objects";
 
 export type ArticleEventType =
   | Events.ArticleAddedEventType
   | Events.ArticleReadEventType
   | Events.ArticleDismissedEventType
-  | Events.ArticleRestoredEventType;
+  | Events.ArticleRestoredEventType
+  | Events.ArticleDeliveredEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -25,6 +27,7 @@ export class Article {
     [Events.ARTICLE_READ_EVENT]: Events.ArticleReadEvent,
     [Events.ARTICLE_DISMISSED_EVENT]: Events.ArticleDismissedEvent,
     [Events.ARTICLE_RESTORED_EVENT]: Events.ArticleRestoredEvent,
+    [Events.ARTICLE_DELIVERED_EVENT]: Events.ArticleDeliveredEvent,
   });
   // Stryker restore all
 
@@ -117,6 +120,20 @@ export class Article {
     this.record(event);
   }
 
+  deliver(newspaperId: NewspapersVO.NewspaperIdType, requesterId: Auth.VO.UserIdType) {
+    Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
+    Invariants.ArticleIsUnread.enforce({ status: this.status });
+
+    const event = bg.event(
+      Events.ArticleDeliveredEvent,
+      Article.getStream(this.id),
+      { articleId: this.id, newspaperId, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<ArticleEventType> {
     const events = [...this.pending];
 
@@ -152,6 +169,11 @@ export class Article {
 
       case Events.ARTICLE_RESTORED_EVENT: {
         this.status = VO.ArticleStatusEnum.unread;
+        break;
+      }
+
+      case Events.ARTICLE_DELIVERED_EVENT: {
+        this.status = VO.ArticleStatusEnum.delivered;
         break;
       }
     }

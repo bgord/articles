@@ -68,6 +68,7 @@ modules/
 │   │   ├── ARTICLE_RESTORE_COMMAND.ts
 │   ├── events
 │   │   ├── ARTICLE_ADDED_EVENT.ts
+│   │   ├── ARTICLE_DELIVERED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
 │   │   ├── ARTICLE_OPENED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
@@ -128,6 +129,9 @@ modules/
 │       ├── password.ts
 │       └── user-id.ts
 ├── languages.ts
+├── newspapers
+│   └── value-objects
+│       └── newspaper-id.ts
 ├── notifications
 │   ├── events
 │   │   ├── UNREAD_REMINDER_SENT_EVENT.ts
@@ -159,21 +163,25 @@ modules/
 │       └── weekly-summary-stream.ts
 ├── preferences
 │   ├── command-handlers
+│   │   ├── handleNewspaperDeliveryEmailSetCommand.ts
 │   │   ├── handleRemoveProfileAvatarCommand.ts
 │   │   ├── handleUnreadReminderSetCommand.ts
 │   │   ├── handleUpdateProfileAvatarCommand.ts
 │   │   ├── handleWeeklySummarySetCommand.ts
 │   ├── commands
+│   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_COMMAND.ts
 │   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
 │   │   ├── UNREAD_REMINDER_SET_COMMAND.ts
 │   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
 │   │   └── WEEKLY_SUMMARY_SET_COMMAND.ts
 │   ├── events
+│   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_EVENT.ts
 │   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
 │   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
 │   │   ├── UNREAD_REMINDER_SET_EVENT.ts
 │   │   └── WEEKLY_SUMMARY_SET_EVENT.ts
 │   ├── invariants
+│   │   ├── newspaper-delivery-email-has-changed.ts
 │   │   ├── profile-avatar-constraints.ts
 │   │   ├── unread-reminder-has-changed.ts
 │   │   └── weekly-summary-has-changed.ts
@@ -186,9 +194,11 @@ modules/
 │   │   ├── set-default-user-language.ts
 │   │   └── set-default-weekly-summary.ts
 │   ├── queries
+│   │   ├── get-newspaper-delivery-email.ts
 │   │   ├── get-unread-reminder.ts
 │   │   ├── get-weekly-summary.ts
 │   └── value-objects
+│       ├── newspaper-delivery-email.ts
 │       ├── profile-avatar.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
@@ -215,6 +225,8 @@ modules/
 │   │   └── source-crawl-job.handler.ts
 │   ├── jobs
 │   │   └── SOURCE_CRAWL_JOB.ts
+│   ├── policies
+│   │   └── source-crawl-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
@@ -262,10 +274,12 @@ app/
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
 │   ├── preferences
+│   │   ├── get-newspaper-delivery-email.ts
 │   │   ├── get-profile-avatar.ts
 │   │   ├── get-unread-reminder.ts
 │   │   ├── get-weekly-summary.ts
 │   │   ├── remove-profile-avatar.ts
+│   │   ├── update-newspaper-delivery-email.ts
 │   │   ├── update-profile-avatar.ts
 │   │   ├── update-unread-reminder.ts
 │   │   ├── update-user-language.ts
@@ -298,6 +312,7 @@ infra/
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
+│   │   ├── get-newspaper-delivery-email.adapter.ts
 │   │   ├── get-unread-reminder.adapter.ts
 │   │   ├── get-weekly-summary.adapter.ts
 │   │   ├── user-language-ohq.adapter.ts
