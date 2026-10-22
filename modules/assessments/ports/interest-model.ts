@@ -6,16 +6,13 @@ export type InterestTrainingSample = { text: string; label: VO.InterestLabelEnum
 
 export type InterestModelTraining = { auc: VO.ProbabilityType; activated: boolean };
 
-export type InterestPrediction = {
-  version: VO.InterestModelVersionType;
-  probabilities: ReadonlyArray<VO.ProbabilityType>;
-};
+export type InterestPrediction = { version: VO.InterestModelVersionType; probability: VO.ProbabilityType };
 
 export interface InterestModelPort {
   train(
     userId: Auth.VO.UserIdType,
     samples: ReadonlyArray<InterestTrainingSample>,
   ): Promise<InterestModelTraining | null>;
-  predict(userId: Auth.VO.UserIdType, texts: ReadonlyArray<string>): Promise<InterestPrediction | null>;
+  predict(userId: Auth.VO.UserIdType, text: string): Promise<InterestPrediction | null>;
   verify(): Promise<bg.PrerequisiteVerificationResult>;
 }

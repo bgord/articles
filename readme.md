@@ -136,6 +136,10 @@ modules/
 │       ├── article-url.ts
 │       ├── article-url.validation.ts
 ├── assessments
+│   ├── job-handlers
+│   │   ├── article-interest-predict-job.handler.ts
+│   ├── jobs
+│   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
 │   ├── open-host-queries
 │   │   └── list-article-interests.ts
 │   ├── ports
