@@ -1,8 +1,12 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
+import type * as Assessments from "+assessments";
 
-type Dependencies = { ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles };
+type Dependencies = {
+  ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles;
+  ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
+};
 
 export const ArticleListArchive =
   (deps: Dependencies): bg.EndpointPort =>
@@ -20,6 +24,15 @@ export const ArticleListArchive =
       before,
       limit: Articles.VO.ArticleArchivePageLimit,
     });
+    const interests = await deps.ListArticleInterestsOHQ.execute(
+      userId,
+      articles.data.entries.map((article) => article.id),
+    );
 
-    return Response.json(articles);
+    const entries = articles.data.entries.map((article) => ({
+      ...article,
+      interest: interests.get(article.id) ?? null,
+    }));
+
+    return Response.json({ data: { ...articles.data, entries } });
   };

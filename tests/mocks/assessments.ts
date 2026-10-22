@@ -4,6 +4,8 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import {
+  articleArchiveCursor,
+  articleArchiveItem,
   articleContent,
   articleContentWithoutTitle,
   articleDescription,
@@ -21,6 +23,14 @@ export const articleInterests = new Map([[articleId, articleInterest]]);
 export const articleUnreadItem = { ...articleListItem, interest: articleInterest };
 
 export const articleUnreadItemWithoutInterest = { ...articleListItem, interest: null };
+
+export const articleArchiveInterestResponse = {
+  data: { entries: [{ ...articleArchiveItem, interest: articleInterest }], next: articleArchiveCursor },
+};
+
+export const articleArchiveWithoutInterestResponse = {
+  data: { entries: [{ ...articleArchiveItem, interest: null }], next: articleArchiveCursor },
+};
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);
 

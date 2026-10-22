@@ -158,7 +158,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   articles.query(
     "/archive",
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleListArchive(Adapters.Articles)),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Articles.ArticleListArchive({
+        ...Adapters.Articles,
+        ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
+      }),
+    ),
   );
   articles.post(
     "/add",
