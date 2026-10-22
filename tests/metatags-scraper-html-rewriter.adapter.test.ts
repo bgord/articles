@@ -66,7 +66,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
   test("happy path - named and out of range entities decoded", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(
-      new Response(mocks.articleHtmlUnknownEntities, { headers: mocks.htmlHeaders }),
+      new Response(mocks.articleHtmlNamedAndOutOfRangeEntities, { headers: mocks.htmlHeaders }),
     );
 
     const result = await adapter.scrape(mocks.articleUrl);

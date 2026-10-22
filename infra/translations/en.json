@@ -13,5 +13,5 @@
   "notifications.weekly_summary.opened.label": "opened",
   "notifications.weekly_summary.read.label": "read",
   "notifications.weekly_summary.signature": "— raok",
-  "notifications.weekly_summary.subject": "Your week in raok · {{range}}"
+  "notifications.weekly_summary.subject": "Your week in raok - {{range}}"
 }

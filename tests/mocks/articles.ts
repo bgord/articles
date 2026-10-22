@@ -258,5 +258,5 @@ export const articleOwnershipDismissed = {
 export const articleHtmlEncodedMetatags =
   '<html><head><meta property="og:title" content="Cats &amp; dogs"><meta property="og:description" content="It&#39;s &quot;fine&quot;"></head></html>';
 
-export const articleHtmlUnknownEntities =
+export const articleHtmlNamedAndOutOfRangeEntities =
   '<html><head><meta property="og:title" content="&copy; 2026 &#x2014; &#99999999;"></head></html>';

@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
@@ -36,13 +36,8 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
             )
           : undefined,
         config.before
-          ? or(
-              lt(Schema.articles.updatedAt, config.before.updatedAt),
-              and(
-                eq(Schema.articles.updatedAt, config.before.updatedAt),
-                lt(Schema.articles.id, config.before.id),
-              ),
-            )
+          ? sql`(${Schema.articles.updatedAt}, ${Schema.articles.id})
+              < (${config.before.updatedAt}, ${config.before.id})`
           : undefined,
       ),
       orderBy: [desc(Schema.articles.updatedAt), desc(Schema.articles.id)],
