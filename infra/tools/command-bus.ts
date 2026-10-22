@@ -16,6 +16,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleReadCommandType
   | ArticlesCommands.ArticleDismissCommandType
   | ArticlesCommands.ArticleRestoreCommandType
+  | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {

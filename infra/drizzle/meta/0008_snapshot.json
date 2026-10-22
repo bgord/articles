@@ -102,9 +102,7 @@
       "indexes": {
         "accounts_userId_idx": {
           "name": "accounts_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -113,12 +111,8 @@
           "name": "accounts_user_id_users_id_fk",
           "tableFrom": "accounts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -212,19 +206,12 @@
       "indexes": {
         "articles_userId_status_createdAt_idx": {
           "name": "articles_userId_status_createdAt_idx",
-          "columns": [
-            "userId",
-            "status",
-            "createdAt"
-          ],
+          "columns": ["userId", "status", "createdAt"],
           "isUnique": false
         },
         "articles_userId_url_idx": {
           "name": "articles_userId_url_idx",
-          "columns": [
-            "userId",
-            "url"
-          ],
+          "columns": ["userId", "url"],
           "isUnique": false
         }
       },
@@ -305,17 +292,12 @@
       "indexes": {
         "stream_idx": {
           "name": "stream_idx",
-          "columns": [
-            "stream"
-          ],
+          "columns": ["stream"],
           "isUnique": false
         },
         "stream_revision_uidx": {
           "name": "stream_revision_uidx",
-          "columns": [
-            "stream",
-            "revision"
-          ],
+          "columns": ["stream", "revision"],
           "isUnique": true
         }
       },
@@ -387,16 +369,12 @@
       "indexes": {
         "sessions_token_unique": {
           "name": "sessions_token_unique",
-          "columns": [
-            "token"
-          ],
+          "columns": ["token"],
           "isUnique": true
         },
         "sessions_userId_idx": {
           "name": "sessions_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -405,12 +383,8 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -476,18 +450,12 @@
       "indexes": {
         "sources_userId_status_idx": {
           "name": "sources_userId_status_idx",
-          "columns": [
-            "userId",
-            "status"
-          ],
+          "columns": ["userId", "status"],
           "isUnique": false
         },
         "sources_userId_url_idx": {
           "name": "sources_userId_url_idx",
-          "columns": [
-            "userId",
-            "url"
-          ],
+          "columns": ["userId", "url"],
           "isUnique": false
         }
       },
@@ -564,10 +532,7 @@
       "indexes": {
         "statistics_daily_userId_day_uidx": {
           "name": "statistics_daily_userId_day_uidx",
-          "columns": [
-            "userId",
-            "day"
-          ],
+          "columns": ["userId", "day"],
           "isUnique": true
         }
       },
@@ -605,10 +570,7 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {
         "title_blacklist_userId_token_pk": {
-          "columns": [
-            "userId",
-            "token"
-          ],
+          "columns": ["userId", "token"],
           "name": "title_blacklist_userId_token_pk"
         }
       },
@@ -657,24 +619,17 @@
       "indexes": {
         "user_preferences_userId_preference_uidx": {
           "name": "user_preferences_userId_preference_uidx",
-          "columns": [
-            "userId",
-            "preference"
-          ],
+          "columns": ["userId", "preference"],
           "isUnique": true
         },
         "user_preferences_userId_idx": {
           "name": "user_preferences_userId_idx",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": false
         },
         "user_preferences_preference_idx": {
           "name": "user_preferences_preference_idx",
-          "columns": [
-            "preference"
-          ],
+          "columns": ["preference"],
           "isUnique": false
         }
       },
@@ -683,12 +638,8 @@
           "name": "user_preferences_userId_users_id_fk",
           "tableFrom": "user_preferences",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -739,16 +690,12 @@
       "indexes": {
         "user_profile_avatars_userId_idx": {
           "name": "user_profile_avatars_userId_idx",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": false
         },
         "user_profile_avatars_userId_uniq": {
           "name": "user_profile_avatars_userId_uniq",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": true
         }
       },
@@ -757,12 +704,8 @@
           "name": "user_profile_avatars_userId_users_id_fk",
           "tableFrom": "user_profile_avatars",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -827,9 +770,7 @@
       "indexes": {
         "users_email_unique": {
           "name": "users_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
@@ -932,10 +873,7 @@
       "indexes": {
         "weekly_summaries_userId_weekIsoId_uidx": {
           "name": "weekly_summaries_userId_weekIsoId_uidx",
-          "columns": [
-            "userId",
-            "weekIsoId"
-          ],
+          "columns": ["userId", "weekIsoId"],
           "isUnique": true
         }
       },

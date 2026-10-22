@@ -198,8 +198,10 @@ modules/
 │   ├── aggregates
 │   │   └── source.ts
 │   ├── command-handlers
+│   │   ├── handleSourceAddCommand.ts
 │   │   ├── handleSourceRemoveCommand.ts
 │   ├── commands
+│   │   ├── SOURCE_ADD_COMMAND.ts
 │   │   └── SOURCE_REMOVE_COMMAND.ts
 │   ├── events
 │   │   ├── SOURCE_ADDED_EVENT.ts
@@ -213,6 +215,8 @@ modules/
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
 │   │   └── source-repository.ts
+│   ├── queries
+│   │   ├── get-source-url-for-owner-count.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
@@ -257,6 +261,8 @@ app/
 │   │   ├── update-unread-reminder.ts
 │   │   ├── update-user-language.ts
 │   │   └── update-weekly-summary.ts
+│   ├── sources
+│   │   └── source-remove.ts
 │   └── statistics
 │       └── statistics-get.ts
 ```
@@ -292,6 +298,7 @@ infra/
 │   │   ├── feed-reader-fast-xml-parser.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
+│   │   ├── get-source-url-for-owner-count.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts

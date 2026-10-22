@@ -8,6 +8,7 @@ import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
 import * as SourcesCommandHandlers from "+sources/command-handlers";
 import * as SourcesCommands from "+sources/commands";
+import * as SourcesServices from "+sources/services";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
@@ -90,6 +91,16 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   // Sources ================================================================
+  Tools.CommandBus.on(
+    SourcesCommands.SOURCE_ADD_COMMAND,
+    SourcesCommandHandlers.handleSourceAddCommand({
+      ...deps,
+      repo: Adapters.Sources.SourceRepository,
+      SourceUrlResolver: new SourcesServices.SourceUrlResolver(Adapters.Sources),
+      GetSourceUrlForOwnerCountQuery: Adapters.Sources.GetSourceUrlForOwnerCountQuery,
+    }),
+  );
+
   Tools.CommandBus.on(
     SourcesCommands.SOURCE_REMOVE_COMMAND,
     SourcesCommandHandlers.handleSourceRemoveCommand({ ...deps, repo: Adapters.Sources.SourceRepository }),
