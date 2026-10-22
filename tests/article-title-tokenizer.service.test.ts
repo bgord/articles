@@ -28,6 +28,16 @@ describe("ArticleTitleTokenizer", () => {
     ]);
   });
 
+  test("non-ascii words", () => {
+    const title = v.parse(Articles.VO.ArticleTitle, "Pieniądze rządzą światem");
+
+    expect(Articles.Services.ArticleTitleTokenizer.tokenize(title)).toEqual([
+      v.parse(Articles.VO.ArticleTitleToken, "pieniądze"),
+      v.parse(Articles.VO.ArticleTitleToken, "rządzą"),
+      v.parse(Articles.VO.ArticleTitleToken, "światem"),
+    ]);
+  });
+
   test("no title", () => {
     expect(Articles.Services.ArticleTitleTokenizer.tokenize(undefined)).toEqual([]);
   });
