@@ -75,6 +75,7 @@ export async function createJobQueue(
   await new bg.JobRecovererSqliteAdapter({ db: store.db }).recover();
 
   const JobDispatcher: bg.JobDispatcherPort<AcceptedJob> = { enqueue: (job) => JobQueue.enqueue(job) };
+  const JobHandler = new bg.HandlerWithLoggerStrategy(deps);
 
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
@@ -101,12 +102,14 @@ export async function createJobQueue(
     [Sources.Jobs.SOURCE_CRAWL_JOB]: {
       schema: Sources.Jobs.SourceCrawlJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
-      handler: Sources.JobHandlers.SourceCrawlJobHandler(deps),
+      handler: JobHandler.handle(Sources.JobHandlers.SourceCrawlJobHandler(deps)),
     },
     [Newspapers.Jobs.NEWSPAPER_SEND_JOB]: {
       schema: Newspapers.Jobs.NewspaperSendJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
-      handler: Newspapers.JobHandlers.NewspaperSendJobHandler({ EMAIL_FROM: Env.EMAIL_FROM }, deps),
+      handler: JobHandler.handle(
+        Newspapers.JobHandlers.NewspaperSendJobHandler({ EMAIL_FROM: Env.EMAIL_FROM }, deps),
+      ),
     },
   });
 
