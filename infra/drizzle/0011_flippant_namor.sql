@@ -1,0 +1,1 @@
+CREATE INDEX `articles_userId_status_updatedAt_id_idx` ON `articles` (`userId`,`status`,`updatedAt`,`id`);

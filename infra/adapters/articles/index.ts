@@ -4,6 +4,7 @@ import type { EnvironmentResultType } from "+infra/env";
 import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
 import { GetUnreadArticleCountQuery } from "./get-unread-article-count.adapter";
+import { ListArchivedArticlesQuery } from "./list-archived-articles.adapter";
 import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
 import { createListUnreadArticlesQuery } from "./list-unread-articles.adapter";
 import { createMetatagsScraper } from "./metatags-scraper.adapter";
@@ -21,6 +22,7 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     GetArticleOwnershipQuery,
     GetArticleUrlForOwnerCountQuery,
     GetUnreadArticleCountQuery,
+    ListArchivedArticlesQuery,
     ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery: createListUnreadArticlesQuery(deps),
     MetatagsScraper: createMetatagsScraper(Env, deps),
