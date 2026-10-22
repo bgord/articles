@@ -192,6 +192,7 @@ export const articles = sqliteTable(
   (table) => [
     index("articles_userId_status_createdAt_idx").on(table.userId, table.status, table.createdAt),
     index("articles_userId_url_idx").on(table.userId, table.url),
+    index("articles_sourceId_idx").on(table.sourceId),
   ],
 );
 

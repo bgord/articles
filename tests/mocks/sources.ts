@@ -186,3 +186,13 @@ export const sourceArticleCountsEmpty = {
   read: tools.Int.nonNegative(0),
   delivered: tools.Int.nonNegative(0),
 } satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceListItem = {
+  id: sourceId,
+  url: sourceUrl,
+  revision: v.parse(tools.RevisionValue, 0),
+  createdAt: T0.ms,
+  quality: tools.Int.nonNegative(50),
+  recent: tools.Int.nonNegative(8),
+  alarm: false,
+} satisfies Sources.Queries.SourceListItem;
