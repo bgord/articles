@@ -151,3 +151,38 @@ export const sourcePageCandidatesWithoutDiscovered = [
   v.parse(Sources.VO.SourceUrl, "https://example.com/feeds.xml"),
   v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
 ];
+
+export const sourceArticleCounts = {
+  total: tools.Int.nonNegative(10),
+  unread: tools.Int.nonNegative(2),
+  read: tools.Int.nonNegative(3),
+  delivered: tools.Int.nonNegative(1),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsRounded = {
+  total: tools.Int.nonNegative(4),
+  unread: tools.Int.nonNegative(1),
+  read: tools.Int.nonNegative(1),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsAllDismissed = {
+  total: tools.Int.nonNegative(12),
+  unread: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsAllUnread = {
+  total: tools.Int.nonNegative(3),
+  unread: tools.Int.nonNegative(3),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
+
+export const sourceArticleCountsEmpty = {
+  total: tools.Int.nonNegative(0),
+  unread: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(0),
+  delivered: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceArticleCounts;
