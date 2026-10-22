@@ -94,6 +94,7 @@ modules/
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-url-for-owner-count.ts
 │   │   ├── get-unread-article-count.ts
+│   │   ├── list-archived-articles.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -102,6 +103,9 @@ modules/
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
 │   └── value-objects
+│       ├── article-archive-cursor.ts
+│       ├── article-archive-page-limit.ts
+│       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
 │       ├── article-id.ts
@@ -157,7 +161,9 @@ modules/
 │   ├── queries
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
+│   │   └── list-newspapers.ts
 │   ├── services
+│   │   ├── newspaper-effective-status.ts
 │   │   ├── newspaper-file.ts
 │   │   ├── newspaper-reservation-window.ts
 │   │   └── reading-time.ts
@@ -303,12 +309,14 @@ app/
 │   ├── articles
 │   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
+│   │   ├── article-list-archive.ts
 │   │   ├── article-list-unread.ts
 │   │   ├── article-open.ts
 │   │   ├── article-read.ts
 │   │   ├── article-restore.ts
 │   ├── error-handler.ts
 │   ├── newspapers
+│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── preferences
 │   │   ├── get-newspaper-delivery-email.ts
@@ -338,6 +346,7 @@ infra/
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
+│   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
@@ -352,6 +361,7 @@ infra/
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
+│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences

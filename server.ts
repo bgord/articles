@@ -148,6 +148,10 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   articles.get("/unread", bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleListUnread(Adapters.Articles)));
+  articles.query(
+    "/archive",
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleListArchive(Adapters.Articles)),
+  );
   articles.post(
     "/add",
     Tools.ShieldCaptcha.handle(),

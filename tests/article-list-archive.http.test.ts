@@ -1,0 +1,142 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as tools from "@bgord/tools";
+import { bootstrap } from "+infra/bootstrap";
+import { createServer } from "../server";
+import * as mocks from "./mocks";
+import * as testcases from "./testcases";
+
+const url = "/api/articles/archive";
+
+describe(`QUERY ${url}`, async () => {
+  const di = await bootstrap();
+  const server = createServer(di);
+
+  test("validation - AccessDeniedAuthShieldError", async () => {
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+
+    await testcases.assertAuthResponse(response);
+  });
+
+  test("validation - incorrect status", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ status: "unread" }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "article.archive.status.invalid");
+  });
+
+  test("validation - incorrect before", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ before: "abc" }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "article.archive.cursor.invalid");
+  });
+
+  test("validation - incorrect before updatedAt", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ before: { updatedAt: "abc", id: mocks.articleId } }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "timestamp.type");
+  });
+
+  test("validation - incorrect before id", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ before: { updatedAt: mocks.T0.ms, id: "abc" } }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
+  });
+
+  test("happy path", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using listArchivedArticles = spyOn(
+      di.Adapters.Articles.ListArchivedArticlesQuery,
+      "execute",
+    ).mockResolvedValue(mocks.articleArchiveResponse);
+
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual(mocks.articleArchiveResponse);
+    expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      before: undefined,
+      limit: tools.Int.positive(20),
+    });
+  });
+
+  test("happy path - status", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using listArchivedArticles = spyOn(
+      di.Adapters.Articles.ListArchivedArticlesQuery,
+      "execute",
+    ).mockResolvedValue(mocks.articleArchiveResponse);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ status: "dismissed" }) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
+      status: "dismissed",
+      before: undefined,
+      limit: tools.Int.positive(20),
+    });
+  });
+
+  test("happy path - before", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using listArchivedArticles = spyOn(
+      di.Adapters.Articles.ListArchivedArticlesQuery,
+      "execute",
+    ).mockResolvedValue(mocks.articleArchiveResponse);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ before: mocks.articleArchiveCursor }) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      before: mocks.articleArchiveCursor,
+      limit: tools.Int.positive(20),
+    });
+  });
+
+  test("happy path - empty", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue({
+        data: { entries: [], next: null },
+      }),
+    );
+
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ data: { entries: [], next: null } });
+  });
+});

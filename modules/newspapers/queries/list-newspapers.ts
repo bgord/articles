@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type * as ArticlesVO from "+articles/value-objects";
 import type * as Auth from "+auth";
+import type * as ArticlesVO from "+articles/value-objects";
 import type * as VO from "+newspapers/value-objects";
 
 export type NewspaperListArticle = {

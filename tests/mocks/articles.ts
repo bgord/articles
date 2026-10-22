@@ -126,6 +126,21 @@ export const articleListItem = {
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;
 
+export const articleArchiveItem = {
+  ...articleListItem,
+  status: Articles.VO.ArticleStatusEnum.read,
+  updatedAt: T0.ms,
+} satisfies Articles.Queries.ArticleArchiveItem;
+
+export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
+  updatedAt: T0.ms,
+  id: articleId,
+});
+
+export const articleArchiveResponse = {
+  data: { entries: [articleArchiveItem], next: articleArchiveCursor },
+} satisfies Articles.Queries.ArticleArchiveResponse;
+
 export const articleHtml = `<html><head><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
 
 export const articleHtmlWithoutMetatags = "<html><head><title>Untitled</title></head><body></body></html>";

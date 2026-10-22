@@ -14,7 +14,10 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
     const before = config.before
       ? or(
           lt(Schema.articles.updatedAt, config.before.updatedAt),
-          and(eq(Schema.articles.updatedAt, config.before.updatedAt), lt(Schema.articles.id, config.before.id)),
+          and(
+            eq(Schema.articles.updatedAt, config.before.updatedAt),
+            lt(Schema.articles.id, config.before.id),
+          ),
         )
       : undefined;
 
