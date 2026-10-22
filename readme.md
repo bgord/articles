@@ -136,7 +136,10 @@ modules/
 │       ├── article-url.validation.ts
 ├── assessments
 │   ├── ports
+│   │   ├── article-interest-repository.ts
 │   │   └── interest-model.ts
+│   ├── queries
+│   │   └── list-article-interests.ts
 │   └── value-objects
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
@@ -386,8 +389,10 @@ infra/
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   └── metatags-scraper.adapter.ts
 │   ├── assessments
+│   │   ├── article-interest-repository.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
-│   │   └── interest-model.adapter.ts
+│   │   ├── interest-model.adapter.ts
+│   │   └── list-article-interests.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
@@ -476,6 +481,7 @@ infra/
 ├── projections
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
+│   ├── assessments.projector.ts
 │   ├── newspapers.projector.ts
 │   ├── preferences.projector.ts
 │   ├── profile-avatars.projector.ts
