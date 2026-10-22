@@ -6,15 +6,16 @@ import type * as Preferences from "+preferences";
 import type * as ArticlesVO from "+articles/value-objects";
 import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
+import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
-export const NewspaperSendJobHandlerError = {
-  DeliveryEmailMissing: "newspaper.delivery.email.missing",
-  NothingReadable: "newspaper.nothing.readable",
-};
+export const NewspaperSendJobHandlerError = { NothingReadable: "newspaper.nothing.readable" };
 
-const EXPECTED_FAILURES: ReadonlyArray<string> = Object.values(NewspaperSendJobHandlerError);
+const EXPECTED_FAILURES: ReadonlyArray<string> = [
+  NewspaperDeliveryEmailIsSet.message,
+  NewspaperSendJobHandlerError.NothingReadable,
+];
 
 type Config = { EMAIL_FROM: tools.EmailType };
 
@@ -41,8 +42,9 @@ export const NewspaperSendJobHandler =
     const stream = NewspaperStream.of(job.payload.newspaperId);
 
     try {
-      const to = await deps.NewspaperDeliveryEmailOHQ.execute(newspaper.userId);
-      if (!to) throw new Error(NewspaperSendJobHandlerError.DeliveryEmailMissing);
+      const { email } = NewspaperDeliveryEmailIsSet.enforce({
+        email: await deps.NewspaperDeliveryEmailOHQ.execute(newspaper.userId),
+      });
 
       const readable: Array<{ articleId: ArticlesVO.ArticleIdType; content: ReadableArticle }> = [];
 
@@ -71,7 +73,7 @@ export const NewspaperSendJobHandler =
 
       await deps.Mailer.send(
         new bg.MailerTemplate(
-          { from: config.EMAIL_FROM, to: v.parse(tools.Email, to) },
+          { from: config.EMAIL_FROM, to: v.parse(tools.Email, email) },
           {
             subject: v.parse(bg.MailerSubject, file.title),
             html: v.parse(bg.MailerContentHtml, "Sent from raok."),

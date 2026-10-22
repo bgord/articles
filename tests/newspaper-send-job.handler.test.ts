@@ -29,7 +29,7 @@ describe("NewspaperSendJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("delivery email missing", async () => {
+  test("NewspaperDeliveryEmailIsSet", async () => {
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
@@ -50,7 +50,7 @@ describe("NewspaperSendJobHandler", async () => {
     expect(send).not.toHaveBeenCalled();
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Newspaper send failed: newspaper.delivery.email.missing" }),
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.delivery.email.is.set" }),
     );
   });
 

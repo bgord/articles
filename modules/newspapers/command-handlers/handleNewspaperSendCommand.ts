@@ -43,8 +43,7 @@ export const handleNewspaperSendCommand =
     const reserved = await deps.GetReservedArticleCountQuery.execute(articleIds, since);
     NewspaperArticlesAreNotReserved.enforce({ count: reserved });
 
-    const email = await deps.NewspaperDeliveryEmailOHQ.execute(userId);
-    NewspaperDeliveryEmailIsSet.enforce({ email });
+    NewspaperDeliveryEmailIsSet.enforce({ email: await deps.NewspaperDeliveryEmailOHQ.execute(userId) });
 
     const event = bg.event(
       NewspaperScheduledEvent,
