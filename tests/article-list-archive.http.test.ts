@@ -29,6 +29,18 @@ describe(`QUERY ${url}`, async () => {
     await testcases.assertErrorResponse(response, 400, "article.archive.status.invalid");
   });
 
+  test("validation - incorrect search", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ search: "ca" }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "article.archive.search.invalid");
+  });
+
   test("validation - incorrect before", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
@@ -78,6 +90,7 @@ describe(`QUERY ${url}`, async () => {
     expect(await response.json()).toEqual(mocks.articleArchiveResponse);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
+      search: undefined,
       before: undefined,
       limit: tools.Int.positive(20),
     });
@@ -99,6 +112,29 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: "dismissed",
+      search: undefined,
+      before: undefined,
+      limit: tools.Int.positive(20),
+    });
+  });
+
+  test("happy path - search", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using listArchivedArticles = spyOn(
+      di.Adapters.Articles.ListArchivedArticlesQuery,
+      "execute",
+    ).mockResolvedValue(mocks.articleArchiveResponse);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ search: mocks.articleArchiveSearch }) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      search: mocks.articleArchiveSearch,
       before: undefined,
       limit: tools.Int.positive(20),
     });
@@ -120,6 +156,7 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
+      search: undefined,
       before: mocks.articleArchiveCursor,
       limit: tools.Int.positive(20),
     });

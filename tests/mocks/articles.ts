@@ -137,6 +137,8 @@ export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
   id: articleId,
 });
 
+export const articleArchiveSearch = v.parse(Articles.VO.ArticleArchiveSearch, "comfort");
+
 export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },
 } satisfies Articles.Queries.ArticleArchiveResponse;

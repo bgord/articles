@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lt, or } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
@@ -10,6 +10,15 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
     config: Articles.Queries.ArticleArchivePageConfig,
   ): Promise<Articles.Queries.ArticleArchiveResponse> {
     const statuses = config.status ? [config.status] : Articles.VO.ArticleArchiveStatusOptions;
+
+    const pattern = config.search ? `%${config.search.replace(/[\\%_]/g, "\\$&")}%` : undefined;
+
+    const search = pattern
+      ? or(
+          sql`${Schema.articles.title} like ${pattern} escape '\\'`,
+          sql`${Schema.articles.url} like ${pattern} escape '\\'`,
+        )
+      : undefined;
 
     const before = config.before
       ? or(
@@ -34,7 +43,9 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         updatedAt: Schema.articles.updatedAt,
       })
       .from(Schema.articles)
-      .where(and(eq(Schema.articles.userId, userId), inArray(Schema.articles.status, statuses), before))
+      .where(
+        and(eq(Schema.articles.userId, userId), inArray(Schema.articles.status, statuses), search, before),
+      )
       .orderBy(desc(Schema.articles.updatedAt), desc(Schema.articles.id))
       .limit(config.limit + 1);
 
