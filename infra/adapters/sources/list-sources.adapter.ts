@@ -15,7 +15,9 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
   constructor(private readonly deps: Dependencies) {}
 
   async execute(userId: Auth.VO.UserIdType): Promise<Sources.Queries.SourceListResponse> {
-    const since = this.deps.Clock.now().subtract(ListSourcesQueryDrizzle.RECENT).ms;
+    const now = this.deps.Clock.now();
+    const qualitySince = now.subtract(Sources.Services.SourceQuality.WINDOW).ms;
+    const recentSince = now.subtract(ListSourcesQueryDrizzle.RECENT).ms;
 
     const sources = await db
       .select({
@@ -23,17 +25,26 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         url: Schema.sources.url,
         revision: Schema.sources.revision,
         createdAt: Schema.sources.createdAt,
-        total: sql<number>`count(${Schema.articles.id})`,
+        total: sql<number>`count(case when ${Schema.articles.createdAt} >= ${qualitySince} then 1 end)`,
         unread: sql<number>`
-          count(case when ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.unread} then 1 end)
+          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+            and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.unread} then 1 end)
         `,
         read: sql<number>`
-          count(case when ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.read} then 1 end)
+          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+            and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.read} then 1 end)
         `,
         delivered: sql<number>`
-          count(case when ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.delivered} then 1 end)
+          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+            and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.delivered} then 1 end)
         `,
-        recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${since} then 1 end)`,
+        recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
+        lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
+        lastKeptAt: sql<tools.TimestampValueType | null>`
+          max(case when ${Schema.articles.status} in (
+            ${Articles.VO.ArticleStatusEnum.read}, ${Articles.VO.ArticleStatusEnum.delivered}
+          ) then ${Schema.articles.createdAt} end)
+        `,
       })
       .from(Schema.sources)
       .leftJoin(
@@ -66,6 +77,8 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           quality: quality.value(),
           recent: tools.Int.nonNegative(source.recent),
           alarms: { quality: quality.isAlarming() },
+          lastAddedAt: source.lastAddedAt,
+          lastKeptAt: source.lastKeptAt,
         };
       }),
     };
