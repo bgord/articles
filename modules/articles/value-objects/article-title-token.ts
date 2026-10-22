@@ -11,6 +11,7 @@ export const ArticleTitleToken = v.pipe(
   v.minLength(ArticleTitleTokenMin, ArticleTitleTokenError.Invalid),
   v.maxLength(ArticleTitleTokenMax, ArticleTitleTokenError.Invalid),
   v.regex(/^[a-z0-9_]+$/, ArticleTitleTokenError.Invalid),
+  v.check((value) => Number.isNaN(Number(value)), ArticleTitleTokenError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("ArticleTitleToken"),
 );

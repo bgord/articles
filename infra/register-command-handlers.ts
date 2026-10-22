@@ -98,6 +98,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommandHandlers.handleArticleRestoreCommand({
       ...deps,
       repo: Adapters.Articles.ArticleRepository,
+      GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
     }),
   );
 

@@ -35,6 +35,7 @@ export class Article {
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status = VO.ArticleStatusEnum.initial;
   private userId?: Auth.VO.UserIdType;
+  url!: VO.ArticleUrlValueType;
 
   private readonly pending: Array<ArticleEventType> = [];
 
@@ -154,6 +155,7 @@ export class Article {
       case Events.ARTICLE_ADDED_EVENT: {
         this.status = VO.ArticleStatusEnum.unread;
         this.userId = event.payload.userId;
+        this.url = event.payload.url;
         break;
       }
 

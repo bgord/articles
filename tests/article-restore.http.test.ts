@@ -1,4 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -96,6 +97,26 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("ArticleUrlIsUniqueAmongUnread", async () => {
+    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent];
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(1));
+
+    const response = await server.request(
+      url,
+      { method: "PATCH", headers: mocks.revisionHeaders(events.length) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "article.url.is.unique.among.unread");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("revision mismatch", async () => {
     const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
@@ -117,6 +138,9 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
 
     const response = await server.request(
       url,

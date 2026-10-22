@@ -30,4 +30,8 @@ describe("ArticleTitleToken", () => {
   test("rejects whitespace", () => {
     expect(() => v.parse(Articles.VO.ArticleTitleToken, "John Doe")).toThrow("article.title.token.invalid");
   });
+
+  test("rejects numeric", () => {
+    expect(() => v.parse(Articles.VO.ArticleTitleToken, "2024")).toThrow("article.title.token.invalid");
+  });
 });
