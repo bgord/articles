@@ -71,6 +71,13 @@
       "when": 1792652076870,
       "tag": "0009_lean_sharon_carter",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1792659311176,
+      "tag": "0010_rapid_mariko_yashida",
+      "breakpoints": true
     }
   ]
 }
