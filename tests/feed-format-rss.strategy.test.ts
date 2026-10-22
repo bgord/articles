@@ -1,0 +1,32 @@
+import { describe, expect, test } from "bun:test";
+import * as Sources from "+sources";
+import * as mocks from "./mocks";
+
+const strategy = new Sources.Services.FeedFormatRssStrategy();
+
+describe("FeedFormatRssStrategy", () => {
+  test("happy path", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocument)).toEqual([
+      { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
+      { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
+    ]);
+  });
+
+  test("happy path - invalid items", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItems)).toEqual([
+      { url: mocks.sourceFeedItemUrl, publishedAt: undefined },
+    ]);
+  });
+
+  test("happy path - empty", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentEmpty)).toEqual([]);
+  });
+
+  test("not rss - atom", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocument)).toEqual(null);
+  });
+
+  test("not rss - html", () => {
+    expect(strategy.read(mocks.sourceFeedHtmlDocument)).toEqual(null);
+  });
+});

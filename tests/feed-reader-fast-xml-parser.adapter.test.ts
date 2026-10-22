@@ -17,22 +17,6 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     ]);
   });
 
-  test("happy path - rss invalid items", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(mocks.sourceFeedRssInvalidItems));
-
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual([{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }]);
-  });
-
-  test("happy path - rss empty", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(mocks.sourceFeedRssEmpty));
-
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual([]);
-  });
-
   test("happy path - atom", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(mocks.sourceFeedAtom));
 
@@ -42,14 +26,6 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
       { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
     ]);
-  });
-
-  test("happy path - atom invalid entries", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(mocks.sourceFeedAtomInvalidEntries));
-
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual([{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }]);
   });
 
   test("not a feed", async () => {
