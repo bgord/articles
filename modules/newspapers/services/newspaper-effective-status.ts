@@ -12,6 +12,6 @@ export class NewspaperEffectiveStatus {
   of(status: NewspaperStatusEnum, createdAt: tools.TimestampValueType): NewspaperStatusEnum {
     const stalled = tools.Timestamp.fromValueSafe(createdAt).isBeforeOrEqual(this.start);
 
-    return status === NewspaperStatusEnum.scheduled && stalled ? NewspaperStatusEnum.failed : status;
+    return status === NewspaperStatusEnum.scheduled && stalled ? NewspaperStatusEnum.stalled : status;
   }
 }
