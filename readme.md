@@ -149,6 +149,7 @@ modules/
 │   │   └── list-article-interests.ts
 │   ├── policies
 │   │   ├── article-interest-prediction-scheduler.ts
+│   │   └── interest-model-training-scheduler.ts
 │   ├── ports
 │   │   ├── article-interest-repository.ts
 │   │   └── interest-model.ts

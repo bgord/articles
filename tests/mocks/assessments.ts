@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
@@ -10,6 +11,7 @@ import {
   articleListItem,
 } from "./articles";
 import { userId } from "./auth";
+import { GenericHourHasPassedEvent } from "./notifications";
 import { correlationId, expectAnyId, revision, T0 } from "./shared";
 
 export const articleInterest = v.parse(Assessments.VO.Probability, 0.8);
@@ -115,3 +117,10 @@ export const interestTrainingCountsEmpty = {
   positives: tools.Int.nonNegative(0),
   negatives: tools.Int.nonNegative(0),
 };
+
+const sundayThreeAM = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-05T03:00:00Z"));
+
+export const GenericHourHasPassedEventSundayThreeAM = {
+  ...GenericHourHasPassedEvent,
+  payload: { timestamp: sundayThreeAM.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;

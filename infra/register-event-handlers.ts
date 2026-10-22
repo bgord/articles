@@ -33,4 +33,8 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
   });
   new Articles.Policies.ArticleDeliverer(deps);
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
+  new Assessments.Policies.InterestModelTrainingScheduler({
+    ...deps,
+    UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
+  });
 }
