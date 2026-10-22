@@ -195,6 +195,16 @@ modules/
 │       ├── weekly-summary-options.ts
 │       └── weekly-summary.ts
 ├── sources
+│   ├── aggregates
+│   │   └── source.ts
+│   ├── events
+│   │   ├── SOURCE_ADDED_EVENT.ts
+│   │   └── SOURCE_REMOVED_EVENT.ts
+│   ├── invariants
+│   │   ├── source-belongs-to-user.ts
+│   │   ├── source-exists.ts
+│   │   ├── source-is-active.ts
+│   │   └── source-url-is-unique.ts
 │   └── value-objects
 │       ├── source-id.ts
 │       ├── source-status.ts
