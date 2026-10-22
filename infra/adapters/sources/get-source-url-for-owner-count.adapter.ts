@@ -1,0 +1,26 @@
+import * as tools from "@bgord/tools";
+import { and, eq } from "drizzle-orm";
+import type * as Auth from "+auth";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
+import * as Sources from "+sources";
+
+class GetSourceUrlForOwnerCountQueryDrizzle implements Sources.Queries.GetSourceUrlForOwnerCount {
+  async execute(
+    userId: Auth.VO.UserIdType,
+    url: Sources.VO.SourceUrlType,
+  ): Promise<tools.IntegerNonNegativeType> {
+    const count = await db.$count(
+      Schema.sources,
+      and(
+        eq(Schema.sources.userId, userId),
+        eq(Schema.sources.url, url),
+        eq(Schema.sources.status, Sources.VO.SourceStatusEnum.active),
+      ),
+    );
+
+    return tools.Int.nonNegative(count);
+  }
+}
+
+export const GetSourceUrlForOwnerCountQuery = new GetSourceUrlForOwnerCountQueryDrizzle();

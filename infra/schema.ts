@@ -206,7 +206,10 @@ export const sources = sqliteTable(
     createdAt: timestamp("createdAt").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
   },
-  (table) => [index("sources_userId_status_idx").on(table.userId, table.status)],
+  (table) => [
+    index("sources_userId_status_idx").on(table.userId, table.status),
+    index("sources_userId_url_idx").on(table.userId, table.url),
+  ],
 );
 
 export const titleBlacklist = sqliteTable(

@@ -1,0 +1,1 @@
+CREATE INDEX `sources_userId_url_idx` ON `sources` (`userId`,`url`);

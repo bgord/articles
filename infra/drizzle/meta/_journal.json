@@ -57,6 +57,13 @@
       "when": 1792651296963,
       "tag": "0007_goofy_lorna_dane",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1792651624398,
+      "tag": "0008_young_frank_castle",
+      "breakpoints": true
     }
   ]
 }
