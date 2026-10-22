@@ -1,8 +1,12 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { InterestModelOllamaAdapter } from "+infra/adapters/assessments/interest-model-ollama.adapter";
+import * as mocks from "./mocks";
 
-const adapter = new InterestModelOllamaAdapter({ url: "http://127.0.0.1:11434", embedder: "embedder:1" });
+const adapter = new InterestModelOllamaAdapter(
+  { url: "http://127.0.0.1:11434", embedder: "embedder:1", dimensions: 3, database: ":memory:" },
+  { TimeoutCancellableRunner: new bg.TimeoutCancellableRunnerBare() },
+);
 
 describe("InterestModelOllamaAdapter.verify", () => {
   test("happy path", async () => {
@@ -35,5 +39,16 @@ describe("InterestModelOllamaAdapter.verify", () => {
       outcome: bg.PrerequisiteVerificationOutcome.failure,
       error: expect.objectContaining({ message: "network" }),
     });
+  });
+});
+
+describe("InterestModelOllamaAdapter.predict", () => {
+  test("no active model", async () => {
+    using fetch = spyOn(global, "fetch");
+
+    const result = await adapter.predict(mocks.userId, mocks.articleInterestText);
+
+    expect(result).toEqual(null);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

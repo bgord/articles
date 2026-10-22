@@ -5,11 +5,11 @@ import { createInterestModel } from "./interest-model.adapter";
 import { ListArticleInterestsQuery } from "./list-article-interests.adapter";
 import { ListInterestTrainingSamplesQuery } from "./list-interest-training-samples.adapter";
 
-type Dependencies = { Clock: bg.ClockPort };
+type Dependencies = { Clock: bg.ClockPort; TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
 
 export function createAssessmentsAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    InterestModel: createInterestModel(Env),
+    InterestModel: createInterestModel(Env, deps),
     ArticleInterestRepository: createArticleInterestRepository(deps),
     ListArticleInterestsQuery,
     ListInterestTrainingSamplesQuery,
