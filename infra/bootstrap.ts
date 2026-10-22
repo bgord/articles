@@ -40,6 +40,9 @@ export async function bootstrap() {
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
     FeedReader: Sources.FeedReader,
     GetActiveSourceQuery: Sources.GetActiveSourceQuery,
+    ArticleContentReader: Newspapers.ArticleContentReader,
+    GetNewspaperToSendQuery: Newspapers.GetNewspaperToSendQuery,
+    NewspaperDeliveryEmailOHQ: Preferences.GetNewspaperDeliveryEmailQuery,
   });
 
   return {

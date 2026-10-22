@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Articles from "+articles";
 import type * as Auth from "+auth";
+import * as Newspapers from "+newspapers";
 import * as Notifications from "+notifications";
 import type * as Preferences from "+preferences";
 import * as Sources from "+sources";
@@ -22,6 +23,8 @@ type Dependencies = {
     | Notifications.Events.WeeklySummarySentEventType
     | Notifications.Events.WeeklySummarySkippedEventType
     | Notifications.Events.UnreadReminderSentEventType
+    | Newspapers.Events.NewspaperSentEventType
+    | Newspapers.Events.NewspaperFailedEventType
   >;
   GetWeeklySummaryStatusQuery: Notifications.Queries.GetWeeklySummaryStatus;
   WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
@@ -34,13 +37,17 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
+  ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
+  GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
+  NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
 type AcceptedJob =
   | bg.System.Jobs.SendEmailJobType
   | Notifications.Jobs.WeeklySummaryComposeJobType
   | Notifications.Jobs.UnreadReminderComposeJobType
-  | Sources.Jobs.SourceCrawlJobType;
+  | Sources.Jobs.SourceCrawlJobType
+  | Newspapers.Jobs.NewspaperSendJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -95,6 +102,11 @@ export async function createJobQueue(
       schema: Sources.Jobs.SourceCrawlJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
       handler: Sources.JobHandlers.SourceCrawlJobHandler(deps),
+    },
+    [Newspapers.Jobs.NEWSPAPER_SEND_JOB]: {
+      schema: Newspapers.Jobs.NewspaperSendJobSchema,
+      retry: new bg.JobRetryPolicyNoopStrategy(),
+      handler: Newspapers.JobHandlers.NewspaperSendJobHandler({ EMAIL_FROM: Env.EMAIL_FROM }, deps),
     },
   });
 
