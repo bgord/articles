@@ -1,5 +1,6 @@
 import { createArticlesAdapters } from "+infra/adapters/articles";
 import { createAuthAdapters } from "+infra/adapters/auth";
+import { createNewspapersAdapters } from "+infra/adapters/newspapers";
 import { createNotificationsAdapters } from "+infra/adapters/notifications";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createSourcesAdapters } from "+infra/adapters/sources";
@@ -25,6 +26,7 @@ export async function bootstrap() {
   });
   const Notifications = createNotificationsAdapters();
   const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
+  const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
 
   const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
@@ -42,7 +44,7 @@ export async function bootstrap() {
 
   return {
     Env,
-    Adapters: { Auth, Preferences, System, Articles, Statistics, Notifications, Sources },
+    Adapters: { Auth, Preferences, System, Articles, Statistics, Notifications, Sources, Newspapers },
     Tools: { ...Tools, JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner },
   };
 }

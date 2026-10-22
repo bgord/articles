@@ -39,3 +39,23 @@ export const newspaperFileHtml = [
 ].join("\n");
 
 export const newspaperFileFilename = "raok-2025-01-01-0000.html";
+
+const articlePageSentence =
+  "Cats spend most of the autumn looking for the warmest spot in the house, usually the one you wanted. ";
+
+const articlePageParagraph = articlePageSentence.repeat(4);
+
+const articlePageBody = `<nav><a href="/">Home</a><a href="/about">About</a></nav><article><h1>Autumn cats</h1><p>${articlePageParagraph}</p><p>${articlePageParagraph}</p></article><footer>© Example</footer>`;
+
+export const articlePageHtml = `<!doctype html><html><head><title>Autumn cats | Example</title></head><body>${articlePageBody}</body></html>`;
+
+export const articlePageHtmlWithoutTitle = `<!doctype html><html><head></head><body>${articlePageBody.replace("<h1>Autumn cats</h1>", "")}</body></html>`;
+
+export const articlePageHtmlEmpty =
+  "<!doctype html><html><head><title>Empty</title></head><body></body></html>";
+
+export const articlePageReadable = {
+  title: "Autumn cats | Example",
+  html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}</p><p>${articlePageParagraph}</p></article></DIV>`,
+  text: articlePageParagraph.repeat(2),
+} satisfies Newspapers.Services.ReadableArticle;

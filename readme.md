@@ -139,6 +139,8 @@ modules/
 │   ├── invariants
 │   │   ├── newspaper-article-count.ts
 │   │   └── newspaper-articles-are-distinct.ts
+│   ├── ports
+│   │   ├── article-content-reader.ts
 │   ├── services
 │   │   ├── newspaper-file.ts
 │   │   └── reading-time.ts
@@ -324,6 +326,10 @@ infra/
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
+│   ├── newspapers
+│   │   ├── article-content-reader-noop.adapter.ts
+│   │   ├── article-content-reader-readability.adapter.ts
+│   │   ├── article-content-reader.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
