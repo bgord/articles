@@ -1,9 +1,9 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type * as ArticlesVO from "+articles/value-objects";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
+import type * as ArticlesVO from "+articles/value-objects";
 import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";

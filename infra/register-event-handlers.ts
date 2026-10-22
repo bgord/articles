@@ -1,3 +1,4 @@
+import * as Articles from "+articles";
 import { languages } from "+languages";
 import * as Notifications from "+notifications";
 import * as Preferences from "+preferences";
@@ -29,4 +30,5 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ...deps,
     ListActiveSourceIdsQuery: Adapters.Sources.ListActiveSourceIdsQuery,
   });
+  new Articles.Policies.ArticleDeliverer(deps);
 }
