@@ -8,7 +8,7 @@ export type ReadableArticle = { title: string; html: string; text: string };
 export class NewspaperFile extends bg.FileDraft {
   static readonly MIME = tools.Mime.fromString("text/html");
 
-  private readonly datetime: string;
+  readonly title: string;
 
   constructor(
     private readonly articles: ReadonlyArray<ReadableArticle>,
@@ -22,7 +22,7 @@ export class NewspaperFile extends bg.FileDraft {
       NewspaperFile.MIME,
     );
 
-    this.datetime = datetime;
+    this.title = `raok · ${datetime}`;
   }
 
   async create() {
@@ -47,7 +47,7 @@ export class NewspaperFile extends bg.FileDraft {
     return [
       "<!doctype html>",
       '<html><head><meta charset="utf-8">',
-      `<title>raok · ${this.datetime}</title>`,
+      `<title>${this.title}</title>`,
       "</head><body>",
       `<p>Total reading time: ${total} min</p>`,
       `<h1>Contents</h1><ul>${contents.join("")}</ul>`,
