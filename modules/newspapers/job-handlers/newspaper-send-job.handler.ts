@@ -7,15 +7,11 @@ import type * as ArticlesVO from "+articles/value-objects";
 import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
+import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
 import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
-export const NewspaperSendJobHandlerError = { NothingReadable: "newspaper.nothing.readable" };
-
-const EXPECTED_FAILURES: ReadonlyArray<string> = [
-  NewspaperDeliveryEmailIsSet.message,
-  NewspaperSendJobHandlerError.NothingReadable,
-];
+const EXPECTED_FAILURES = [NewspaperDeliveryEmailIsSet, NewspaperHasReadableArticles];
 
 type Config = { EMAIL_FROM: tools.EmailType };
 
@@ -64,7 +60,7 @@ export const NewspaperSendJobHandler =
         readable.push({ articleId: article.articleId, content });
       }
 
-      if (readable.length === 0) throw new Error(NewspaperSendJobHandlerError.NothingReadable);
+      NewspaperHasReadableArticles.enforce({ count: tools.Int.nonNegative(readable.length) });
 
       const file = new NewspaperFile(
         readable.map((entry) => entry.content),
@@ -94,11 +90,12 @@ export const NewspaperSendJobHandler =
           deps,
         ),
       ]);
-      return;
     } catch (error) {
-      if (error instanceof Error && EXPECTED_FAILURES.includes(error.message)) {
+      const expected = EXPECTED_FAILURES.find((invariant) => error instanceof invariant.error);
+
+      if (expected) {
         deps.Logger.info({
-          message: `Newspaper send failed: ${error.message}`,
+          message: `Newspaper send failed: ${expected.message}`,
           component: "newspapers",
           operation: "newspaper_send_job_handler",
           metadata: job.payload,
@@ -112,14 +109,14 @@ export const NewspaperSendJobHandler =
           metadata: job.payload,
         });
       }
-    }
 
-    await deps.EventStore.save([
-      bg.event(
-        NewspaperFailedEvent,
-        stream,
-        { newspaperId: job.payload.newspaperId, userId: newspaper.userId },
-        deps,
-      ),
-    ]);
+      await deps.EventStore.save([
+        bg.event(
+          NewspaperFailedEvent,
+          stream,
+          { newspaperId: job.payload.newspaperId, userId: newspaper.userId },
+          deps,
+        ),
+      ]);
+    }
   };

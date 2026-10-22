@@ -54,7 +54,7 @@ describe("NewspaperSendJobHandler", async () => {
     );
   });
 
-  test("nothing readable", async () => {
+  test("NewspaperHasReadableArticles", async () => {
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
@@ -76,7 +76,7 @@ describe("NewspaperSendJobHandler", async () => {
     expect(send).not.toHaveBeenCalled();
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Newspaper send failed: newspaper.nothing.readable" }),
+      expect.objectContaining({ message: "Newspaper send failed: newspaper.has.readable.articles" }),
     );
   });
 
