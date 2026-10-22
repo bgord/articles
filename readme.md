@@ -194,6 +194,12 @@ modules/
 │       ├── unread-reminder.ts
 │       ├── weekly-summary-options.ts
 │       └── weekly-summary.ts
+├── sources
+│   └── value-objects
+│       ├── source-id.ts
+│       ├── source-status.ts
+│       ├── source-url.ts
+│       └── source-url.validation.ts
 ├── statistics
 │   ├── open-host-queries
 │   ├── queries

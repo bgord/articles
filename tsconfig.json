@@ -25,6 +25,8 @@
       "+articles/*": ["./modules/articles/*"],
       "+notifications": ["./modules/notifications/index"],
       "+notifications/*": ["./modules/notifications/*"],
+      "+sources": ["./modules/sources/index"],
+      "+sources/*": ["./modules/sources/*"],
       "+statistics": ["./modules/statistics/index"],
       "+statistics/*": ["./modules/statistics/*"],
       "+system": ["./modules/system/index"],
