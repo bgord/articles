@@ -44,7 +44,12 @@ describe("NewspaperSendJobHandler", async () => {
     expect(send).not.toHaveBeenCalled();
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Newspaper send failed: newspaper.is.within.reservation.window" }),
+      expect.objectContaining({
+        message: "Newspaper send failed: newspaper.is.within.reservation.window",
+        component: "newspapers",
+        operation: "newspaper_send_job_handler",
+        metadata: mocks.GenericNewspaperSendJob.payload,
+      }),
     );
   });
 
@@ -121,7 +126,14 @@ describe("NewspaperSendJobHandler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
-    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ message: "Newspaper send failed" }));
+    expect(loggerError).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Newspaper send failed",
+        component: "newspapers",
+        operation: "newspaper_send_job_handler",
+        metadata: mocks.GenericNewspaperSendJob.payload,
+      }),
+    );
   });
 
   test("event store error - after mail sent", async () => {
@@ -207,7 +219,12 @@ describe("NewspaperSendJobHandler", async () => {
     expect(send).toHaveBeenCalledTimes(1);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperSentEventPartial]);
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Newspaper article skipped: not readable" }),
+      expect.objectContaining({
+        message: "Newspaper article skipped: not readable",
+        component: "newspapers",
+        operation: "newspaper_send_job_handler",
+        metadata: { ...mocks.GenericNewspaperSendJob.payload, articleId: mocks.anotherArticleId },
+      }),
     );
   });
 });

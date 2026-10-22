@@ -3,6 +3,7 @@ import type * as Ports from "+sources/ports";
 import * as VO from "+sources/value-objects";
 import type { FeedFormatStrategy } from "./feed-format.strategy";
 
+// Stryker disable next-line ArrayDeclaration: non-object entries are dropped by AtomEntry, so the default is unobservable
 const AtomDocument = v.object({ feed: v.object({ entry: v.optional(v.array(v.unknown()), []) }) });
 
 const AtomEntry = v.object({

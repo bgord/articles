@@ -4,6 +4,7 @@ import * as VO from "+sources/value-objects";
 import type { FeedFormatStrategy } from "./feed-format.strategy";
 
 const RssDocument = v.object({
+  // Stryker disable next-line ArrayDeclaration: non-object items are dropped by RssItem, so the default is unobservable
   rss: v.object({ channel: v.object({ item: v.optional(v.array(v.unknown()), []) }) }),
 });
 

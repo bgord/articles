@@ -5,6 +5,7 @@ export class ArticleTitleTokenizer {
   private static readonly WORD = /[\p{L}\p{M}\p{N}_]+/gu;
 
   static tokenize(title: VO.ArticleTitleType | undefined): ReadonlyArray<VO.ArticleTitleTokenType> {
+    // Stryker disable next-line MethodExpression,ArrayDeclaration: ArticleTitleToken rejects numeric and spaced words
     const words = (title?.normalize("NFC").match(ArticleTitleTokenizer.WORD) ?? [])
       .map((word) => word.toLowerCase())
       .filter((word) => Number.isNaN(Number(word)));

@@ -11,7 +11,7 @@ export const newspaperId = v.parse(Newspapers.VO.NewspaperId, "5e7a9c1b-3d2f-4b6
 
 export const readingTimeText = "word ".repeat(600);
 
-export const readingTimeTextExact = Array.from({ length: 250 }, () => "word").join("\n\t ");
+export const readingTimeTextExact = ` \n${Array.from({ length: 250 }, () => "word").join("\n\t ")}\t `;
 
 export const readingTimeTextShort = "  A short note.  ";
 

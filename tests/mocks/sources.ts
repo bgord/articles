@@ -210,7 +210,7 @@ export const sourceArticleCountsReadRoundedToZero = {
 export const sourceArticleCountsDelivered = {
   total: tools.Int.nonNegative(12),
   unread: tools.Int.nonNegative(0),
-  read: tools.Int.nonNegative(0),
+  read: tools.Int.nonNegative(1),
   delivered: tools.Int.nonNegative(1),
 } satisfies Sources.Services.SourceArticleCounts;
 

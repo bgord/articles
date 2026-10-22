@@ -74,7 +74,12 @@ describe("SourceCrawlJobHandler", async () => {
 
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Source crawl item skipped: invalid url" }),
+      expect.objectContaining({
+        message: "Source crawl item skipped: invalid url",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItemInvalidUrl.url },
+      }),
     );
   });
 
@@ -99,7 +104,12 @@ describe("SourceCrawlJobHandler", async () => {
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Source crawl item skipped: article.url.is.unique" }),
+      expect.objectContaining({
+        message: "Source crawl item skipped: article.url.is.unique",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
     );
   });
 
@@ -132,7 +142,12 @@ describe("SourceCrawlJobHandler", async () => {
 
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Source crawl item skipped: article.title.not.blacklisted" }),
+      expect.objectContaining({
+        message: "Source crawl item skipped: article.title.not.blacklisted",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
     );
   });
 
@@ -161,7 +176,12 @@ describe("SourceCrawlJobHandler", async () => {
 
     expect(scrape).toHaveBeenCalledTimes(2);
     expect(loggerError).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "Source crawl item failed" }),
+      expect.objectContaining({
+        message: "Source crawl item failed",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
     );
   });
 

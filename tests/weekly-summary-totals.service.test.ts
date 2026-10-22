@@ -24,10 +24,10 @@ describe("WeeklySummaryTotals", async () => {
   });
 
   test("tiles - pl", () => {
-    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatisticsSmall, pl, "pl");
+    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatistics, pl, "pl");
 
     expect(totals.tiles()).toEqual([
-      { value: "70", label: "dodane" },
+      { value: "1 200", label: "dodane" },
       { value: "7", label: "otwarte" },
       { value: "6", label: "przeczytane" },
       { value: "50", label: "odrzucone" },

@@ -96,6 +96,14 @@ describe("PATCH /api/articles/:articleId/dismiss", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("revision missing", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(url, { method: "PATCH" }, mocks.ip);
+
+    await testcases.assertErrorResponse(response, 428, "revision.missing");
+  });
+
   test("revision mismatch", async () => {
     const events = [mocks.GenericArticleAddedEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);

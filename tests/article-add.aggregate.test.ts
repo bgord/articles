@@ -20,6 +20,7 @@ describe("Article.add", async () => {
         deps,
       );
 
+      expect(article.url).toEqual(mocks.articleUrl.get());
       expect(article.pullEvents()).toEqual([mocks.GenericArticleAddedEvent]);
     });
   });
