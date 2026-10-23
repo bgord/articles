@@ -6,9 +6,7 @@ import { SourceAvatar } from "./source-avatar";
 import { SourceCadence } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
 
-export function SourceRow(props: { source: SourceListItem; first: boolean }) {
-  const { source } = props;
-
+export function SourceRow(props: SourceListItem & { first: boolean }) {
   return (
     <ui.HairlineRow
       data-cross="center"
@@ -18,21 +16,21 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       tone="subtle"
       {...ui.Spacing.row}
     >
-      <SourceAvatar {...source} />
+      <SourceAvatar {...props} />
 
       <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-        <div data-transform="truncate" title={source.url.full}>
+        <div data-transform="truncate" title={props.url.full}>
           <span data-color="neutral-200" data-fw="medium">
-            {source.url.host}
+            {props.url.host}
           </span>
 
-          <span data-color="neutral-600">{source.url.path}</span>
+          <span data-color="neutral-600">{props.url.path}</span>
         </div>
 
         <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>
-          <SourceCadence {...source.cadence} />
+          <SourceCadence {...props.cadence} />
 
-          {source.lastAddedAt !== null && (
+          {props.lastAddedAt !== null && (
             <span
               data-color="neutral-600"
               data-cross="center"
@@ -42,13 +40,13 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
             >
               <Clock data-size="xs" />
 
-              <bg.DateTime format="ago" value={source.lastAddedAt} />
+              <bg.DateTime format="ago" value={props.lastAddedAt} />
             </span>
           )}
         </div>
       </div>
 
-      <SourceRemove source={source} />
+      <SourceRemove {...props} />
     </ui.HairlineRow>
   );
 }

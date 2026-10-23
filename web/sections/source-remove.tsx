@@ -5,20 +5,18 @@ import type { SourceListItem } from "../../modules/sources/queries/list-sources"
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
 
-export function SourceRemove(props: { source: SourceListItem }) {
+export function SourceRemove(props: SourceListItem) {
   const t = bg.useTranslations();
   const router = useRouter();
 
-  const sourceRemove = bg.useToggle({ name: `source-remove-${props.source.id}` });
-
-  const { host } = props.source.url;
+  const sourceRemove = bg.useToggle({ name: `source-remove-${props.id}` });
 
   const mutation = bg.useMutation({
     perform: () =>
-      fetch(`/api/sources/${props.source.id}/remove`, {
+      fetch(`/api/sources/${props.id}/remove`, {
         method: "PATCH",
         credentials: "include",
-        headers: bg.WeakETag.fromRevision(props.source.revision),
+        headers: bg.WeakETag.fromRevision(props.revision),
       }),
     onSuccess: async () => {
       sourceRemove.disable();
@@ -29,10 +27,10 @@ export function SourceRemove(props: { source: SourceListItem }) {
   return (
     <>
       <ui.IconButton
-        aria-label={t("source.remove.title", { host })}
+        aria-label={t("source.remove.title", { host: props.url.host })}
         data-shrink="0"
         onClick={sourceRemove.enable}
-        title={t("source.remove.title", { host })}
+        title={t("source.remove.title", { host: props.url.host })}
         tone="danger"
         {...sourceRemove.props.controller}
       >
@@ -43,7 +41,7 @@ export function SourceRemove(props: { source: SourceListItem }) {
         <ui.DialogHeader>{t("source.remove.header")}</ui.DialogHeader>
 
         <ui.DialogBody>
-          <ui.DialogInfo>{t("source.remove.info", { host })}</ui.DialogInfo>
+          <ui.DialogInfo>{t("source.remove.info", { host: props.url.host })}</ui.DialogInfo>
           <ui.DialogStatus variant="irreversible" />
         </ui.DialogBody>
 

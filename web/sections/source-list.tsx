@@ -9,7 +9,7 @@ export function SourceList() {
   return (
     <ul data-stack="y">
       {sources.data.map((source, index) => (
-        <SourceRow first={index === 0} key={source.id} source={source} />
+        <SourceRow first={index === 0} key={source.id} {...source} />
       ))}
     </ul>
   );
