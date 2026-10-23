@@ -1,4 +1,4 @@
-// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet
+// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet Zapisz Anuluj
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -45,14 +45,27 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
   });
 
-  test("disables saving the newspaper delivery email until it changes", async ({ page }) => {
+  test("hides the newspaper delivery email actions until it changes", async ({ page }) => {
     await page.goto("/profile");
 
-    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeHidden();
 
     await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
 
     await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeEnabled();
+  });
+
+  test("cancels the newspaper delivery email change", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
+    await page.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeHidden();
   });
 
   test("rejects an invalid newspaper delivery email", async ({ page }) => {
@@ -190,5 +203,20 @@ test.describe("Profile - polyglot", () => {
     await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
       fixtures.polyglot.newspaperDeliveryEmail,
     );
+  });
+
+  test("hides the seeded newspaper delivery email actions until it changes", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Zapisz", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Anuluj", exact: true })).toBeHidden();
+
+    await page.getByRole("textbox", { name: "E-mail do dostawy gazet" }).fill("other@kindle.example.com");
+    await page.getByRole("button", { name: "Anuluj", exact: true }).click();
+
+    await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
+      fixtures.polyglot.newspaperDeliveryEmail,
+    );
+    await expect(page.getByRole("button", { name: "Anuluj", exact: true })).toBeHidden();
   });
 });

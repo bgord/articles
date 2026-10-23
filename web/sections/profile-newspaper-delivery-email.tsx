@@ -55,10 +55,12 @@ export function ProfileNewspaperDeliveryEmail() {
           {...field.input.props}
         />
 
-        <ui.InlineEditActions
-          disabled={field.unchanged || mutation.isLoading}
-          onCancel={bg.exec([field.clear, mutation.reset])}
-        />
+        {field.changed && (
+          <ui.InlineEditActions
+            disabled={mutation.isLoading}
+            onCancel={bg.exec([field.clear, mutation.reset])}
+          />
+        )}
       </form>
 
       {mutation.isError && (
