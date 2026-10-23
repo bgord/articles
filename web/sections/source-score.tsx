@@ -2,10 +2,12 @@ import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceAvatar } from "./source-avatar";
+import { useDaysNoun } from "./source-cadence";
 
 export function SourceScore() {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
+  const daysNoun = useDaysNoun();
   const { source } = sourceRoute.useLoaderData();
 
   const { quality, counts } = source.data;
@@ -13,13 +15,14 @@ export function SourceScore() {
   const params = {
     kept: counts.kept,
     considered: counts.considered,
-    days: counts.window,
-    daysNoun: pluralize({
-      value: counts.window,
-      singular: t("source.cadence.days.singular"),
-      plural: t("source.cadence.days.plural"),
-      genitive: t("source.cadence.days.genitive"),
+    noun: pluralize({
+      value: counts.considered,
+      singular: t("source.score.noun.singular"),
+      plural: t("source.score.noun.plural"),
+      genitive: t("source.score.noun.genitive"),
     }),
+    days: counts.window,
+    daysNoun: daysNoun(counts.window),
   };
 
   return (

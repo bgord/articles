@@ -1,4 +1,4 @@
-// cSpell:ignore lobste jvns danluu theverge overreacted Zachowano Częstotliwość artykuł artykuły artykułów ostatnich dniach Brak ciągu
+// cSpell:ignore lobste jvns danluu theverge overreacted Zachowano Częstotliwość artykuł artykułu artykuły artykułów ostatnich dniach Brak ciągu
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -41,6 +41,12 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("75%", { exact: true })).toBeVisible();
     await expect(page.getByText("60 of 80 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source")).toBeHidden();
+  });
+
+  test("pluralizes the source quality for a single article", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
+
+    await expect(page.getByText("1 of 1 article kept in the last 90 days", { exact: true })).toBeVisible();
   });
 
   test("shows the alarm for a source with no kept articles", async ({ page }) => {
@@ -203,6 +209,9 @@ test.describe("Source - reader", () => {
 
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
+    await expect(
+      page.getByText("Zachowano 1 z 1 artykułu w ciągu ostatnich 90 dni", { exact: true }),
+    ).toBeVisible();
     await expect(cadence.getByText("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
   });
 });

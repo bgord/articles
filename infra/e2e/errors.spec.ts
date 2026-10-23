@@ -5,6 +5,15 @@ import { expect, test } from "./test";
 test.describe("Errors - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
+  test("shows the empty state when the sources fail to load", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/sources", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("navigation").getByRole("link", { name: "Sources" }).click();
+
+    await expect(page.getByText("No sources yet")).toBeVisible();
+  });
+
   test("shows the source not found when the source fails to load", async ({ page }) => {
     await page.goto("/sources");
     await page.route(`**/api/sources/${fixtures.reader.sources.mixed.id}`, (route) =>

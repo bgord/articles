@@ -1,44 +1,27 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceCadence } from "./source-cadence";
+import { SourceCadence, useDaysNoun, useSourceCadenceTitle } from "./source-cadence";
 
 export function SourceTiles() {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
+  const daysNoun = useDaysNoun();
   const format = bg.useDateFormat();
   const timeZone = bg.useTimeZone();
   const { source } = sourceRoute.useLoaderData();
 
   const { cadence, createdAt, lastAddedAt } = source.data;
 
-  const addedOn = bg.CalendarDay.fromInstant(createdAt, timeZone).toString();
+  const cadenceTitle = useSourceCadenceTitle(cadence);
 
-  const days = {
-    days: cadence.window,
-    daysNoun: pluralize({
-      value: cadence.window,
-      singular: t("source.cadence.days.singular"),
-      plural: t("source.cadence.days.plural"),
-      genitive: t("source.cadence.days.genitive"),
-    }),
-  };
+  const addedOn = bg.CalendarDay.fromInstant(createdAt, timeZone).toString();
 
   const cadenceContext =
     cadence.recent > 0
-      ? t("source.cadence.title", {
-          count: cadence.recent,
-          noun: pluralize({
-            value: cadence.recent,
-            singular: t("source.cadence.noun.singular"),
-            plural: t("source.cadence.noun.plural"),
-            genitive: t("source.cadence.noun.genitive"),
-          }),
-          days: cadence.window,
-        })
+      ? cadenceTitle
       : lastAddedAt === null
         ? t("source.tile.cadence.waiting")
-        : t("source.tile.cadence.silent", days);
+        : t("source.tile.cadence.silent", { days: cadence.window, daysNoun: daysNoun(cadence.window) });
 
   return (
     <ul data-cross="stretch" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
