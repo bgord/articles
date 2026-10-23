@@ -1,15 +1,32 @@
 import * as bg from "@bgord/ui";
+import { useRouter } from "@tanstack/react-router";
+import { Send, X } from "lucide-react";
 import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects/newspaper-article-count";
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
+import { inboxRoute } from "../router";
 
 const slots = Array.from({ length: NewspaperArticleCountMax }, (_, slot) => slot);
 
 export function NewspaperFooter() {
   const t = bg.useTranslations();
+  const router = useRouter();
   const newspaper = useNewspaper();
 
-  if (!newspaper.active) return null;
+  const mutation = bg.useMutation({
+    perform: () =>
+      fetch("/api/newspapers/send", {
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({ articleIds: newspaper.articleIds }),
+      }),
+    onSuccess: async () => {
+      await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
+      newspaper.schedule();
+    },
+  });
+
+  if (!(newspaper.active || newspaper.scheduled)) return null;
 
   return (
     <div
@@ -28,35 +45,73 @@ export function NewspaperFooter() {
       }}
     >
       <div
-        data-cross="center"
         data-maxw="md"
         data-mx="auto"
-        data-py="3"
-        data-stack="x"
+        data-py="5"
+        data-stack="y"
         {...ui.Spacing.gutter}
         {...ui.Gap.cluster}
       >
-        <div data-grow="1" data-stack="y" {...ui.Gap.inline}>
-          <span data-color="neutral-200" data-fs="sm" data-fw="medium" data-transform="font-variant-numeric">
-            {t("inbox.newspaper.count", {
-              count: newspaper.articleIds.length,
-              max: NewspaperArticleCountMax,
-            })}
-          </span>
+        {newspaper.scheduled && (
+          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+            <output aria-live="polite" data-fs="sm" data-grow="1" data-tone="positive">
+              {t("inbox.newspaper.scheduled")}
+            </output>
 
-          <div aria-hidden="true" data-stack="x" {...ui.Gap.inline}>
-            {slots.map((slot) => (
-              <div
-                data-bg={slot < newspaper.articleIds.length ? "brand-400" : "neutral-800"}
-                data-br="pill"
-                key={slot}
-                style={{ width: 16, height: 4 }}
-              />
-            ))}
+            <ui.IconButton aria-label={t("app.close")} onClick={newspaper.close} title={t("app.close")}>
+              <X data-size="sm" />
+            </ui.IconButton>
           </div>
-        </div>
+        )}
 
-        <ui.ButtonCancel onClick={newspaper.close} />
+        {newspaper.active && (
+          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+            <div data-cross="center" data-md-pl="2" data-mr="auto" data-stack="y" {...ui.Gap.cluster}>
+              <span
+                data-color="neutral-200"
+                data-fs="sm"
+                data-fw="medium"
+                data-transform="font-variant-numeric"
+              >
+                {t("inbox.newspaper.count", {
+                  count: newspaper.articleIds.length,
+                  max: NewspaperArticleCountMax,
+                })}
+              </span>
+
+              <div aria-hidden="true" data-stack="x" {...ui.Gap.inline}>
+                {slots.map((slot) => (
+                  <div
+                    data-bg={slot < newspaper.articleIds.length ? "brand-400" : "neutral-800"}
+                    data-br="pill"
+                    key={slot}
+                    style={{ width: 16, height: 4 }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <ui.ButtonCancel onClick={bg.exec([mutation.reset, newspaper.close])} />
+
+            <button
+              aria-busy={mutation.isLoading}
+              className="c-button"
+              data-variant="primary"
+              disabled={newspaper.articleIds.length === 0 || mutation.isLoading}
+              onClick={() => mutation.mutate()}
+              type="button"
+            >
+              <Send data-size="sm" />
+              {t("inbox.newspaper.send.cta")}
+            </button>
+          </div>
+        )}
+
+        {newspaper.active && mutation.isError && (
+          <output aria-live="assertive" data-fs="xs" data-tone="danger">
+            {t("inbox.newspaper.send.error")}
+          </output>
+        )}
       </div>
     </div>
   );

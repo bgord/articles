@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import { useId } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
@@ -6,6 +7,7 @@ import { ArticleRowBody, ArticleRowBodyVariant } from "./article-row-body";
 
 export function ArticleRowSelect(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
+  const id = useId();
   const newspaper = useNewspaper();
 
   const selected = newspaper.articleIds.includes(props.id);
@@ -28,6 +30,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
         data-grow="1"
         data-minw="0"
         data-stack="x"
+        htmlFor={id}
         {...ui.Gap.cluster}
       >
         <ArticleRowBody
@@ -42,6 +45,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
           data-self="start"
           data-shrink="0"
           disabled={locked}
+          id={id}
           onChange={() => newspaper.toggle(props.id)}
           type="checkbox"
         />

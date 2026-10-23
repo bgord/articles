@@ -4,18 +4,26 @@ import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects
 
 type ArticleId = ArticleUnreadItem["id"];
 
-type NewspaperState = { active: boolean; articleIds: ReadonlyArray<ArticleId> };
+enum NewspaperMode {
+  idle = "idle",
+  selecting = "selecting",
+  scheduled = "scheduled",
+}
 
-type NewspaperAction = { type: "open" } | { type: "close" } | { type: "toggle"; id: ArticleId };
+type NewspaperState = { mode: NewspaperMode; articleIds: ReadonlyArray<ArticleId> };
 
-const initial: NewspaperState = { active: false, articleIds: [] };
+type NewspaperAction =
+  { type: "open" } | { type: "close" } | { type: "schedule" } | { type: "toggle"; id: ArticleId };
+
+const initial: NewspaperState = { mode: NewspaperMode.idle, articleIds: [] };
 
 function reducer(state: NewspaperState, action: NewspaperAction): NewspaperState {
-  if (action.type === "open") return { active: true, articleIds: [] };
+  if (action.type === "open") return { mode: NewspaperMode.selecting, articleIds: [] };
   if (action.type === "close") return initial;
+  if (action.type === "schedule") return { mode: NewspaperMode.scheduled, articleIds: [] };
 
   return {
-    active: true,
+    mode: NewspaperMode.selecting,
     articleIds: state.articleIds.includes(action.id)
       ? state.articleIds.filter((id) => id !== action.id)
       : [...state.articleIds, action.id],
@@ -26,10 +34,13 @@ export function useNewspaperState() {
   const [state, dispatch] = useReducer(reducer, initial);
 
   return {
-    ...state,
+    articleIds: state.articleIds,
+    active: state.mode === NewspaperMode.selecting,
+    scheduled: state.mode === NewspaperMode.scheduled,
     full: state.articleIds.length >= NewspaperArticleCountMax,
     open: () => dispatch({ type: "open" }),
     close: () => dispatch({ type: "close" }),
+    schedule: () => dispatch({ type: "schedule" }),
     toggle: (id: ArticleId) => dispatch({ type: "toggle", id }),
   };
 }
