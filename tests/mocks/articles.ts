@@ -176,7 +176,7 @@ export const sourceArticle = {
 export const sourceGetResponse = {
   data: {
     ...sourceListItem,
-    counts: { kept: tools.Int.nonNegative(4), considered: tools.Int.nonNegative(8), window: 90 },
+    counts: { kept: tools.Int.nonNegative(4), considered: tools.Int.nonNegative(8), window: tools.Int.positive(90) },
   },
   articles: [sourceArticle],
 } satisfies Sources.Queries.SourceGetResponse;

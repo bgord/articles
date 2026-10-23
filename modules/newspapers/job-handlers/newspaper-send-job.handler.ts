@@ -3,13 +3,12 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
-import type * as ArticlesVO from "+articles/value-objects";
 import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
-import { NewspaperFile, type NewspaperFileArticle } from "../services/newspaper-file";
+import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
@@ -42,7 +41,10 @@ export const NewspaperSendJobHandler =
     if (!newspaper) return;
 
     const stream = NewspaperStream.of(job.payload.newspaperId);
-    const readable: Array<{ articleId: ArticlesVO.ArticleIdType } & NewspaperFileArticle> = [];
+    const readable: Array<{
+      article: Newspapers.Queries.NewspaperToSendArticle;
+      content: ReadableArticle;
+    }> = [];
 
     try {
       NewspaperIsWithinReservationWindow.enforce({
@@ -67,12 +69,15 @@ export const NewspaperSendJobHandler =
           continue;
         }
 
-        readable.push({ articleId: article.articleId, content, readingTime: article.readingTime });
+        readable.push({ article, content });
       }
 
       NewspaperHasReadableArticles.enforce({ count: tools.Int.nonNegative(readable.length) });
 
-      const file = new NewspaperFile(readable, tools.Timestamp.fromValueSafe(newspaper.createdAt));
+      const file = new NewspaperFile(
+        readable.map(({ article, content }) => ({ content, readingTime: article.readingTime })),
+        tools.Timestamp.fromValueSafe(newspaper.createdAt),
+      );
 
       await deps.Mailer.send(
         new bg.MailerTemplate(
@@ -122,7 +127,7 @@ export const NewspaperSendJobHandler =
         stream,
         {
           newspaperId: job.payload.newspaperId,
-          articleIds: readable.map((entry) => entry.articleId),
+          articleIds: readable.map((entry) => entry.article.articleId),
           userId: newspaper.userId,
         },
         deps,

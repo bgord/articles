@@ -12,7 +12,6 @@ class ListInterestTrainingSamplesQueryDrizzle implements Assessments.Queries.Lis
     const rows = await db
       .select({
         articleId: Schema.articles.id,
-        userId: Schema.articles.userId,
         url: Schema.articles.url,
         title: Schema.articles.title,
         description: Schema.articles.description,

@@ -6,11 +6,11 @@ import * as Assessments from "+assessments";
 import {
   articleArchiveCursor,
   articleArchiveItem,
-  articleContent,
-  articleContentWithoutTitle,
   articleDescription,
   articleId,
+  articleTitle,
   articleUnreadListItem,
+  articleUrl,
 } from "./articles";
 import { userId } from "./auth";
 import { GenericHourHasPassedEvent } from "./notifications";
@@ -51,29 +51,37 @@ export const GenericArticleInterestPredictJob = {
 } satisfies Assessments.Jobs.ArticleInterestPredictJobType;
 
 export const interestTrainingArticleRead = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleDismissed = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.dismissed,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleUnread = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.unread,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleWithoutTitle = {
-  ...articleContentWithoutTitle,
   articleId,
+  url: articleUrl.get(),
+  title: null,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
