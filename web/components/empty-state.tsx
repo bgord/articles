@@ -1,3 +1,4 @@
+import { createLink, type LinkComponent } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 import { Spacing } from "./spacing";
 
@@ -21,3 +22,13 @@ export function EmptyStateIcon(props: { icon: LucideIcon }) {
 export function EmptyStateMessage(props: React.JSX.IntrinsicElements["p"]) {
   return <p data-color="neutral-300" data-mt="2" {...props} />;
 }
+
+function EmptyStateAnchor(props: React.JSX.IntrinsicElements["a"]) {
+  return <a className="c-link" data-mt="2" {...props} />;
+}
+
+const EmptyStateAnchorLink = createLink(EmptyStateAnchor);
+
+export const EmptyStateLink: LinkComponent<typeof EmptyStateAnchor> = (props) => (
+  <EmptyStateAnchorLink activeProps={{}} {...props} />
+);

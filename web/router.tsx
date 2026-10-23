@@ -8,6 +8,7 @@ import { Dashboard as DashboardPage } from "./pages/dashboard";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
 import { Sources as SourcesPage } from "./pages/sources";
+import { SourceNotFound } from "./sections/source-not-found";
 import { Shell } from "./shell";
 
 type RouterContext = { request: Request | null; nonce: string; assetVersion: string };
@@ -85,6 +86,7 @@ export const sourceRoute = createRoute({
   path: "/sources/$sourceId",
   getParentRoute: () => rootRoute,
   component: SourcePage,
+  notFoundComponent: SourceNotFound,
   loader: async ({ context, params }) => {
     const source = await Sources.get(context.request, params);
 
