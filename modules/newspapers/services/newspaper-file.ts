@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { ReadingTime } from "./reading-time";
+import { ReadingTime } from "+articles/services";
 
 export type ReadableArticle = { title: string; html: string; text: string };
 

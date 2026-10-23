@@ -112,6 +112,7 @@ modules/
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
+│   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-page-limit.ts
@@ -123,6 +124,7 @@ modules/
 │       ├── article-id.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
+│       ├── article-reading-time.ts
 │       ├── article-signals-stream.ts
 │       ├── article-source-type.ts
 │       ├── article-source.ts
@@ -209,8 +211,7 @@ modules/
 │   ├── services
 │   │   ├── newspaper-effective-status.ts
 │   │   ├── newspaper-file.ts
-│   │   ├── newspaper-reservation-window.ts
-│   │   └── reading-time.ts
+│   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
 │       ├── newspaper-id.ts
