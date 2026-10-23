@@ -39,6 +39,8 @@
   "article.read.cta": "Mark as read",
   "article.reading_time": "{{minutes}} min",
   "article.reading_time.unknown": "– min",
+  "article.restore.cta": "Restore to inbox",
+  "article.restore.error": "Could not restore the article",
   "article.source.web": "Manual",
   "article.source_add.cta": "Add {{host}} to sources",
   "article.source_add.error": "Could not add {{host}} to sources",
