@@ -1,5 +1,4 @@
 /* cSpell:disable */
-import type * as tools from "@bgord/tools";
 import { Readability } from "@mozilla/readability";
 import { decodeHTMLAttribute } from "entities";
 import { parseHTML } from "linkedom";
@@ -38,6 +37,8 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
       })
       .transform(html);
 
+    const text = new Readability(parseHTML(html).document).parse()?.textContent;
+
     return {
       title: this.clip(Articles.VO.ArticleTitle, tags.get("og:title"), ArticleTitleMax),
       description: this.clip(
@@ -45,17 +46,8 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         tags.get("og:description"),
         ArticleDescriptionMax,
       ),
-      readingTime: this.readingTime(html),
+      readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
     };
-  }
-
-  private readingTime(html: string): tools.IntegerPositiveType | undefined {
-    const { document } = parseHTML(html);
-    const text = new Readability(document).parse()?.textContent;
-
-    if (!text) return undefined;
-
-    return Articles.Services.ReadingTime.minutes(text);
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
