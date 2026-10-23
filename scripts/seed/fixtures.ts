@@ -85,6 +85,14 @@ export const readerSourceMutation = {
   titleBlacklist: [],
 };
 
+export const readerArchiveMutation = {
+  email: "reader-archive-mutation@example.com",
+  sources: {
+    longUrl: { id: "70a4d675-277a-4055-b67a-4f2a49ac5026", ...feeds.longUrl },
+  },
+  titleBlacklist: [],
+};
+
 export const procrastinator = {
   email: "procrastinator@example.com",
   source: { id: "b8d4e1f2-7a3c-4e95-8b06-1c2d3e4f5a6b", url: feeds.mixed.url, addedAgo: 30 * DAY },

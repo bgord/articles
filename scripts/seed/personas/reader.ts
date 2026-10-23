@@ -9,7 +9,11 @@ import { addSource } from "../sources";
 
 export async function seedReader(
   di: BootstrapType,
-  persona: typeof fixtures.reader | typeof fixtures.readerMutation | typeof fixtures.readerSourceMutation,
+  persona:
+    | typeof fixtures.reader
+    | typeof fixtures.readerMutation
+    | typeof fixtures.readerSourceMutation
+    | typeof fixtures.readerArchiveMutation,
 ) {
   const userId = await createAccount(di, persona.email);
 

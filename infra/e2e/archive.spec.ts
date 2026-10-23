@@ -1,0 +1,139 @@
+// cSpell:ignore lobste theverge simonwillison
+import { expect, test } from "./test";
+
+test.describe("Archive - empty", () => {
+  test.use({ storageState: ".auth/empty.json" });
+
+  test("shows the archive empty state", async ({ page }) => {
+    await page.goto("/archive");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Archive" })).toBeVisible();
+    await expect(page.getByText("Nothing archived yet")).toBeVisible();
+    await expect(
+      page.getByText("Articles you read, dismiss or get in a newspaper end up here"),
+    ).toBeVisible();
+    await expect(page.getByRole("searchbox", { name: "Search archive" })).toBeHidden();
+    await expect(page.getByRole("combobox", { name: "Status" })).toBeHidden();
+  });
+});
+
+test.describe("Archive - reader", () => {
+  test.use({ storageState: ".auth/reader.json" });
+
+  test("lists the archived articles by the most recently archived first", async ({ page }) => {
+    await page.goto("/archive");
+
+    await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
+    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
+    await expect(page.getByRole("main").getByRole("listitem").nth(0)).toContainText(
+      "https://lobste.rs/posts/1",
+    );
+    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toContainText(
+      "https://www.theverge.com/posts/1",
+    );
+    await expect(page.getByRole("main").getByRole("listitem").nth(2)).toContainText(
+      "https://simonwillison.net/posts/1",
+    );
+  });
+
+  test("shows an archived article", async ({ page }) => {
+    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "https://lobste.rs/posts/1" });
+
+    await page.goto("/archive");
+
+    await expect(row.getByRole("link", { name: "https://lobste.rs/posts/1" })).toHaveAttribute(
+      "href",
+      "https://lobste.rs/posts/1",
+    );
+    await expect(row.getByText("Read", { exact: true })).toBeVisible();
+    await expect(row.getByText("– min", { exact: true })).toBeVisible();
+    await expect(row.getByRole("time")).toBeVisible();
+    await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeVisible();
+  });
+
+  test("shows restore only for a dismissed article", async ({ page }) => {
+    const read = page
+      .getByRole("main")
+      .getByRole("listitem")
+      .filter({ hasText: "https://lobste.rs/posts/1" });
+    const dismissed = page
+      .getByRole("main")
+      .getByRole("listitem")
+      .filter({ hasText: "https://www.theverge.com/posts/1" });
+
+    await page.goto("/archive");
+
+    await expect(dismissed.getByText("Dismissed", { exact: true })).toBeVisible();
+    await expect(dismissed.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
+    await expect(read.getByText("Read", { exact: true })).toBeVisible();
+    await expect(read.getByRole("button", { name: "Restore to inbox" })).toBeHidden();
+  });
+
+  test("filters the archive by status", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("combobox", { name: "Status" }).selectOption("delivered");
+
+    await expect(page).toHaveURL("/archive?status=delivered");
+    await expect(page.getByText("10 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: "Delivered" })).toHaveCount(
+      10,
+    );
+    await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(
+      /https:\/\/lobste\.rs\/posts\/51/,
+    );
+    await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
+  });
+
+  test("searches the archive", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("searchbox", { name: "Search archive" }).fill("theverge");
+
+    await expect(page).toHaveURL("/archive?query=theverge");
+    await expect(page.getByText("10 articles", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" }),
+    ).toHaveCount(10);
+  });
+
+  test("ignores a search shorter than three characters", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("searchbox", { name: "Search archive" }).fill("ve");
+
+    await expect(page).toHaveURL("/archive?query=ve");
+    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+  });
+
+  test("shows no matches for a search", async ({ page }) => {
+    await page.goto("/archive?query=kubernetes");
+
+    await expect(page.getByText("No articles match")).toBeVisible();
+    await expect(page.getByText("Try another word or status")).toBeVisible();
+    await expect(page.getByText("0 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
+    await expect(page.getByText("Nothing archived yet")).toBeHidden();
+  });
+
+  test("clears the filters", async ({ page }) => {
+    await page.goto("/archive?status=dismissed&query=theverge");
+
+    await page.getByRole("button", { name: "Clear" }).click();
+
+    await expect(page).toHaveURL("/archive");
+    await expect(page.getByRole("searchbox", { name: "Search archive" })).toHaveValue("");
+    await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
+    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+  });
+
+  test("loads more articles", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByText("40 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+  });
+});
