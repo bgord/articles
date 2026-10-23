@@ -36,7 +36,7 @@ export const anotherReadableArticle = {
   text: "Brief.",
 } satisfies Newspapers.Services.ReadableArticle;
 
-export const readableArticleReadingTime = tools.Int.positive(3);
+const readableArticleReadingTime = tools.Int.positive(3);
 
 export const newspaperFileArticle = {
   content: readableArticle,
@@ -107,7 +107,7 @@ export const articlePageReadable = {
 
 const newspaperStream = Newspapers.VO.NewspaperStream.of(newspaperId);
 
-export const anotherArticleUrl = v.parse(Articles.VO.ArticleUrlValue, "https://example.com/short-note");
+const anotherArticleUrl = v.parse(Articles.VO.ArticleUrlValue, "https://example.com/short-note");
 
 export const GenericArticleDeliveredEvent = {
   id: expectAnyId,

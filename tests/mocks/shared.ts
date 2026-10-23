@@ -8,8 +8,6 @@ export const correlationId = v.parse(bg.CorrelationId, "00000000-0000-0000-0000-
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 export const revision = new tools.Revision(0);
 
-export const temporaryFileId = v.parse(bg.UUID, "738d1d64-0828-437e-a979-3dcebafe841a");
-
 export const T0 = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-01T00:00:00Z"));
 export const T0Date = "Wed, 01 Jan 2025 00:00:00 GMT";
 
@@ -25,7 +23,6 @@ export const revisionHeaders = (revision = 0) => ({
   "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
 });
 export const correlationIdHeaders = { "correlation-id": correlationId };
-export const timeZoneOffsetHeaders = { "time-zone-offset": "60" };
 
 export const headers = (revision = 0) => ({ ...revisionHeaders(revision), ...correlationIdHeaders });
 

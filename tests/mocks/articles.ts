@@ -120,7 +120,7 @@ export const GenericArticleRestoredEvent = {
   payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleRestoredEventType;
 
-export const articleListItem = {
+const articleListItem = {
   id: articleId,
   url: articleUrl.get(),
   title: articleTitle,
@@ -172,7 +172,7 @@ export const articleArchiveItem = {
   actions: { restore: actionUnavailable },
 } satisfies Articles.Queries.ArticleArchiveItem;
 
-export const sourceArticle = {
+const sourceArticle = {
   id: articleId,
   url: articleUrl.get(),
   title: articleTitle,

@@ -3,7 +3,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import * as v from "valibot";
-import * as Auth from "+auth";
+import type * as Auth from "+auth";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
 
 export const userId = v.parse(bg.UUID, "592ddbc7-9d8f-4677-9f7c-14d88800eea7");
@@ -89,40 +89,7 @@ const anotherSession: Session = {
   id: "xXHd0LUChE6NiYnQXc8mwij7jjp5kUhs",
 };
 
-const systemUser = {
-  name: "system",
-  email: "system@example.com",
-  emailVerified: true,
-  image: null,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  updatedAt: new Date(),
-  id: Auth.VO.ADMIN_USER_ID,
-} satisfies User;
-
-const systemSession: Session = {
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  expiresAt: new Date(),
-  token: "TzXpNRK9dQmVbW4sJhLyCe2Ff7uAgQ3o",
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  updatedAt: new Date(),
-  ipAddress: "",
-  userAgent: "Mozilla/5.0",
-  userId: Auth.VO.ADMIN_USER_ID,
-  id: "Kk3wR7pVn0aZsQdHtXmL6yBgUfCe9iJx",
-};
-
 export const auth = { user, session, path: "/get-session", options: {} } as const;
-
-export const adminAuth = {
-  user: systemUser,
-  session: systemSession,
-  path: "/get-session",
-  options: {},
-} as const;
 
 export const anotherAuth = {
   user: anotherUser,
