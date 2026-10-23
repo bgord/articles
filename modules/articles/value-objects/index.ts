@@ -6,7 +6,6 @@ export * from "./article-description";
 export * from "./article-id";
 export * from "./article-open-target";
 export * from "./article-open-target-options";
-export * from "./article-reading-time";
 export * from "./article-signals-stream";
 export * from "./article-source";
 export * from "./article-source-type";

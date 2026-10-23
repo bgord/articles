@@ -1,13 +1,12 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type * as ArticlesVO from "+articles/value-objects";
 
 export type ReadableArticle = { title: string; html: string; text: string };
 
 export type NewspaperFileArticle = {
   content: ReadableArticle;
-  readingTime: ArticlesVO.ArticleReadingTimeType | null;
+  readingTime: tools.IntegerPositiveType | null;
 };
 
 export class NewspaperFile extends bg.FileDraft {
@@ -37,12 +36,12 @@ export class NewspaperFile extends bg.FileDraft {
       return {
         anchor: `article-${index + 1}`,
         heading: article.readingTime === null ? title : `${title} (${article.readingTime} min)`,
-        minutes: article.readingTime ?? 0,
+        readingTime: article.readingTime,
         html: article.content.html,
       };
     });
 
-    const total = entries.reduce((sum, entry) => sum + entry.minutes, 0);
+    const total = entries.reduce((sum, entry) => sum + (entry.readingTime ?? 0), 0);
     const contents = entries.map((entry) => `<li><a href="#${entry.anchor}">${entry.heading}</a></li>`);
     const sections = entries.map(
       (entry) =>

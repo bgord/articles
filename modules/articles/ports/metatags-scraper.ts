@@ -1,4 +1,5 @@
 // cSpell:ignore metatags
+import type * as tools from "@bgord/tools";
 import type * as VO from "+articles/value-objects";
 
 export const MetatagsScraperError = { NotFound: "article.not.found", NotHtml: "article.not.html" };
@@ -6,7 +7,7 @@ export const MetatagsScraperError = { NotFound: "article.not.found", NotHtml: "a
 export type MetatagsType = {
   title?: VO.ArticleTitleType;
   description?: VO.ArticleDescriptionType;
-  readingTime?: VO.ArticleReadingTimeType;
+  readingTime?: tools.IntegerPositiveType;
 };
 
 export interface MetatagsScraperPort {

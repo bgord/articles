@@ -36,7 +36,7 @@ export const anotherReadableArticle = {
   text: "Brief.",
 } satisfies Newspapers.Services.ReadableArticle;
 
-export const readableArticleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 3);
+export const readableArticleReadingTime = tools.Int.positive(3);
 
 export const newspaperFileArticle = {
   content: readableArticle,

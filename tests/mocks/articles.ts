@@ -27,7 +27,7 @@ export const articleDescription = v.parse(
   "Writing at the end of the world, from Iceland",
 );
 
-export const articleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 1);
+export const articleReadingTime = tools.Int.positive(1);
 
 export const articleSourceWeb = {
   type: Articles.VO.ArticleSourceTypeEnum.web,

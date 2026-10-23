@@ -61,7 +61,7 @@ export class Article {
     url: VO.ArticleUrl,
     title: VO.ArticleTitleType | undefined,
     description: VO.ArticleDescriptionType | undefined,
-    readingTime: VO.ArticleReadingTimeType | undefined,
+    readingTime: tools.IntegerPositiveType | undefined,
     source: VO.ArticleSourceType,
     userId: Auth.VO.UserIdType,
     deps: Dependencies,

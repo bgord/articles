@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+articles/value-objects";
@@ -13,7 +14,7 @@ export const ArticleAddedEvent = v.object({
     url: VO.ArticleUrlValue,
     title: v.optional(VO.ArticleTitle),
     description: v.optional(VO.ArticleDescription),
-    readingTime: v.optional(VO.ArticleReadingTime),
+    readingTime: v.optional(tools.IntegerPositive),
     source: VO.ArticleSource,
     userId: Auth.VO.UserId,
   }),

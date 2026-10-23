@@ -19,7 +19,7 @@ export type ArticleListItem = {
 };
 
 export type ArticleUnreadListItem = ArticleListItem & {
-  readingTime: VO.ArticleReadingTimeType | null;
+  readingTime: tools.IntegerPositiveType | null;
   actions: { sourceAdd: bg.ActionState };
 };
 

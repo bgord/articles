@@ -125,7 +125,6 @@ modules/
 │       ├── article-id.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
-│       ├── article-reading-time.ts
 │       ├── article-signals-stream.ts
 │       ├── article-source-type.ts
 │       ├── article-source.ts

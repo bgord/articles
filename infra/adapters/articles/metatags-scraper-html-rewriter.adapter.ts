@@ -1,4 +1,5 @@
 /* cSpell:disable */
+import type * as tools from "@bgord/tools";
 import { Readability } from "@mozilla/readability";
 import { decodeHTMLAttribute } from "entities";
 import { parseHTML } from "linkedom";
@@ -48,13 +49,13 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
     };
   }
 
-  private readingTime(html: string): Articles.VO.ArticleReadingTimeType | undefined {
+  private readingTime(html: string): tools.IntegerPositiveType | undefined {
     const { document } = parseHTML(html);
     const text = new Readability(document).parse()?.textContent;
 
     if (!text) return undefined;
 
-    return v.parse(Articles.VO.ArticleReadingTime, Articles.Services.ReadingTime.minutes(text));
+    return Articles.Services.ReadingTime.minutes(text);
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
