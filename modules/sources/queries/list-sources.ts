@@ -3,11 +3,6 @@ import type * as Auth from "+auth";
 import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as VO from "+sources/value-objects";
 
-export type SourceQualityView = {
-  value: tools.IntegerNonNegativeType | null;
-  verdict: VO.SourceQualityVerdictEnum;
-};
-
 export type SourceAlarms = { quality: boolean };
 
 export type SourceListItem = {
@@ -15,7 +10,7 @@ export type SourceListItem = {
   url: SourceUrlPartsType;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
-  quality: SourceQualityView;
+  quality: tools.IntegerNonNegativeType | null;
   cadence: VO.SourceCadenceEnum;
   alarms: SourceAlarms;
   lastAddedAt: tools.TimestampValueType | null;

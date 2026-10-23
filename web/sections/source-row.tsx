@@ -9,8 +9,6 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
 
   const { source } = props;
 
-  const verdict = t(`source.verdict.${source.quality.verdict}`);
-
   return (
     <ui.HairlineRow
       data-cross="center"
@@ -23,12 +21,8 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       <ui.SourceHalo
         alarm={Object.values(source.alarms).some(Boolean)}
         initial={source.url.initial}
-        quality={source.quality.value}
-        title={
-          source.quality.value === null
-            ? verdict
-            : t("source.row.quality", { verdict, quality: source.quality.value })
-        }
+        quality={source.quality}
+        title={source.quality === null ? undefined : `${source.quality}%`}
       />
 
       <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>

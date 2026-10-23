@@ -69,10 +69,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           url: Sources.Services.SourceUrlParts.from(source.url),
           revision: source.revision,
           createdAt: source.createdAt,
-          quality: {
-            value: quality.value(),
-            verdict: Sources.Services.SourceQualityVerdict.from(quality.value()),
-          },
+          quality: quality.value(),
           cadence: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
           alarms: { quality: quality.isAlarming() },
           lastAddedAt: source.lastAddedAt,

@@ -83,10 +83,5 @@
   "source.remove.error": "Could not remove the source",
   "source.remove.header": "Remove source",
   "source.remove.info": "Removing {{host}} stops fetching new articles. Articles already added are kept.",
-  "source.remove.title": "Remove {{host}}",
-  "source.row.quality": "{{verdict}}, {{quality}}%",
-  "source.verdict.high": "Mostly kept",
-  "source.verdict.low": "Rarely kept",
-  "source.verdict.mid": "Sometimes kept",
-  "source.verdict.new": "New"
+  "source.remove.title": "Remove {{host}}"
 }

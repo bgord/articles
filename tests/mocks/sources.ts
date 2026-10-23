@@ -252,20 +252,12 @@ export const sourceRecent = {
   severalDaily: tools.Int.nonNegative(90),
 };
 
-export const sourceQualityValue = {
-  zero: tools.Int.nonNegative(0),
-  belowMid: tools.Int.nonNegative(24),
-  mid: tools.Int.nonNegative(25),
-  belowHigh: tools.Int.nonNegative(59),
-  high: tools.Int.nonNegative(60),
-};
-
 export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
-  quality: { value: tools.Int.nonNegative(50), verdict: Sources.VO.SourceQualityVerdictEnum.mid },
+  quality: tools.Int.nonNegative(50),
   cadence: Sources.VO.SourceCadenceEnum.weekly,
   alarms: { quality: false },
   lastAddedAt: T0.ms,

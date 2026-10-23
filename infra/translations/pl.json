@@ -83,10 +83,5 @@
   "source.remove.error": "Nie udało się usunąć źródła",
   "source.remove.header": "Usuń źródło",
   "source.remove.info": "Usunięcie {{host}} zatrzymuje pobieranie nowych artykułów. Dodane już artykuły zostają.",
-  "source.remove.title": "Usuń {{host}}",
-  "source.row.quality": "{{verdict}}, {{quality}}%",
-  "source.verdict.high": "Zwykle zachowane",
-  "source.verdict.low": "Rzadko zachowane",
-  "source.verdict.mid": "Czasem zachowane",
-  "source.verdict.new": "Nowe"
+  "source.remove.title": "Usuń {{host}}"
 }

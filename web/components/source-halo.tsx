@@ -15,7 +15,7 @@ export function SourceHalo(props: {
   quality: number | null;
   alarm: boolean;
   initial: string;
-  title: string;
+  title?: string;
 }) {
   const tone: SourceHaloTone = props.alarm ? "alarm" : props.quality === null ? "new" : "default";
 
