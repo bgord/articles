@@ -15,6 +15,22 @@ test.describe("Archive - empty", () => {
     await expect(page.getByRole("searchbox", { name: "Search archive" })).toBeHidden();
     await expect(page.getByRole("combobox", { name: "Status" })).toBeHidden();
   });
+
+  test("shows empty statistics", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Statistics" }).click();
+
+    await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("definition")).toHaveText([
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+    ]);
+    await expect(page.getByRole("dialog", { name: "Statistics" }).getByText(/per day/)).toBeHidden();
+  });
 });
 
 test.describe("Archive - reader", () => {
@@ -135,5 +151,38 @@ test.describe("Archive - reader", () => {
 
     await expect(page.getByText("40 articles", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+  });
+
+  test("shows the statistics", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Statistics" }).click();
+
+    await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("term")).toHaveText([
+      "Added",
+      "Delivered",
+      "Unread",
+      "Opened",
+      "Read",
+      "Dismissed",
+    ]);
+    await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("definition")).toHaveText([
+      "~2 per day141",
+      "10",
+      "10",
+      "0",
+      "79",
+      "42",
+    ]);
+  });
+
+  test("closes the statistics", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Statistics" }).click();
+    await page.getByRole("dialog", { name: "Statistics" }).getByRole("button", { name: "Close" }).click();
+
+    await expect(page.getByRole("dialog", { name: "Statistics" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Statistics" })).toBeVisible();
   });
 });

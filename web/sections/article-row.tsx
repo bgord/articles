@@ -21,7 +21,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
       data-bwb="hairline"
       data-cross="stretch"
       data-stack="x"
-      title={t(`article.interest.${props.assessments.band}`)}
+      title={t(ui.InterestRailTitle[props.assessments.band])}
       {...ui.Spacing.row}
     >
       <div

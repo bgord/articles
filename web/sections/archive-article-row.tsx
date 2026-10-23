@@ -34,7 +34,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
       data-bwb="hairline"
       data-cross="center"
       data-stack="x"
-      title={t(`article.interest.${props.assessments.band}`)}
+      title={t(ui.InterestRailTitle[props.assessments.band])}
       {...ui.Spacing.rowCompact}
     >
       <div

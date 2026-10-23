@@ -7,3 +7,10 @@ export const InterestRail = {
   [InterestBandEnum.unlikely]: { "data-bcl": "neutral-800", "data-bsl": "solid" },
   [InterestBandEnum.unscored]: { "data-bcl": "neutral-600", "data-bsl": "dashed" },
 } as const;
+
+export const InterestRailTitle = {
+  [InterestBandEnum.likely]: "article.interest.likely",
+  [InterestBandEnum.maybe]: "article.interest.maybe",
+  [InterestBandEnum.unlikely]: "article.interest.unlikely",
+  [InterestBandEnum.unscored]: "article.interest.not_scored",
+} as const;

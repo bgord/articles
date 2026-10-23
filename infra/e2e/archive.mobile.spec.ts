@@ -24,4 +24,14 @@ test.describe("Archive - reader", () => {
 
     await expect(row.getByRole("button", { name: "Restore to inbox" })).toBeInViewport({ ratio: 1 });
   });
+
+  test("keeps the statistics within the viewport", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Statistics" }).click();
+
+    await expect(
+      page.getByRole("dialog", { name: "Statistics" }).getByRole("button", { name: "Close" }),
+    ).toBeInViewport({ ratio: 1 });
+  });
 });
