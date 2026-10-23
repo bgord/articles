@@ -5,7 +5,7 @@ import * as Articles from "+articles";
 import * as Sources from "+sources";
 import { userId } from "./auth";
 import { actionAvailable, commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceId, sourceListItem, sourceUrl } from "./sources";
+import { sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -133,18 +133,24 @@ export const articleListItem = {
 export const articleUnreadListItem = {
   ...articleListItem,
   readingTime: articleReadingTime,
+  homepage: { url: "https://example.com", host: "example.com" },
   actions: { sourceAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem;
 
 export const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
-  url: sourceUrl,
+  url: sourceUrlParts,
 } satisfies Articles.Queries.ArticleListSource;
 
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,
-  url: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+  url: {
+    full: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+    host: "feeds.example.org",
+    path: "/rss.xml",
+    initial: "F",
+  },
 } satisfies Articles.Queries.ArticleListSource;
 
 export const articleContent = {
@@ -176,7 +182,11 @@ export const sourceArticle = {
 export const sourceGetResponse = {
   data: {
     ...sourceListItem,
-    counts: { kept: tools.Int.nonNegative(4), considered: tools.Int.nonNegative(8), window: tools.Int.positive(90) },
+    counts: {
+      kept: tools.Int.nonNegative(4),
+      considered: tools.Int.nonNegative(8),
+      window: tools.Int.positive(90),
+    },
   },
   articles: [sourceArticle],
 } satisfies Sources.Queries.SourceGetResponse;

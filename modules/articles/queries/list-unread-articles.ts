@@ -2,11 +2,12 @@ import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import type * as VO from "+articles/value-objects";
+import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as SourcesVO from "+sources/value-objects";
 
 export type ArticleListSource =
   | { type: VO.ArticleSourceTypeEnum.web }
-  | { type: VO.ArticleSourceTypeEnum.rss; sourceId: SourcesVO.SourceIdType; url: SourcesVO.SourceUrlType };
+  | { type: VO.ArticleSourceTypeEnum.rss; sourceId: SourcesVO.SourceIdType; url: SourceUrlPartsType };
 
 export type ArticleListItem = {
   id: VO.ArticleIdType;
@@ -20,6 +21,7 @@ export type ArticleListItem = {
 
 export type ArticleUnreadListItem = ArticleListItem & {
   readingTime: tools.IntegerPositiveType | null;
+  homepage: { url: string; host: string };
   actions: { sourceAdd: bg.ActionState };
 };
 

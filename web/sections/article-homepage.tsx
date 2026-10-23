@@ -14,7 +14,7 @@ export function ArticleHomepage(props: ArticleUnreadItem) {
       data-hover-color="neutral-100"
       data-shrink="0"
       data-stack="x"
-      href={new URL(props.url).origin}
+      href={props.homepage.url}
       onClick={() =>
         fetch(`/api/articles/${props.id}/open`, {
           method: "POST",

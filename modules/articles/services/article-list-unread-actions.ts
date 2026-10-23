@@ -10,7 +10,7 @@ export class ArticleListUnreadActions {
   calculate(): Queries.ArticleUnreadListItem["actions"] {
     const fromSameHostSource =
       this.facts.source.type === VO.ArticleSourceTypeEnum.rss &&
-      new URL(this.facts.source.url).host === new URL(this.facts.url).host;
+      new URL(this.facts.source.url.full).host === new URL(this.facts.url).host;
 
     return { sourceAdd: bg.ActionState.of(!fromSameHostSource) };
   }

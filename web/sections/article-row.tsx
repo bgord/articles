@@ -21,8 +21,6 @@ const rail = {
 export function ArticleRow(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
 
-  const host = new URL(props.url).host;
-
   const sourceAdded = bg.useToggle({ name: `article-source-added-${props.id}` });
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${props.id}` });
 
@@ -139,7 +137,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
               {...ui.Gap.inline}
             >
               <Rss data-size="xs" />
-              {new URL(props.source.url).host}
+              {props.source.url.host}
             </Link>
           )}
 
@@ -153,13 +151,13 @@ export function ArticleRow(props: ArticleUnreadItem) {
 
         {sourceAdded.on && (
           <output aria-live="polite" data-fs="xs" data-tone="positive">
-            {t("article.source_add.success", { host })}
+            {t("article.source_add.success", { host: props.homepage.host })}
           </output>
         )}
 
         {sourceAddFailure.on && (
           <output aria-live="assertive" data-fs="xs" data-tone="danger">
-            {t("article.source_add.error", { host })}
+            {t("article.source_add.error", { host: props.homepage.host })}
           </output>
         )}
       </div>

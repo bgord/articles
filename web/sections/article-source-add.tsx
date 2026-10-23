@@ -7,14 +7,13 @@ export function ArticleSourceAdd(
 ) {
   const t = bg.useTranslations();
   const { toggle: failure, rest: article } = bg.extractUseToggle(props);
-  const homepage = new URL(article.url);
 
   const mutation = bg.useMutation({
     perform: () =>
       fetch("/api/sources/add", {
         method: "POST",
         credentials: "include",
-        body: JSON.stringify({ url: homepage.origin }),
+        body: JSON.stringify({ url: article.homepage.url }),
       }),
     onSuccess: bg.exec([failure.disable, article.onAdded]),
     onError: failure.enable,
@@ -25,7 +24,7 @@ export function ArticleSourceAdd(
   return (
     <button
       aria-busy={mutation.isLoading}
-      aria-label={t("article.source_add.cta", { host: homepage.host })}
+      aria-label={t("article.source_add.cta", { host: article.homepage.host })}
       data-br="sm"
       data-color="neutral-600"
       data-cursor="pointer"
@@ -38,7 +37,7 @@ export function ArticleSourceAdd(
       data-stack="x"
       disabled={mutation.isLoading}
       onClick={() => mutation.mutate()}
-      title={t("article.source_add.cta", { host: homepage.host })}
+      title={t("article.source_add.cta", { host: article.homepage.host })}
       type="button"
     >
       <Plus {...bg.Rhythm(10).times(1).style.square} />
