@@ -84,7 +84,6 @@
   "source.remove.header": "Usuń źródło",
   "source.remove.info": "Usunięcie {{host}} zatrzymuje pobieranie nowych artykułów. Dodane już artykuły zostają.",
   "source.remove.title": "Usuń {{host}}",
-  "source.row.overdue": "Dłużej niż zwykle",
   "source.row.quality": "{{verdict}}, {{quality}}%",
   "source.verdict.high": "Zwykle zachowane",
   "source.verdict.low": "Rzadko zachowane",

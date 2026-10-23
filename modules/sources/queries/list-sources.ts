@@ -16,7 +16,6 @@ export type SourceListItem = {
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
   quality: SourceQualityView;
-  recent: tools.IntegerNonNegativeType;
   cadence: VO.SourceCadenceEnum;
   alarms: SourceAlarms;
   lastAddedAt: tools.TimestampValueType | null;

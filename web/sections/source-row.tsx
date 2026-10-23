@@ -1,8 +1,7 @@
 import * as bg from "@bgord/ui";
-import { Clock, ClockAlert } from "lucide-react";
+import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
-import { SourceFormat } from "../services/source-format";
 import { SourceRemove } from "./source-remove";
 
 export function SourceRow(props: { source: SourceListItem; first: boolean }) {
@@ -11,8 +10,6 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
   const { source } = props;
 
   const verdict = t(`source.verdict.${source.quality.verdict}`);
-  const overdue = SourceFormat.overdue(source, bg.Clock.now());
-  const LatestIcon = overdue ? ClockAlert : Clock;
 
   return (
     <ui.HairlineRow
@@ -24,7 +21,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       {...ui.Spacing.row}
     >
       <ui.SourceHalo
-        alarm={source.alarms.quality}
+        alarm={Object.values(source.alarms).some(Boolean)}
         initial={source.url.initial}
         quality={source.quality.value}
         title={
@@ -48,14 +45,13 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
 
           {source.lastAddedAt !== null && (
             <span
-              data-color={overdue ? "warning-300" : "neutral-600"}
+              data-color="neutral-600"
               data-cross="center"
               data-shrink="0"
               data-stack="x"
-              title={overdue ? t("source.row.overdue") : undefined}
               {...ui.Gap.inline}
             >
-              <LatestIcon data-size="xs" />
+              <Clock data-size="xs" />
 
               <bg.DateTime format="ago" value={source.lastAddedAt} />
             </span>
