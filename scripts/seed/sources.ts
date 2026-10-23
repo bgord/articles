@@ -1,0 +1,27 @@
+import * as bg from "@bgord/bun";
+import * as v from "valibot";
+import type * as Auth from "+auth";
+import * as Sources from "+sources";
+import type { BootstrapType } from "+infra/bootstrap";
+
+export async function addSource(
+  di: BootstrapType,
+  userId: Auth.VO.UserIdType,
+  source: { id: string; url: string },
+) {
+  const deps = { ...di.Adapters.System, ...di.Tools };
+
+  const command = bg.command(
+    Sources.Commands.SourceAddCommand,
+    {
+      payload: {
+        sourceId: v.parse(Sources.VO.SourceId, source.id),
+        url: v.parse(Sources.VO.SourceUrl, source.url),
+        userId,
+      },
+    },
+    deps,
+  );
+
+  await di.Tools.CommandBus.emit(command);
+}

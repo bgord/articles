@@ -1,0 +1,62 @@
+import * as bg from "@bgord/ui";
+import { useRouter } from "@tanstack/react-router";
+import { Plus } from "lucide-react";
+import { Form } from "../../app/services/source-add-form";
+import * as ui from "../components";
+import { sourcesRoute } from "../router";
+
+export function SourceAdd() {
+  const t = bg.useTranslations();
+  const router = useRouter();
+
+  const url = bg.useTextField(Form.url.field);
+
+  const mutation = bg.useMutation({
+    perform: () =>
+      fetch("/api/sources/add", {
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({ url: url.value }),
+      }),
+    onSuccess: async (_, context) => {
+      await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
+      bg.Fields.clearAll([url]);
+      context.form?.reset();
+    },
+  });
+
+  return (
+    <form aria-busy={mutation.isLoading} data-stack="y" onSubmit={mutation.handleSubmit} {...ui.Gap.cluster}>
+      <div data-stack="x" {...ui.Gap.cluster}>
+        <input
+          aria-label={t("source.add.url.label")}
+          className="c-input"
+          data-grow="1"
+          data-minw="0"
+          maxLength={Form.url.pattern.max}
+          placeholder={t("source.add.url.placeholder")}
+          required
+          type="url"
+          {...bg.Autocomplete.off}
+          {...url.input.props}
+        />
+
+        <button
+          className="c-button"
+          data-variant="primary"
+          disabled={url.empty || mutation.isLoading}
+          type="submit"
+        >
+          <Plus data-size="sm" />
+          {t("source.add.submit.cta")}
+        </button>
+      </div>
+
+      {mutation.isError && (
+        <output aria-live="assertive" data-tone="danger">
+          {t("source.add.error")}
+        </output>
+      )}
+    </form>
+  );
+}

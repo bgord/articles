@@ -12,9 +12,9 @@ export function createFeedReader(
   deps: Dependencies,
 ): Sources.Ports.FeedReaderPort {
   return {
-    [bg.NodeEnvironmentEnum.local]: new FeedReaderFastXmlParserAdapter(deps),
+    [bg.NodeEnvironmentEnum.local]: new FeedReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new FeedReaderNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new FeedReaderFastXmlParserAdapter(deps),
+    [bg.NodeEnvironmentEnum.staging]: new FeedReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new FeedReaderFastXmlParserAdapter(deps),
   }[Env.type];
 }

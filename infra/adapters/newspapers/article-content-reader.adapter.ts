@@ -12,9 +12,9 @@ export function createArticleContentReader(
   deps: Dependencies,
 ): Newspapers.Ports.ArticleContentReaderPort {
   return {
-    [bg.NodeEnvironmentEnum.local]: new ArticleContentReaderReadabilityAdapter(deps),
+    [bg.NodeEnvironmentEnum.local]: new ArticleContentReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new ArticleContentReaderNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new ArticleContentReaderReadabilityAdapter(deps),
+    [bg.NodeEnvironmentEnum.staging]: new ArticleContentReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new ArticleContentReaderReadabilityAdapter(deps),
   }[Env.type];
 }

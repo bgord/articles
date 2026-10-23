@@ -1,19 +1,25 @@
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
+import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as VO from "+sources/value-objects";
+
+export type SourceCadenceView = {
+  value: VO.SourceCadenceEnum;
+  recent: tools.IntegerNonNegativeType;
+  window: number;
+};
 
 export type SourceAlarms = { quality: boolean };
 
 export type SourceListItem = {
   id: VO.SourceIdType;
-  url: VO.SourceUrlType;
+  url: SourceUrlPartsType;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
   quality: tools.IntegerNonNegativeType | null;
-  recent: tools.IntegerNonNegativeType;
+  cadence: SourceCadenceView;
   alarms: SourceAlarms;
   lastAddedAt: tools.TimestampValueType | null;
-  lastKeptAt: tools.TimestampValueType | null;
 };
 
 export type SourceListResponse = { data: ReadonlyArray<SourceListItem> };

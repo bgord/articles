@@ -12,9 +12,9 @@ export function createFeedLinkDiscoverer(
   deps: Dependencies,
 ): Sources.Ports.FeedLinkDiscovererPort {
   return {
-    [bg.NodeEnvironmentEnum.local]: new FeedLinkDiscovererHtmlRewriterAdapter(deps),
+    [bg.NodeEnvironmentEnum.local]: new FeedLinkDiscovererNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new FeedLinkDiscovererNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new FeedLinkDiscovererHtmlRewriterAdapter(deps),
+    [bg.NodeEnvironmentEnum.staging]: new FeedLinkDiscovererNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new FeedLinkDiscovererHtmlRewriterAdapter(deps),
   }[Env.type];
 }

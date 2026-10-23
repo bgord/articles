@@ -13,9 +13,9 @@ export function createMetatagsScraper(
   deps: Dependencies,
 ): Articles.Ports.MetatagsScraperPort {
   return {
-    [bg.NodeEnvironmentEnum.local]: new MetatagsScraperHtmlRewriterAdapter(deps),
+    [bg.NodeEnvironmentEnum.local]: new MetatagsScraperNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new MetatagsScraperNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new MetatagsScraperHtmlRewriterAdapter(deps),
+    [bg.NodeEnvironmentEnum.staging]: new MetatagsScraperNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new MetatagsScraperHtmlRewriterAdapter(deps),
   }[Env.type];
 }

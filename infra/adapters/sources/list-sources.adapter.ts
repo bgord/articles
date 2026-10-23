@@ -38,11 +38,6 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         `,
         recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
         lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
-        lastKeptAt: sql<tools.TimestampValueType | null>`
-          max(case when ${Schema.articles.status} in (
-            ${Articles.VO.ArticleStatusEnum.read}, ${Articles.VO.ArticleStatusEnum.delivered}
-          ) then ${Schema.articles.createdAt} end)
-        `,
       })
       .from(Schema.sources)
       .leftJoin(
@@ -67,16 +62,21 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           delivered: tools.Int.nonNegative(source.delivered),
         });
 
+        const recent = tools.Int.nonNegative(source.recent);
+
         return {
           id: source.id,
-          url: source.url,
+          url: Sources.Services.SourceUrlParts.from(source.url),
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.value(),
-          recent: tools.Int.nonNegative(source.recent),
+          cadence: {
+            value: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
+            recent,
+            window: Sources.VO.SourceRecentWindow.days,
+          },
           alarms: { quality: quality.isAlarming() },
           lastAddedAt: source.lastAddedAt,
-          lastKeptAt: source.lastKeptAt,
         };
       }),
     };

@@ -214,16 +214,53 @@ export const sourceArticleCountsDelivered = {
   delivered: tools.Int.nonNegative(1),
 } satisfies Sources.Services.SourceArticleCounts;
 
+export const sourceUrlParts = {
+  full: sourceUrl,
+  host: "example.com",
+  path: "/feed.xml",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
+export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.example.com/feed.xml?format=atom");
+
+export const sourceUrlWithWwwParts = {
+  full: sourceUrlWithWww,
+  host: "example.com",
+  path: "/feed.xml?format=atom",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
+export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://example.com");
+
+export const sourceUrlRootParts = {
+  full: sourceUrlRoot,
+  host: "example.com",
+  path: "/",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
+export const sourceRecent = {
+  none: tools.Int.nonNegative(0),
+  single: tools.Int.nonNegative(1),
+  belowWeekly: tools.Int.nonNegative(4),
+  weekly: tools.Int.nonNegative(5),
+  belowFewWeekly: tools.Int.nonNegative(8),
+  fewWeekly: tools.Int.nonNegative(9),
+  belowDaily: tools.Int.nonNegative(29),
+  daily: tools.Int.nonNegative(30),
+  belowSeveralDaily: tools.Int.nonNegative(89),
+  severalDaily: tools.Int.nonNegative(90),
+};
+
 export const sourceListItem = {
   id: sourceId,
-  url: sourceUrl,
+  url: sourceUrlParts,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),
-  recent: tools.Int.nonNegative(8),
+  cadence: { value: Sources.VO.SourceCadenceEnum.weekly, recent: tools.Int.nonNegative(8), window: 30 },
   alarms: { quality: false },
   lastAddedAt: T0.ms,
-  lastKeptAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;
 
 export const sourceCrawlWindowItem = {

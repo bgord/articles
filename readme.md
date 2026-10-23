@@ -326,13 +326,16 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── source-cadence.ts
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
+│   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts
 │       ├── source-articles-preview-limit.ts
+│       ├── source-cadence.ts
 │       ├── source-id.ts
 │       ├── source-recent-window.ts
 │       ├── source-status.ts
@@ -389,6 +392,9 @@ app/
 │   │   └── source-remove.ts
 │   └── statistics
 │       └── statistics-get.ts
+└── services
+    ├── source-add-form.ts
+    └── source-list-filters-form.ts
 ```
 
 ## Infra:
