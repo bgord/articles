@@ -86,7 +86,6 @@
   "source.remove.title": "Remove {{host}}",
   "source.row.overdue": "Longer than usual",
   "source.row.quality": "{{verdict}}, {{quality}}%",
-  "source.verdict.alarm": "Never kept",
   "source.verdict.high": "Mostly kept",
   "source.verdict.low": "Rarely kept",
   "source.verdict.mid": "Sometimes kept",

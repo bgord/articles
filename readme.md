@@ -328,6 +328,7 @@ modules/
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-cadence.ts
 │   │   ├── source-crawl-window.ts
+│   │   ├── source-quality-verdict.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
@@ -337,6 +338,7 @@ modules/
 │       ├── source-articles-preview-limit.ts
 │       ├── source-cadence.ts
 │       ├── source-id.ts
+│       ├── source-quality-verdict.ts
 │       ├── source-recent-window.ts
 │       ├── source-status.ts
 │       ├── source-url.ts

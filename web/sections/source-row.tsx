@@ -10,7 +10,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
 
   const { source } = props;
 
-  const verdict = t(`source.verdict.${SourceFormat.verdict(source)}`);
+  const verdict = t(`source.verdict.${source.quality.verdict}`);
   const overdue = SourceFormat.overdue(source, bg.Clock.now());
   const LatestIcon = overdue ? ClockAlert : Clock;
 
@@ -26,9 +26,11 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       <ui.SourceHalo
         alarm={source.alarms.quality}
         initial={source.url.initial}
-        quality={source.quality}
+        quality={source.quality.value}
         title={
-          source.quality === null ? verdict : t("source.row.quality", { verdict, quality: source.quality })
+          source.quality.value === null
+            ? verdict
+            : t("source.row.quality", { verdict, quality: source.quality.value })
         }
       />
 
