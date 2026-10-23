@@ -60,9 +60,12 @@ export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ProfilePage,
   loader: async ({ context }) => {
-    const { weeklySummary } = await Preferences.getWeeklySummary(context.request);
+    const [{ weeklySummary }, { unreadReminder }] = await Promise.all([
+      Preferences.getWeeklySummary(context.request),
+      Preferences.getUnreadReminder(context.request),
+    ]);
 
-    return { weeklySummary };
+    return { weeklySummary, unreadReminder };
   },
 });
 

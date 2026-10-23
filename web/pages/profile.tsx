@@ -5,6 +5,7 @@ import { ProfileAccountDelete } from "../sections/profile-account-delete";
 import { ProfileAvatarChange } from "../sections/profile-avatar-change";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfilePasswordChange } from "../sections/profile-password-change";
+import { ProfileUnreadReminder } from "../sections/profile-unread-reminder";
 import { ProfileWeeklySummary } from "../sections/profile-weekly-summary";
 
 export function Profile() {
@@ -25,6 +26,8 @@ export function Profile() {
       <ProfileLanguageSelector />
 
       <ProfileWeeklySummary />
+
+      <ProfileUnreadReminder />
 
       <ProfilePasswordChange />
 
