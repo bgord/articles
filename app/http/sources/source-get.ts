@@ -2,9 +2,9 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Sources from "+sources";
 
-type Dependencies = { ListSourceArticlesQuery: Sources.Queries.ListSourceArticles };
+type Dependencies = { GetSourceQuery: Sources.Queries.GetSource };
 
-export const SourceArticleList =
+export const SourceGet =
   (deps: Dependencies): bg.EndpointPort =>
   async (context) => {
     const params = context.request.params();
@@ -12,7 +12,9 @@ export const SourceArticleList =
     const userId = context.identity.authenticatedUserId();
     const sourceId = v.parse(Sources.VO.SourceId, params["sourceId"]);
 
-    const articles = await deps.ListSourceArticlesQuery.execute(userId, sourceId);
+    const source = await deps.GetSourceQuery.execute(userId, sourceId);
 
-    return Response.json(articles);
+    if (!source) return new Response(null, { status: 404 });
+
+    return Response.json(source);
   };
