@@ -6,7 +6,7 @@ export function InboxHeader() {
   const { articles } = inboxRoute.useLoaderData();
 
   return (
-    <h1>
+    <h1 data-cross="center" data-stack="x">
       {t("app.inbox")}
 
       {articles.data.length > 0 && (
