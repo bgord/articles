@@ -8,6 +8,7 @@
   "app.name": "raok",
   "app.profile": "Profil",
   "app.save": "Zapisz",
+  "app.sources": "Źródła",
   "auth.change_password.desc": "Otrzymasz link do ustawienia nowego hasła",
   "auth.change_password.error": "Nie udało się wysłać linku",
   "auth.change_password.header": "Zmiana hasła",
@@ -59,5 +60,6 @@
   "profile.weekly_summary.header": "Tygodniowe podsumowanie",
   "profile.weekly_summary.hint": "W każdy poniedziałek e-mail ze statystykami czytania z zeszłego tygodnia",
   "profile.weekly_summary.off.value": "Wyłączone",
-  "profile.weekly_summary.on.value": "Włączone"
+  "profile.weekly_summary.on.value": "Włączone",
+  "source.list.header": "Źródła"
 }

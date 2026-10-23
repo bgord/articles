@@ -8,6 +8,7 @@
   "app.name": "raok",
   "app.profile": "Profile",
   "app.save": "Save",
+  "app.sources": "Sources",
   "auth.change_password.desc": "You will be redirected to a form to set a new password",
   "auth.change_password.error": "Could not send the reset link",
   "auth.change_password.header": "Change password",
@@ -59,5 +60,6 @@
   "profile.weekly_summary.header": "Weekly summary",
   "profile.weekly_summary.hint": "Every Monday, an email with your reading stats from last week",
   "profile.weekly_summary.off.value": "Off",
-  "profile.weekly_summary.on.value": "On"
+  "profile.weekly_summary.on.value": "On",
+  "source.list.header": "Sources"
 }
