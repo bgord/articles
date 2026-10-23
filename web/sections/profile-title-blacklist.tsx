@@ -1,10 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Ban, Plus } from "lucide-react";
-import {
-  ArticleTitleTokenMax,
-  ArticleTitleTokenMin,
-} from "../../modules/articles/value-objects/article-title-token.validation";
+import { Form } from "../../app/services/article-title-blacklist-token-add-form";
 import * as ui from "../components";
 import { profileRoute } from "../router";
 import { ProfileTitleBlacklistTokenRemove } from "./profile-title-blacklist-token-remove";
@@ -15,14 +12,14 @@ export function ProfileTitleBlacklist() {
   const { titleBlacklist } = profileRoute.useLoaderData();
 
   const failure = bg.useToggle({ name: "title-blacklist-token-remove-failure" });
-  const field = bg.useTextField({ name: "title-blacklist-token" });
+  const field = bg.useTextField(Form.token.field);
 
   const mutation = bg.useMutation({
     perform: () =>
       fetch("/api/articles/title-blacklist/add", {
         method: "POST",
         credentials: "include",
-        body: JSON.stringify({ token: field.value?.toLowerCase() }),
+        body: JSON.stringify({ token: field.value }),
       }),
     onSuccess: async (_, context) => {
       await router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true });
@@ -57,12 +54,14 @@ export function ProfileTitleBlacklist() {
           className="c-input"
           data-grow="1"
           data-minw="0"
-          maxLength={ArticleTitleTokenMax}
-          minLength={ArticleTitleTokenMin}
+          maxLength={Form.token.pattern.max}
+          minLength={Form.token.pattern.min}
+          pattern={Form.token.pattern.regex}
           placeholder={t("profile.title_blacklist.placeholder")}
           required
           {...bg.Autocomplete.off}
           {...field.input.props}
+          onChange={(event) => field.set(event.currentTarget.value.toLowerCase())}
         />
 
         <ui.IconButton

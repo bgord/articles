@@ -1,5 +1,9 @@
 import * as v from "valibot";
-import { ArticleTitleTokenMax, ArticleTitleTokenMin } from "./article-title-token.validation";
+import {
+  ArticleTitleTokenMax,
+  ArticleTitleTokenMin,
+  ArticleTitleTokenPattern,
+} from "./article-title-token.validation";
 
 export const ArticleTitleTokenError = {
   Type: "article.title.token.type",
@@ -11,7 +15,7 @@ export const ArticleTitleToken = v.pipe(
   v.normalize("NFC"),
   v.minLength(ArticleTitleTokenMin, ArticleTitleTokenError.Invalid),
   v.maxLength(ArticleTitleTokenMax, ArticleTitleTokenError.Invalid),
-  v.regex(/^[\p{Ll}\p{Lo}\p{M}\p{N}_]+$/u, ArticleTitleTokenError.Invalid),
+  v.regex(new RegExp(`^${ArticleTitleTokenPattern}$`, "u"), ArticleTitleTokenError.Invalid),
   v.check((value) => Number.isNaN(Number(value)), ArticleTitleTokenError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("ArticleTitleToken"),

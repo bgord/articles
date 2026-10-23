@@ -112,6 +112,26 @@ test.describe("Profile - reader", () => {
     ).toHaveCount(1);
   });
 
+  test("rejects a title blacklist word with punctuation", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("open-source");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a numeric title blacklist word", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("2024");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
   test("rejects a word already on the title blacklist", async ({ page }) => {
     await page.goto("/profile");
 
