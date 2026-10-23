@@ -16,7 +16,15 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     const since = new Newspapers.Services.NewspaperReservationWindow(this.deps.Clock.now()).start();
 
     const articles = await db.query.articles.findMany({
-      columns: { id: true, url: true, title: true, description: true, revision: true, createdAt: true },
+      columns: {
+        id: true,
+        url: true,
+        title: true,
+        description: true,
+        readingTime: true,
+        revision: true,
+        createdAt: true,
+      },
       with: { rssSource: { columns: { id: true, url: true } } },
       where: and(
         eq(Schema.articles.userId, userId),
@@ -39,10 +47,15 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     });
 
     return {
-      data: articles.map(({ rssSource, ...article }) => ({
-        ...article,
-        source: toArticleListSource(rssSource),
-      })),
+      data: articles.map(({ rssSource, ...article }) => {
+        const source = toArticleListSource(rssSource);
+
+        return {
+          ...article,
+          source,
+          actions: new Articles.Services.ArticleListUnreadActions({ url: article.url, source }).calculate(),
+        };
+      }),
     };
   }
 }

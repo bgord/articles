@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import type * as VO from "+articles/value-objects";
@@ -17,7 +18,12 @@ export type ArticleListItem = {
   createdAt: tools.TimestampValueType;
 };
 
-export type ArticleListResponse = { data: ReadonlyArray<ArticleListItem> };
+export type ArticleUnreadListItem = ArticleListItem & {
+  readingTime: VO.ArticleReadingTimeType | null;
+  actions: { sourceAdd: bg.ActionState };
+};
+
+export type ArticleListResponse = { data: ReadonlyArray<ArticleUnreadListItem> };
 
 export interface ListUnreadArticles {
   execute(userId: Auth.VO.UserIdType): Promise<ArticleListResponse>;

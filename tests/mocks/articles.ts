@@ -2,10 +2,10 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import type * as Sources from "+sources";
+import * as Sources from "+sources";
 import { userId } from "./auth";
-import { commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceId, sourceListItem } from "./sources";
+import { actionAvailable, commit, correlationId, expectAnyId, T0 } from "./shared";
+import { sourceId, sourceListItem, sourceUrl } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -129,6 +129,23 @@ export const articleListItem = {
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;
+
+export const articleUnreadListItem = {
+  ...articleListItem,
+  readingTime: articleReadingTime,
+  actions: { sourceAdd: actionAvailable },
+} satisfies Articles.Queries.ArticleUnreadListItem;
+
+export const articleListSourceRss = {
+  type: Articles.VO.ArticleSourceTypeEnum.rss,
+  sourceId,
+  url: sourceUrl,
+} satisfies Articles.Queries.ArticleListSource;
+
+export const articleListSourceRssAnotherHost = {
+  ...articleListSourceRss,
+  url: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+} satisfies Articles.Queries.ArticleListSource;
 
 export const articleContent = {
   userId,
