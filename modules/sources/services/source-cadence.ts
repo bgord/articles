@@ -14,7 +14,9 @@ export class SourceCadence {
     if (perDay >= 3) return VO.SourceCadenceEnum.several_daily;
     if (perDay >= 1) return VO.SourceCadenceEnum.daily;
 
+    // Stryker disable next-line EqualityOperator: perWeek is never exactly 2 for an integer count over the window
     if (perWeek >= 2) return VO.SourceCadenceEnum.few_weekly;
+    // Stryker disable next-line EqualityOperator: perWeek is never exactly 1 for an integer count over the window
     if (perWeek >= 1) return VO.SourceCadenceEnum.weekly;
 
     return VO.SourceCadenceEnum.occasional;

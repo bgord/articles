@@ -41,11 +41,14 @@ describe("ArticleInterestText", () => {
   });
 
   test("keeps other subdomains", () => {
-    const url = v.parse(Articles.VO.ArticleUrlValue, "https://blog.example.com/autumn-comfort-cat-photos");
+    const url = v.parse(
+      Articles.VO.ArticleUrlValue,
+      "https://blog.www.example.com/autumn-comfort-cat-photos",
+    );
     const article = { url, title: mocks.articleTitle, description: null };
 
     expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
-      "blog.example.com — Autumn comfort cat photos",
+      "blog.www.example.com — Autumn comfort cat photos",
     );
   });
 });

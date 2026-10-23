@@ -230,13 +230,13 @@ export const sourceUrlWithWwwParts = {
   initial: "E",
 } satisfies Sources.Services.SourceUrlPartsType;
 
-export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://example.com");
+export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://blog.www.example.com");
 
 export const sourceUrlRootParts = {
   full: sourceUrlRoot,
-  host: "example.com",
+  host: "blog.www.example.com",
   path: "/",
-  initial: "E",
+  initial: "B",
 } satisfies Sources.Services.SourceUrlPartsType;
 
 export const sourceRecent = {
