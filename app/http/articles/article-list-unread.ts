@@ -2,6 +2,14 @@ import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import type * as Assessments from "+assessments";
 
+export type ArticleUnreadAssessments = { interest: Assessments.VO.ProbabilityType | null };
+
+export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
+  assessments: ArticleUnreadAssessments;
+};
+
+export type ArticleUnreadResponse = { data: ReadonlyArray<ArticleUnreadItem> };
+
 type Dependencies = {
   ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
   ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
@@ -20,7 +28,7 @@ export const ArticleListUnread =
 
     const data = articles.data.map((article) => ({
       ...article,
-      interest: interests.get(article.id) ?? null,
+      assessments: { interest: interests.get(article.id) ?? null },
     }));
 
     return Response.json({ data });
