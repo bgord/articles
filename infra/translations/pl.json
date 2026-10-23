@@ -65,5 +65,7 @@
   "source.add.submit.cta": "Dodaj",
   "source.add.url.label": "Adres kanału",
   "source.add.url.placeholder": "https://example.com/feed.xml",
+  "source.list.empty": "Brak źródeł",
+  "source.list.empty.hint": "Dodaj kanał RSS lub Atom, a nowe artykuły trafią na listę nieprzeczytanych",
   "source.list.header": "Źródła"
 }

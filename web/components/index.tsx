@@ -3,6 +3,7 @@ export * from "./button-cancel";
 export * from "./button-close";
 export * from "./dialog";
 export * from "./dropzone";
+export * from "./empty-state";
 export * from "./gap";
 export * from "./icon-button";
 export * from "./inline-edit-actions";

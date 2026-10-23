@@ -65,5 +65,7 @@
   "source.add.submit.cta": "Add",
   "source.add.url.label": "Feed URL",
   "source.add.url.placeholder": "https://example.com/feed.xml",
+  "source.list.empty": "No sources yet",
+  "source.list.empty.hint": "Add an RSS or Atom feed and new articles land in your unread list",
   "source.list.header": "Sources"
 }
