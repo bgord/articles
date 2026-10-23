@@ -7,6 +7,7 @@ const personas = {
   reader: fixtures.reader,
   "reader-mutation": fixtures.readerMutation,
   "reader-source-mutation": fixtures.readerSourceMutation,
+  "reader-archive-mutation": fixtures.readerArchiveMutation,
   procrastinator: fixtures.procrastinator,
   "procrastinator-mutation": fixtures.procrastinatorMutation,
   polyglot: fixtures.polyglot,

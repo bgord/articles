@@ -20,6 +20,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         url: true,
         title: true,
         description: true,
+        readingTime: true,
         status: true,
         revision: true,
         createdAt: true,
@@ -52,6 +53,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         entries: page.map(({ rssSource, ...article }) => ({
           ...article,
           source: toArticleListSource(rssSource),
+          actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
         })),
         next: articles.length > config.limit && last ? { updatedAt: last.updatedAt, id: last.id } : null,
       },

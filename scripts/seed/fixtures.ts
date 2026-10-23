@@ -1,3 +1,4 @@
+// cSpell:ignore pgvector upcasting
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -81,6 +82,14 @@ export const readerSourceMutation = {
   sources: {
     sparse: { id: "5b0d8b1c-3f6a-4c52-9d0e-7a1f2c3b4d5e", ...feeds.sparse },
     fresh: { id: "a3f1c9e2-6d47-4b8a-8c15-2e9b7d0f4a61", ...feeds.fresh },
+  },
+  titleBlacklist: [],
+};
+
+export const readerArchiveMutation = {
+  email: "reader-archive-mutation@example.com",
+  sources: {
+    longUrl: { id: "70a4d675-277a-4055-b67a-4f2a49ac5026", ...feeds.longUrl },
   },
   titleBlacklist: [],
 };

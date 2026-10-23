@@ -1,11 +1,11 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { Clock, Link as LinkIcon, Rss } from "lucide-react";
-import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
+import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import * as ui from "../components";
 
-export function ArticleMeta(props: ArticleUnreadItem) {
+export function ArticleMeta(props: ArticleListItem) {
   const t = bg.useTranslations();
 
   return (

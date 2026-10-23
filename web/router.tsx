@@ -1,9 +1,13 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
+import * as v from "valibot";
+import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
+import { ArticleArchiveSearch } from "../modules/articles/value-objects/article-archive-search";
 import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
+import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
@@ -60,6 +64,21 @@ export const inboxRoute = createRoute({
   loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
 });
 
+export const archiveRoute = createRoute({
+  path: "/archive",
+  getParentRoute: () => rootRoute,
+  component: ArchivePage,
+  validateSearch: ArticleArchiveFiltersForm.Form.validate,
+  loaderDeps: ({ search }) => search,
+  loader: async ({ context, deps }) => {
+    const search = v.safeParse(ArticleArchiveSearch, deps.query);
+
+    const filters = { status: deps.status, search: search.success ? search.output : undefined };
+
+    return { articles: await Articles.listArchive(context.request, filters), filters };
+  },
+});
+
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
@@ -99,7 +118,7 @@ export const sourceRoute = createRoute({
   },
 });
 
-const routeTree = rootRoute.addChildren([inboxRoute, profileRoute, sourcesRoute, sourceRoute]);
+const routeTree = rootRoute.addChildren([inboxRoute, archiveRoute, profileRoute, sourcesRoute, sourceRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({

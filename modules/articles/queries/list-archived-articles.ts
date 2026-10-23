@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import type * as VO from "+articles/value-objects";
@@ -6,6 +7,7 @@ import type { ArticleListItem } from "./list-unread-articles";
 export type ArticleArchiveItem = ArticleListItem & {
   status: VO.ArticleStatusEnum;
   updatedAt: tools.TimestampValueType;
+  actions: { restore: bg.ActionState };
 };
 
 export type ArticleArchivePage = {

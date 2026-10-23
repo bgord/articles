@@ -4,7 +4,7 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Sources from "+sources";
 import { userId } from "./auth";
-import { actionAvailable, commit, correlationId, expectAnyId, T0 } from "./shared";
+import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
 import { sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
@@ -120,11 +120,12 @@ export const GenericArticleRestoredEvent = {
   payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleRestoredEventType;
 
-export const articleListItem = {
+const articleListItem = {
   id: articleId,
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
+  readingTime: articleReadingTime,
   source: { type: Articles.VO.ArticleSourceTypeEnum.web },
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
@@ -132,7 +133,6 @@ export const articleListItem = {
 
 export const articleUnreadListItem = {
   ...articleListItem,
-  readingTime: articleReadingTime,
   homepage: { url: "https://example.com", host: "example.com" },
   actions: { sourceAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem;
@@ -169,9 +169,10 @@ export const articleArchiveItem = {
   ...articleListItem,
   status: Articles.VO.ArticleStatusEnum.read,
   updatedAt: T0.ms,
+  actions: { restore: actionUnavailable },
 } satisfies Articles.Queries.ArticleArchiveItem;
 
-export const sourceArticle = {
+const sourceArticle = {
   id: articleId,
   url: articleUrl.get(),
   title: articleTitle,

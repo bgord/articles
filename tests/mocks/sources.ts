@@ -125,7 +125,7 @@ export const sourcePageDiscoveredLinksInvalid = ["not a url", `https://example.c
 
 export const sourcePageRssUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss");
 
-export const sourcePageRssXmlUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss.xml");
+const sourcePageRssXmlUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss.xml");
 
 export const sourcePageCandidates = [
   sourcePageUrl,
@@ -258,7 +258,11 @@ export const sourceListItem = {
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),
-  cadence: { value: Sources.VO.SourceCadenceEnum.weekly, recent: tools.Int.nonNegative(8), window: tools.Int.positive(30) },
+  cadence: {
+    value: Sources.VO.SourceCadenceEnum.weekly,
+    recent: tools.Int.nonNegative(8),
+    window: tools.Int.positive(30),
+  },
   alarms: { quality: false },
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;

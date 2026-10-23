@@ -108,6 +108,7 @@ modules/
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
+│   │   ├── article-list-archive-actions.ts
 │   │   ├── article-list-unread-actions.ts
 │   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
@@ -398,6 +399,7 @@ app/
 │       └── statistics-get.ts
 └── services
     ├── article-add-form.ts
+    ├── article-archive-filters-form.ts
     ├── article-title-blacklist-token-add-form.ts
     ├── newspaper-delivery-email-form.ts
     ├── source-add-form.ts
@@ -496,6 +498,9 @@ infra/
 ├── config.ts
 ├── db.ts
 ├── e2e
+│   ├── archive.mobile.spec.ts
+│   ├── archive.mutation.spec.ts
+│   ├── archive.spec.ts
 │   ├── auth.setup.ts
 │   ├── errors.spec.ts
 │   ├── inbox.mobile.spec.ts

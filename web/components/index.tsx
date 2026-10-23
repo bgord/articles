@@ -1,7 +1,6 @@
 export * from "./avatar";
 export * from "./button-back";
 export * from "./button-cancel";
-export * from "./button-close";
 export * from "./dialog";
 export * from "./dropzone";
 export * from "./empty-state";
@@ -9,6 +8,7 @@ export * from "./gap";
 export * from "./hairline";
 export * from "./icon-button";
 export * from "./inline-edit-actions";
+export * from "./interest-rail";
 export * from "./language-selector";
 export * from "./logo";
 export * from "./logo-mark";
