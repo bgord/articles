@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
+import { SourceAvatar } from "./source-avatar";
 import { SourceRemove } from "./source-remove";
 
 export function SourceRow(props: { source: SourceListItem; first: boolean }) {
@@ -18,13 +19,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       tone="subtle"
       {...ui.Spacing.row}
     >
-      <ui.SourceHalo
-        alarm={Object.values(source.alarms).some(Boolean)}
-        quality={source.quality}
-        title={source.quality === null ? undefined : `${source.quality}%`}
-      >
-        <ui.SourceInitial initial={source.url.initial} />
-      </ui.SourceHalo>
+      <SourceAvatar {...source} />
 
       <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
         <div data-transform="truncate" title={source.url.full}>

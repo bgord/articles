@@ -1,23 +1,9 @@
 import * as bg from "@bgord/ui";
 
-const RADIUS = 15;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const CIRCUMFERENCE = 2 * Math.PI * 15;
 
-type SourceHaloTone = "default" | "alarm" | "new";
-
-const track = {
-  default: { "data-color": "neutral-800" },
-  alarm: { "data-color": "danger-400" },
-  new: { "data-color": "neutral-600", strokeDasharray: "2 3" },
-} as const satisfies Record<SourceHaloTone, object>;
-
-export function SourceHalo(props: {
-  quality: number | null;
-  alarm: boolean;
-  children: React.ReactNode;
-  title?: string;
-}) {
-  const tone: SourceHaloTone = props.alarm ? "alarm" : props.quality === null ? "new" : "default";
+export function SourceOutlineFilled(props: React.JSX.IntrinsicElements["span"] & { progress: number }) {
+  const { children, progress, ...rest } = props;
 
   return (
     <span
@@ -26,7 +12,7 @@ export function SourceHalo(props: {
       data-position="relative"
       data-shrink="0"
       data-stack="x"
-      title={props.title}
+      {...rest}
       {...bg.Rhythm().times(2.5).style.square}
     >
       <svg
@@ -40,29 +26,29 @@ export function SourceHalo(props: {
         <circle
           cx={16}
           cy={16}
+          data-color="neutral-800"
           fill="none"
-          r={RADIUS}
+          r={15}
           stroke="currentColor"
           strokeWidth={1.5}
-          {...track[tone]}
         />
 
-        {props.quality ? (
+        {progress > 0 && (
           <circle
             cx={16}
             cy={16}
             data-color="brand-400"
             fill="none"
-            r={RADIUS}
+            r={15}
             stroke="currentColor"
-            strokeDasharray={`${(props.quality / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+            strokeDasharray={`${(progress / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
             strokeLinecap="round"
             strokeWidth={1.5}
           />
-        ) : null}
+        )}
       </svg>
 
-      {props.children}
+      {children}
     </span>
   );
 }
