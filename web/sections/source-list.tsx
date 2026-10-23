@@ -32,7 +32,7 @@ export function SourceList() {
   const query = (search.query ?? "").trim().toLowerCase();
 
   const matching = sources.data
-    .filter((source) => source.url.full.toLowerCase().includes(query))
+    .filter((source) => `${source.url.host}${source.url.path}`.toLowerCase().includes(query))
     .toSorted(sorts[search.sort ?? SourceListSortEnum.quality_lowest]);
 
   return (
