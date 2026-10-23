@@ -8,12 +8,11 @@ import {
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 
-export function ArchiveFilters() {
+export function ArchiveFilters(props: { count: number }) {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
   const navigate = archiveRoute.useNavigate();
   const search = archiveRoute.useSearch();
-  const { articles } = archiveRoute.useLoaderData();
 
   const pristine = ArticleArchiveFiltersForm.Form.isDefault(search);
 
@@ -84,9 +83,9 @@ export function ArchiveFilters() {
 
         <small data-color="neutral-500" data-ml="auto" data-shrink="0">
           {t("archive.count", {
-            count: articles.data.entries.length,
+            count: props.count,
             noun: pluralize({
-              value: articles.data.entries.length,
+              value: props.count,
               singular: t("archive.noun.singular"),
               plural: t("archive.noun.plural"),
               genitive: t("archive.noun.genitive"),

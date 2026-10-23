@@ -15,6 +15,8 @@
   "archive.count": "{{count}} {{noun}}",
   "archive.empty": "Nothing archived yet",
   "archive.empty.hint": "Articles you read, dismiss or get in a newspaper end up here",
+  "archive.more.cta": "Load more",
+  "archive.more.error": "Could not load more articles",
   "archive.no_matches": "No articles match",
   "archive.no_matches.hint": "Try another word or status",
   "archive.noun.genitive": "articles",

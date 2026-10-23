@@ -15,6 +15,8 @@
   "archive.count": "{{count}} {{noun}}",
   "archive.empty": "Nic jeszcze nie zarchiwizowano",
   "archive.empty.hint": "Tu trafiają artykuły przeczytane, odrzucone lub dostarczone w gazecie",
+  "archive.more.cta": "Wczytaj więcej",
+  "archive.more.error": "Nie udało się wczytać kolejnych artykułów",
   "archive.no_matches": "Brak pasujących artykułów",
   "archive.no_matches.hint": "Spróbuj innego słowa lub statusu",
   "archive.noun.genitive": "artykułów",

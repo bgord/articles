@@ -77,7 +77,9 @@ export const archiveRoute = createRoute({
         ? (query as ArticleArchiveSearchType)
         : undefined;
 
-    return { articles: await Articles.listArchive(context.request, { status: deps.status, search }) };
+    const filters = { status: deps.status, search };
+
+    return { articles: await Articles.listArchive(context.request, filters), filters };
   },
 });
 
