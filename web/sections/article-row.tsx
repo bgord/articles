@@ -39,25 +39,30 @@ export function ArticleRow(props: ArticleUnreadItem) {
         {...rail[props.assessments.band]}
         {...ui.Gap.inline}
       >
-        <a
-          data-color="neutral-200"
-          data-fw="medium"
-          data-hover-color="neutral-0"
-          href={props.url}
-          onClick={() =>
-            fetch(`/api/articles/${props.id}/open`, {
-              method: "POST",
-              credentials: "include",
-              keepalive: true,
-              body: JSON.stringify({ target: ArticleOpenTargetOptions.article }),
-            })
-          }
-          rel="noopener noreferrer"
-          style={props.title ? undefined : { wordBreak: "break-all" }}
-          target="_blank"
-        >
-          {props.title ?? props.url}
-        </a>
+        <div data-cross="start" data-stack="x" {...ui.Gap.cluster}>
+          {!props.title && <ArticleHomepage {...props} />}
+
+          <a
+            data-color="neutral-200"
+            data-fw="medium"
+            data-hover-color="neutral-0"
+            data-minw="0"
+            href={props.url}
+            onClick={() =>
+              fetch(`/api/articles/${props.id}/open`, {
+                method: "POST",
+                credentials: "include",
+                keepalive: true,
+                body: JSON.stringify({ target: ArticleOpenTargetOptions.article }),
+              })
+            }
+            rel="noopener noreferrer"
+            style={props.title ? undefined : { wordBreak: "break-all" }}
+            target="_blank"
+          >
+            {props.title ?? props.url}
+          </a>
+        </div>
 
         {props.description && (
           <p data-color="neutral-500" data-fs="sm" data-transform="line-clamp">
@@ -66,18 +71,23 @@ export function ArticleRow(props: ArticleUnreadItem) {
         )}
 
         {props.title && (
-          <a
-            data-color="neutral-600"
-            data-fs="xs"
-            data-hover-color="neutral-200"
-            data-transform="truncate"
-            href={props.url}
-            rel="noopener noreferrer"
-            target="_blank"
-            title={props.url}
-          >
-            {props.url}
-          </a>
+          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+            <ArticleHomepage {...props} />
+
+            <a
+              data-color="neutral-600"
+              data-fs="xs"
+              data-hover-color="neutral-200"
+              data-minw="0"
+              data-transform="truncate"
+              href={props.url}
+              rel="noopener noreferrer"
+              target="_blank"
+              title={props.url}
+            >
+              {props.url}
+            </a>
+          </div>
         )}
 
         <div
@@ -128,10 +138,9 @@ export function ArticleRow(props: ArticleUnreadItem) {
         </div>
       </div>
 
-      <div data-self="start" data-shrink="0" data-stack="y" {...ui.Gap.inline}>
+      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x">
         <ArticleRead {...props} />
         <ArticleDismiss {...props} />
-        <ArticleHomepage {...props} />
       </div>
     </li>
   );

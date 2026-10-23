@@ -9,8 +9,11 @@ export function ArticleHomepage(props: ArticleUnreadItem) {
   return (
     <a
       aria-label={t("article.homepage.cta")}
-      className="c-button"
-      data-variant="icon"
+      data-color="neutral-500"
+      data-cross="center"
+      data-hover-color="neutral-100"
+      data-shrink="0"
+      data-stack="x"
       href={new URL(props.url).origin}
       onClick={() =>
         fetch(`/api/articles/${props.id}/open`, {
@@ -24,7 +27,7 @@ export function ArticleHomepage(props: ArticleUnreadItem) {
       target="_blank"
       title={t("article.homepage.cta")}
     >
-      <House data-size="sm" />
+      <House data-size="xs" />
     </a>
   );
 }
