@@ -210,9 +210,7 @@ modules/
 │   ├── queries
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
-│   │   └── list-newspapers.ts
 │   ├── services
-│   │   ├── newspaper-effective-status.ts
 │   │   ├── newspaper-file.ts
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
@@ -377,7 +375,6 @@ app/
 │   │   ├── article-title-blacklist-token-remove.ts
 │   ├── error-handler.ts
 │   ├── newspapers
-│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── preferences
 │   │   ├── get-newspaper-delivery-email.ts
@@ -439,7 +436,6 @@ infra/
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
-│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
