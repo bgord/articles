@@ -4,6 +4,18 @@ import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
 describe("SourceQuality", () => {
+  test("kept - happy path", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsDelivered);
+
+    expect(quality.kept()).toEqual(tools.Int.nonNegative(2));
+  });
+
+  test("considered - happy path", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
+
+    expect(quality.considered()).toEqual(tools.Int.nonNegative(8));
+  });
+
   test("value - happy path", () => {
     const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
 
