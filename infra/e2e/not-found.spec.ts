@@ -5,6 +5,12 @@ import { expect, test } from "./test";
 test.describe("Not found - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
+  test("shows the page not found for an unknown route", async ({ page }) => {
+    await page.goto("/no-such-page");
+
+    await expect(page.getByText("not found", { exact: true })).toBeVisible();
+  });
+
   test("shows the source not found for an unknown source", async ({ page }) => {
     await page.goto("/sources/00000000-0000-4000-8000-000000000000");
 

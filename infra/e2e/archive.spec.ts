@@ -185,4 +185,14 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("dialog", { name: "Statistics" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Statistics" })).toBeVisible();
   });
+
+  test("closes the statistics with Escape", async ({ page }) => {
+    await page.goto("/archive");
+    await page.getByRole("button", { name: "Statistics" }).click();
+
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("dialog", { name: "Statistics" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Statistics" })).toBeVisible();
+  });
 });

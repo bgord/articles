@@ -28,4 +28,14 @@ test.describe("Errors - reader", () => {
 
     await expect(page).toHaveURL("/sources");
   });
+
+  test("hides the statistics when they fail to load", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/statistics", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Archive" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Statistics" })).toBeHidden();
+  });
 });

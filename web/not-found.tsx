@@ -1,3 +1,9 @@
+import * as ui from "./components";
+
 export function NotFound() {
-  return <div>not found</div>;
+  return (
+    <ui.Main>
+      <div>not found</div>
+    </ui.Main>
+  );
 }
