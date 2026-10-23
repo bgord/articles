@@ -1,4 +1,5 @@
 {
+  "app.home": "Home",
   "app.name": "raok",
   "notifications.unread_reminder.cta": "Open raok",
   "notifications.unread_reminder.intro": "You have {{count}} unread articles waiting in raok.",

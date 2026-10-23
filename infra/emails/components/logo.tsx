@@ -2,15 +2,26 @@ import { theme } from "../theme";
 
 const styles = {
   table: { width: "auto", borderCollapse: "collapse" },
-  bar: {
-    width: "4px",
-    height: "30px",
+  mark: { width: "43px", borderCollapse: "collapse" },
+  top: {
+    width: "30px",
+    height: "15px",
     background: theme.color.accent,
+    borderRadius: "15px 15px 0 0",
     fontSize: 0,
     lineHeight: 0,
     padding: 0,
   },
-  gap: { width: "3px", fontSize: 0, lineHeight: 0, padding: 0 },
+  bottom: {
+    width: "30px",
+    height: "15px",
+    background: theme.color.accentDeep,
+    borderRadius: "0 0 15px 15px",
+    fontSize: 0,
+    lineHeight: 0,
+    padding: 0,
+  },
+  offset: { width: "13px", fontSize: 0, lineHeight: 0, padding: 0 },
   word: {
     padding: "0 0 0 10px",
     fontSize: "24px",
@@ -18,7 +29,7 @@ const styles = {
     fontWeight: 700,
     letterSpacing: ".05em",
     textTransform: "uppercase",
-    color: theme.color.accent,
+    color: theme.color.textStrong,
     whiteSpace: "nowrap",
     verticalAlign: "middle",
   },
@@ -29,11 +40,20 @@ export function Logo() {
     <table border={0} cellPadding="0" cellSpacing="0" role="presentation" style={styles.table} width="auto">
       <tbody>
         <tr>
-          <td style={styles.bar} />
-          <td style={styles.gap} />
-          <td style={styles.bar} />
-          <td style={styles.gap} />
-          <td style={styles.bar} />
+          <td>
+            <table border={0} cellPadding="0" cellSpacing="0" role="presentation" style={styles.mark}>
+              <tbody>
+                <tr>
+                  <td colSpan={2} style={styles.top} />
+                  <td style={styles.offset} />
+                </tr>
+                <tr>
+                  <td style={styles.offset} />
+                  <td colSpan={2} style={styles.bottom} />
+                </tr>
+              </tbody>
+            </table>
+          </td>
           <td style={styles.word}>raok</td>
         </tr>
       </tbody>

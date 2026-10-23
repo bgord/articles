@@ -1,4 +1,5 @@
 {
+  "app.home": "Strona główna",
   "app.name": "raok",
   "notifications.unread_reminder.cta": "Otwórz raok",
   "notifications.unread_reminder.intro": "Masz {{count}} nieprzeczytanych artykułów w raok.",
