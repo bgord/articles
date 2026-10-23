@@ -12,16 +12,6 @@ export type SourceCadence =
   "empty" | "silent" | "several_daily" | "daily" | "few_weekly" | "weekly" | "monthly";
 
 export const SourceFormat = {
-  host: (url: string) => new URL(url).hostname.replace(/^www\./, ""),
-
-  path: (url: string) => {
-    const { pathname, search } = new URL(url);
-
-    return pathname + search;
-  },
-
-  initial: (url: string) => (SourceFormat.host(url)[0] ?? "").toUpperCase(),
-
   verdict: (source: SourceListItem): SourceVerdict => {
     if (source.alarms.quality) return "alarm";
     if (source.quality === null) return "new";

@@ -214,9 +214,34 @@ export const sourceArticleCountsDelivered = {
   delivered: tools.Int.nonNegative(1),
 } satisfies Sources.Services.SourceArticleCounts;
 
+export const sourceUrlParts = {
+  full: sourceUrl,
+  host: "example.com",
+  path: "/feed.xml",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
+export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.example.com/feed.xml?format=atom");
+
+export const sourceUrlWithWwwParts = {
+  full: sourceUrlWithWww,
+  host: "example.com",
+  path: "/feed.xml?format=atom",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
+export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://example.com");
+
+export const sourceUrlRootParts = {
+  full: sourceUrlRoot,
+  host: "example.com",
+  path: "/",
+  initial: "E",
+} satisfies Sources.Services.SourceUrlPartsType;
+
 export const sourceListItem = {
   id: sourceId,
-  url: sourceUrl,
+  url: sourceUrlParts,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),

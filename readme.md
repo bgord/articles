@@ -329,6 +329,7 @@ modules/
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
+│   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts

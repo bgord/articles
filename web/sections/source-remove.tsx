@@ -4,7 +4,6 @@ import { Trash2 } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
-import { SourceFormat } from "../services/source-format";
 
 export function SourceRemove(props: { source: SourceListItem }) {
   const t = bg.useTranslations();
@@ -12,7 +11,7 @@ export function SourceRemove(props: { source: SourceListItem }) {
 
   const sourceRemove = bg.useToggle({ name: `source-remove-${props.source.id}` });
 
-  const host = SourceFormat.host(props.source.url);
+  const { host } = props.source.url;
 
   const mutation = bg.useMutation({
     perform: () =>

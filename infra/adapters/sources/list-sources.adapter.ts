@@ -69,7 +69,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
 
         return {
           id: source.id,
-          url: source.url,
+          url: Sources.Services.SourceUrlParts.from(source.url),
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.value(),

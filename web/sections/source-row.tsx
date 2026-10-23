@@ -25,7 +25,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
     >
       <ui.SourceHalo
         alarm={source.alarms.quality}
-        initial={SourceFormat.initial(source.url)}
+        initial={source.url.initial}
         quality={source.quality}
         title={
           source.quality === null ? verdict : t("source.row.quality", { verdict, quality: source.quality })
@@ -33,12 +33,12 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
       />
 
       <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-        <div data-transform="truncate" title={source.url}>
+        <div data-transform="truncate" title={source.url.full}>
           <span data-color="neutral-200" data-fw="medium">
-            {SourceFormat.host(source.url)}
+            {source.url.host}
           </span>
 
-          <span data-color="neutral-600">{SourceFormat.path(source.url)}</span>
+          <span data-color="neutral-600">{source.url.path}</span>
         </div>
 
         <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>
