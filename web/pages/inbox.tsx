@@ -1,3 +1,16 @@
+import * as ui from "../components";
+import { ArticleAdd } from "../sections/article-add";
+import { InboxEmpty } from "../sections/inbox-empty";
+import { InboxHeader } from "../sections/inbox-header";
+
 export function Inbox() {
-  return null;
+  return (
+    <ui.Main>
+      <InboxHeader />
+
+      <ArticleAdd />
+
+      <InboxEmpty />
+    </ui.Main>
+  );
 }

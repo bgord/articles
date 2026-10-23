@@ -57,6 +57,7 @@ export const inboxRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
   component: InboxPage,
+  loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
 });
 
 export const profileRoute = createRoute({
