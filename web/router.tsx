@@ -62,6 +62,11 @@ export const inboxRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: InboxPage,
   loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData?.articles.data.length ? `[${loaderData.articles.data.length}] raok` : "raok" },
+    ],
+  }),
 });
 
 export const archiveRoute = createRoute({
