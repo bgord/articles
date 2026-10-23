@@ -1,3 +1,4 @@
+// cSpell:ignore jvns
 import { expect, test } from "./test";
 
 test.describe("Sources - empty-mutation", () => {

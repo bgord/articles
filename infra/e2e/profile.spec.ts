@@ -1,0 +1,194 @@
+// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet
+import * as fixtures from "../../scripts/seed/fixtures";
+import { expect, test } from "./test";
+
+test.describe("Profile - reader", () => {
+  test.use({ storageState: ".auth/reader.json" });
+
+  test("shows the account email and the settings sections", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
+    await expect(page.getByText(fixtures.reader.email, { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Avatar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Language" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Change password" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Delete account" })).toBeVisible();
+  });
+
+  test("keeps the weekly summary on by default", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("combobox", { name: "Weekly summary" })).toHaveValue("on");
+  });
+
+  test("keeps the unread reminder on by default", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("combobox", { name: "Unread reminder" })).toHaveValue("on");
+  });
+
+  test("changes the language", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("combobox", { name: "Language" }).selectOption("pl");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
+
+    await page.reload();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
+  });
+
+  test("disables saving the newspaper delivery email until it changes", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
+
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+  });
+
+  test("rejects an invalid newspaper delivery email", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("not-an-email");
+
+    await expect(
+      page.getByRole("textbox", { name: "Newspaper delivery email" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+
+    await page.reload();
+
+    await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+  });
+
+  test("blocks deleting the account until delete is typed", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Continue" }).click();
+
+    await expect(
+      page.getByRole("dialog", { name: "Delete account" }).getByRole("button", { name: "Delete account" }),
+    ).toBeDisabled();
+
+    await page.getByLabel("Type “delete” to confirm").fill("delet");
+
+    await expect(
+      page.getByRole("dialog", { name: "Delete account" }).getByRole("button", { name: "Delete account" }),
+    ).toBeDisabled();
+
+    await page.getByLabel("Type “delete” to confirm").fill("delete");
+
+    await expect(
+      page.getByRole("dialog", { name: "Delete account" }).getByRole("button", { name: "Delete account" }),
+    ).toBeEnabled();
+  });
+
+  test("shows the error when uploading the avatar fails", async ({ page }) => {
+    await page.route("**/api/preferences/profile-avatar/update", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Change avatar" }).click();
+    await page.getByLabel("Select image").setInputFiles("scripts/seed/assets/avatar.webp");
+    await page
+      .getByRole("region", { name: "Avatar" })
+      .getByRole("button", { name: "Save", exact: true })
+      .click();
+
+    await expect(page.getByText("Could not upload the avatar")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeHidden();
+  });
+
+  test("shows the error when saving the weekly summary fails", async ({ page }) => {
+    await page.route("**/api/preferences/weekly-summary/update", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("combobox", { name: "Weekly summary" }).selectOption("off");
+
+    await expect(page.getByText("Could not save the preference")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("combobox", { name: "Weekly summary" })).toHaveValue("on");
+  });
+
+  test("shows the error when saving the unread reminder fails", async ({ page }) => {
+    await page.route("**/api/preferences/unread-reminder/update", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("combobox", { name: "Unread reminder" }).selectOption("off");
+
+    await expect(page.getByText("Could not save the preference")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("combobox", { name: "Unread reminder" })).toHaveValue("on");
+  });
+
+  test("shows the error when saving the newspaper delivery email fails", async ({ page }) => {
+    await page.route("**/api/preferences/newspaper-delivery-email/update", (route) =>
+      route.fulfill({ status: 500 }),
+    );
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
+    await expect(page.getByText("Could not save the email")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+  });
+
+  test("shows the error when sending the password reset link fails", async ({ page }) => {
+    await page.route("**/api/auth/request-password-reset", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Send reset link" }).click();
+
+    await expect(page.getByText("Could not send the reset link")).toBeVisible();
+    await expect(page.getByText("Check your inbox")).toBeHidden();
+  });
+
+  test("shows the error when deleting the account fails", async ({ page }) => {
+    await page.route("**/api/auth/delete-user", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByLabel("Type “delete” to confirm").fill("delete");
+    await page
+      .getByRole("dialog", { name: "Delete account" })
+      .getByRole("button", { name: "Delete account" })
+      .click();
+
+    await expect(page.getByText("Could not delete the account")).toBeVisible();
+    await expect(page).toHaveURL("/profile");
+  });
+});
+
+test.describe("Profile - polyglot", () => {
+  test.use({ storageState: ".auth/polyglot.json" });
+
+  test("shows the seeded preferences", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Język" })).toHaveValue("pl");
+    await expect(page.getByRole("combobox", { name: "Tygodniowe podsumowanie" })).toHaveValue("off");
+    await expect(page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" })).toHaveValue("off");
+    await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
+      fixtures.polyglot.newspaperDeliveryEmail,
+    );
+  });
+});

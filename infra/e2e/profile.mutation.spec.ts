@@ -1,0 +1,108 @@
+// cSpell:ignore Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet Zapisz Wyloguj
+import * as fixtures from "../../scripts/seed/fixtures";
+import { expect, test } from "./test";
+
+test.describe("Profile - polyglot-mutation", () => {
+  test.use({ storageState: ".auth/polyglot-mutation.json" });
+  test.describe.configure({ mode: "serial" });
+
+  test("turns the weekly summary on", async ({ page }) => {
+    await page.goto("/profile");
+
+    const updated = page.waitForResponse("**/api/preferences/weekly-summary/update");
+    await page.getByRole("combobox", { name: "Tygodniowe podsumowanie" }).selectOption("on");
+    await updated;
+
+    await page.reload();
+
+    await expect(page.getByRole("combobox", { name: "Tygodniowe podsumowanie" })).toHaveValue("on");
+  });
+
+  test("turns the unread reminder on", async ({ page }) => {
+    await page.goto("/profile");
+
+    const updated = page.waitForResponse("**/api/preferences/unread-reminder/update");
+    await page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" }).selectOption("on");
+    await updated;
+
+    await page.reload();
+
+    await expect(page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" })).toHaveValue("on");
+  });
+
+  test("changes the newspaper delivery email", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "E-mail do dostawy gazet" }).fill("changed@kindle.example.com");
+    const updated = page.waitForResponse("**/api/preferences/newspaper-delivery-email/update");
+    await page.getByRole("button", { name: "Zapisz", exact: true }).click();
+    await updated;
+
+    await page.reload();
+
+    await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
+      "changed@kindle.example.com",
+    );
+  });
+
+  test("signs out", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Wyloguj się" }).click();
+
+    await expect(page).toHaveURL("/public/login.html");
+
+    await page.goto("/");
+
+    await expect(page).toHaveURL("/public/login.html");
+  });
+});
+
+test.describe("Profile - disposable", () => {
+  test.use({ storageState: ".auth/disposable.json" });
+  test.describe.configure({ mode: "serial" });
+
+  test("uploads an avatar", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Change avatar" }).click();
+    await page.getByLabel("Select image").setInputFiles("scripts/seed/assets/avatar.webp");
+    await page
+      .getByRole("region", { name: "Avatar" })
+      .getByRole("button", { name: "Save", exact: true })
+      .click();
+
+    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeVisible();
+  });
+
+  test("removes the avatar", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Delete avatar" }).click();
+
+    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeHidden();
+  });
+
+  test("deletes the account", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByLabel("Type “delete” to confirm").fill("delete");
+    await page
+      .getByRole("dialog", { name: "Delete account" })
+      .getByRole("button", { name: "Delete account" })
+      .click();
+
+    await expect(page).toHaveURL("/public/login.html");
+  });
+
+  test("rejects signing in to the deleted account", async ({ page }) => {
+    await page.goto("/public/login.html");
+
+    await page.getByLabel("Email").fill(fixtures.disposable.email);
+    await page.getByLabel("Password").fill(fixtures.password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+
+    await expect(page.getByText("Something went wrong")).toBeVisible();
+  });
+});

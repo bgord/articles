@@ -491,6 +491,8 @@ infra/
 ├── e2e
 │   ├── auth.setup.ts
 │   ├── playwright.config.ts
+│   ├── profile.mutation.spec.ts
+│   ├── profile.spec.ts
 │   ├── sources.mutation.spec.ts
 │   ├── sources.spec.ts
 │   └── test.ts
