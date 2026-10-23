@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { rootRoute } from "../router";
+import { ProfileAccountDelete } from "../sections/profile-account-delete";
 import { ProfileAvatarChange } from "../sections/profile-avatar-change";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfilePasswordChange } from "../sections/profile-password-change";
@@ -23,6 +24,8 @@ export function Profile() {
       <ProfileLanguageSelector />
 
       <ProfilePasswordChange />
+
+      <ProfileAccountDelete />
     </ui.Main>
   );
 }

@@ -1,6 +1,9 @@
 {
   "app.cancel": "Cancel",
+  "app.close": "Close",
   "app.dashboard": "Dashboard",
+  "app.dialog.irreversible": "Cannot be undone",
+  "app.dialog.restorable": "Can be restored later",
   "app.home": "Home",
   "app.name": "raok",
   "app.profile": "Profile",
@@ -35,5 +38,12 @@
   "profile.change_language.en.value": "English",
   "profile.change_language.header": "Language",
   "profile.change_language.pl.value": "Polish",
+  "profile.delete_account.challenge": "Type “delete” to confirm",
+  "profile.delete_account.cta_primary": "Delete account",
+  "profile.delete_account.cta_secondary": "Continue",
+  "profile.delete_account.error": "Could not delete the account",
+  "profile.delete_account.header": "Delete account",
+  "profile.delete_account.info": "Deleting your account removes all your data.",
+  "profile.delete_account.input.placeholder": "delete",
   "profile.header": "Profile"
 }
