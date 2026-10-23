@@ -9,6 +9,7 @@ import * as ui from "../components";
 import { ArticleDismiss } from "./article-dismiss";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleRead } from "./article-read";
+import { ArticleSourceAdd } from "./article-source-add";
 
 const rail = {
   [InterestBandEnum.likely]: { "data-bcl": "positive-400", "data-bsl": "solid" },
@@ -19,6 +20,11 @@ const rail = {
 
 export function ArticleRow(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
+
+  const host = new URL(props.url).host;
+
+  const sourceAdded = bg.useToggle({ name: `article-source-added-${props.id}` });
+  const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${props.id}` });
 
   return (
     <li
@@ -39,7 +45,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
         {...rail[props.assessments.band]}
         {...ui.Gap.inline}
       >
-        <div data-cross="start" data-stack="x" {...ui.Gap.cluster}>
+        <div data-cross="baseline" data-stack="x" {...ui.Gap.cluster}>
           {!props.title && <ArticleHomepage {...props} />}
 
           <a
@@ -47,6 +53,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
             data-fw="medium"
             data-hover-color="neutral-0"
             data-minw="0"
+            data-transform="line-clamp"
             href={props.url}
             onClick={() =>
               fetch(`/api/articles/${props.id}/open`, {
@@ -57,11 +64,14 @@ export function ArticleRow(props: ArticleUnreadItem) {
               })
             }
             rel="noopener noreferrer"
-            style={props.title ? undefined : { wordBreak: "break-all" }}
             target="_blank"
           >
             {props.title ?? props.url}
           </a>
+
+          {!props.title && sourceAdded.off && (
+            <ArticleSourceAdd {...props} {...sourceAddFailure} onAdded={sourceAdded.enable} />
+          )}
         </div>
 
         {props.description && (
@@ -87,6 +97,10 @@ export function ArticleRow(props: ArticleUnreadItem) {
             >
               {props.url}
             </a>
+
+            {sourceAdded.off && (
+              <ArticleSourceAdd {...props} {...sourceAddFailure} onAdded={sourceAdded.enable} />
+            )}
           </div>
         )}
 
@@ -136,6 +150,18 @@ export function ArticleRow(props: ArticleUnreadItem) {
             </span>
           )}
         </div>
+
+        {sourceAdded.on && (
+          <output aria-live="polite" data-fs="xs" data-tone="positive">
+            {t("article.source_add.success", { host })}
+          </output>
+        )}
+
+        {sourceAddFailure.on && (
+          <output aria-live="assertive" data-fs="xs" data-tone="danger">
+            {t("article.source_add.error", { host })}
+          </output>
+        )}
       </div>
 
       <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x">
