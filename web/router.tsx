@@ -4,6 +4,7 @@ import { createRootRouteWithContext, createRoute, notFound, Router, redirect } f
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
+import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
@@ -60,6 +61,13 @@ export const inboxRoute = createRoute({
   loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
 });
 
+export const archiveRoute = createRoute({
+  path: "/archive",
+  getParentRoute: () => rootRoute,
+  component: ArchivePage,
+  loader: async ({ context }) => ({ articles: await Articles.listArchive(context.request) }),
+});
+
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
@@ -99,7 +107,7 @@ export const sourceRoute = createRoute({
   },
 });
 
-const routeTree = rootRoute.addChildren([inboxRoute, profileRoute, sourcesRoute, sourceRoute]);
+const routeTree = rootRoute.addChildren([inboxRoute, archiveRoute, profileRoute, sourcesRoute, sourceRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({

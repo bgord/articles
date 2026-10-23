@@ -125,6 +125,7 @@ export const articleListItem = {
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
+  readingTime: articleReadingTime,
   source: { type: Articles.VO.ArticleSourceTypeEnum.web },
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
@@ -132,7 +133,6 @@ export const articleListItem = {
 
 export const articleUnreadListItem = {
   ...articleListItem,
-  readingTime: articleReadingTime,
   homepage: { url: "https://example.com", host: "example.com" },
   actions: { sourceAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem;
@@ -167,7 +167,6 @@ export const articleContentWithoutTitle = {
 
 export const articleArchiveItem = {
   ...articleListItem,
-  readingTime: articleReadingTime,
   status: Articles.VO.ArticleStatusEnum.read,
   updatedAt: T0.ms,
 } satisfies Articles.Queries.ArticleArchiveItem;
