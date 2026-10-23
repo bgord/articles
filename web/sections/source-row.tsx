@@ -3,11 +3,10 @@ import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
+import { SourceCadence } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
 
 export function SourceRow(props: { source: SourceListItem; first: boolean }) {
-  const t = bg.useTranslations();
-
   const { source } = props;
 
   return (
@@ -31,7 +30,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
         </div>
 
         <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>
-          <span>{t(`source.cadence.${source.cadence}`)}</span>
+          <SourceCadence {...source.cadence} />
 
           {source.lastAddedAt !== null && (
             <span

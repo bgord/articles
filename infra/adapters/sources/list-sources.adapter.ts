@@ -70,7 +70,11 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.value(),
-          cadence: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
+          cadence: {
+            value: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
+            recent,
+            window: Sources.VO.SourceRecentWindow.days,
+          },
           alarms: { quality: quality.isAlarming() },
           lastAddedAt: source.lastAddedAt,
         };
