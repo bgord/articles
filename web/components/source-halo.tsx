@@ -14,7 +14,7 @@ const track = {
 export function SourceHalo(props: {
   quality: number | null;
   alarm: boolean;
-  initial: string;
+  children: React.ReactNode;
   title?: string;
 }) {
   const tone: SourceHaloTone = props.alarm ? "alarm" : props.quality === null ? "new" : "default";
@@ -62,19 +62,7 @@ export function SourceHalo(props: {
         ) : null}
       </svg>
 
-      <span
-        data-bg="brand-900"
-        data-br="pill"
-        data-color="brand-200"
-        data-cross="center"
-        data-fs="xs"
-        data-fw="medium"
-        data-main="center"
-        data-stack="x"
-        {...bg.Rhythm().times(2).style.square}
-      >
-        {props.initial}
-      </span>
+      {props.children}
     </span>
   );
 }

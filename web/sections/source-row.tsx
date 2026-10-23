@@ -20,10 +20,11 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
     >
       <ui.SourceHalo
         alarm={Object.values(source.alarms).some(Boolean)}
-        initial={source.url.initial}
         quality={source.quality}
         title={source.quality === null ? undefined : `${source.quality}%`}
-      />
+      >
+        <ui.SourceInitial initial={source.url.initial} />
+      </ui.SourceHalo>
 
       <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
         <div data-transform="truncate" title={source.url.full}>

@@ -16,4 +16,5 @@ export * from "./main";
 export * from "./navigation-progress";
 export * from "./select";
 export * from "./source-halo";
+export * from "./source-initial";
 export * from "./spacing";
