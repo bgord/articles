@@ -4,6 +4,7 @@ import { createRootRouteWithContext, createRoute, Router, redirect } from "@tans
 import { Avatar, I18N, Session } from "./api";
 import { NotFound } from "./not-found";
 import { Dashboard as DashboardPage } from "./pages/dashboard";
+import { Profile as ProfilePage } from "./pages/profile";
 import { Shell } from "./shell";
 
 type RouterContext = { request: Request | null; nonce: string; assetVersion: string };
@@ -54,7 +55,13 @@ export const dashboardRoute = createRoute({
   component: DashboardPage,
 });
 
-const routeTree = rootRoute.addChildren([dashboardRoute]);
+export const profileRoute = createRoute({
+  path: "/profile",
+  getParentRoute: () => rootRoute,
+  component: ProfilePage,
+});
+
+const routeTree = rootRoute.addChildren([dashboardRoute, profileRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({

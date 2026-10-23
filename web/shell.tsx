@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { rootRoute } from "./router";
+import { Navigation } from "./sections/navigation";
 
 export function Shell() {
   const { i18n, timeZone } = rootRoute.useLoaderData();
@@ -14,6 +15,7 @@ export function Shell() {
         <div id="root">
           <bg.TranslationsContext.Provider value={i18n}>
             <bg.TimeZoneContext.Provider value={timeZone}>
+              <Navigation />
               <Outlet />
             </bg.TimeZoneContext.Provider>
           </bg.TranslationsContext.Provider>
