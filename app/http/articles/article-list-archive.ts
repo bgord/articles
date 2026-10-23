@@ -1,7 +1,16 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import type * as Assessments from "+assessments";
+import * as Assessments from "+assessments";
+import type { ArticleUnreadAssessments } from "./article-list-unread";
+
+export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem & {
+  assessments: ArticleUnreadAssessments;
+};
+
+export type ArticleArchiveListResponse = {
+  data: { entries: ReadonlyArray<ArticleArchiveEntry>; next: Articles.VO.ArticleArchiveCursorType | null };
+};
 
 type Dependencies = {
   ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles;
@@ -29,10 +38,14 @@ export const ArticleListArchive =
       articles.data.entries.map((article) => article.id),
     );
 
-    const entries = articles.data.entries.map((article) => ({
-      ...article,
-      interest: interests.get(article.id) ?? null,
-    }));
+    const entries = articles.data.entries.map((article) => {
+      const interest = interests.get(article.id) ?? null;
+
+      return {
+        ...article,
+        assessments: { interest, band: Assessments.Services.InterestBand.from(interest) },
+      };
+    });
 
     return Response.json({ data: { ...articles.data, entries } });
   };

@@ -32,9 +32,10 @@ export const ArticleListUnread =
     const data = articles.data.map((article) => {
       const interest = interests.get(article.id) ?? null;
 
-      const band = Assessments.Services.InterestBand.from(interest);
-
-      return { ...article, assessments: { interest, band } };
+      return {
+        ...article,
+        assessments: { interest, band: Assessments.Services.InterestBand.from(interest) },
+      };
     });
 
     return Response.json({ data });

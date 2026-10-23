@@ -167,6 +167,7 @@ export const articleContentWithoutTitle = {
 
 export const articleArchiveItem = {
   ...articleListItem,
+  readingTime: articleReadingTime,
   status: Articles.VO.ArticleStatusEnum.read,
   updatedAt: T0.ms,
 } satisfies Articles.Queries.ArticleArchiveItem;

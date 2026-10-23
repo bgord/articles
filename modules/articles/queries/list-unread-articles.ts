@@ -14,13 +14,13 @@ export type ArticleListItem = {
   url: VO.ArticleUrlValueType;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
+  readingTime: tools.IntegerPositiveType | null;
   source: ArticleListSource;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
 };
 
 export type ArticleUnreadListItem = ArticleListItem & {
-  readingTime: tools.IntegerPositiveType | null;
   homepage: { url: string; host: string };
   actions: { sourceAdd: bg.ActionState };
 };

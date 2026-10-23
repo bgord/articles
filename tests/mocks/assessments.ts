@@ -39,11 +39,24 @@ export const articleUnreadItemWithoutInterest = {
 };
 
 export const articleArchiveInterestResponse = {
-  data: { entries: [{ ...articleArchiveItem, interest: articleInterest }], next: articleArchiveCursor },
+  data: {
+    entries: [
+      {
+        ...articleArchiveItem,
+        assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+      },
+    ],
+    next: articleArchiveCursor,
+  },
 };
 
 export const articleArchiveWithoutInterestResponse = {
-  data: { entries: [{ ...articleArchiveItem, interest: null }], next: articleArchiveCursor },
+  data: {
+    entries: [
+      { ...articleArchiveItem, assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored } },
+    ],
+    next: articleArchiveCursor,
+  },
 };
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);

@@ -20,6 +20,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         url: true,
         title: true,
         description: true,
+        readingTime: true,
         status: true,
         revision: true,
         createdAt: true,
