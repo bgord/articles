@@ -160,9 +160,11 @@ modules/
 │   │   └── list-interest-training-samples.ts
 │   ├── services
 │   │   ├── article-interest-text.ts
+│   │   ├── interest-band.ts
 │   │   ├── interest-labeler.ts
 │   │   └── interest-training-set.ts
 │   └── value-objects
+│       ├── interest-band.ts
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
 │       └── probability.ts
@@ -396,7 +398,6 @@ app/
 │       └── statistics-get.ts
 └── services
     ├── article-add-form.ts
-    ├── article-interest-band.ts
     ├── article-title-blacklist-token-add-form.ts
     ├── newspaper-delivery-email-form.ts
     ├── source-add-form.ts

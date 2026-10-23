@@ -1,8 +1,11 @@
 import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
-import type * as Assessments from "+assessments";
+import * as Assessments from "+assessments";
 
-export type ArticleUnreadAssessments = { interest: Assessments.VO.ProbabilityType | null };
+export type ArticleUnreadAssessments = {
+  interest: Assessments.VO.ProbabilityType | null;
+  band: Assessments.VO.InterestBandEnum;
+};
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
   assessments: ArticleUnreadAssessments;
@@ -26,10 +29,13 @@ export const ArticleListUnread =
       articles.data.map((article) => article.id),
     );
 
-    const data = articles.data.map((article) => ({
-      ...article,
-      assessments: { interest: interests.get(article.id) ?? null },
-    }));
+    const data = articles.data.map((article) => {
+      const interest = interests.get(article.id) ?? null;
+
+      const band = Assessments.Services.InterestBand.from(interest);
+
+      return { ...article, assessments: { interest, band } };
+    });
 
     return Response.json({ data });
   };
