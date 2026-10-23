@@ -153,6 +153,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       HTTP.Articles.ArticleListUnread({
         ...Adapters.Articles,
         ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
+        NewspaperDeliveryEmailOHQ: Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
       }),
     ),
   );

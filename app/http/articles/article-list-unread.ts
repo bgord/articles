@@ -1,6 +1,8 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import * as Assessments from "+assessments";
+import * as Newspapers from "+newspapers";
+import type * as Preferences from "+preferences";
 
 export type ArticleAssessments = {
   interest: Assessments.VO.ProbabilityType | null;
@@ -11,11 +13,15 @@ export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
   assessments: ArticleAssessments;
 };
 
-export type ArticleUnreadResponse = { data: ReadonlyArray<ArticleUnreadItem> };
+export type ArticleUnreadResponse = {
+  data: ReadonlyArray<ArticleUnreadItem>;
+  actions: { newspaperSend: bg.ActionState };
+};
 
 type Dependencies = {
   ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
   ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
+  NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
 export const ArticleListUnread =
@@ -38,5 +44,12 @@ export const ArticleListUnread =
       };
     });
 
-    return Response.json({ data });
+    const email = await deps.NewspaperDeliveryEmailOHQ.execute(userId);
+
+    return Response.json({
+      data,
+      actions: {
+        newspaperSend: bg.ActionState.of(Newspapers.Invariants.NewspaperDeliveryEmailIsSet.passes({ email })),
+      },
+    });
   };

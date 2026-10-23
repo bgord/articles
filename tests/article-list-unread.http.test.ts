@@ -29,12 +29,20 @@ describe(`GET ${url}`, async () => {
         mocks.articleInterests,
       ),
     );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual({ data: [mocks.articleUnreadItem] });
+    expect(json).toEqual({
+      data: [mocks.articleUnreadItem],
+      actions: { newspaperSend: mocks.actionAvailable },
+    });
     expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
   });
 
@@ -49,12 +57,48 @@ describe(`GET ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual({ data: [mocks.articleUnreadItemWithoutInterest] });
+    expect(json).toEqual({
+      data: [mocks.articleUnreadItemWithoutInterest],
+      actions: { newspaperSend: mocks.actionAvailable },
+    });
+  });
+
+  test("happy path - without newspaper delivery email", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
+        data: [mocks.articleUnreadListItem],
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    const email = spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(null),
+    );
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+    const json = await response.json();
+
+    expect(response.status).toEqual(200);
+    expect(json).toEqual({
+      data: [mocks.articleUnreadItem],
+      actions: { newspaperSend: mocks.actionUnavailable },
+    });
+    expect(email).toHaveBeenCalledWith(mocks.userId);
   });
 
   test("happy path - empty", async () => {
@@ -64,11 +108,16 @@ describe(`GET ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(
+      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual({ data: [] });
+    expect(json).toEqual({ data: [], actions: { newspaperSend: mocks.actionAvailable } });
   });
 });
