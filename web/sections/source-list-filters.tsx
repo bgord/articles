@@ -14,7 +14,7 @@ export function SourceListFilters(props: { matching: ReadonlyArray<SourceListIte
   const pristine = SourceListFiltersForm.Form.isDefault(search);
 
   return (
-    <div data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
+    <div data-cross="center" data-stack="x" data-wrap="wrap" role="search" {...ui.Gap.cluster}>
       <div data-md-width="100%" data-position="relative" data-stack="x">
         <Search data-color="neutral-500" data-left="2-5" data-position="absolute" data-size="sm" />
 

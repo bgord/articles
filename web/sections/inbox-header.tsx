@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import * as ui from "../components";
 import { inboxRoute } from "../router";
 
 export function InboxHeader() {
@@ -7,11 +6,11 @@ export function InboxHeader() {
   const { articles } = inboxRoute.useLoaderData();
 
   return (
-    <h1 data-cross="baseline" data-stack="x" {...ui.Gap.cluster}>
+    <h1>
       {t("app.inbox")}
 
       {articles.data.length > 0 && (
-        <span data-color="neutral-500" data-fs="base" data-fw="medium">
+        <span data-color="neutral-500" data-fs="base" data-fw="medium" data-lh="none" data-ml="2">
           {articles.data.length}
         </span>
       )}
