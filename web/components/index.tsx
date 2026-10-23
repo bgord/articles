@@ -9,6 +9,7 @@ export * from "./gap";
 export * from "./hairline";
 export * from "./icon-button";
 export * from "./inline-edit-actions";
+export * from "./interest-rail";
 export * from "./language-selector";
 export * from "./logo";
 export * from "./logo-mark";

@@ -1,6 +1,5 @@
 import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
-import { InterestBandEnum } from "../../modules/assessments/value-objects/interest-band";
 import * as ui from "../components";
 import { ArticleDismiss } from "./article-dismiss";
 import { ArticleHomepage } from "./article-homepage";
@@ -8,13 +7,6 @@ import { ArticleMeta } from "./article-meta";
 import { ArticleRead } from "./article-read";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle } from "./article-title";
-
-const rail = {
-  [InterestBandEnum.likely]: { "data-bcl": "positive-400", "data-bsl": "solid" },
-  [InterestBandEnum.maybe]: { "data-bcl": "neutral-600", "data-bsl": "solid" },
-  [InterestBandEnum.unlikely]: { "data-bcl": "neutral-800", "data-bsl": "solid" },
-  [InterestBandEnum.unscored]: { "data-bcl": "neutral-600", "data-bsl": "dashed" },
-} as const;
 
 export function ArticleRow(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
@@ -38,7 +30,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
         data-minw="0"
         data-pl="3"
         data-stack="y"
-        {...rail[props.assessments.band]}
+        {...ui.InterestRail[props.assessments.band]}
         {...ui.Gap.inline}
       >
         <div data-cross="baseline" data-stack="x" {...ui.Gap.cluster}>
