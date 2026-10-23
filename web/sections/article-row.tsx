@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock, Rss } from "lucide-react";
+import { Clock, Link as LinkIcon, Rss } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
@@ -25,6 +25,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
       data-bcb="alpha-subtle"
       data-bsb="solid"
       data-bwb="hairline"
+      data-cross="stretch"
       data-stack="x"
       title={t(`article.interest.${props.assessments.band}`)}
       {...ui.Spacing.row}
@@ -39,7 +40,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
         {...ui.Gap.inline}
       >
         <a
-          data-color="neutral-100"
+          data-color="neutral-200"
           data-fw="medium"
           data-hover-color="neutral-0"
           href={props.url}
@@ -116,6 +117,13 @@ export function ArticleRow(props: ArticleUnreadItem) {
               <Rss data-size="xs" />
               {new URL(props.source.url).host}
             </Link>
+          )}
+
+          {props.source.type === ArticleSourceTypeEnum.web && (
+            <span data-cross="center" data-stack="x" {...ui.Gap.inline}>
+              <LinkIcon data-size="xs" />
+              {t("article.source.web")}
+            </span>
           )}
         </div>
       </div>
