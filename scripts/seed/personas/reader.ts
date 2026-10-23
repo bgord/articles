@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { BootstrapType } from "+infra/bootstrap";
 import { createAccount } from "../account";
-import { addSourceArticles } from "../articles";
+import { addSourceArticles, addTitleBlacklistToken } from "../articles";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
 import { addSource } from "../sources";
@@ -21,5 +21,13 @@ export async function seedReader(
     await addSourceArticles(di, userId, source);
   }
 
-  console.log(`[✓] ${persona.email} sources added, articles kept, dismissed and left unread`);
+  for (const [index, token] of persona.titleBlacklist.entries()) {
+    await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Days(index + 1))), () =>
+      addTitleBlacklistToken(di, userId, token),
+    );
+  }
+
+  console.log(
+    `[✓] ${persona.email} sources added, articles kept, dismissed and left unread, title blacklist set`,
+  );
 }

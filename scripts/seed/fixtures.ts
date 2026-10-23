@@ -64,6 +64,7 @@ export const reader = {
     sparse: { id: "4056939f-ec88-4f81-a5ee-42ef8a8186ba", ...feeds.sparse },
     fresh: { id: "e2c5ed13-f233-4767-8407-0cf1223f3486", ...feeds.fresh },
   },
+  titleBlacklist: ["crypto", "webinar", "slop"],
 };
 
 export const readerMutation = {
@@ -72,6 +73,7 @@ export const readerMutation = {
     sparse: { id: "2ce1d927-dd5f-462b-899f-1579dd563270", ...feeds.sparse },
     fresh: { id: "e2929b43-254d-4d87-80ce-6c79a43b42a9", ...feeds.fresh },
   },
+  titleBlacklist: ["crypto", "webinar", "slop"],
 };
 
 export const readerSourceMutation = {
@@ -80,6 +82,7 @@ export const readerSourceMutation = {
     sparse: { id: "5b0d8b1c-3f6a-4c52-9d0e-7a1f2c3b4d5e", ...feeds.sparse },
     fresh: { id: "a3f1c9e2-6d47-4b8a-8c15-2e9b7d0f4a61", ...feeds.fresh },
   },
+  titleBlacklist: [],
 };
 
 export const polyglot = {

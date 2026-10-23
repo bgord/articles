@@ -58,6 +58,42 @@ test.describe("Profile - polyglot-mutation", () => {
   });
 });
 
+test.describe("Profile - reader-mutation", () => {
+  test.use({ storageState: ".auth/reader-mutation.json" });
+  test.describe.configure({ mode: "serial" });
+
+  test("adds a word to the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("Kubernetes");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Remove kubernetes" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Title blacklist" })).toHaveValue("");
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText([
+      "kubernetes",
+      ...fixtures.readerMutation.titleBlacklist,
+    ]);
+  });
+
+  test("removes a word from the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Remove kubernetes" }).click();
+
+    await expect(page.getByRole("button", { name: "Remove kubernetes" })).toBeHidden();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.readerMutation.titleBlacklist,
+    );
+  });
+});
+
 test.describe("Profile - disposable", () => {
   test.use({ storageState: ".auth/disposable.json" });
   test.describe.configure({ mode: "serial" });

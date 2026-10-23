@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { NewspaperDeliveryEmailMax } from "./newspaper-delivery-email.validation";
 
 export const NewspaperDeliveryEmailError = {
   Type: "newspaper.delivery.email.type",
@@ -7,7 +8,7 @@ export const NewspaperDeliveryEmailError = {
 
 export const NewspaperDeliveryEmail = v.pipe(
   v.string(NewspaperDeliveryEmailError.Type),
-  v.maxLength(254, NewspaperDeliveryEmailError.Invalid),
+  v.maxLength(NewspaperDeliveryEmailMax, NewspaperDeliveryEmailError.Invalid),
   v.email(NewspaperDeliveryEmailError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("NewspaperDeliveryEmail"),

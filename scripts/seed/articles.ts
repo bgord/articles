@@ -92,3 +92,15 @@ export async function addSourceArticles(
     });
   }
 }
+
+export async function addTitleBlacklistToken(di: BootstrapType, userId: Auth.VO.UserIdType, token: string) {
+  const deps = { ...di.Adapters.System, ...di.Tools };
+
+  const command = bg.command(
+    Articles.Commands.ArticleTitleBlacklistTokenAddCommand,
+    { payload: { token: v.parse(Articles.VO.ArticleTitleToken, token), userId } },
+    deps,
+  );
+
+  await di.Tools.CommandBus.emit(command);
+}

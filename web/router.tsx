@@ -2,7 +2,7 @@
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
-import { Avatar, I18N, Preferences, Session, Sources } from "./api";
+import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
 import { Dashboard as DashboardPage } from "./pages/dashboard";
 import { Profile as ProfilePage } from "./pages/profile";
@@ -64,13 +64,15 @@ export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ProfilePage,
   loader: async ({ context }) => {
-    const [{ weeklySummary }, { unreadReminder }, { newspaperDeliveryEmail }] = await Promise.all([
-      Preferences.getWeeklySummary(context.request),
-      Preferences.getUnreadReminder(context.request),
-      Preferences.getNewspaperDeliveryEmail(context.request),
-    ]);
+    const [{ weeklySummary }, { unreadReminder }, { newspaperDeliveryEmail }, titleBlacklist] =
+      await Promise.all([
+        Preferences.getWeeklySummary(context.request),
+        Preferences.getUnreadReminder(context.request),
+        Preferences.getNewspaperDeliveryEmail(context.request),
+        Articles.listTitleBlacklist(context.request),
+      ]);
 
-    return { weeklySummary, unreadReminder, newspaperDeliveryEmail };
+    return { weeklySummary, unreadReminder, newspaperDeliveryEmail, titleBlacklist };
   },
 });
 

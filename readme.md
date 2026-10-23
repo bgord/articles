@@ -284,6 +284,7 @@ modules/
 │   │   ├── get-weekly-summary.ts
 │   └── value-objects
 │       ├── newspaper-delivery-email.ts
+│       ├── newspaper-delivery-email.validation.ts
 │       ├── profile-avatar.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
@@ -393,6 +394,8 @@ app/
 │   └── statistics
 │       └── statistics-get.ts
 └── services
+    ├── article-title-blacklist-token-add-form.ts
+    ├── newspaper-delivery-email-form.ts
     ├── source-add-form.ts
     └── source-list-filters-form.ts
 ```

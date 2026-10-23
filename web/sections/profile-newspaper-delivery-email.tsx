@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
+import { Form } from "../../app/services/newspaper-delivery-email-form";
 import * as ui from "../components";
 import { profileRoute } from "../router";
 
@@ -9,10 +10,7 @@ export function ProfileNewspaperDeliveryEmail() {
   const router = useRouter();
   const { newspaperDeliveryEmail } = profileRoute.useLoaderData();
 
-  const field = bg.useTextField({
-    name: "newspaper-delivery-email",
-    defaultValue: newspaperDeliveryEmail ?? "",
-  });
+  const field = bg.useTextField({ ...Form.email.field, defaultValue: newspaperDeliveryEmail ?? "" });
 
   const mutation = bg.useMutation({
     perform: () =>
@@ -47,7 +45,7 @@ export function ProfileNewspaperDeliveryEmail() {
           className="c-input"
           data-grow="1"
           data-minw="0"
-          maxLength={254}
+          maxLength={Form.email.pattern.max}
           placeholder={t("profile.newspaper_delivery_email.placeholder")}
           required
           type="email"
@@ -55,10 +53,12 @@ export function ProfileNewspaperDeliveryEmail() {
           {...field.input.props}
         />
 
-        <ui.InlineEditActions
-          disabled={field.unchanged || mutation.isLoading}
-          onCancel={bg.exec([field.clear, mutation.reset])}
-        />
+        {field.changed && (
+          <ui.InlineEditActions
+            disabled={mutation.isLoading}
+            onCancel={bg.exec([field.clear, mutation.reset])}
+          />
+        )}
       </form>
 
       {mutation.isError && (

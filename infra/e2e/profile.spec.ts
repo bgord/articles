@@ -1,4 +1,4 @@
-// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet
+// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet Zapisz Anuluj
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -15,6 +15,7 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Title blacklist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Change password" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Delete account" })).toBeVisible();
   });
@@ -45,14 +46,27 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
   });
 
-  test("disables saving the newspaper delivery email until it changes", async ({ page }) => {
+  test("hides the newspaper delivery email actions until it changes", async ({ page }) => {
     await page.goto("/profile");
 
-    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeHidden();
 
     await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
 
     await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeEnabled();
+  });
+
+  test("cancels the newspaper delivery email change", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
+    await page.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeHidden();
   });
 
   test("rejects an invalid newspaper delivery email", async ({ page }) => {
@@ -67,6 +81,112 @@ test.describe("Profile - reader", () => {
     await page.reload();
 
     await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+  });
+
+  test("shows the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+    await expect(page.getByText("No words yet")).toBeHidden();
+  });
+
+  test("disables adding a title blacklist word until it is typed", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
+  });
+
+  test("rejects a too short title blacklist word", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("k");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a title blacklist word with punctuation", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("open-source");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a numeric title blacklist word", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("2024");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a word already on the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+  });
+
+  test("shows the error when adding a title blacklist word fails", async ({ page }) => {
+    await page.route("**/api/articles/title-blacklist/add", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+  });
+
+  test("hides the title blacklist add error when typing again", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+
+    await expect(page.getByText("Could not add the word")).toBeHidden();
+  });
+
+  test("shows the error when removing a title blacklist word fails", async ({ page }) => {
+    await page.route("**/api/articles/title-blacklist/remove", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Remove crypto" }).click();
+
+    await expect(page.getByText("Could not remove the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Remove crypto" })).toBeVisible();
   });
 
   test("blocks deleting the account until delete is typed", async ({ page }) => {
@@ -177,6 +297,17 @@ test.describe("Profile - reader", () => {
   });
 });
 
+test.describe("Profile - empty", () => {
+  test.use({ storageState: ".auth/empty.json" });
+
+  test("shows the empty title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByText("No words yet")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Title blacklist" })).toBeHidden();
+  });
+});
+
 test.describe("Profile - polyglot", () => {
   test.use({ storageState: ".auth/polyglot.json" });
 
@@ -190,5 +321,20 @@ test.describe("Profile - polyglot", () => {
     await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
       fixtures.polyglot.newspaperDeliveryEmail,
     );
+  });
+
+  test("hides the seeded newspaper delivery email actions until it changes", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Zapisz", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Anuluj", exact: true })).toBeHidden();
+
+    await page.getByRole("textbox", { name: "E-mail do dostawy gazet" }).fill("other@kindle.example.com");
+    await page.getByRole("button", { name: "Anuluj", exact: true }).click();
+
+    await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
+      fixtures.polyglot.newspaperDeliveryEmail,
+    );
+    await expect(page.getByRole("button", { name: "Anuluj", exact: true })).toBeHidden();
   });
 });
