@@ -319,8 +319,8 @@ modules/
 │   ├── queries
 │   │   ├── get-active-source.ts
 │   │   ├── get-source-url-for-owner-count.ts
+│   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
-│   │   ├── list-source-articles.ts
 │   │   └── list-sources.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
@@ -387,7 +387,7 @@ app/
 │   │   └── update-weekly-summary.ts
 │   ├── sources
 │   │   ├── source-add.ts
-│   │   ├── source-article-list.ts
+│   │   ├── source-get.ts
 │   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
@@ -448,9 +448,10 @@ infra/
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── get-active-source.adapter.ts
 │   │   ├── get-source-url-for-owner-count.adapter.ts
+│   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
-│   │   ├── list-source-articles.adapter.ts
-│   │   └── list-sources.adapter.ts
+│   │   ├── list-sources.adapter.ts
+│   │   └── source-row.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
