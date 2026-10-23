@@ -450,8 +450,7 @@ infra/
 │   │   ├── get-source-url-for-owner-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
-│   │   ├── list-sources.adapter.ts
-│   │   └── source-row.ts
+│   │   └── list-sources.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
