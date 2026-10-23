@@ -5,7 +5,7 @@ import type { SourceListItem } from "../../modules/sources/queries/list-sources"
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
 
-export function SourceRemove(props: SourceListItem) {
+export function SourceRemove(props: SourceListItem & { onRemoved?: () => Promise<void> }) {
   const t = bg.useTranslations();
   const router = useRouter();
 
@@ -20,6 +20,7 @@ export function SourceRemove(props: SourceListItem) {
       }),
     onSuccess: async () => {
       sourceRemove.disable();
+      await props.onRemoved?.();
       await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
     },
   });

@@ -1,7 +1,9 @@
 import * as ui from "../components";
 import { sourceRoute } from "../router";
+import { SourceRemove } from "./source-remove";
 
 export function SourceHeader() {
+  const navigate = sourceRoute.useNavigate();
   const { source } = sourceRoute.useLoaderData();
   const { url } = source.data;
 
@@ -18,6 +20,8 @@ export function SourceHeader() {
           {url.path}
         </span>
       </div>
+
+      <SourceRemove {...source.data} onRemoved={() => navigate({ to: "/sources" })} />
     </div>
   );
 }
