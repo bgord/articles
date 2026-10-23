@@ -239,6 +239,19 @@ export const sourceUrlRootParts = {
   initial: "E",
 } satisfies Sources.Services.SourceUrlPartsType;
 
+export const sourceRecent = {
+  none: tools.Int.nonNegative(0),
+  single: tools.Int.nonNegative(1),
+  belowWeekly: tools.Int.nonNegative(4),
+  weekly: tools.Int.nonNegative(5),
+  belowFewWeekly: tools.Int.nonNegative(8),
+  fewWeekly: tools.Int.nonNegative(9),
+  belowDaily: tools.Int.nonNegative(29),
+  daily: tools.Int.nonNegative(30),
+  belowSeveralDaily: tools.Int.nonNegative(89),
+  severalDaily: tools.Int.nonNegative(90),
+};
+
 export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
@@ -246,6 +259,7 @@ export const sourceListItem = {
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),
   recent: tools.Int.nonNegative(8),
+  cadence: Sources.VO.SourceCadenceEnum.weekly,
   alarms: { quality: false },
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;

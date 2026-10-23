@@ -12,6 +12,7 @@ export type SourceListItem = {
   createdAt: tools.TimestampValueType;
   quality: tools.IntegerNonNegativeType | null;
   recent: tools.IntegerNonNegativeType;
+  cadence: VO.SourceCadenceEnum;
   alarms: SourceAlarms;
   lastAddedAt: tools.TimestampValueType | null;
 };

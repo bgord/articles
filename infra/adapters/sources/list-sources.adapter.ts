@@ -62,13 +62,16 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           delivered: tools.Int.nonNegative(source.delivered),
         });
 
+        const recent = tools.Int.nonNegative(source.recent);
+
         return {
           id: source.id,
           url: Sources.Services.SourceUrlParts.from(source.url),
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.value(),
-          recent: tools.Int.nonNegative(source.recent),
+          recent,
+          cadence: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
           alarms: { quality: quality.isAlarming() },
           lastAddedAt: source.lastAddedAt,
         };

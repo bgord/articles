@@ -42,7 +42,7 @@ export function SourceRow(props: { source: SourceListItem; first: boolean }) {
         </div>
 
         <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>
-          <span>{t(`source.cadence.${SourceFormat.cadence(source)}`)}</span>
+          <span>{t(`source.cadence.${source.cadence}`)}</span>
 
           {source.lastAddedAt !== null && (
             <span

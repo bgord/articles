@@ -8,9 +8,6 @@ const SOMETIMES_KEPT = 25;
 
 export type SourceVerdict = "alarm" | "new" | "high" | "mid" | "low";
 
-export type SourceCadence =
-  "empty" | "silent" | "several_daily" | "daily" | "few_weekly" | "weekly" | "monthly";
-
 export const SourceFormat = {
   verdict: (source: SourceListItem): SourceVerdict => {
     if (source.alarms.quality) return "alarm";
@@ -18,18 +15,6 @@ export const SourceFormat = {
     if (source.quality >= MOSTLY_KEPT) return "high";
     if (source.quality >= SOMETIMES_KEPT) return "mid";
     return "low";
-  },
-
-  cadence: (source: SourceListItem): SourceCadence => {
-    if (source.recent === 0) return source.lastAddedAt === null ? "empty" : "silent";
-
-    const perDay = source.recent / DAYS_IN_WINDOW;
-
-    if (perDay >= 3) return "several_daily";
-    if (perDay >= 1) return "daily";
-    if (perDay * 7 >= 2) return "few_weekly";
-    if (perDay * 7 >= 1) return "weekly";
-    return "monthly";
   },
 
   overdue: (source: SourceListItem, now: number) =>

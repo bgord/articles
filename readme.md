@@ -326,6 +326,7 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── source-cadence.ts
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
@@ -334,6 +335,7 @@ modules/
 │   └── value-objects
 │       ├── feed-item-published-at.ts
 │       ├── source-articles-preview-limit.ts
+│       ├── source-cadence.ts
 │       ├── source-id.ts
 │       ├── source-recent-window.ts
 │       ├── source-status.ts
