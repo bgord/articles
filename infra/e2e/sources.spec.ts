@@ -210,7 +210,7 @@ test.describe("Sources - reader", () => {
   test("searches the sources by address and clears the search", async ({ page }) => {
     await page.goto("/sources");
 
-    await expect(page.getByRole("button", { name: "Clear" })).toBeHidden();
+    await expect(page.getByRole("search").getByRole("button", { name: "Clear" })).toBeHidden();
 
     await page.getByRole("searchbox", { name: "Search sources" }).fill("lobste");
 
@@ -218,7 +218,7 @@ test.describe("Sources - reader", () => {
     await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/lobste\.rs/]);
 
-    await page.getByRole("button", { name: "Clear" }).click();
+    await page.getByRole("search").getByRole("button", { name: "Clear" }).click();
 
     await expect(page).toHaveURL("/sources");
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue("");

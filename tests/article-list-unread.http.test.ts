@@ -21,7 +21,7 @@ describe(`GET ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: [mocks.articleListItem],
+        data: [mocks.articleUnreadListItem],
       }),
     );
     const interests = spies.use(
@@ -43,7 +43,7 @@ describe(`GET ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: [mocks.articleListItem],
+        data: [mocks.articleUnreadListItem],
       }),
     );
     spies.use(

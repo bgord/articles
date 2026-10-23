@@ -6,11 +6,11 @@ import * as Assessments from "+assessments";
 import {
   articleArchiveCursor,
   articleArchiveItem,
-  articleContent,
-  articleContentWithoutTitle,
   articleDescription,
   articleId,
-  articleListItem,
+  articleTitle,
+  articleUnreadListItem,
+  articleUrl,
 } from "./articles";
 import { userId } from "./auth";
 import { GenericHourHasPassedEvent } from "./notifications";
@@ -18,11 +18,25 @@ import { correlationId, expectAnyId, revision, T0 } from "./shared";
 
 export const articleInterest = v.parse(Assessments.VO.Probability, 0.8);
 
+export const interestProbability = {
+  unlikely: v.parse(Assessments.VO.Probability, 0),
+  belowMaybe: v.parse(Assessments.VO.Probability, 0.39),
+  maybe: v.parse(Assessments.VO.Probability, 0.4),
+  belowLikely: v.parse(Assessments.VO.Probability, 0.69),
+  likely: v.parse(Assessments.VO.Probability, 0.7),
+};
+
 export const articleInterests = new Map([[articleId, articleInterest]]);
 
-export const articleUnreadItem = { ...articleListItem, interest: articleInterest };
+export const articleUnreadItem = {
+  ...articleUnreadListItem,
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+};
 
-export const articleUnreadItemWithoutInterest = { ...articleListItem, interest: null };
+export const articleUnreadItemWithoutInterest = {
+  ...articleUnreadListItem,
+  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+};
 
 export const articleArchiveInterestResponse = {
   data: { entries: [{ ...articleArchiveItem, interest: articleInterest }], next: articleArchiveCursor },
@@ -51,29 +65,37 @@ export const GenericArticleInterestPredictJob = {
 } satisfies Assessments.Jobs.ArticleInterestPredictJobType;
 
 export const interestTrainingArticleRead = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleDismissed = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.dismissed,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleUnread = {
-  ...articleContent,
   articleId,
+  url: articleUrl.get(),
+  title: articleTitle,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.unread,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleWithoutTitle = {
-  ...articleContentWithoutTitle,
   articleId,
+  url: articleUrl.get(),
+  title: null,
+  description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;

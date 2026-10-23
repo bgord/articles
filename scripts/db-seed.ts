@@ -10,9 +10,11 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as Schema from "+infra/schema";
 import { Clock } from "./seed/clock";
 import * as fixtures from "./seed/fixtures";
+import { Metatags } from "./seed/metatags";
 import { seedDisposable } from "./seed/personas/disposable";
 import { seedEmpty } from "./seed/personas/empty";
 import { seedPolyglot } from "./seed/personas/polyglot";
+import { seedProcrastinator } from "./seed/personas/procrastinator";
 import { seedReader } from "./seed/personas/reader";
 
 const tables = Object.values(Schema).filter((value) => is(value, SQLiteTable));
@@ -23,6 +25,7 @@ void (async function main() {
   const di = await bootstrap();
 
   di.Adapters.System.Clock.now = () => Clock.now();
+  di.Adapters.Articles.MetatagsScraper.scrape = (url) => Metatags.scrape(url);
 
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -35,6 +38,8 @@ void (async function main() {
     await seedReader(di, fixtures.reader);
     await seedReader(di, fixtures.readerMutation);
     await seedReader(di, fixtures.readerSourceMutation);
+    await seedProcrastinator(di, fixtures.procrastinator);
+    await seedProcrastinator(di, fixtures.procrastinatorMutation);
     await seedPolyglot(di, fixtures.polyglot);
     await seedPolyglot(di, fixtures.polyglotMutation);
     await seedDisposable(di);

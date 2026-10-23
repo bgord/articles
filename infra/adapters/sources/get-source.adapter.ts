@@ -93,14 +93,14 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource {
         cadence: {
           value: Sources.Services.SourceCadence.from(recent, source.lastAddedAt),
           recent,
-          window: Sources.VO.SourceRecentWindow.days,
+          window: tools.Int.positive(Sources.VO.SourceRecentWindow.days),
         },
         alarms: { quality: quality.isAlarming() },
         lastAddedAt: source.lastAddedAt,
         counts: {
           kept: quality.kept(),
           considered: quality.considered(),
-          window: Sources.Services.SourceQuality.WINDOW.days,
+          window: tools.Int.positive(Sources.Services.SourceQuality.WINDOW.days),
         },
       },
       articles,

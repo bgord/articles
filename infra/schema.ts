@@ -186,6 +186,7 @@ export const articles = sqliteTable(
     url: text("url").notNull().$type<ArticleUrlValueType>(),
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
+    readingTime: integer("readingTime").$type<tools.IntegerPositiveType>(),
     source: text("source", toEnumList(ArticleSourceTypeEnum)).notNull().$type<ArticleSourceTypeEnum>(),
     sourceId: text("sourceId", { length: 36 }).$type<SourceIdType>(),
     status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),

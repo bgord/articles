@@ -85,6 +85,103 @@ export const readerSourceMutation = {
   titleBlacklist: [],
 };
 
+export const procrastinator = {
+  email: "procrastinator@example.com",
+  source: { id: "b8d4e1f2-7a3c-4e95-8b06-1c2d3e4f5a6b", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  inbox: [
+    {
+      url: "https://simonwillison.net/2026/Oct/22/sqlite-vectors/",
+      title: "Vector search in SQLite is now good enough for most side projects",
+      description:
+        "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",
+      readingTime: 6,
+      interest: 0.91,
+      rss: true,
+      addedAgo: 12 * MINUTE,
+    },
+    {
+      url: "https://jvns.ca/blog/2026/10/21/how-dns-ttl-actually-works/",
+      title: "How DNS TTLs actually work (and why your change took 3 hours)",
+      description: "Resolvers, negative caching, and the surprising number of places a TTL is ignored.",
+      readingTime: 11,
+      interest: 0.7,
+      rss: true,
+      addedAgo: 2 * HOUR,
+    },
+    {
+      url: "https://www.theverge.com/2026/10/21/apple-vision-pro-price-cut",
+      title: "Apple cuts the Vision Pro price again as sales stall",
+      description: "The headset now starts at $2,499 in the US, with a cheaper model rumoured for spring.",
+      readingTime: 3,
+      interest: 0.12,
+      rss: false,
+      addedAgo: 3 * HOUR,
+    },
+    {
+      url: "https://martinfowler.com/articles/event-sourcing-in-practice-a-decade-later-what-we-learned-from-running-it-in-production.html",
+      title:
+        "Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
+      description:
+        "Upcasting, projections that drift, snapshots nobody needed, and the one decision we would make differently if we were starting again tomorrow morning with what we know now.",
+      readingTime: 24,
+      interest: 0.64,
+      rss: false,
+      addedAgo: 5 * HOUR,
+    },
+    {
+      url: "https://danluu.com/slow-websites-2026/",
+      title: null,
+      description: null,
+      readingTime: null,
+      interest: null,
+      rss: true,
+      addedAgo: 8 * HOUR,
+    },
+    {
+      url: "https://lobste.rs/s/x1y2z3/why_i_stopped_using_orms",
+      title: "Why I stopped using ORMs",
+      description: "Three years, two rewrites and one very long migration later.",
+      readingTime: 7,
+      interest: 0.4,
+      rss: true,
+      addedAgo: 1 * DAY,
+    },
+    {
+      url: "https://www.economist.com/finance-and-economics/2026/10/20/the-euro-zones-quiet-recovery",
+      title: "The euro zone's quiet recovery",
+      description: "Growth is back above 1%, and almost nobody noticed.",
+      readingTime: null,
+      interest: 0.39,
+      rss: false,
+      addedAgo: 2 * DAY,
+    },
+    {
+      url: "https://overreacted.io/the-two-reacts/",
+      title: "The two Reacts",
+      description: null,
+      readingTime: 14,
+      interest: 0.83,
+      rss: true,
+      addedAgo: 4 * DAY,
+    },
+    {
+      url: "https://notes.kasia-nowak.dev/posts/2026/10/a-very-long-slug-that-keeps-going-to-test-how-the-url-line-truncates-on-small-screens",
+      title: "Notes on a very long URL",
+      description: null,
+      readingTime: 2,
+      interest: null,
+      rss: false,
+      addedAgo: 9 * DAY,
+    },
+  ],
+};
+
+export const procrastinatorMutation = {
+  email: "procrastinator-mutation@example.com",
+  source: { id: "d1e2f3a4-5b6c-4d7e-8f90-a1b2c3d4e5f6", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  inbox: procrastinator.inbox,
+};
+
 export const polyglot = {
   email: "polyglot@example.com",
   language: "pl",

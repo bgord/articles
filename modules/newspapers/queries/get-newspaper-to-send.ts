@@ -6,6 +6,7 @@ import type * as VO from "+newspapers/value-objects";
 export type NewspaperToSendArticle = {
   articleId: ArticlesVO.ArticleIdType;
   url: ArticlesVO.ArticleUrlValueType;
+  readingTime: tools.IntegerPositiveType | null;
 };
 
 export type NewspaperToSend = {

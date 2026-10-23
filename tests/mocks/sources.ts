@@ -258,7 +258,7 @@ export const sourceListItem = {
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: tools.Int.nonNegative(50),
-  cadence: { value: Sources.VO.SourceCadenceEnum.weekly, recent: tools.Int.nonNegative(8), window: 30 },
+  cadence: { value: Sources.VO.SourceCadenceEnum.weekly, recent: tools.Int.nonNegative(8), window: tools.Int.positive(30) },
   alarms: { quality: false },
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;

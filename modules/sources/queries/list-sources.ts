@@ -6,7 +6,7 @@ import type * as VO from "+sources/value-objects";
 export type SourceCadenceView = {
   value: VO.SourceCadenceEnum;
   recent: tools.IntegerNonNegativeType;
-  window: number;
+  window: tools.IntegerPositiveType;
 };
 
 export type SourceAlarms = { quality: boolean };

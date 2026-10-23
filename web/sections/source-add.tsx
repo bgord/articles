@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
@@ -31,11 +31,12 @@ export function SourceAdd() {
         <input
           aria-label={t("source.add.url.label")}
           className="c-input"
-          data-grow="1"
+          data-md-grow="1"
           data-minw="0"
           maxLength={Form.url.pattern.max}
           placeholder={t("source.add.url.placeholder")}
           required
+          size={48}
           type="url"
           {...bg.Autocomplete.off}
           {...url.input.props}
@@ -50,6 +51,17 @@ export function SourceAdd() {
           <Plus data-size="sm" />
           {t("source.add.submit.cta")}
         </button>
+
+        <ui.IconButton
+          aria-label={t("app.clear")}
+          data-disp={url.unchanged ? "none" : undefined}
+          data-md-disp={url.unchanged ? "flex" : undefined}
+          disabled={url.unchanged}
+          onClick={bg.exec([url.clear, mutation.reset])}
+          title={t("app.clear")}
+        >
+          <X data-size="sm" />
+        </ui.IconButton>
       </div>
 
       {mutation.isError && (

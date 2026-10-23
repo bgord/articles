@@ -1,9 +1,13 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { ReadingTime } from "./reading-time";
 
 export type ReadableArticle = { title: string; html: string; text: string };
+
+export type NewspaperFileArticle = {
+  content: ReadableArticle;
+  readingTime: tools.IntegerPositiveType | null;
+};
 
 export class NewspaperFile extends bg.FileDraft {
   static readonly MIME = tools.Mime.fromString("text/html");
@@ -11,7 +15,7 @@ export class NewspaperFile extends bg.FileDraft {
   readonly title: string;
 
   constructor(
-    private readonly articles: ReadonlyArray<ReadableArticle>,
+    private readonly articles: ReadonlyArray<NewspaperFileArticle>,
     scheduledAt: tools.Timestamp,
   ) {
     const datetime = tools.DateFormatter.datetime(scheduledAt);
@@ -27,17 +31,17 @@ export class NewspaperFile extends bg.FileDraft {
 
   async create() {
     const entries = this.articles.map((article, index) => {
-      const minutes = ReadingTime.minutes(article.text);
+      const title = Bun.escapeHTML(article.content.title);
 
       return {
         anchor: `article-${index + 1}`,
-        heading: `${Bun.escapeHTML(article.title)} (${minutes} min)`,
-        minutes,
-        html: article.html,
+        heading: article.readingTime === null ? title : `${title} (${article.readingTime} min)`,
+        readingTime: article.readingTime,
+        html: article.content.html,
       };
     });
 
-    const total = entries.reduce((sum, entry) => sum + entry.minutes, 0);
+    const total = entries.reduce((sum, entry) => sum + (entry.readingTime ?? 0), 0);
     const contents = entries.map((entry) => `<li><a href="#${entry.anchor}">${entry.heading}</a></li>`);
     const sections = entries.map(
       (entry) =>

@@ -18,7 +18,11 @@ class GetNewspaperToSendQueryDrizzle implements Newspapers.Queries.GetNewspaperT
     if (!newspaper) return null;
 
     const articles = await db
-      .select({ articleId: Schema.articles.id, url: Schema.articles.url })
+      .select({
+        articleId: Schema.articles.id,
+        url: Schema.articles.url,
+        readingTime: Schema.articles.readingTime,
+      })
       .from(Schema.newspaperArticles)
       .innerJoin(
         Schema.articles,

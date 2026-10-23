@@ -104,3 +104,33 @@ export async function addTitleBlacklistToken(di: BootstrapType, userId: Auth.VO.
 
   await di.Tools.CommandBus.emit(command);
 }
+
+export async function addArticle(
+  di: BootstrapType,
+  userId: Auth.VO.UserIdType,
+  article: { url: string },
+  sourceId: string | null,
+) {
+  const deps = { ...di.Adapters.System, ...di.Tools };
+
+  const articleId = v.parse(Articles.VO.ArticleId, di.Adapters.System.IdProvider.generate());
+
+  const command = bg.command(
+    Articles.Commands.ArticleAddCommand,
+    {
+      payload: {
+        articleId,
+        url: v.parse(Articles.VO.ArticleUrlValue, article.url),
+        source: sourceId
+          ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: v.parse(Sources.VO.SourceId, sourceId) }
+          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+        userId,
+      },
+    },
+    deps,
+  );
+
+  await di.Tools.CommandBus.emit(command);
+
+  return articleId;
+}

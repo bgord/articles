@@ -5,7 +5,7 @@ import * as mocks from "./mocks";
 describe("NewspaperFile", () => {
   test("happy path", async () => {
     const file = new Newspapers.Services.NewspaperFile(
-      [mocks.readableArticle, mocks.anotherReadableArticle],
+      [mocks.newspaperFileArticle, mocks.anotherNewspaperFileArticle],
       mocks.T0,
     );
 
@@ -14,8 +14,19 @@ describe("NewspaperFile", () => {
     expect(result).toEqual(mocks.newspaperFileHtml);
   });
 
+  test("happy path - without reading time", async () => {
+    const file = new Newspapers.Services.NewspaperFile(
+      [mocks.newspaperFileArticle, mocks.anotherNewspaperFileArticleWithoutReadingTime],
+      mocks.T0,
+    );
+
+    const result = await file.create();
+
+    expect(result).toEqual(mocks.newspaperFileHtmlWithoutReadingTime);
+  });
+
   test("filename", () => {
-    const file = new Newspapers.Services.NewspaperFile([mocks.readableArticle], mocks.T0);
+    const file = new Newspapers.Services.NewspaperFile([mocks.newspaperFileArticle], mocks.T0);
 
     const result = file.filename.get();
 

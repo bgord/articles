@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
-import type * as ArticlesVO from "+articles/value-objects";
 import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
 import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
@@ -42,7 +41,10 @@ export const NewspaperSendJobHandler =
     if (!newspaper) return;
 
     const stream = NewspaperStream.of(job.payload.newspaperId);
-    const readable: Array<{ articleId: ArticlesVO.ArticleIdType; content: ReadableArticle }> = [];
+    const readable: Array<{
+      article: Newspapers.Queries.NewspaperToSendArticle;
+      content: ReadableArticle;
+    }> = [];
 
     try {
       NewspaperIsWithinReservationWindow.enforce({
@@ -67,13 +69,13 @@ export const NewspaperSendJobHandler =
           continue;
         }
 
-        readable.push({ articleId: article.articleId, content });
+        readable.push({ article, content });
       }
 
       NewspaperHasReadableArticles.enforce({ count: tools.Int.nonNegative(readable.length) });
 
       const file = new NewspaperFile(
-        readable.map((entry) => entry.content),
+        readable.map(({ article, content }) => ({ content, readingTime: article.readingTime })),
         tools.Timestamp.fromValueSafe(newspaper.createdAt),
       );
 
@@ -125,7 +127,7 @@ export const NewspaperSendJobHandler =
         stream,
         {
           newspaperId: job.payload.newspaperId,
-          articleIds: readable.map((entry) => entry.articleId),
+          articleIds: readable.map((entry) => entry.article.articleId),
           userId: newspaper.userId,
         },
         deps,

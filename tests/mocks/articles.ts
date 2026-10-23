@@ -2,10 +2,10 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import type * as Sources from "+sources";
+import * as Sources from "+sources";
 import { userId } from "./auth";
-import { commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceId, sourceListItem } from "./sources";
+import { actionAvailable, commit, correlationId, expectAnyId, T0 } from "./shared";
+import { sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -26,6 +26,8 @@ export const articleDescription = v.parse(
   Articles.VO.ArticleDescription,
   "Writing at the end of the world, from Iceland",
 );
+
+export const articleReadingTime = tools.Int.positive(1);
 
 export const articleSourceWeb = {
   type: Articles.VO.ArticleSourceTypeEnum.web,
@@ -49,6 +51,7 @@ export const GenericArticleAddedEvent = {
     url: articleUrl.get(),
     title: articleTitle,
     description: articleDescription,
+    readingTime: articleReadingTime,
     source: articleSourceWeb,
     userId,
   },
@@ -67,6 +70,7 @@ export const GenericArticleAddedFromRssEvent = {
     url: articleUrl.get(),
     title: articleTitle,
     description: articleDescription,
+    readingTime: articleReadingTime,
     source: articleSourceRss,
     userId,
   },
@@ -126,6 +130,29 @@ export const articleListItem = {
   createdAt: T0.ms,
 } satisfies Articles.Queries.ArticleListItem;
 
+export const articleUnreadListItem = {
+  ...articleListItem,
+  readingTime: articleReadingTime,
+  homepage: { url: "https://example.com", host: "example.com" },
+  actions: { sourceAdd: actionAvailable },
+} satisfies Articles.Queries.ArticleUnreadListItem;
+
+export const articleListSourceRss = {
+  type: Articles.VO.ArticleSourceTypeEnum.rss,
+  sourceId,
+  url: sourceUrlParts,
+} satisfies Articles.Queries.ArticleListSource;
+
+export const articleListSourceRssAnotherHost = {
+  ...articleListSourceRss,
+  url: {
+    full: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+    host: "feeds.example.org",
+    path: "/rss.xml",
+    initial: "F",
+  },
+} satisfies Articles.Queries.ArticleListSource;
+
 export const articleContent = {
   userId,
   url: articleUrl.get(),
@@ -155,7 +182,11 @@ export const sourceArticle = {
 export const sourceGetResponse = {
   data: {
     ...sourceListItem,
-    counts: { kept: tools.Int.nonNegative(4), considered: tools.Int.nonNegative(8), window: 90 },
+    counts: {
+      kept: tools.Int.nonNegative(4),
+      considered: tools.Int.nonNegative(8),
+      window: tools.Int.positive(90),
+    },
   },
   articles: [sourceArticle],
 } satisfies Sources.Queries.SourceGetResponse;
