@@ -188,4 +188,103 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(page).toHaveURL(`/sources/${fixtures.procrastinator.source.id}`);
   });
+
+  test("enters the newspaper selection", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeHidden();
+    await expect(page.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(9);
+    await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+  });
+
+  test("selects an article for the newspaper by its row", async ({ page }) => {
+    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await row.click();
+
+    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).toBeChecked();
+    await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeEnabled();
+    await expect(page).toHaveURL("/");
+
+    await row.click();
+
+    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).not.toBeChecked();
+    await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
+  });
+
+  test("limits the newspaper to 5 articles", async ({ page }) => {
+    const checkboxes = page.getByRole("checkbox", { name: "Add to newspaper" });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await checkboxes.nth(0).check();
+    await checkboxes.nth(1).check();
+    await checkboxes.nth(2).check();
+    await checkboxes.nth(3).check();
+    await checkboxes.nth(4).check();
+
+    await expect(page.getByText("5 of 5", { exact: true })).toBeVisible();
+    await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(4);
+
+    await checkboxes.nth(0).uncheck();
+
+    await expect(page.getByText("4 of 5", { exact: true })).toBeVisible();
+    await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(0);
+  });
+
+  test("cancels the newspaper selection", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page.getByRole("checkbox", { name: "Add to newspaper" }).first().check();
+    await page.getByRole("button", { name: "Cancel" }).click();
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
+    await expect(page.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(9);
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+
+    await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
+  });
+
+  test("shows an error when the newspaper cannot be sent", async ({ page }) => {
+    await page.route("**/api/newspapers/send", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page.getByRole("checkbox", { name: "Add to newspaper" }).first().check();
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+
+    await expect(page.getByText("Could not send the newspaper")).toBeVisible();
+    await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+
+    await expect(page.getByText("Could not send the newspaper")).toBeHidden();
+  });
+});
+
+test.describe("Inbox - reader", () => {
+  test.use({ storageState: ".auth/reader.json" });
+
+  test("hides the newspaper without a delivery email", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+  });
 });

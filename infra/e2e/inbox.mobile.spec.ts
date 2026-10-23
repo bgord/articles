@@ -31,4 +31,17 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(page.getByRole("button", { name: "Clear" })).toBeEnabled();
   });
+
+  test("keeps the newspaper footer within the viewport", async ({ page }) => {
+    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await row.click();
+
+    await expect(page.getByText("1 of 5", { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeInViewport({ ratio: 1 });
+  });
 });

@@ -105,4 +105,26 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(row.getByText("Could not add www.theverge.com to sources")).toBeVisible();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
   });
+
+  test("sends a newspaper", async ({ page }) => {
+    const first = page.getByRole("main").getByRole("listitem").filter({ hasText: "Event sourcing" });
+    const second = page.getByRole("main").getByRole("listitem").filter({ hasText: "The two Reacts" });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await first.click();
+    await second.click();
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+
+    await expect(page.getByText("Newspaper scheduled")).toBeVisible();
+    await expect(first).toBeHidden();
+    await expect(second).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("6", { exact: true })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Close" }).click();
+
+    await expect(page.getByText("Newspaper scheduled")).toBeHidden();
+  });
 });

@@ -6,6 +6,7 @@ import { addArticle } from "../articles";
 import { setArticleInterest } from "../assessments";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
+import { setNewspaperDeliveryEmail } from "../preferences";
 import { addSource } from "../sources";
 
 export async function seedProcrastinator(
@@ -13,6 +14,10 @@ export async function seedProcrastinator(
   persona: typeof fixtures.procrastinator | typeof fixtures.procrastinatorMutation,
 ) {
   const userId = await createAccount(di, persona.email);
+
+  await di.Adapters.System.Sleeper.wait(tools.Duration.Ms(1));
+
+  await setNewspaperDeliveryEmail(di, userId, persona.newspaperDeliveryEmail);
 
   await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(persona.source.addedAgo))), () =>
     addSource(di, userId, persona.source),
@@ -26,5 +31,5 @@ export async function seedProcrastinator(
     });
   }
 
-  console.log(`[✓] ${persona.email} source added, inbox filled with every row variant`);
+  console.log(`[✓] ${persona.email} delivery email set, source added, inbox filled with every row variant`);
 }
