@@ -5,7 +5,7 @@ import * as v from "valibot";
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import { ArticleArchiveSearch } from "../modules/articles/value-objects/article-archive-search";
-import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
+import { Articles, Avatar, I18N, Preferences, Session, Sources, Statistics } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
@@ -75,7 +75,12 @@ export const archiveRoute = createRoute({
 
     const filters = { status: deps.status, search: search.success ? search.output : undefined };
 
-    return { articles: await Articles.listArchive(context.request, filters), filters };
+    const [articles, statistics] = await Promise.all([
+      Articles.listArchive(context.request, filters),
+      Statistics.get(context.request),
+    ]);
+
+    return { articles, statistics, filters };
   },
 });
 
