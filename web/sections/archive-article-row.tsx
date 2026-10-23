@@ -1,0 +1,58 @@
+import * as bg from "@bgord/ui";
+import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
+import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
+import * as ui from "../components";
+import { ArticleMeta } from "./article-meta";
+import { ArticleTitle, ArticleTitleVariant } from "./article-title";
+
+const badge = {
+  [ArticleStatusEnum.initial]: {},
+  [ArticleStatusEnum.unread]: {},
+  [ArticleStatusEnum.read]: {
+    "data-bc": "neutral-900",
+    "data-bg": "neutral-900",
+    "data-color": "neutral-400",
+  },
+  [ArticleStatusEnum.delivered]: { "data-bc": "neutral-700", "data-color": "neutral-500" },
+  [ArticleStatusEnum.dismissed]: {
+    "data-bc": "neutral-800",
+    "data-bs": "dashed",
+    "data-color": "neutral-600",
+  },
+} as const;
+
+export function ArchiveArticleRow(props: ArticleArchiveEntry) {
+  const t = bg.useTranslations();
+
+  return (
+    <li
+      data-bcb="alpha-subtle"
+      data-bsb="solid"
+      data-bwb="hairline"
+      data-cross="center"
+      data-stack="x"
+      title={t(`article.interest.${props.assessments.band}`)}
+      {...ui.Spacing.rowCompact}
+    >
+      <div
+        data-bwl="thin"
+        data-grow="1"
+        data-minw="0"
+        data-pl="3"
+        data-stack="y"
+        {...ui.InterestRail[props.assessments.band]}
+        {...ui.Gap.inline}
+      >
+        <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
+
+        <div data-cross="center" data-stack="x" {...ui.Gap.block}>
+          <span className="c-badge" data-mt="1" data-shrink="0" {...badge[props.status]}>
+            {t(`article.status.${props.status}`)}
+          </span>
+
+          <ArticleMeta {...props} />
+        </div>
+      </div>
+    </li>
+  );
+}
