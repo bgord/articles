@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 
-export function SourceOutlineDotted(props: React.JSX.IntrinsicElements["span"]) {
-  const { children, ...rest } = props;
+export function SourceOutlineDotted(props: React.JSX.IntrinsicElements["span"] & { size?: number }) {
+  const { children, size = 2.5, ...rest } = props;
 
   return (
     <span
@@ -11,14 +11,14 @@ export function SourceOutlineDotted(props: React.JSX.IntrinsicElements["span"]) 
       data-shrink="0"
       data-stack="x"
       {...rest}
-      {...bg.Rhythm().times(2.5).style.square}
+      {...bg.Rhythm().times(size).style.square}
     >
       <svg
         aria-hidden
         data-left="0"
         data-position="absolute"
         data-top="0"
-        style={{ ...bg.Rhythm().times(2.5).style.square.style, transform: "rotate(-90deg)" }}
+        style={{ ...bg.Rhythm().times(size).style.square.style, transform: "rotate(-90deg)" }}
         viewBox="0 0 32 32"
       >
         <circle

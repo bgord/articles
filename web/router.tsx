@@ -1,12 +1,14 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
-import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
+import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import { Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
 import { Dashboard as DashboardPage } from "./pages/dashboard";
 import { Profile as ProfilePage } from "./pages/profile";
+import { Source as SourcePage } from "./pages/source";
 import { Sources as SourcesPage } from "./pages/sources";
+import { SourceNotFound } from "./sections/source-not-found";
 import { Shell } from "./shell";
 
 type RouterContext = { request: Request | null; nonce: string; assetVersion: string };
@@ -80,7 +82,21 @@ export const sourcesRoute = createRoute({
   loader: async ({ context }) => ({ sources: await Sources.list(context.request) }),
 });
 
-const routeTree = rootRoute.addChildren([dashboardRoute, profileRoute, sourcesRoute]);
+export const sourceRoute = createRoute({
+  path: "/sources/$sourceId",
+  getParentRoute: () => rootRoute,
+  component: SourcePage,
+  notFoundComponent: SourceNotFound,
+  loader: async ({ context, params }) => {
+    const source = await Sources.get(context.request, params);
+
+    if (!source) throw notFound();
+
+    return { source };
+  },
+});
+
+const routeTree = rootRoute.addChildren([dashboardRoute, profileRoute, sourcesRoute, sourceRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({

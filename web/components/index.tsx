@@ -1,4 +1,5 @@
 export * from "./avatar";
+export * from "./button-back";
 export * from "./button-cancel";
 export * from "./button-close";
 export * from "./dialog";
@@ -20,3 +21,4 @@ export * from "./source-outline-danger";
 export * from "./source-outline-dotted";
 export * from "./source-outline-filled";
 export * from "./spacing";
+export * from "./tile";

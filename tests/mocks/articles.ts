@@ -5,7 +5,7 @@ import * as Articles from "+articles";
 import type * as Sources from "+sources";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceId } from "./sources";
+import { sourceId, sourceListItem } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -144,17 +144,21 @@ export const articleArchiveItem = {
   updatedAt: T0.ms,
 } satisfies Articles.Queries.ArticleArchiveItem;
 
-export const sourceArticleListItem = {
+export const sourceArticle = {
   id: articleId,
   url: articleUrl.get(),
   title: articleTitle,
   status: Articles.VO.ArticleStatusEnum.dismissed,
   createdAt: T0.ms,
-} satisfies Sources.Queries.SourceArticleListItem;
+} satisfies Sources.Queries.SourceArticle;
 
-export const sourceArticleListResponse = {
-  data: [sourceArticleListItem],
-} satisfies Sources.Queries.SourceArticleListResponse;
+export const sourceGetResponse = {
+  data: {
+    ...sourceListItem,
+    counts: { kept: tools.Int.nonNegative(4), considered: tools.Int.nonNegative(8), window: 90 },
+  },
+  articles: [sourceArticle],
+} satisfies Sources.Queries.SourceGetResponse;
 
 export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
   updatedAt: T0.ms,

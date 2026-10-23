@@ -2,8 +2,10 @@ import * as bg from "@bgord/ui";
 
 const CIRCUMFERENCE = 2 * Math.PI * 15;
 
-export function SourceOutlineFilled(props: React.JSX.IntrinsicElements["span"] & { progress: number }) {
-  const { children, progress, ...rest } = props;
+export function SourceOutlineFilled(
+  props: React.JSX.IntrinsicElements["span"] & { progress: number; size?: number },
+) {
+  const { children, progress, size = 2.5, ...rest } = props;
 
   return (
     <span
@@ -13,14 +15,14 @@ export function SourceOutlineFilled(props: React.JSX.IntrinsicElements["span"] &
       data-shrink="0"
       data-stack="x"
       {...rest}
-      {...bg.Rhythm().times(2.5).style.square}
+      {...bg.Rhythm().times(size).style.square}
     >
       <svg
         aria-hidden
         data-left="0"
         data-position="absolute"
         data-top="0"
-        style={{ ...bg.Rhythm().times(2.5).style.square.style, transform: "rotate(-90deg)" }}
+        style={{ ...bg.Rhythm().times(size).style.square.style, transform: "rotate(-90deg)" }}
         viewBox="0 0 32 32"
       >
         <circle

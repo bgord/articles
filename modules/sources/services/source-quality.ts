@@ -14,18 +14,21 @@ export class SourceQuality {
 
   constructor(private readonly counts: SourceArticleCounts) {}
 
+  kept(): tools.IntegerNonNegativeType {
+    return tools.Int.nonNegative(this.counts.read + this.counts.delivered);
+  }
+
+  considered(): tools.IntegerNonNegativeType {
+    return tools.Int.nonNegative(this.counts.total - this.counts.unread);
+  }
+
   value(): tools.IntegerNonNegativeType | null {
-    const considered = this.counts.total - this.counts.unread;
+    if (this.considered() === 0) return null;
 
-    if (considered === 0) return null;
-
-    return tools.Int.nonNegative(tools.Percentage.of(this.counts.read + this.counts.delivered, considered));
+    return tools.Int.nonNegative(tools.Percentage.of(this.kept(), this.considered()));
   }
 
   isAlarming(): boolean {
-    const considered = this.counts.total - this.counts.unread;
-    const kept = this.counts.read + this.counts.delivered;
-
-    return considered >= SourceQuality.ALARM_CONSIDERED_THRESHOLD && kept === 0;
+    return this.considered() >= SourceQuality.ALARM_CONSIDERED_THRESHOLD && this.kept() === 0;
   }
 }
