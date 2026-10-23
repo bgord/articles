@@ -6,7 +6,10 @@ import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queri
 
 export class Articles {
   static async listUnread(request: Request | null): Promise<ArticleUnreadResponse> {
-    return bg.ApiClient.json<ArticleUnreadResponse>("/api/articles/unread", request, { data: [] });
+    return bg.ApiClient.json<ArticleUnreadResponse>("/api/articles/unread", request, {
+      data: [],
+      actions: { newspaperSend: { available: false, enabled: false, hints: [] } },
+    });
   }
 
   static async listArchive(
