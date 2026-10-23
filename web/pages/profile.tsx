@@ -3,6 +3,7 @@ import * as ui from "../components";
 import { rootRoute } from "../router";
 import { ProfileAvatarChange } from "../sections/profile-avatar-change";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
+import { ProfilePasswordChange } from "../sections/profile-password-change";
 
 export function Profile() {
   const t = bg.useTranslations();
@@ -20,6 +21,8 @@ export function Profile() {
       <ProfileAvatarChange />
 
       <ProfileLanguageSelector />
+
+      <ProfilePasswordChange />
     </ui.Main>
   );
 }
