@@ -88,18 +88,18 @@ export function ArticleRow(props: ArticleUnreadItem) {
           data-wrap="wrap"
           {...ui.Gap.block}
         >
-          {props.readingTime !== null && (
-            <span
-              data-color="neutral-400"
-              data-cross="center"
-              data-stack="x"
-              data-transform="font-variant-numeric"
-              {...ui.Gap.inline}
-            >
-              <Clock data-size="xs" />
-              {t("article.reading_time", { minutes: props.readingTime })}
-            </span>
-          )}
+          <span
+            data-color="neutral-400"
+            data-cross="center"
+            data-stack="x"
+            data-transform="font-variant-numeric"
+            {...ui.Gap.inline}
+          >
+            <Clock data-size="xs" />
+            {props.readingTime === null
+              ? t("article.reading_time.unknown")
+              : t("article.reading_time", { minutes: props.readingTime })}
+          </span>
 
           <bg.DateTime data-transform="font-variant-numeric" format="ago" value={props.createdAt} />
 
