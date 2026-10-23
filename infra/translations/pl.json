@@ -67,6 +67,7 @@
   "source.add.submit.cta": "Dodaj",
   "source.add.url.label": "Adres kanału",
   "source.add.url.placeholder": "https://example.com/feed.xml",
+  "source.alarm.quality": "Nigdy nie zachowujesz artykułów z tego źródła",
   "source.avatar.alarm": "Alarm: {{quality}}% zachowanych artykułów",
   "source.avatar.kept": "{{quality}}% zachowanych artykułów",
   "source.avatar.new": "Za mało artykułów, by ocenić to źródło",
