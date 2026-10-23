@@ -10,7 +10,9 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as Schema from "+infra/schema";
 import { Clock } from "./seed/clock";
 import * as fixtures from "./seed/fixtures";
+import { seedDisposable } from "./seed/personas/disposable";
 import { seedEmpty } from "./seed/personas/empty";
+import { seedPolyglot } from "./seed/personas/polyglot";
 import { seedReader } from "./seed/personas/reader";
 
 const tables = Object.values(Schema).filter((value) => is(value, SQLiteTable));
@@ -32,6 +34,9 @@ void (async function main() {
     await seedEmpty(di, fixtures.emptyMutation);
     await seedReader(di, fixtures.reader);
     await seedReader(di, fixtures.readerMutation);
+    await seedPolyglot(di, fixtures.polyglot);
+    await seedPolyglot(di, fixtures.polyglotMutation);
+    await seedDisposable(di);
 
     await di.Adapters.System.Sleeper.wait(tools.Duration.Ms(1));
 

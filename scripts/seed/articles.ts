@@ -15,7 +15,7 @@ const SPACING = tools.Duration.Hours(6);
 export async function addSourceArticles(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,
-  source: { id: string; url: string; newestAgo: tools.Duration; articles: ArticleCounts },
+  source: { id: string; url: string; newestAgo: number; articles: ArticleCounts },
 ) {
   const deps = { ...di.Adapters.System, ...di.Tools };
 
@@ -27,7 +27,7 @@ export async function addSourceArticles(
   ];
 
   for (const [index, status] of statuses.entries()) {
-    const ago = tools.Duration.Ms(source.newestAgo.ms + index * SPACING.ms);
+    const ago = tools.Duration.Ms(source.newestAgo + index * SPACING.ms);
 
     await withClock(new bg.ClockFixedAdapter(now.subtract(ago)), async () => {
       const articleId = v.parse(Articles.VO.ArticleId, di.Adapters.System.IdProvider.generate());

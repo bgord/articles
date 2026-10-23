@@ -1,0 +1,324 @@
+// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł
+import { expect, test } from "./test";
+
+test.describe("Sources - empty", () => {
+  test.use({ storageState: ".auth/empty.json" });
+
+  test("shows the sources empty state", async ({ page }) => {
+    await page.goto("/sources");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Sources" })).toBeVisible();
+    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(
+      page.getByText("Add an RSS or Atom feed and new articles land in your unread list"),
+    ).toBeVisible();
+    await expect(page.getByRole("searchbox", { name: "Search sources" })).toBeHidden();
+    await expect(page.getByRole("combobox", { name: "Sort" })).toBeHidden();
+  });
+
+  test("disables adding a source until the feed url is typed", async ({ page }) => {
+    await page.goto("/sources");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
+  });
+
+  test("rejects an invalid feed url", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("textbox", { name: "Feed URL" }).fill("not-a-url");
+
+    await expect(page.getByRole("textbox", { name: "Feed URL" }).and(page.locator(":invalid"))).toHaveCount(
+      1,
+    );
+
+    await page.reload();
+
+    await expect(page.getByText("No sources yet")).toBeVisible();
+  });
+});
+
+test.describe("Sources - reader", () => {
+  test.use({ storageState: ".auth/reader.json" });
+
+  test("lists the sources by the lowest quality first", async ({ page }) => {
+    await page.goto("/sources");
+
+    await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
+    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /theverge\.com/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /lobste\.rs/,
+      /simonwillison\.net/,
+      /jvns\.ca/,
+      /danluu\.com/,
+      /overreacted\.io/,
+    ]);
+  });
+
+  test("shows the source quality", async ({ page }) => {
+    const alarm = page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" });
+    const longUrl = page.getByRole("main").getByRole("listitem").filter({ hasText: "example-company" });
+    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
+    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
+    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
+    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+
+    await page.goto("/sources");
+
+    await expect(alarm.getByTitle("Alarm: 0% of articles kept", { exact: true })).toBeVisible();
+    await expect(longUrl.getByTitle("20% of articles kept", { exact: true })).toBeVisible();
+    await expect(mixed.getByTitle("75% of articles kept", { exact: true })).toBeVisible();
+    await expect(healthy.getByTitle("75% of articles kept", { exact: true })).toBeVisible();
+    await expect(sparse.getByTitle("100% of articles kept", { exact: true })).toBeVisible();
+    await expect(silent.getByTitle("100% of articles kept", { exact: true })).toBeVisible();
+    await expect(
+      fresh.getByTitle("Not enough articles yet to rate this source", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("shows the source cadence", async ({ page }) => {
+    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
+    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
+    const alarm = page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" });
+    const longUrl = page.getByRole("main").getByRole("listitem").filter({ hasText: "example-company" });
+    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
+    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+
+    await page.goto("/sources");
+
+    await expect(mixed.getByText("Several a day", { exact: true })).toBeVisible();
+    await expect(healthy.getByText("Daily", { exact: true })).toBeVisible();
+    await expect(alarm.getByText("A few a week", { exact: true })).toBeVisible();
+    await expect(longUrl.getByText("Weekly", { exact: true })).toBeVisible();
+    await expect(sparse.getByText("Occasionally", { exact: true })).toBeVisible();
+    await expect(silent.getByText("None in 30 days", { exact: true })).toBeVisible();
+    await expect(fresh.getByText("No articles yet", { exact: true })).toBeVisible();
+    await expect(mixed.getByTitle("90 articles in the last 30 days", { exact: true })).toBeVisible();
+    await expect(sparse.getByTitle("1 article in the last 30 days", { exact: true })).toBeVisible();
+  });
+
+  test("shows when the last article was added", async ({ page }) => {
+    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
+    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+
+    await page.goto("/sources");
+
+    await expect(mixed.getByRole("time")).toBeVisible();
+    await expect(silent.getByRole("time")).toBeVisible();
+    await expect(fresh.getByRole("time")).toBeHidden();
+  });
+
+  test("sorts the sources by the highest quality first", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("quality_highest");
+
+    await expect(page).toHaveURL("/sources?sort=quality_highest");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /jvns\.ca/,
+      /danluu\.com/,
+      /lobste\.rs/,
+      /simonwillison\.net/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /theverge\.com/,
+      /overreacted\.io/,
+    ]);
+  });
+
+  test("sorts the sources by the highest activity first", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("activity_highest");
+
+    await expect(page).toHaveURL("/sources?sort=activity_highest");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /lobste\.rs/,
+      /simonwillison\.net/,
+      /theverge\.com/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /jvns\.ca/,
+      /danluu\.com/,
+      /overreacted\.io/,
+    ]);
+  });
+
+  test("sorts the sources by the lowest activity first", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("activity_lowest");
+
+    await expect(page).toHaveURL("/sources?sort=activity_lowest");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /danluu\.com/,
+      /overreacted\.io/,
+      /jvns\.ca/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /theverge\.com/,
+      /simonwillison\.net/,
+      /lobste\.rs/,
+    ]);
+  });
+
+  test("sorts the sources by name from A to Z", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("name_a_z");
+
+    await expect(page).toHaveURL("/sources?sort=name_a_z");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /danluu\.com/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /jvns\.ca/,
+      /lobste\.rs/,
+      /overreacted\.io/,
+      /simonwillison\.net/,
+      /theverge\.com/,
+    ]);
+  });
+
+  test("sorts the sources by name from Z to A", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("name_z_a");
+
+    await expect(page).toHaveURL("/sources?sort=name_z_a");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /theverge\.com/,
+      /simonwillison\.net/,
+      /overreacted\.io/,
+      /lobste\.rs/,
+      /jvns\.ca/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /danluu\.com/,
+    ]);
+  });
+
+  test("falls back to the lowest quality first for an invalid sort", async ({ page }) => {
+    await page.goto("/sources?sort=no-such-sort");
+
+    await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
+  });
+
+  test("searches the sources by address and clears the search", async ({ page }) => {
+    await page.goto("/sources");
+
+    await expect(page.getByRole("button", { name: "Clear" })).toBeHidden();
+
+    await page.getByRole("searchbox", { name: "Search sources" }).fill("lobste");
+
+    await expect(page).toHaveURL("/sources?query=lobste");
+    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/lobste\.rs/]);
+
+    await page.getByRole("button", { name: "Clear" }).click();
+
+    await expect(page).toHaveURL("/sources");
+    await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue("");
+    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+  });
+
+  test("keeps the search and the sort from the url", async ({ page }) => {
+    await page.goto("/sources?sort=name_z_a&query=.com");
+
+    await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue(".com");
+    await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("name_z_a");
+    await expect(page.getByText("3 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /theverge\.com/,
+      /example-company-with-a-very-long-domain-name\.com/,
+      /danluu\.com/,
+    ]);
+  });
+
+  test("shows no sources when the search matches none", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("searchbox", { name: "Search sources" }).fill("no-such-source");
+
+    await expect(page.getByText("0 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
+    await expect(page.getByText("No sources yet")).toBeHidden();
+  });
+
+  test("rejects adding an already added source", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the source")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+  });
+
+  test("keeps the source when removing is cancelled", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("button", { name: "Remove lobste.rs" }).click();
+
+    await expect(
+      page
+        .getByRole("dialog", { name: "Remove source" })
+        .getByText("Removing lobste.rs stops fetching new articles. Articles already added are kept."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("dialog", { name: "Remove source" }).getByText("Cannot be undone"),
+    ).toBeVisible();
+
+    await page.getByRole("dialog", { name: "Remove source" }).getByRole("button", { name: "Cancel" }).click();
+
+    await expect(page.getByRole("dialog", { name: "Remove source" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Remove lobste.rs" })).toBeVisible();
+  });
+
+  test("shows the error when removing the source fails", async ({ page }) => {
+    await page.route("**/api/sources/*/remove", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/sources");
+
+    await page.getByRole("button", { name: "Remove lobste.rs" }).click();
+    await page
+      .getByRole("dialog", { name: "Remove source" })
+      .getByRole("button", { name: "Remove", exact: true })
+      .click();
+
+    await expect(page.getByText("Could not remove the source")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Remove lobste.rs" })).toBeVisible();
+  });
+
+  test("pluralizes the counts in Polish", async ({ page, context, baseURL }) => {
+    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
+    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
+    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
+    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+
+    await context.addCookies([{ name: "language", value: "pl", url: baseURL }]);
+    await page.goto("/sources");
+
+    await expect(page.getByText("7 kanałów", { exact: true })).toBeVisible();
+    await expect(sparse.getByTitle("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(healthy.getByTitle("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(mixed.getByTitle("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(silent.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
+
+    await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill(".com");
+
+    await expect(page.getByText("3 kanały", { exact: true })).toBeVisible();
+
+    await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill("jvns");
+
+    await expect(page.getByText("1 kanał", { exact: true })).toBeVisible();
+  });
+});
