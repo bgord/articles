@@ -9,11 +9,14 @@ export enum SourceListSortEnum {
 
 export const Form = {
   sort: { field: { name: "sort" } },
-  default: { sort: undefined },
-  isDefault: (search: { sort?: SourceListSortEnum }): boolean => search.sort === Form.default.sort,
-  validate: (value: Record<string, unknown>): { sort?: SourceListSortEnum } => ({
+  query: { field: { name: "query" } },
+  default: { sort: undefined, query: undefined },
+  isDefault: (search: { sort?: SourceListSortEnum; query?: string }): boolean =>
+    search.sort === Form.default.sort && search.query === Form.default.query,
+  validate: (value: Record<string, unknown>): { sort?: SourceListSortEnum; query?: string } => ({
     sort: Object.values<unknown>(SourceListSortEnum).includes(value["sort"])
       ? (value["sort"] as SourceListSortEnum)
       : Form.default.sort,
+    query: typeof value["query"] === "string" && value["query"] !== "" ? value["query"] : Form.default.query,
   }),
 };

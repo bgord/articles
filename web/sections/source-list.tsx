@@ -1,8 +1,8 @@
-import { SourceListSortEnum } from "../../app/services/source-list-sort-form";
+import { SourceListSortEnum } from "../../app/services/source-list-filters-form";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
-import { SourceListSort } from "./source-list-sort";
+import { SourceListFilters } from "./source-list-filters";
 import { SourceRow } from "./source-row";
 
 type SourceSort = (a: SourceListItem, b: SourceListItem) => number;
@@ -29,14 +29,18 @@ export function SourceList() {
 
   if (sources.data.length === 0) return null;
 
-  const sorted = sources.data.toSorted(sorts[search.sort ?? SourceListSortEnum.quality_lowest]);
+  const query = (search.query ?? "").trim().toLowerCase();
+
+  const matching = sources.data
+    .filter((source) => source.url.full.toLowerCase().includes(query))
+    .toSorted(sorts[search.sort ?? SourceListSortEnum.quality_lowest]);
 
   return (
     <div data-stack="y" {...ui.Gap.block}>
-      <SourceListSort />
+      <SourceListFilters matching={matching} />
 
       <ul data-stack="y">
-        {sorted.map((source, index) => (
+        {matching.map((source, index) => (
           <SourceRow first={index === 0} key={source.id} {...source} />
         ))}
       </ul>

@@ -1,7 +1,7 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
-import * as SourceListSortForm from "../app/services/source-list-sort-form";
+import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import { Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
 import { Dashboard as DashboardPage } from "./pages/dashboard";
@@ -76,7 +76,7 @@ export const sourcesRoute = createRoute({
   path: "/sources",
   getParentRoute: () => rootRoute,
   component: SourcesPage,
-  validateSearch: SourceListSortForm.Form.validate,
+  validateSearch: SourceListFiltersForm.Form.validate,
   loader: async ({ context }) => ({ sources: await Sources.list(context.request) }),
 });
 

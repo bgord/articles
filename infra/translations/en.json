@@ -87,6 +87,8 @@
   "source.list.noun.genitive": "feeds",
   "source.list.noun.plural": "feeds",
   "source.list.noun.singular": "feed",
+  "source.list.search.label": "Search sources",
+  "source.list.search.placeholder": "Search by address",
   "source.list.sort.activity_highest": "Activity: highest first",
   "source.list.sort.activity_lowest": "Activity: lowest first",
   "source.list.sort.label": "Sort",

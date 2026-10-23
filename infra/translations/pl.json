@@ -87,6 +87,8 @@
   "source.list.noun.genitive": "kanałów",
   "source.list.noun.plural": "kanały",
   "source.list.noun.singular": "kanał",
+  "source.list.search.label": "Szukaj źródeł",
+  "source.list.search.placeholder": "Szukaj po adresie",
   "source.list.sort.activity_highest": "Aktywność: od najwyższej",
   "source.list.sort.activity_lowest": "Aktywność: od najniższej",
   "source.list.sort.label": "Sortuj",
