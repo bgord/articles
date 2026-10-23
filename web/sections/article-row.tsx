@@ -39,8 +39,8 @@ export function ArticleRow(props: ArticleUnreadItem) {
         {...ui.Gap.inline}
       >
         <a
-          data-color={props.title ? "neutral-100" : "neutral-200"}
-          data-fw={props.title ? "medium" : undefined}
+          data-color="neutral-100"
+          data-fw="medium"
           data-hover-color="neutral-0"
           href={props.url}
           onClick={() =>
