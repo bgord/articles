@@ -9,7 +9,7 @@ import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
-import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
+import { NewspaperFile, type NewspaperFileArticle } from "../services/newspaper-file";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
@@ -42,7 +42,7 @@ export const NewspaperSendJobHandler =
     if (!newspaper) return;
 
     const stream = NewspaperStream.of(job.payload.newspaperId);
-    const readable: Array<{ articleId: ArticlesVO.ArticleIdType; content: ReadableArticle }> = [];
+    const readable: Array<{ articleId: ArticlesVO.ArticleIdType } & NewspaperFileArticle> = [];
 
     try {
       NewspaperIsWithinReservationWindow.enforce({
@@ -67,15 +67,12 @@ export const NewspaperSendJobHandler =
           continue;
         }
 
-        readable.push({ articleId: article.articleId, content });
+        readable.push({ articleId: article.articleId, content, readingTime: article.readingTime });
       }
 
       NewspaperHasReadableArticles.enforce({ count: tools.Int.nonNegative(readable.length) });
 
-      const file = new NewspaperFile(
-        readable.map((entry) => entry.content),
-        tools.Timestamp.fromValueSafe(newspaper.createdAt),
-      );
+      const file = new NewspaperFile(readable, tools.Timestamp.fromValueSafe(newspaper.createdAt));
 
       await deps.Mailer.send(
         new bg.MailerTemplate(

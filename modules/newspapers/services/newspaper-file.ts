@@ -1,9 +1,14 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { ReadingTime } from "+articles/services";
+import type * as ArticlesVO from "+articles/value-objects";
 
 export type ReadableArticle = { title: string; html: string; text: string };
+
+export type NewspaperFileArticle = {
+  content: ReadableArticle;
+  readingTime: ArticlesVO.ArticleReadingTimeType | null;
+};
 
 export class NewspaperFile extends bg.FileDraft {
   static readonly MIME = tools.Mime.fromString("text/html");
@@ -11,7 +16,7 @@ export class NewspaperFile extends bg.FileDraft {
   readonly title: string;
 
   constructor(
-    private readonly articles: ReadonlyArray<ReadableArticle>,
+    private readonly articles: ReadonlyArray<NewspaperFileArticle>,
     scheduledAt: tools.Timestamp,
   ) {
     const datetime = tools.DateFormatter.datetime(scheduledAt);
@@ -27,13 +32,13 @@ export class NewspaperFile extends bg.FileDraft {
 
   async create() {
     const entries = this.articles.map((article, index) => {
-      const minutes = ReadingTime.minutes(article.text);
+      const title = Bun.escapeHTML(article.content.title);
 
       return {
         anchor: `article-${index + 1}`,
-        heading: `${Bun.escapeHTML(article.title)} (${minutes} min)`,
-        minutes,
-        html: article.html,
+        heading: article.readingTime === null ? title : `${title} (${article.readingTime} min)`,
+        minutes: article.readingTime ?? 0,
+        html: article.content.html,
       };
     });
 

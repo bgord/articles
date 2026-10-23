@@ -3,7 +3,14 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
-import { anotherArticleId, articleId, articleStream, articleTitle, articleUrl } from "./articles";
+import {
+  anotherArticleId,
+  articleId,
+  articleReadingTime,
+  articleStream,
+  articleTitle,
+  articleUrl,
+} from "./articles";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -29,6 +36,23 @@ export const anotherReadableArticle = {
   text: "Brief.",
 } satisfies Newspapers.Services.ReadableArticle;
 
+export const readableArticleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 3);
+
+export const newspaperFileArticle = {
+  content: readableArticle,
+  readingTime: readableArticleReadingTime,
+} satisfies Newspapers.Services.NewspaperFileArticle;
+
+export const anotherNewspaperFileArticle = {
+  content: anotherReadableArticle,
+  readingTime: articleReadingTime,
+} satisfies Newspapers.Services.NewspaperFileArticle;
+
+export const anotherNewspaperFileArticleWithoutReadingTime = {
+  content: anotherReadableArticle,
+  readingTime: null,
+} satisfies Newspapers.Services.NewspaperFileArticle;
+
 export const newspaperFileHtml = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
@@ -40,6 +64,21 @@ export const newspaperFileHtml = [
   '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
     "<div><p>Autumn comfort.</p></div>" +
     '<h2 id="article-2" style="page-break-before: always">Short note (1 min)</h2>' +
+    "<div><p>Brief.</p></div>",
+  "</body></html>",
+].join("\n");
+
+export const newspaperFileHtmlWithoutReadingTime = [
+  "<!doctype html>",
+  '<html><head><meta charset="utf-8">',
+  "<title>raok - 2025/01/01 00:00</title>",
+  "</head><body>",
+  "<p>Total reading time: 3 min</p>",
+  '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
+    '<li><a href="#article-2">Short note</a></li></ul>',
+  '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
+    "<div><p>Autumn comfort.</p></div>" +
+    '<h2 id="article-2" style="page-break-before: always">Short note</h2>' +
     "<div><p>Brief.</p></div>",
   "</body></html>",
 ].join("\n");
@@ -100,8 +139,8 @@ export const newspaperToSend = {
   userId,
   createdAt: T0.ms,
   articles: [
-    { articleId, url: articleUrl.get() },
-    { articleId: anotherArticleId, url: anotherArticleUrl },
+    { articleId, url: articleUrl.get(), readingTime: readableArticleReadingTime },
+    { articleId: anotherArticleId, url: anotherArticleUrl, readingTime: articleReadingTime },
   ],
 } satisfies Newspapers.Queries.NewspaperToSend;
 
