@@ -45,5 +45,10 @@
   "profile.delete_account.header": "Usuwanie konta",
   "profile.delete_account.info": "Usunięcie konta usuwa wszystkie Twoje dane.",
   "profile.delete_account.input.placeholder": "delete",
-  "profile.header": "Profil"
+  "profile.header": "Profil",
+  "profile.weekly_summary.error": "Nie udało się zapisać ustawienia",
+  "profile.weekly_summary.header": "Tygodniowe podsumowanie",
+  "profile.weekly_summary.hint": "W każdy poniedziałek e-mail ze statystykami czytania z zeszłego tygodnia",
+  "profile.weekly_summary.off.value": "Wyłączone",
+  "profile.weekly_summary.on.value": "Włączone"
 }

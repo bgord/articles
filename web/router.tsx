@@ -1,7 +1,7 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
-import { Avatar, I18N, Session } from "./api";
+import { Avatar, I18N, Preferences, Session } from "./api";
 import { NotFound } from "./not-found";
 import { Dashboard as DashboardPage } from "./pages/dashboard";
 import { Profile as ProfilePage } from "./pages/profile";
@@ -59,6 +59,11 @@ export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
   component: ProfilePage,
+  loader: async ({ context }) => {
+    const { weeklySummary } = await Preferences.getWeeklySummary(context.request);
+
+    return { weeklySummary };
+  },
 });
 
 const routeTree = rootRoute.addChildren([dashboardRoute, profileRoute]);

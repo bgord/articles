@@ -45,5 +45,10 @@
   "profile.delete_account.header": "Delete account",
   "profile.delete_account.info": "Deleting your account removes all your data.",
   "profile.delete_account.input.placeholder": "delete",
-  "profile.header": "Profile"
+  "profile.header": "Profile",
+  "profile.weekly_summary.error": "Could not save the preference",
+  "profile.weekly_summary.header": "Weekly summary",
+  "profile.weekly_summary.hint": "Every Monday, an email with your reading stats from last week",
+  "profile.weekly_summary.off.value": "Off",
+  "profile.weekly_summary.on.value": "On"
 }
