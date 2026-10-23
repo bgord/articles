@@ -180,6 +180,8 @@ export const articleHtmlBlankMetatags =
 
 export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
 
+export const articleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 1);
+
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
 
 export const articleTitleTokens = [

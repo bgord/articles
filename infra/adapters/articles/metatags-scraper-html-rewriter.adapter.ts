@@ -1,5 +1,7 @@
 /* cSpell:disable */
+import { Readability } from "@mozilla/readability";
 import { decodeHTMLAttribute } from "entities";
+import { parseHTML } from "linkedom";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as System from "+system";
@@ -21,9 +23,10 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
       throw new Error(Articles.Ports.MetatagsScraperError.NotHtml);
     }
 
+    const html = await response.text();
     const tags = new Map<string, string>();
 
-    await new HTMLRewriter()
+    new HTMLRewriter()
       .on('meta[property="og:title"], meta[property="og:description"]', {
         element(element) {
           const property = element.getAttribute("property");
@@ -32,8 +35,7 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
           if (property && content && !tags.has(property)) tags.set(property, content);
         },
       })
-      .transform(response)
-      .arrayBuffer();
+      .transform(html);
 
     return {
       title: this.clip(Articles.VO.ArticleTitle, tags.get("og:title"), ArticleTitleMax),
@@ -42,7 +44,17 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         tags.get("og:description"),
         ArticleDescriptionMax,
       ),
+      readingTime: this.readingTime(html),
     };
+  }
+
+  private readingTime(html: string): Articles.VO.ArticleReadingTimeType | undefined {
+    const { document } = parseHTML(html);
+    const text = new Readability(document).parse()?.textContent;
+
+    if (!text) return undefined;
+
+    return v.parse(Articles.VO.ArticleReadingTime, Articles.Services.ReadingTime.minutes(text));
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {

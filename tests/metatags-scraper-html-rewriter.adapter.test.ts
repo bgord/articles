@@ -38,6 +38,20 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     expect(result).toEqual({ title: undefined, description: undefined });
   });
 
+  test("happy path - reading time", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(
+      new Response(mocks.articlePageHtml, { headers: mocks.htmlHeaders }),
+    );
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: undefined,
+      description: undefined,
+      readingTime: mocks.articleReadingTime,
+    });
+  });
+
   test("happy path - clipped", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(
       new Response(mocks.articleHtmlLongMetatags, { headers: mocks.htmlHeaders }),
