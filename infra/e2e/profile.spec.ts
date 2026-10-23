@@ -15,6 +15,7 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Title blacklist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Change password" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Delete account" })).toBeVisible();
   });
@@ -80,6 +81,79 @@ test.describe("Profile - reader", () => {
     await page.reload();
 
     await expect(page.getByRole("textbox", { name: "Newspaper delivery email" })).toHaveValue("");
+  });
+
+  test("shows the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+    await expect(page.getByText("No words yet")).toBeHidden();
+  });
+
+  test("disables adding a title blacklist word until it is typed", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
+  });
+
+  test("rejects a too short title blacklist word", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("k");
+
+    await expect(
+      page.getByRole("textbox", { name: "Title blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a word already on the title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+  });
+
+  test("shows the error when adding a title blacklist word fails", async ({ page }) => {
+    await page.route("**/api/articles/title-blacklist/add", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.titleBlacklist,
+    );
+  });
+
+  test("shows the error when removing a title blacklist word fails", async ({ page }) => {
+    await page.route("**/api/articles/title-blacklist/remove", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Remove crypto" }).click();
+
+    await expect(page.getByText("Could not remove the word")).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Remove crypto" })).toBeVisible();
   });
 
   test("blocks deleting the account until delete is typed", async ({ page }) => {
@@ -187,6 +261,17 @@ test.describe("Profile - reader", () => {
 
     await expect(page.getByText("Could not delete the account")).toBeVisible();
     await expect(page).toHaveURL("/profile");
+  });
+});
+
+test.describe("Profile - empty", () => {
+  test.use({ storageState: ".auth/empty.json" });
+
+  test("shows the empty title blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByText("No words yet")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Title blacklist" })).toBeHidden();
   });
 });
 
