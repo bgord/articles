@@ -20,9 +20,9 @@ export const articleInterest = v.parse(Assessments.VO.Probability, 0.8);
 
 export const articleInterests = new Map([[articleId, articleInterest]]);
 
-export const articleUnreadItem = { ...articleUnreadListItem, interest: articleInterest };
+export const articleUnreadItem = { ...articleUnreadListItem, assessments: { interest: articleInterest } };
 
-export const articleUnreadItemWithoutInterest = { ...articleUnreadListItem, interest: null };
+export const articleUnreadItemWithoutInterest = { ...articleUnreadListItem, assessments: { interest: null } };
 
 export const articleArchiveInterestResponse = {
   data: { entries: [{ ...articleArchiveItem, interest: articleInterest }], next: articleArchiveCursor },
