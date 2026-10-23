@@ -1,4 +1,5 @@
 export * from "./avatar";
+export * from "./button-back";
 export * from "./button-cancel";
 export * from "./button-close";
 export * from "./dialog";
