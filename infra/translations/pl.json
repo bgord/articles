@@ -1,8 +1,11 @@
 {
+  "app.cancel": "Anuluj",
   "app.dashboard": "Panel",
   "app.home": "Strona główna",
   "app.name": "raok",
   "app.profile": "Profil",
+  "app.save": "Zapisz",
+  "auth.logout.cta": "Wyloguj się",
   "notifications.unread_reminder.cta": "Otwórz raok",
   "notifications.unread_reminder.intro": "Masz {{count}} nieprzeczytanych artykułów w raok.",
   "notifications.unread_reminder.note": "Dostajesz to rano, gdy masz co najmniej 10 nieprzeczytanych artykułów. Wyłącz w swoim profilu.",
@@ -17,6 +20,11 @@
   "notifications.weekly_summary.read.label": "przeczytane",
   "notifications.weekly_summary.signature": "— raok",
   "notifications.weekly_summary.subject": "Twój tydzień w raok - {{range}}",
-  "profile.header": "Profil",
-  "profile.placeholder": "Wkrótce"
+  "profile.avatar.change.cta": "Zmień awatar",
+  "profile.avatar.delete.title": "Usuń awatar",
+  "profile.avatar.header": "Awatar",
+  "profile.avatar.hint": "PNG, JPG lub WebP, do 10 MB",
+  "profile.avatar.select_file.cta": "Wybierz obraz",
+  "profile.avatar.upload.error": "Nie udało się przesłać awatara",
+  "profile.header": "Profil"
 }

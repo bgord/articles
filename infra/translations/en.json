@@ -1,8 +1,11 @@
 {
+  "app.cancel": "Cancel",
   "app.dashboard": "Dashboard",
   "app.home": "Home",
   "app.name": "raok",
   "app.profile": "Profile",
+  "app.save": "Save",
+  "auth.logout.cta": "Sign out",
   "notifications.unread_reminder.cta": "Open raok",
   "notifications.unread_reminder.intro": "You have {{count}} unread articles waiting in raok.",
   "notifications.unread_reminder.note": "You get this in the morning when 10 or more articles are unread. Turn it off in your profile.",
@@ -17,6 +20,11 @@
   "notifications.weekly_summary.read.label": "read",
   "notifications.weekly_summary.signature": "— raok",
   "notifications.weekly_summary.subject": "Your week in raok - {{range}}",
-  "profile.header": "Profile",
-  "profile.placeholder": "Coming soon"
+  "profile.avatar.change.cta": "Change avatar",
+  "profile.avatar.delete.title": "Delete avatar",
+  "profile.avatar.header": "Avatar",
+  "profile.avatar.hint": "PNG, JPG or WebP, up to 10 MB",
+  "profile.avatar.select_file.cta": "Select image",
+  "profile.avatar.upload.error": "Could not upload the avatar",
+  "profile.header": "Profile"
 }

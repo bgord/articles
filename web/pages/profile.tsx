@@ -1,14 +1,18 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
+import { ProfileAvatarChange } from "../sections/profile-avatar-change";
 
 export function Profile() {
   const t = bg.useTranslations();
 
   return (
     <ui.Main>
-      <h1>{t("profile.header")}</h1>
+      <div data-stack="x" {...ui.Gap.related}>
+        <h1 data-grow="1">{t("profile.header")}</h1>
+        <ui.Logout />
+      </div>
 
-      <div data-color="neutral-400">{t("profile.placeholder")}</div>
+      <ProfileAvatarChange />
     </ui.Main>
   );
 }
