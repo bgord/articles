@@ -14,7 +14,7 @@ export type SourceArticle = {
 
 export type SourceGetResponse = {
   data: SourceListItem & {
-    counts: { kept: tools.IntegerNonNegativeType; considered: tools.IntegerNonNegativeType };
+    counts: { kept: tools.IntegerNonNegativeType; considered: tools.IntegerNonNegativeType; window: number };
   };
   articles: ReadonlyArray<SourceArticle>;
 };

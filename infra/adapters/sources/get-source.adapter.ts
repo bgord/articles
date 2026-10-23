@@ -97,7 +97,11 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource {
         },
         alarms: { quality: quality.isAlarming() },
         lastAddedAt: source.lastAddedAt,
-        counts: { kept: quality.kept(), considered: quality.considered() },
+        counts: {
+          kept: quality.kept(),
+          considered: quality.considered(),
+          window: Sources.Services.SourceQuality.WINDOW.days,
+        },
       },
       articles,
     };

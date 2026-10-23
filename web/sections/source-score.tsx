@@ -8,14 +8,14 @@ export function SourceScore() {
   const pluralize = bg.usePluralize();
   const { source } = sourceRoute.useLoaderData();
 
-  const { quality, counts, cadence } = source.data;
+  const { quality, counts } = source.data;
 
   const params = {
     kept: counts.kept,
     considered: counts.considered,
-    days: cadence.window,
+    days: counts.window,
     daysNoun: pluralize({
-      value: cadence.window,
+      value: counts.window,
       singular: t("source.cadence.days.singular"),
       plural: t("source.cadence.days.plural"),
       genitive: t("source.cadence.days.genitive"),
