@@ -488,6 +488,10 @@ infra/
 ├── bootstrap.ts
 ├── config.ts
 ├── db.ts
+├── e2e
+│   ├── auth.setup.ts
+│   ├── playwright.config.ts
+│   └── test.ts
 ├── emails
 │   ├── components
 │   │   ├── button.tsx
