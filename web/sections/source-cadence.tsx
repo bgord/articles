@@ -18,7 +18,15 @@ export function SourceCadence(props: SourceCadenceView) {
         days: props.window,
       })}
     >
-      {t(`source.cadence.${props.value}`)}
+      {t(`source.cadence.${props.value}`, {
+        days: props.window,
+        daysNoun: pluralize({
+          value: props.window,
+          singular: t("source.cadence.days.singular"),
+          plural: t("source.cadence.days.plural"),
+          genitive: t("source.cadence.days.genitive"),
+        }),
+      })}
     </span>
   );
 }

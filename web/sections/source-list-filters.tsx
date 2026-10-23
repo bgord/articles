@@ -49,7 +49,10 @@ export function SourceListFilters(props: { matching: ReadonlyArray<SourceListIte
               replace: true,
               resetScroll: false,
               search: {
-                sort: event.currentTarget.value as SourceListFiltersForm.SourceListSortEnum,
+                sort:
+                  event.currentTarget.value === SourceListFiltersForm.SourceListSortEnum.quality_lowest
+                    ? undefined
+                    : (event.currentTarget.value as SourceListFiltersForm.SourceListSortEnum),
                 query: search.query,
               },
               to: "/sources",
