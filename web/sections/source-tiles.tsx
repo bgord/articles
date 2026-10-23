@@ -59,7 +59,7 @@ export function SourceTiles() {
           {lastAddedAt === null ? "—" : <bg.DateTime format="ago" value={lastAddedAt} />}
         </ui.TileValue>
 
-        <ui.TileContext>
+        <ui.TileContext suppressHydrationWarning>
           {lastAddedAt === null ? t("source.tile.last_article.none") : format.instantFull(lastAddedAt)}
         </ui.TileContext>
       </ui.Tile>

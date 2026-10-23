@@ -74,6 +74,14 @@ export const readerMutation = {
   },
 };
 
+export const readerSourceMutation = {
+  email: "reader-source-mutation@example.com",
+  sources: {
+    sparse: { id: "5b0d8b1c-3f6a-4c52-9d0e-7a1f2c3b4d5e", ...feeds.sparse },
+    fresh: { id: "a3f1c9e2-6d47-4b8a-8c15-2e9b7d0f4a61", ...feeds.fresh },
+  },
+};
+
 export const polyglot = {
   email: "polyglot@example.com",
   language: "pl",

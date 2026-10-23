@@ -490,9 +490,13 @@ infra/
 ├── db.ts
 ├── e2e
 │   ├── auth.setup.ts
+│   ├── errors.spec.ts
+│   ├── not-found.spec.ts
 │   ├── playwright.config.ts
 │   ├── profile.mutation.spec.ts
 │   ├── profile.spec.ts
+│   ├── source.mutation.spec.ts
+│   ├── source.spec.ts
 │   ├── sources.mutation.spec.ts
 │   ├── sources.spec.ts
 │   └── test.ts
