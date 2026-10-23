@@ -27,6 +27,8 @@ export const articleDescription = v.parse(
   "Writing at the end of the world, from Iceland",
 );
 
+export const articleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 1);
+
 export const articleSourceWeb = {
   type: Articles.VO.ArticleSourceTypeEnum.web,
 } satisfies Articles.VO.ArticleSourceType;
@@ -49,6 +51,7 @@ export const GenericArticleAddedEvent = {
     url: articleUrl.get(),
     title: articleTitle,
     description: articleDescription,
+    readingTime: articleReadingTime,
     source: articleSourceWeb,
     userId,
   },
@@ -67,6 +70,7 @@ export const GenericArticleAddedFromRssEvent = {
     url: articleUrl.get(),
     title: articleTitle,
     description: articleDescription,
+    readingTime: articleReadingTime,
     source: articleSourceRss,
     userId,
   },
@@ -179,8 +183,6 @@ export const articleHtmlBlankMetatags =
   '<html><head><meta property="og:title" content="   "><meta property="og:description" content=" "></head></html>';
 
 export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
-
-export const articleReadingTime = v.parse(Articles.VO.ArticleReadingTime, 1);
 
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
 

@@ -6,6 +6,7 @@ import { relations, sql } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
+import type { ArticleReadingTimeType } from "../modules/articles/value-objects/article-reading-time";
 import { ArticleSourceTypeEnum } from "../modules/articles/value-objects/article-source-type";
 import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
 import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
@@ -186,6 +187,7 @@ export const articles = sqliteTable(
     url: text("url").notNull().$type<ArticleUrlValueType>(),
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
+    readingTime: integer("readingTime").$type<ArticleReadingTimeType>(),
     source: text("source", toEnumList(ArticleSourceTypeEnum)).notNull().$type<ArticleSourceTypeEnum>(),
     sourceId: text("sourceId", { length: 36 }).$type<SourceIdType>(),
     status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),

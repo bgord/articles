@@ -13,6 +13,7 @@ export const ArticleAddedEvent = v.object({
     url: VO.ArticleUrlValue,
     title: v.optional(VO.ArticleTitle),
     description: v.optional(VO.ArticleDescription),
+    readingTime: v.optional(VO.ArticleReadingTime),
     source: VO.ArticleSource,
     userId: Auth.VO.UserId,
   }),

@@ -206,6 +206,7 @@ describe("SourceCrawlJobHandler", async () => {
       spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
         title: mocks.articleTitle,
         description: mocks.articleDescription,
+        readingTime: mocks.articleReadingTime,
       }),
     );
     spies.use(
