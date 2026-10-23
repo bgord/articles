@@ -108,7 +108,13 @@ export async function createJobQueue(
     },
     [Sources.Jobs.SOURCE_CRAWL_JOB]: {
       schema: Sources.Jobs.SourceCrawlJobSchema,
-      retry: new bg.JobRetryPolicyNoopStrategy(),
+      retry: new bg.JobRetryPolicyCompositeStrategy([
+        new bg.JobRetryPolicyErrorFilterStrategy({
+          retry: (error) => error.message === Sources.Ports.FeedReaderError.Unreadable,
+        }),
+        new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+        new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
+      ]),
       handler: JobHandler.handle(Sources.JobHandlers.SourceCrawlJobHandler(deps)),
     },
     [Newspapers.Jobs.NEWSPAPER_SEND_JOB]: {
