@@ -1,14 +1,24 @@
-import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
+import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 
-export function ArticleTitle(props: ArticleUnreadItem) {
+export enum ArticleTitleVariant {
+  full = "full",
+  compact = "compact",
+}
+
+const variants = {
+  [ArticleTitleVariant.full]: { "data-transform": "line-clamp" },
+  [ArticleTitleVariant.compact]: { "data-fs": "sm", "data-transform": "truncate" },
+} as const;
+
+export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVariant }) {
   return (
     <a
       data-color="neutral-200"
       data-fw="medium"
       data-hover-color="neutral-0"
       data-minw="0"
-      data-transform="line-clamp"
+      {...variants[props.variant ?? ArticleTitleVariant.full]}
       href={props.url}
       onClick={() =>
         fetch(`/api/articles/${props.id}/open`, {
