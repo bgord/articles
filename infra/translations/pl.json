@@ -70,6 +70,7 @@
   "source.alarm.quality": "Nigdy nie zachowujesz artykułów z tego źródła",
   "source.articles.empty": "Brak artykułów",
   "source.articles.empty.hint": "Nowe artykuły z tego kanału pojawią się tutaj i na liście nieprzeczytanych",
+  "source.articles.header": "Artykuły",
   "source.avatar.alarm": "Alarm: {{quality}}% zachowanych artykułów",
   "source.avatar.kept": "{{quality}}% zachowanych artykułów",
   "source.avatar.new": "Za mało artykułów, by ocenić to źródło",

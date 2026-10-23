@@ -70,6 +70,7 @@
   "source.alarm.quality": "You never keep articles from this source",
   "source.articles.empty": "No articles yet",
   "source.articles.empty.hint": "New articles from this feed will show up here and in your unread list",
+  "source.articles.header": "Articles",
   "source.avatar.alarm": "Alarm: {{quality}}% of articles kept",
   "source.avatar.kept": "{{quality}}% of articles kept",
   "source.avatar.new": "Not enough articles yet to rate this source",
