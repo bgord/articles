@@ -3,6 +3,7 @@ import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-a
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
 import { ArticleMeta } from "./article-meta";
+import { ArticleRestore } from "./article-restore";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
 const badge = {
@@ -23,6 +24,8 @@ const badge = {
 
 export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const t = bg.useTranslations();
+
+  const restoreFailure = bg.useToggle({ name: `article-restore-failure-${props.id}` });
 
   return (
     <li
@@ -52,7 +55,15 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
 
           <ArticleMeta {...props} />
         </div>
+
+        {restoreFailure.on && (
+          <output aria-live="assertive" data-fs="xs" data-tone="danger">
+            {t("article.restore.error")}
+          </output>
+        )}
       </div>
+
+      {props.actions.restore.available && <ArticleRestore {...props} {...restoreFailure} />}
     </li>
   );
 }
