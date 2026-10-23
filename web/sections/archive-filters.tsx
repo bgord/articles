@@ -17,7 +17,7 @@ export function ArchiveFilters(props: { count: number }) {
   const pristine = ArticleArchiveFiltersForm.Form.isDefault(search);
 
   return (
-    <div data-cross="center" data-stack="x" data-wrap="wrap" role="search" {...ui.Gap.cluster}>
+    <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
       <div data-md-width="100%" data-position="relative" data-stack="x">
         <Search data-color="neutral-500" data-left="2-5" data-position="absolute" data-size="sm" />
 
@@ -93,6 +93,6 @@ export function ArchiveFilters(props: { count: number }) {
           })}
         </small>
       </div>
-    </div>
+    </search>
   );
 }

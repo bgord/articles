@@ -1,9 +1,10 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
+import * as v from "valibot";
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
-import type { ArticleArchiveSearchType } from "../modules/articles/value-objects/article-archive-search";
+import { ArticleArchiveSearch } from "../modules/articles/value-objects/article-archive-search";
 import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
@@ -70,14 +71,9 @@ export const archiveRoute = createRoute({
   validateSearch: ArticleArchiveFiltersForm.Form.validate,
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
-    const query = deps.query?.trim() ?? "";
+    const search = v.safeParse(ArticleArchiveSearch, deps.query);
 
-    const search =
-      query.length >= ArticleArchiveFiltersForm.Form.query.pattern.min
-        ? (query as ArticleArchiveSearchType)
-        : undefined;
-
-    const filters = { status: deps.status, search };
+    const filters = { status: deps.status, search: search.success ? search.output : undefined };
 
     return { articles: await Articles.listArchive(context.request, filters), filters };
   },

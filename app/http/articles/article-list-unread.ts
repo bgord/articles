@@ -2,13 +2,13 @@ import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import * as Assessments from "+assessments";
 
-export type ArticleUnreadAssessments = {
+export type ArticleAssessments = {
   interest: Assessments.VO.ProbabilityType | null;
   band: Assessments.VO.InterestBandEnum;
 };
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
-  assessments: ArticleUnreadAssessments;
+  assessments: ArticleAssessments;
 };
 
 export type ArticleUnreadResponse = { data: ReadonlyArray<ArticleUnreadItem> };

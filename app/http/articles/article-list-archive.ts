@@ -2,10 +2,10 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
-import type { ArticleUnreadAssessments } from "./article-list-unread";
+import type { ArticleAssessments } from "./article-list-unread";
 
 export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem & {
-  assessments: ArticleUnreadAssessments;
+  assessments: ArticleAssessments;
 };
 
 export type ArticleArchiveListResponse = {

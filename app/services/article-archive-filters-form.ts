@@ -1,4 +1,3 @@
-import { ArticleArchiveSearchMin } from "../../modules/articles/value-objects/article-archive-search.validation";
 import {
   ArticleArchiveStatusOptions,
   type ArticleArchiveStatusType,
@@ -6,7 +5,7 @@ import {
 
 export const Form = {
   status: { field: { name: "status" } },
-  query: { pattern: { min: ArticleArchiveSearchMin }, field: { name: "query" } },
+  query: { field: { name: "query" } },
   default: { status: undefined, query: undefined },
   isDefault: (search: { status?: ArticleArchiveStatusType; query?: string }): boolean =>
     search.status === Form.default.status && search.query === Form.default.query,
