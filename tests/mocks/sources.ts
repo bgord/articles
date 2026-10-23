@@ -248,7 +248,6 @@ export const sourceListItem = {
   recent: tools.Int.nonNegative(8),
   alarms: { quality: false },
   lastAddedAt: T0.ms,
-  lastKeptAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;
 
 export const sourceCrawlWindowItem = {

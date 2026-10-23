@@ -14,7 +14,6 @@ export type SourceListItem = {
   recent: tools.IntegerNonNegativeType;
   alarms: SourceAlarms;
   lastAddedAt: tools.TimestampValueType | null;
-  lastKeptAt: tools.TimestampValueType | null;
 };
 
 export type SourceListResponse = { data: ReadonlyArray<SourceListItem> };

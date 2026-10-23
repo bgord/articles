@@ -38,11 +38,6 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         `,
         recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
         lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
-        lastKeptAt: sql<tools.TimestampValueType | null>`
-          max(case when ${Schema.articles.status} in (
-            ${Articles.VO.ArticleStatusEnum.read}, ${Articles.VO.ArticleStatusEnum.delivered}
-          ) then ${Schema.articles.createdAt} end)
-        `,
       })
       .from(Schema.sources)
       .leftJoin(
@@ -76,7 +71,6 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           recent: tools.Int.nonNegative(source.recent),
           alarms: { quality: quality.isAlarming() },
           lastAddedAt: source.lastAddedAt,
-          lastKeptAt: source.lastKeptAt,
         };
       }),
     };
