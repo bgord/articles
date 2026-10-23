@@ -21,3 +21,4 @@ export * from "./source-outline-danger";
 export * from "./source-outline-dotted";
 export * from "./source-outline-filled";
 export * from "./spacing";
+export * from "./tile";

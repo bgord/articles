@@ -106,5 +106,11 @@
   "source.remove.info": "Usunięcie {{host}} zatrzymuje pobieranie nowych artykułów. Dodane już artykuły zostają.",
   "source.remove.title": "Usuń {{host}}",
   "source.score.kept": "Zachowano {{kept}} z {{considered}} artykułów w ciągu ostatnich {{days}} {{daysNoun}}",
-  "source.score.none": "Za mało artykułów w ciągu ostatnich {{days}} {{daysNoun}}, aby ocenić to źródło"
+  "source.score.none": "Za mało artykułów w ciągu ostatnich {{days}} {{daysNoun}}, aby ocenić to źródło",
+  "source.tile.added": "Dodano",
+  "source.tile.cadence": "Częstotliwość",
+  "source.tile.cadence.silent": "Brak artykułów w ciągu ostatnich {{days}} {{daysNoun}}",
+  "source.tile.cadence.waiting": "Czekamy na pierwszy artykuł",
+  "source.tile.last_article": "Ostatni artykuł",
+  "source.tile.last_article.none": "Nic jeszcze nie pobrano"
 }

@@ -106,5 +106,11 @@
   "source.remove.info": "Removing {{host}} stops fetching new articles. Articles already added are kept.",
   "source.remove.title": "Remove {{host}}",
   "source.score.kept": "{{kept}} of {{considered}} articles kept in the last {{days}} {{daysNoun}}",
-  "source.score.none": "Not enough articles in the last {{days}} {{daysNoun}} to rate this source"
+  "source.score.none": "Not enough articles in the last {{days}} {{daysNoun}} to rate this source",
+  "source.tile.added": "Added",
+  "source.tile.cadence": "Cadence",
+  "source.tile.cadence.silent": "No articles in the last {{days}} {{daysNoun}}",
+  "source.tile.cadence.waiting": "Waiting for the first article",
+  "source.tile.last_article": "Last article",
+  "source.tile.last_article.none": "Nothing fetched yet"
 }
