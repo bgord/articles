@@ -61,7 +61,10 @@ export function ProfileTitleBlacklist() {
           required
           {...bg.Autocomplete.off}
           {...field.input.props}
-          onChange={(event) => field.set(event.currentTarget.value.toLowerCase())}
+          onChange={(event) => {
+            field.set(event.currentTarget.value.toLowerCase());
+            if (mutation.isError) mutation.reset();
+          }}
         />
 
         <ui.IconButton

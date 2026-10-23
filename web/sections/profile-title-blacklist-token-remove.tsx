@@ -30,7 +30,7 @@ export function ProfileTitleBlacklistTokenRemove(props: ArticleTitleBlacklistIte
       data-cursor="pointer"
       data-hover-color="danger-400"
       data-stack="x"
-      disabled={mutation.isLoading}
+      disabled={mutation.isLoading || mutation.isDone}
       onClick={() => mutation.mutate()}
       title={t("profile.title_blacklist.remove.cta", { token: item.token })}
       type="button"

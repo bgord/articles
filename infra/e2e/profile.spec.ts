@@ -163,6 +163,19 @@ test.describe("Profile - reader", () => {
     );
   });
 
+  test("hides the title blacklist add error when typing again", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the word")).toBeVisible();
+
+    await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
+
+    await expect(page.getByText("Could not add the word")).toBeHidden();
+  });
+
   test("shows the error when removing a title blacklist word fails", async ({ page }) => {
     await page.route("**/api/articles/title-blacklist/remove", (route) => route.fulfill({ status: 500 }));
     await page.goto("/profile");

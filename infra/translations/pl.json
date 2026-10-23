@@ -56,7 +56,7 @@
   "profile.title_blacklist.add.cta": "Dodaj",
   "profile.title_blacklist.add.error": "Nie udało się dodać słowa",
   "profile.title_blacklist.empty": "Brak słów",
-  "profile.title_blacklist.header": "Czarna lista tytułów",
+  "profile.title_blacklist.header": "Zablokowane słowa w tytułach",
   "profile.title_blacklist.hint": "Nowe artykuły z którymkolwiek z tych słów w tytule są pomijane",
   "profile.title_blacklist.placeholder": "Dodaj słowo, np. kubernetes",
   "profile.title_blacklist.remove.cta": "Usuń {{token}}",
