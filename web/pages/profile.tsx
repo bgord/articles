@@ -1,9 +1,12 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
+import { rootRoute } from "../router";
 import { ProfileAvatarChange } from "../sections/profile-avatar-change";
+import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 
 export function Profile() {
   const t = bg.useTranslations();
+  const { session } = rootRoute.useLoaderData();
 
   return (
     <ui.Main>
@@ -12,7 +15,11 @@ export function Profile() {
         <ui.Logout />
       </div>
 
+      <div>{session.user.email}</div>
+
       <ProfileAvatarChange />
+
+      <ProfileLanguageSelector />
     </ui.Main>
   );
 }
