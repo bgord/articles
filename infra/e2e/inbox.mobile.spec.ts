@@ -1,0 +1,34 @@
+import { expect, test } from "./test";
+
+test.describe("Inbox - procrastinator", () => {
+  test.use({ storageState: ".auth/procrastinator.json" });
+
+  test("keeps the inbox within the viewport width", async ({ page }) => {
+    await page.goto("/");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test("keeps the article actions within the viewport", async ({ page }) => {
+    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+
+    await page.goto("/");
+
+    await expect(row.getByRole("button", { name: "Mark as read" })).toBeInViewport({ ratio: 1 });
+    await expect(row.getByRole("button", { name: "Dismiss" })).toBeInViewport({ ratio: 1 });
+  });
+
+  test("shows the disabled clear button before the article url is typed", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("button", { name: "Clear" })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
+
+    await expect(page.getByRole("button", { name: "Clear" })).toBeEnabled();
+  });
+});

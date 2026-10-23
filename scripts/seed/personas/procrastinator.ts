@@ -8,7 +8,10 @@ import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
 import { addSource } from "../sources";
 
-export async function seedProcrastinator(di: BootstrapType, persona: typeof fixtures.procrastinator) {
+export async function seedProcrastinator(
+  di: BootstrapType,
+  persona: typeof fixtures.procrastinator | typeof fixtures.procrastinatorMutation,
+) {
   const userId = await createAccount(di, persona.email);
 
   await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(persona.source.addedAgo))), () =>

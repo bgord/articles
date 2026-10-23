@@ -498,6 +498,9 @@ infra/
 ├── e2e
 │   ├── auth.setup.ts
 │   ├── errors.spec.ts
+│   ├── inbox.mobile.spec.ts
+│   ├── inbox.mutation.spec.ts
+│   ├── inbox.spec.ts
 │   ├── not-found.spec.ts
 │   ├── playwright.config.ts
 │   ├── profile.mutation.spec.ts

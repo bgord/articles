@@ -39,6 +39,7 @@ void (async function main() {
     await seedReader(di, fixtures.readerMutation);
     await seedReader(di, fixtures.readerSourceMutation);
     await seedProcrastinator(di, fixtures.procrastinator);
+    await seedProcrastinator(di, fixtures.procrastinatorMutation);
     await seedPolyglot(di, fixtures.polyglot);
     await seedPolyglot(di, fixtures.polyglotMutation);
     await seedDisposable(di);

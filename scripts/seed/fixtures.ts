@@ -176,6 +176,12 @@ export const procrastinator = {
   ],
 };
 
+export const procrastinatorMutation = {
+  email: "procrastinator-mutation@example.com",
+  source: { id: "d1e2f3a4-5b6c-4d7e-8f90-a1b2c3d4e5f6", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  inbox: procrastinator.inbox,
+};
+
 export const polyglot = {
   email: "polyglot@example.com",
   language: "pl",
