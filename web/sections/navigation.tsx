@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { createLink, type LinkComponent } from "@tanstack/react-router";
-import { LayoutDashboard, Rss } from "lucide-react";
+import { Inbox, Rss } from "lucide-react";
 import * as ui from "../components";
 
 const link = {
@@ -55,8 +55,8 @@ function NavigationDesktop() {
         <ui.Logo to="/" />
 
         <NavigationLink activeOptions={{ exact: true }} data-ml="auto" to="/" {...desktopItem}>
-          <LayoutDashboard data-size="sm" />
-          {t("app.dashboard")}
+          <Inbox data-size="sm" />
+          {t("app.inbox")}
         </NavigationLink>
 
         <NavigationLink to="/sources" {...desktopItem}>
@@ -94,8 +94,8 @@ function NavigationMobileDrawer() {
       data-z="3"
       {...ui.Spacing.gutter}
     >
-      <NavigationLink activeOptions={{ exact: true }} title={t("app.dashboard")} to="/" {...drawerItem}>
-        <LayoutDashboard data-size="md" />
+      <NavigationLink activeOptions={{ exact: true }} title={t("app.inbox")} to="/" {...drawerItem}>
+        <Inbox data-size="md" />
       </NavigationLink>
 
       <NavigationLink title={t("app.sources")} to="/sources" {...drawerItem}>

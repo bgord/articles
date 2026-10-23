@@ -4,7 +4,7 @@ import { createRootRouteWithContext, createRoute, notFound, Router, redirect } f
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import { Articles, Avatar, I18N, Preferences, Session, Sources } from "./api";
 import { NotFound } from "./not-found";
-import { Dashboard as DashboardPage } from "./pages/dashboard";
+import { Inbox as InboxPage } from "./pages/inbox";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
 import { Sources as SourcesPage } from "./pages/sources";
@@ -53,10 +53,10 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   notFoundComponent: NotFound,
 });
 
-export const dashboardRoute = createRoute({
+export const inboxRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
-  component: DashboardPage,
+  component: InboxPage,
 });
 
 export const profileRoute = createRoute({
@@ -98,7 +98,7 @@ export const sourceRoute = createRoute({
   },
 });
 
-const routeTree = rootRoute.addChildren([dashboardRoute, profileRoute, sourcesRoute, sourceRoute]);
+const routeTree = rootRoute.addChildren([inboxRoute, profileRoute, sourcesRoute, sourceRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
