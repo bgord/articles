@@ -1,1 +1,0 @@
-CREATE INDEX `articles_sourceId_idx` ON `articles` (`sourceId`);

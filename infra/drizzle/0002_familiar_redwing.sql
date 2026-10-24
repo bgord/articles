@@ -1,1 +1,0 @@
-CREATE INDEX `articles_userId_url_idx` ON `articles` (`userId`,`url`);
