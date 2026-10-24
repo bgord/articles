@@ -71,7 +71,7 @@ test.describe("Inbox - procrastinator", () => {
       /How DNS TTLs actually work/,
       /Apple cuts the Vision Pro price again as sales stall/,
       /Event sourcing in practice, a decade later/,
-      /https:\/\/danluu\.com\/slow-websites-2026\//,
+      /danluu\.com\/slow-websites-2026\//,
       /Why I stopped using ORMs/,
       /The euro zone's quiet recovery/,
       /The two Reacts/,
@@ -131,7 +131,9 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(row.getByRole("link", { name: url, exact: true })).toHaveAttribute("href", url);
+    await expect(
+      row.getByRole("link", { name: "danluu.com/slow-websites-2026/", exact: true }),
+    ).toHaveAttribute("href", url);
     await expect(row.getByRole("link")).toHaveCount(3);
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute(
       "href",

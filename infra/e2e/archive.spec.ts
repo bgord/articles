@@ -42,14 +42,10 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
     await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
-    await expect(page.getByRole("main").getByRole("listitem").nth(0)).toContainText(
-      "https://lobste.rs/posts/1",
-    );
-    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toContainText(
-      "https://www.theverge.com/posts/1",
-    );
+    await expect(page.getByRole("main").getByRole("listitem").nth(0)).toContainText("lobste.rs/posts/1");
+    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toContainText("theverge.com/posts/1");
     await expect(page.getByRole("main").getByRole("listitem").nth(2)).toContainText(
-      "https://simonwillison.net/posts/1",
+      "simonwillison.net/posts/1",
     );
   });
 
@@ -58,7 +54,7 @@ test.describe("Archive - reader", () => {
 
     await page.goto("/archive");
 
-    await expect(row.getByRole("link", { name: "https://lobste.rs/posts/1" })).toHaveAttribute(
+    await expect(row.getByRole("link", { name: "lobste.rs/posts/1" })).toHaveAttribute(
       "href",
       "https://lobste.rs/posts/1",
     );
@@ -90,9 +86,7 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: "Delivered" })).toHaveCount(
       10,
     );
-    await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(
-      /https:\/\/lobste\.rs\/posts\/51/,
-    );
+    await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(/lobste\.rs\/posts\/51/);
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 

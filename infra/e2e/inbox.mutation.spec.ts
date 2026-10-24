@@ -47,7 +47,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row.getByText("Manual", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(
-      /https:\/\/example\.com\/inbox-article/,
+      /example\.com\/inbox-article/,
     );
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
