@@ -162,18 +162,26 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
   }
 
   // Logistic regression, full-batch gradient descent with Adagrad step sizes: each bucket's step shrinks with its
-  // own gradient history, so rare tokens still move while frequent ones settle.
+  // own gradient history, so rare tokens still move while frequent ones settle. Buckets no training row touches
+  // keep a zero gradient and a zero weight, so only the touched ones are updated.
   private async fit(
     rows: ReadonlyArray<{ features: InterestFeatures; positive: boolean }>,
   ): Promise<{ weights: Float32Array; bias: number }> {
     const weights = new Float64Array(BUCKETS);
     const gradient = new Float64Array(BUCKETS);
     const history = new Float64Array(BUCKETS);
+    const marked = new Uint8Array(BUCKETS);
     let bias = 0;
     let biasHistory = 0;
 
+    for (const row of rows) for (const index of row.features.indexes) marked[index] = 1;
+
+    const touched: Array<number> = [];
+
+    for (let index = 0; index < BUCKETS; index++) if (marked[index] === 1) touched.push(index);
+
     for (let epoch = 0; epoch < EPOCHS; epoch++) {
-      gradient.fill(0);
+      for (const index of touched) gradient[index] = 0;
       let errors = 0;
 
       for (const row of rows) {
@@ -186,12 +194,12 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
         }
       }
 
-      for (let j = 0; j < BUCKETS; j++) {
-        const weight = weights[j] as number;
-        const step = (gradient[j] as number) / rows.length + L2 * weight;
+      for (const index of touched) {
+        const weight = weights[index] as number;
+        const step = (gradient[index] as number) / rows.length + L2 * weight;
 
-        history[j] = (history[j] as number) + step ** 2;
-        weights[j] = weight - (LEARNING_RATE * step) / (Math.sqrt(history[j] as number) + EPSILON);
+        history[index] = (history[index] as number) + step ** 2;
+        weights[index] = weight - (LEARNING_RATE * step) / (Math.sqrt(history[index] as number) + EPSILON);
       }
 
       const biasStep = errors / rows.length;
