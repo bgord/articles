@@ -8,6 +8,7 @@ import type * as Statistics from "+statistics";
 import type { SupportedLanguages } from "+supported-languages";
 import { WeeklySummarySentEvent } from "../events/WEEKLY_SUMMARY_SENT_EVENT";
 import { WeeklySummarySkippedEvent } from "../events/WEEKLY_SUMMARY_SKIPPED_EVENT";
+import { WeeklySummaryHasActivity } from "../invariants/weekly-summary-has-activity";
 import { WeeklySummaryRange } from "../services/weekly-summary-range";
 import { WeeklySummaryTotals } from "../services/weekly-summary-totals";
 import { WeeklySummaryStream } from "../value-objects/weekly-summary-stream";
@@ -58,7 +59,7 @@ export const WeeklySummaryComposeJobHandler =
 
     const totals = new WeeklySummaryTotals(statistics, t, language);
 
-    if (totals.isEmpty()) {
+    if (!WeeklySummaryHasActivity.passes({ statistics })) {
       await deps.EventStore.save([bg.event(WeeklySummarySkippedEvent, stream, job.payload, deps)]);
       return;
     }

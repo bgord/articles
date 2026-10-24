@@ -34,16 +34,4 @@ describe("WeeklySummaryTotals", async () => {
       { value: "0", label: "dostarczone" },
     ]);
   });
-
-  test("isEmpty - empty week", () => {
-    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatisticsEmpty, en, "en");
-
-    expect(totals.isEmpty()).toEqual(true);
-  });
-
-  test("isEmpty - week with activity", () => {
-    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatisticsSmall, en, "en");
-
-    expect(totals.isEmpty()).toEqual(false);
-  });
 });

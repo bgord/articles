@@ -25,10 +25,6 @@ export class WeeklySummaryTotals {
     });
   }
 
-  isEmpty(): boolean {
-    return counters.every((counter) => this.week[counter] === 0);
-  }
-
   tiles(): Array<WeeklySummaryTile> {
     return counters.map((counter) => ({
       value: this.number.format(this.week[counter]),

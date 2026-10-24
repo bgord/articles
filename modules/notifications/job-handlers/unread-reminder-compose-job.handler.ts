@@ -7,11 +7,10 @@ import type * as Notifications from "+notifications";
 import * as Preferences from "+preferences";
 import type { SupportedLanguages } from "+supported-languages";
 import { UnreadReminderSentEvent } from "../events/UNREAD_REMINDER_SENT_EVENT";
+import { UnreadReminderThreshold } from "../invariants/unread-reminder-threshold";
 import { UnreadReminderStream } from "../value-objects/unread-reminder-stream";
 
 type LanguagesType = (typeof SupportedLanguages)[number];
-
-const UNREAD_REMINDER_THRESHOLD = 10;
 
 type Config = { EMAIL_FROM: tools.EmailType; BETTER_AUTH_URL: tools.UrlWithoutSlashType };
 
@@ -39,7 +38,7 @@ export const UnreadReminderComposeJobHandler =
     if (!contact?.address) return;
 
     const count = await deps.GetUnreadArticleCountOHQ.execute(job.payload.userId);
-    if (count < UNREAD_REMINDER_THRESHOLD) return;
+    if (!UnreadReminderThreshold.passes({ count })) return;
 
     const language = await deps.UserLanguageOHQ.get(job.payload.userId);
     const translations = await deps.TranslationsProvider.getTranslationsFor(language);

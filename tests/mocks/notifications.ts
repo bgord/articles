@@ -117,14 +117,6 @@ export const weekStatistics = {
   delivered: tools.Int.nonNegative(0),
 } satisfies Statistics.Queries.WeekStatistics;
 
-export const weekStatisticsSmall = {
-  added: tools.Int.nonNegative(70),
-  opened: tools.Int.nonNegative(7),
-  read: tools.Int.nonNegative(6),
-  dismissed: tools.Int.nonNegative(50),
-  delivered: tools.Int.nonNegative(0),
-} satisfies Statistics.Queries.WeekStatistics;
-
 export const weekStatisticsEmpty = {
   added: tools.Int.nonNegative(0),
   opened: tools.Int.nonNegative(0),

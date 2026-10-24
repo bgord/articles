@@ -225,6 +225,8 @@ modules/
 │   │   └── WEEKLY_SUMMARY_SKIPPED_EVENT.ts
 │   ├── invariants
 │   │   ├── unread-reminder-schedule.ts
+│   │   ├── unread-reminder-threshold.ts
+│   │   ├── weekly-summary-has-activity.ts
 │   │   └── weekly-summary-schedule.ts
 │   ├── job-handlers
 │   │   ├── unread-reminder-compose-job.handler.ts
