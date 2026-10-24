@@ -31,8 +31,6 @@ export function ArticleMeta(props: ArticleListItem) {
           : t("article.reading_time", { minutes: props.readingTime })}
       </span>
 
-      <bg.DateTime data-transform="font-variant-numeric" format="ago" value={props.createdAt} />
-
       {props.source.type === ArticleSourceTypeEnum.rss && (
         <Link
           data-color="neutral-500"
@@ -54,6 +52,8 @@ export function ArticleMeta(props: ArticleListItem) {
           {t("article.source.web")}
         </span>
       )}
+
+      <bg.DateTime data-transform="font-variant-numeric" format="ago" value={props.createdAt} />
     </div>
   );
 }
