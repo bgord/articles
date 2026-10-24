@@ -24,7 +24,13 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
 
     if (!response?.ok) throw new Error(Sources.Ports.FeedReaderError.Unreadable);
 
-    const document = await this.parse(response);
+    let document: unknown;
+
+    try {
+      document = this.parser.parse(await response.text());
+    } catch {
+      throw new Error(Sources.Ports.FeedReaderError.Unreadable);
+    }
 
     for (const format of this.formats) {
       const items = format.read(document);
@@ -33,13 +39,5 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     }
 
     throw new Error(Sources.Ports.FeedReaderError.Unreadable);
-  }
-
-  private async parse(response: Response): Promise<unknown> {
-    try {
-      return this.parser.parse(await response.text());
-    } catch {
-      throw new Error(Sources.Ports.FeedReaderError.Unreadable);
-    }
   }
 }
