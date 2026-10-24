@@ -29,7 +29,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
 
   return (
     <li
-      aria-label={props.title ?? props.url}
+      aria-label={props.title ?? props.url.full}
       data-bcb="alpha-subtle"
       data-bsb="solid"
       data-bwb="hairline"

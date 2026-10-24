@@ -62,12 +62,12 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
             data-hover-color="neutral-200"
             data-minw="0"
             data-transform="truncate"
-            href={article.url}
+            href={article.url.full}
             rel="noopener noreferrer"
             target="_blank"
-            title={article.url}
+            title={article.url.full}
           >
-            {article.url}
+            {article.url.full}
           </a>
 
           {sourceAdded.off && (

@@ -59,7 +59,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
 
         return {
           ...article,
-          urlParts: Articles.Services.ArticleUrlParts.from(article.url),
+          url: Articles.Services.ArticleUrlParts.from(article.url),
           homepage: { url: origin, host },
           source,
           actions: new Articles.Services.ArticleListUnreadActions({ url: article.url, source }).calculate(),

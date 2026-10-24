@@ -20,7 +20,7 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       data-minw="0"
       {...variants[props.variant ?? ArticleTitleVariant.full]}
       {...(!props.title && { "data-transform": "truncate" })}
-      href={props.url}
+      href={props.url.full}
       onClick={() =>
         fetch(`/api/articles/${props.id}/open`, {
           method: "POST",
@@ -34,9 +34,9 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
     >
       {props.title ?? (
         <>
-          {props.urlParts.host}
-          <span data-color="neutral-500" data-fw="regular">
-            {props.urlParts.path}
+          {props.url.host}
+          <span data-fw="regular" data-opacity="medium">
+            {props.url.path}
           </span>
         </>
       )}

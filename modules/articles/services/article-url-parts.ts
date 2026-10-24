@@ -1,11 +1,11 @@
 import type * as VO from "+articles/value-objects";
 
-export type ArticleUrlPartsType = { host: string; path: string };
+export type ArticleUrlPartsType = { full: VO.ArticleUrlValueType; host: string; path: string };
 
 export class ArticleUrlParts {
-  static from(url: VO.ArticleUrlValueType): ArticleUrlPartsType {
-    const { hostname, pathname, search } = new URL(url);
+  static from(full: VO.ArticleUrlValueType): ArticleUrlPartsType {
+    const { hostname, pathname, search } = new URL(full);
 
-    return { host: hostname.replace(/^www\./, ""), path: pathname + search };
+    return { full, host: hostname.replace(/^www\./, ""), path: pathname + search };
   }
 }

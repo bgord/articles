@@ -52,7 +52,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       data: {
         entries: page.map(({ rssSource, ...article }) => ({
           ...article,
-          urlParts: Articles.Services.ArticleUrlParts.from(article.url),
+          url: Articles.Services.ArticleUrlParts.from(article.url),
           source: rssSource
             ? {
                 type: Articles.VO.ArticleSourceTypeEnum.rss,
