@@ -15,7 +15,7 @@ export function createInterestModel(
   return {
     [bg.NodeEnvironmentEnum.local]: new InterestModelNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new InterestModelNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new InterestModelBagOfWordsAdapter(config, deps),
+    [bg.NodeEnvironmentEnum.staging]: new InterestModelNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new InterestModelBagOfWordsAdapter(config, deps),
   }[Env.type];
 }
