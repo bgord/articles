@@ -6,9 +6,9 @@ export class ArticleTitleTokenizer {
 
   static tokenize(title: VO.ArticleTitleType | undefined): ReadonlyArray<VO.ArticleTitleTokenType> {
     // Stryker disable next-line MethodExpression,ArrayDeclaration: ArticleTitleToken rejects numeric and spaced words
-    const words = (title?.normalize("NFC").match(ArticleTitleTokenizer.WORD) ?? [])
-      .map((word) => word.toLowerCase())
-      .filter((word) => Number.isNaN(Number(word)));
+    const words = (title?.normalize("NFC").match(ArticleTitleTokenizer.WORD) ?? []).map((word) =>
+      word.toLowerCase(),
+    );
 
     const tokens = words.flatMap((word) => {
       const token = v.safeParse(VO.ArticleTitleToken, word);
