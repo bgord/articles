@@ -22,15 +22,15 @@ export function Profile() {
 
       <div>{session.user.email}</div>
 
-      <ProfileLanguageSelector />
+      <ProfileTitleBlacklist />
+
+      <ProfileNewspaperDeliveryEmail />
 
       <ProfileWeeklySummary />
 
       <ProfileUnreadReminder />
 
-      <ProfileNewspaperDeliveryEmail />
-
-      <ProfileTitleBlacklist />
+      <ProfileLanguageSelector />
 
       <ProfilePasswordChange />
 
