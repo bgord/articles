@@ -19,6 +19,7 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       data-hover-color="neutral-0"
       data-minw="0"
       {...variants[props.variant ?? ArticleTitleVariant.full]}
+      {...(!props.title && { "data-transform": "truncate" })}
       href={props.url}
       onClick={() =>
         fetch(`/api/articles/${props.id}/open`, {
@@ -31,7 +32,14 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       rel="noopener noreferrer"
       target="_blank"
     >
-      {props.title ?? props.url}
+      {props.title ?? (
+        <>
+          {props.urlParts.host}
+          <span data-color="neutral-500" data-fw="regular">
+            {props.urlParts.path}
+          </span>
+        </>
+      )}
     </a>
   );
 }
