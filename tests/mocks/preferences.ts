@@ -1,6 +1,4 @@
-import type * as bg from "@bgord/bun";
 import * as v from "valibot";
-import { languages } from "+languages";
 import * as Preferences from "+preferences";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, T0 } from "./shared";
@@ -13,28 +11,6 @@ export const anotherNewspaperDeliveryEmail = v.parse(
   Preferences.VO.NewspaperDeliveryEmail,
   "reader@pbsync.com",
 );
-
-export const GenericUserLanguageSetEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: preferencesStream,
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.en },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
-
-export const GenericUserLanguageSetEventPL = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: preferencesStream,
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.pl },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
 
 export const GenericWeeklySummarySetOnEvent = {
   id: expectAnyId,

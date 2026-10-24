@@ -1,3 +1,4 @@
+import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { languages } from "+languages";
@@ -15,7 +16,7 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
   registerProjectors({ Adapters, Tools });
 
   // Policies
-  new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
   new Preferences.Policies.SetDefaultWeeklySummary(deps);
   new Preferences.Policies.SetDefaultUnreadReminder(deps);
   new Notifications.Policies.WeeklySummaryScheduler({

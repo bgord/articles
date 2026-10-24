@@ -269,7 +269,6 @@ modules/
 │   │   └── weekly-summary.ts
 │   ├── policies
 │   │   ├── set-default-unread-reminder.ts
-│   │   ├── set-default-user-language.ts
 │   │   └── set-default-weekly-summary.ts
 │   ├── queries
 │   │   ├── get-newspaper-delivery-email.ts
@@ -373,7 +372,6 @@ app/
 │   │   ├── get-weekly-summary.ts
 │   │   ├── update-newspaper-delivery-email.ts
 │   │   ├── update-unread-reminder.ts
-│   │   ├── update-user-language.ts
 │   │   └── update-weekly-summary.ts
 │   ├── sources
 │   │   ├── source-add.ts
