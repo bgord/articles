@@ -12,13 +12,7 @@ export function NewspaperStart() {
   if (articles.data.length === 0 || newspaper.active) return null;
 
   return (
-    <button
-      className="c-button"
-      data-ml="auto"
-      data-variant="secondary"
-      onClick={newspaper.open}
-      type="button"
-    >
+    <button className="c-button" data-ml="auto" data-variant="ghost" onClick={newspaper.open} type="button">
       <Newspaper data-size="sm" />
       {t("inbox.newspaper.cta")}
     </button>
