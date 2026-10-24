@@ -91,6 +91,12 @@ a {
   }
 }
 
+@media (width <= 768px) {
+  [data-lines="3"] {
+    --lines: 3;
+  }
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: var(--motion-fast);
