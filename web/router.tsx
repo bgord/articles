@@ -23,11 +23,11 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "color-scheme", content: "dark" },
-      { title: "raok" },
+      { title: "Articles" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "raok" },
+      { name: "apple-mobile-web-app-title", content: "Articles" },
     ],
     links: [
       { rel: "apple-touch-icon", href: "/public/apple-touch-icon.png" },
@@ -64,7 +64,11 @@ export const inboxRoute = createRoute({
   loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData?.articles.data.length ? `[${loaderData.articles.data.length}] raok` : "raok" },
+      {
+        title: loaderData?.articles.data.length
+          ? `[${loaderData.articles.data.length}] Articles`
+          : "Articles",
+      },
     ],
   }),
 });

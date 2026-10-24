@@ -66,8 +66,8 @@ export const GenericUnreadReminderSentEvent = {
 } satisfies Notifications.Events.UnreadReminderSentEventType;
 
 export const unreadReminderNotificationContent: Auth.Services.CallToActionNotificationContent = {
-  intro: "You have 10 unread articles waiting in raok.",
-  cta: "Open raok",
+  intro: "You have 10 unread articles waiting in Articles.",
+  cta: "Open Articles",
   url: "http://localhost:3000",
   note: "You get this in the morning when 10 or more articles are unread. Turn it off in your profile.",
 };
@@ -140,7 +140,7 @@ export const weeklySummaryNotificationContent: Notifications.Services.WeeklySumm
     after: ".",
     url: "http://localhost:3000/profile",
   },
-  signature: "— raok",
+  signature: "— Articles",
 };
 
 export const GenericHourHasPassedEvent = {

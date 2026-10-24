@@ -54,7 +54,7 @@ export function Logo() {
               </tbody>
             </table>
           </td>
-          <td style={styles.word}>raok</td>
+          <td style={styles.word}>Articles</td>
         </tr>
       </tbody>
     </table>

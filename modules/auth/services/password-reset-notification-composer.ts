@@ -6,7 +6,7 @@ import type { CallToActionNotification } from "./call-to-action-notification";
 export class PasswordResetNotificationComposer {
   compose(url: tools.UrlWithoutSlashType): CallToActionNotification {
     return {
-      subject: v.parse(bg.MailerSubject, "Reset your raok password"),
+      subject: v.parse(bg.MailerSubject, "Reset your Articles password"),
       content: {
         intro:
           "We received a request to reset the password for this account. Choose a new one using the button below.",

@@ -49,7 +49,7 @@ export const anotherNewspaperFileArticleWithoutReadingTime = {
 export const newspaperFileHtml = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
-  "<title>raok - 2025/01/01 00:00</title>",
+  "<title>Articles - 2025/01/01 00:00</title>",
   "</head><body>",
   "<p>Total reading time: 4 min</p>",
   '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
@@ -64,7 +64,7 @@ export const newspaperFileHtml = [
 export const newspaperFileHtmlWithoutReadingTime = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
-  "<title>raok - 2025/01/01 00:00</title>",
+  "<title>Articles - 2025/01/01 00:00</title>",
   "</head><body>",
   "<p>Total reading time: 3 min</p>",
   '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
@@ -76,7 +76,7 @@ export const newspaperFileHtmlWithoutReadingTime = [
   "</body></html>",
 ].join("\n");
 
-export const newspaperFileFilename = "raok-2025-01-01-0000.html";
+export const newspaperFileFilename = "articles-2025-01-01-0000.html";
 
 const articlePageSentence =
   "Cats spend most of the autumn looking for the warmest spot in the house, usually the one you wanted. ";
@@ -140,8 +140,8 @@ export const newspaperToSend = {
 export const newspaperMailTo = v.parse(tools.Email, "reader@kindle.com");
 
 export const newspaperMailMessage = {
-  subject: v.parse(bg.MailerSubject, "raok - 2025/01/01 00:00"),
-  html: v.parse(bg.MailerContentHtml, "Sent from raok."),
+  subject: v.parse(bg.MailerSubject, "Articles - 2025/01/01 00:00"),
+  html: v.parse(bg.MailerContentHtml, "Sent from Articles."),
 };
 
 export const newspaperMailAttachment = {

@@ -117,7 +117,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
       payload: {
         from: di.Env.EMAIL_FROM,
         to: mocks.email,
-        subject: v.parse(bg.MailerSubject, "10 unread articles in raok"),
+        subject: v.parse(bg.MailerSubject, "10 unread articles in Articles"),
         html: v.parse(bg.MailerContentHtml, "<html></html>"),
       },
     });

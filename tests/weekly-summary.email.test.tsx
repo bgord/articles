@@ -20,6 +20,6 @@ describe("WeeklySummaryEmail", () => {
     expect(html).toContain(">delivered</div>");
     expect(html).toContain('href="http://localhost:3000/profile"');
     expect(html).toContain(">profile</a>");
-    expect(html).toContain(">— raok</p>");
+    expect(html).toContain(">— Articles</p>");
   });
 });

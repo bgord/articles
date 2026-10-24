@@ -10,5 +10,5 @@ echo "Creating account..."
 
 export NODE_ENV="production"
 
-cd /var/www/raok || exit
+cd /var/www/articles || exit
 "$HOME/.bun/bin/bun" scripts/account-create.js "$1"

@@ -1,17 +1,17 @@
-# koar
+# articles
 
-[![Deploy](https://github.com/bgord/koar/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/bgord/koar/actions/workflows/deploy-server.yml)
+[![Deploy](https://github.com/bgord/articles/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/bgord/articles/actions/workflows/deploy-server.yml)
 
-[![Healthcheck](https://github.com/bgord/koar/actions/workflows/healthcheck.yml/badge.svg)](https://github.com/bgord/koar/actions/workflows/healthcheck.yml)
+[![Healthcheck](https://github.com/bgord/articles/actions/workflows/healthcheck.yml/badge.svg)](https://github.com/bgord/articles/actions/workflows/healthcheck.yml)
 
-[Check status](https://bgord.github.io/statuses/history/koar)
+[Check status](https://bgord.github.io/statuses/history/articles)
 
 ## Configuration:
 
 Clone the repository
 
 ```
-git clone git@github.com:bgord/koar.git --recurse-submodules
+git clone git@github.com:bgord/articles.git --recurse-submodules
 ```
 
 Install packages

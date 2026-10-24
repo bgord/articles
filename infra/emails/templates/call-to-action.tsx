@@ -3,7 +3,7 @@ import { Button, Link, Note, Paragraph, Shell } from "../components";
 
 export function CallToActionEmail(props: Auth.Services.CallToActionNotificationContent) {
   return (
-    <Shell signature="— raok">
+    <Shell signature="— Articles">
       <Paragraph>Hi,</Paragraph>
       <Paragraph>{props.intro}</Paragraph>
       <Button href={props.url}>{props.cta}</Button>

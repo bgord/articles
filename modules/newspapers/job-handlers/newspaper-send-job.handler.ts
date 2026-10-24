@@ -84,7 +84,7 @@ export const NewspaperSendJobHandler =
           { from: config.EMAIL_FROM, to: v.parse(tools.Email, email) },
           {
             subject: v.parse(bg.MailerSubject, file.title),
-            html: v.parse(bg.MailerContentHtml, "Sent from raok."),
+            html: v.parse(bg.MailerContentHtml, "Sent from Articles."),
           },
           [await file.toAttachment()],
         ),
