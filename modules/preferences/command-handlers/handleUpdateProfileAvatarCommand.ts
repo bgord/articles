@@ -4,6 +4,7 @@ import * as v from "valibot";
 import type * as Preferences from "+preferences";
 import { ProfileAvatarUpdatedEvent } from "../events/PROFILE_AVATAR_UPDATED_EVENT";
 import { ProfileAvatarConstraints } from "../invariants/profile-avatar-constraints";
+import { PreferencesStream } from "../value-objects/preferences-stream";
 import { ProfileAvatar } from "../value-objects/profile-avatar";
 
 type Dependencies = {
@@ -42,7 +43,7 @@ export const handleUpdateProfileAvatarCommand =
 
     const event = bg.event(
       ProfileAvatarUpdatedEvent,
-      `preferences_${command.payload.userId}`,
+      PreferencesStream.of(command.payload.userId),
       { userId: command.payload.userId, key, etag: object.etag.get() },
       deps,
     );

@@ -1,4 +1,4 @@
-import * as bg from "@bgord/bun";
+import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { languages } from "+languages";
@@ -8,7 +8,7 @@ import { commit, correlationId, etag, expectAnyId, T0 } from "./shared";
 
 export const profileAvatarObjectKey = v.parse(tools.ObjectKey, `users/${userId}/avatar.webp`);
 
-const preferencesStream = v.parse(bg.EventStream, `preferences_${userId}`);
+const preferencesStream = Preferences.VO.PreferencesStream.of(userId);
 
 export const newspaperDeliveryEmail = v.parse(Preferences.VO.NewspaperDeliveryEmail, "reader@kindle.com");
 

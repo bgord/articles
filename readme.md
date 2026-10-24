@@ -289,6 +289,7 @@ modules/
 │   └── value-objects
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
+│       ├── preferences-stream.ts
 │       ├── profile-avatar.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts

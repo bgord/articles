@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as Preferences from "+preferences";
 import { UnreadReminderSetEvent } from "../events/UNREAD_REMINDER_SET_EVENT";
 import { UnreadReminderHasChanged } from "../invariants/unread-reminder-has-changed";
+import { PreferencesStream } from "../value-objects/preferences-stream";
 
 type Dependencies = {
   EventStore: bg.EventStorePort<Preferences.Events.UnreadReminderSetEventType>;
@@ -19,7 +20,7 @@ export const handleUnreadReminderSetCommand =
 
     const event = bg.event(
       UnreadReminderSetEvent,
-      `preferences_${command.payload.userId}`,
+      PreferencesStream.of(command.payload.userId),
       { userId: command.payload.userId, unreadReminder: command.payload.unreadReminder },
       deps,
     );

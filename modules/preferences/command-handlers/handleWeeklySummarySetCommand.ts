@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as Preferences from "+preferences";
 import { WeeklySummarySetEvent } from "../events/WEEKLY_SUMMARY_SET_EVENT";
 import { WeeklySummaryHasChanged } from "../invariants/weekly-summary-has-changed";
+import { PreferencesStream } from "../value-objects/preferences-stream";
 
 type Dependencies = {
   EventStore: bg.EventStorePort<Preferences.Events.WeeklySummarySetEventType>;
@@ -19,7 +20,7 @@ export const handleWeeklySummarySetCommand =
 
     const event = bg.event(
       WeeklySummarySetEvent,
-      `preferences_${command.payload.userId}`,
+      PreferencesStream.of(command.payload.userId),
       { userId: command.payload.userId, weeklySummary: command.payload.weeklySummary },
       deps,
     );

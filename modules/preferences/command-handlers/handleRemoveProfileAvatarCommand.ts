@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Preferences from "+preferences";
 import { ProfileAvatarRemovedEvent } from "../events/PROFILE_AVATAR_REMOVED_EVENT";
+import { PreferencesStream } from "../value-objects/preferences-stream";
 import { ProfileAvatar } from "../value-objects/profile-avatar";
 
 type Dependencies = {
@@ -19,7 +20,7 @@ export const handleRemoveProfileAvatarCommand =
 
     const event = bg.event(
       ProfileAvatarRemovedEvent,
-      `preferences_${command.payload.userId}`,
+      PreferencesStream.of(command.payload.userId),
       { userId: command.payload.userId },
       deps,
     );
