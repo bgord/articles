@@ -36,7 +36,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
       {...ui.InterestRail[article.assessments.band]}
       {...ui.Gap.inline}
     >
-      <div data-cross="baseline" data-stack="x" {...ui.Gap.cluster}>
+      <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
         {!article.title && <ArticleHomepage {...article} />}
 
         <ArticleTitle {...article} />
