@@ -8,6 +8,7 @@ fallow-viz.html
 infra/adapters/system/tmp/
 infra/build-info.json
 jobs.db*
+interest-model.db*
 meta.json
 node_modules/
 output/
