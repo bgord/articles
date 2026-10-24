@@ -110,13 +110,13 @@ export const GenericArticleDeliveredEvent = {
   version: 1,
   commit,
   name: "ARTICLE_DELIVERED_EVENT",
-  payload: { articleId, newspaperId, requesterId: userId },
+  payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleDeliveredEventType;
 
 export const GenericAnotherArticleDeliveredEvent = {
   ...GenericArticleDeliveredEvent,
   stream: v.parse(bg.EventStream, `article_${anotherArticleId}`),
-  payload: { articleId: anotherArticleId, newspaperId, requesterId: userId },
+  payload: { articleId: anotherArticleId, requesterId: userId },
 } satisfies Articles.Events.ArticleDeliveredEventType;
 
 export const GenericNewspaperSendJob = {

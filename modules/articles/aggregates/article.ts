@@ -5,7 +5,6 @@ import type * as Auth from "+auth";
 import * as Events from "+articles/events";
 import * as Invariants from "+articles/invariants";
 import * as VO from "+articles/value-objects";
-import type * as NewspapersVO from "+newspapers/value-objects";
 
 export type ArticleEventType =
   | Events.ArticleAddedEventType
@@ -122,14 +121,14 @@ export class Article {
     this.record(event);
   }
 
-  deliver(newspaperId: NewspapersVO.NewspaperIdType, requesterId: Auth.VO.UserIdType) {
+  deliver(requesterId: Auth.VO.UserIdType) {
     Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
     if (this.status !== VO.ArticleStatusEnum.unread) return;
 
     const event = bg.event(
       Events.ArticleDeliveredEvent,
       Article.getStream(this.id),
-      { articleId: this.id, newspaperId, requesterId },
+      { articleId: this.id, requesterId },
       this.deps,
     );
 

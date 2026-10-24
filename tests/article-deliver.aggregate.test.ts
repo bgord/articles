@@ -15,7 +15,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    expect(() => article.deliver(mocks.newspaperId, mocks.anotherUserId)).toThrow(
+    expect(() => article.deliver(mocks.anotherUserId)).toThrow(
       Articles.Invariants.ArticleBelongsToUser.error,
     );
   });
@@ -27,9 +27,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () =>
-      article.deliver(mocks.newspaperId, mocks.userId),
-    );
+    await bg.CorrelationStorage.run(mocks.correlationId, () => article.deliver(mocks.userId));
 
     expect(article.pullEvents()).toEqual([mocks.GenericArticleDeliveredEvent]);
   });
@@ -41,9 +39,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () =>
-      article.deliver(mocks.newspaperId, mocks.userId),
-    );
+    await bg.CorrelationStorage.run(mocks.correlationId, () => article.deliver(mocks.userId));
 
     expect(article.pullEvents()).toEqual([mocks.GenericArticleDeliveredEvent]);
   });
@@ -55,7 +51,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    article.deliver(mocks.newspaperId, mocks.userId);
+    article.deliver(mocks.userId);
 
     expect(article.pullEvents()).toEqual([]);
   });
@@ -67,7 +63,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    article.deliver(mocks.newspaperId, mocks.userId);
+    article.deliver(mocks.userId);
 
     expect(article.pullEvents()).toEqual([]);
   });
@@ -79,7 +75,7 @@ describe("Article.deliver", async () => {
       deps,
     );
 
-    article.deliver(mocks.newspaperId, mocks.userId);
+    article.deliver(mocks.userId);
 
     expect(article.pullEvents()).toEqual([]);
   });

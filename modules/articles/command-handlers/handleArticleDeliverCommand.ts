@@ -10,6 +10,6 @@ type Dependencies = {
 export const handleArticleDeliverCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleDeliverCommandType) => {
     const article = await deps.repo.load(command.payload.articleId);
-    article.deliver(command.payload.newspaperId, command.payload.requesterId);
+    article.deliver(command.payload.requesterId);
     await deps.repo.save(article);
   };

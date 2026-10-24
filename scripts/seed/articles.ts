@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
-import * as Newspapers from "+newspapers";
 import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
 import { now, withClock } from "./clock";
@@ -77,13 +76,7 @@ export async function addSourceArticles(
       if (status === "delivered") {
         const deliver = bg.command(
           Articles.Commands.ArticleDeliverCommand,
-          {
-            payload: {
-              articleId,
-              newspaperId: v.parse(Newspapers.VO.NewspaperId, di.Adapters.System.IdProvider.generate()),
-              requesterId: userId,
-            },
-          },
+          { payload: { articleId, requesterId: userId } },
           deps,
         );
 

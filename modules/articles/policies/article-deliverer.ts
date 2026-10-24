@@ -25,7 +25,7 @@ export class ArticleDeliverer {
       const command = bg.command(
         ArticleDeliverCommand,
         {
-          payload: { articleId, newspaperId: event.payload.newspaperId, requesterId: event.payload.userId },
+          payload: { articleId, requesterId: event.payload.userId },
         },
         this.deps,
       );
