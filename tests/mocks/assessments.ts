@@ -54,7 +54,10 @@ export const articleArchiveInterestResponse = {
 export const articleArchiveWithoutInterestResponse = {
   data: {
     entries: [
-      { ...articleArchiveItem, assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored } },
+      {
+        ...articleArchiveItem,
+        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+      },
     ],
     next: articleArchiveCursor,
   },
@@ -170,3 +173,42 @@ export const GenericHourHasPassedEventSundayThreeAM = {
   ...GenericHourHasPassedEvent,
   payload: { timestamp: sundayThreeAM.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
+
+export const interestModelBagOfWordsConfig = { database: ":memory:" };
+
+const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
+  text: `example.com — positive ${index}`,
+  label: Assessments.VO.InterestLabelEnum.positive,
+}));
+
+const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
+  text: `example.com — negative ${index}`,
+  label: Assessments.VO.InterestLabelEnum.negative,
+}));
+
+export const interestModelSamples = [...interestModelPositiveSamples, ...interestModelNegativeSamples];
+
+export const interestModelSamplesTied = [
+  ...interestModelPositiveSamples,
+  ...interestModelPositiveSamples.map((sample) => ({
+    ...sample,
+    label: Assessments.VO.InterestLabelEnum.negative,
+  })),
+];
+
+export const interestModelSamplesHoldoutWithoutPositives = [
+  ...interestModelPositiveSamples.slice(0, 2),
+  ...interestModelNegativeSamples,
+];
+
+export const interestModelTrainingActivated = {
+  auc: v.parse(Assessments.VO.Probability, 1),
+  activated: true,
+} satisfies Assessments.Ports.InterestModelTraining;
+
+export const interestModelTrainingRejected = {
+  auc: v.parse(Assessments.VO.Probability, 0.5),
+  activated: false,
+} satisfies Assessments.Ports.InterestModelTraining;
+
+export const interestModelVersionSecond = v.parse(Assessments.VO.InterestModelVersion, 2);

@@ -71,7 +71,7 @@ export function createPrerequisites(
       ),
       new bg.Prerequisite(
         "memory-consumption",
-        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(300) }),
+        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(512) }),
         { decorators: [withRetry] },
       ),
       new bg.Prerequisite("cron-scheduler", new bg.PrerequisiteVerifierCronSchedulerAdapter(deps)),
@@ -160,7 +160,7 @@ export function createPrerequisites(
       ),
       new bg.Prerequisite(
         "memory-consumption",
-        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(300) }),
+        new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(512) }),
       ),
       new bg.Prerequisite("ram", new bg.PrerequisiteVerifierRamAdapter({ minimum: tools.Size.fromMB(128) })),
       new bg.Prerequisite("sqlite", new bg.PrerequisiteVerifierSQLiteConnectionAdapter({ sqlite })),

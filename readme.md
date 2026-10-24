@@ -413,6 +413,7 @@ infra/
 │   │   └── metatags-scraper.adapter.ts
 │   ├── assessments
 │   │   ├── article-interest-repository.adapter.ts
+│   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
 │   │   ├── interest-model.adapter.ts
 │   │   ├── list-article-interests.adapter.ts

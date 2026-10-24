@@ -1,4 +1,3 @@
-import type * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 import type * as VO from "+assessments/value-objects";
 
@@ -14,5 +13,4 @@ export interface InterestModelPort {
     samples: ReadonlyArray<InterestTrainingSample>,
   ): Promise<InterestModelTraining | null>;
   predict(userId: Auth.VO.UserIdType, text: string): Promise<InterestPrediction | null>;
-  verify(): Promise<bg.PrerequisiteVerificationResult>;
 }

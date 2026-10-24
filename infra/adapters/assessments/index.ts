@@ -9,7 +9,7 @@ type Dependencies = { Clock: bg.ClockPort };
 
 export function createAssessmentsAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    InterestModel: createInterestModel(Env),
+    InterestModel: createInterestModel(Env, deps),
     ArticleInterestRepository: createArticleInterestRepository(deps),
     ListArticleInterestsQuery,
     ListInterestTrainingSamplesQuery,
