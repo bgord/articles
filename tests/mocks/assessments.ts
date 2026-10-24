@@ -176,12 +176,12 @@ export const GenericHourHasPassedEventSundayThreeAM = {
 
 export const interestModelBagOfWordsConfig = { database: ":memory:" };
 
-export const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
+const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
   text: `example.com — positive ${index}`,
   label: Assessments.VO.InterestLabelEnum.positive,
 }));
 
-export const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
+const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
   text: `example.com — negative ${index}`,
   label: Assessments.VO.InterestLabelEnum.negative,
 }));

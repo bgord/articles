@@ -129,7 +129,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
   }
 
   // Tokens: the host (text before the separator), lowercase words and adjacent word pairs, HTML tags stripped.
-  // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalised binary value.
+  // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalized binary value.
   private features(text: string): InterestFeatures {
     const separator = text.indexOf(HOST_SEPARATOR);
     const words =

@@ -5,10 +5,8 @@ import * as mocks from "./mocks";
 
 const deps = { Clock: new bg.ClockFixedAdapter(mocks.T0) };
 
-const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
-
-describe("InterestModelBagOfWordsAdapter.train", () => {
-  test("happy path", async () => {
+describe("InterestModelBagOfWordsAdapter", () => {
+  test("train - activated", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
     const result = await adapter.train(mocks.userId, mocks.interestModelSamples);
@@ -16,7 +14,7 @@ describe("InterestModelBagOfWordsAdapter.train", () => {
     expect(result).toEqual(mocks.interestModelTrainingActivated);
   });
 
-  test("rejected", async () => {
+  test("train - rejected", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
     const result = await adapter.train(mocks.userId, mocks.interestModelSamplesTied);
@@ -24,23 +22,23 @@ describe("InterestModelBagOfWordsAdapter.train", () => {
     expect(result).toEqual(mocks.interestModelTrainingRejected);
   });
 
-  test("holdout without positives", async () => {
+  test("train - holdout without positives", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
     expect(async () =>
       adapter.train(mocks.userId, mocks.interestModelSamplesHoldoutWithoutPositives),
     ).toThrow("Interest model holdout misses a label");
   });
-});
 
-describe("InterestModelBagOfWordsAdapter.predict", () => {
-  test("no active model", async () => {
+  test("predict - no active model", async () => {
+    const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
+
     const result = await adapter.predict(mocks.userId, mocks.articleInterestText);
 
     expect(result).toEqual(null);
   });
 
-  test("happy path", async () => {
+  test("predict - positive", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.train(mocks.userId, mocks.interestModelSamples);
 
@@ -50,7 +48,7 @@ describe("InterestModelBagOfWordsAdapter.predict", () => {
     expect(result?.probability).toBeGreaterThan(0.5);
   });
 
-  test("happy path - negative", async () => {
+  test("predict - negative", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.train(mocks.userId, mocks.interestModelSamples);
 
@@ -59,7 +57,7 @@ describe("InterestModelBagOfWordsAdapter.predict", () => {
     expect(result?.probability).toBeLessThan(0.5);
   });
 
-  test("happy path - latest version", async () => {
+  test("predict - latest version", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.train(mocks.userId, mocks.interestModelSamples);
     await adapter.train(mocks.userId, mocks.interestModelSamples);
@@ -69,7 +67,7 @@ describe("InterestModelBagOfWordsAdapter.predict", () => {
     expect(result?.version).toEqual(mocks.interestModelVersionSecond);
   });
 
-  test("rejected model", async () => {
+  test("predict - rejected model", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.train(mocks.userId, mocks.interestModelSamplesTied);
 
