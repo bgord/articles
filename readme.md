@@ -114,6 +114,7 @@ modules/
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
+│   │   ├── article-url-parts.ts
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts

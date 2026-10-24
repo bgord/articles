@@ -123,6 +123,7 @@ export const GenericArticleRestoredEvent = {
 const articleListItem = {
   id: articleId,
   url: articleUrl.get(),
+  urlParts: { host: "example.com", path: "/autumn-comfort-cat-photos" },
   title: articleTitle,
   description: articleDescription,
   readingTime: articleReadingTime,

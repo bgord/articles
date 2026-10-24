@@ -1,6 +1,7 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
+import type { ArticleUrlPartsType } from "+articles/services/article-url-parts";
 import type * as VO from "+articles/value-objects";
 import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as SourcesVO from "+sources/value-objects";
@@ -12,6 +13,7 @@ export type ArticleListSource =
 export type ArticleListItem = {
   id: VO.ArticleIdType;
   url: VO.ArticleUrlValueType;
+  urlParts: ArticleUrlPartsType;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
   readingTime: tools.IntegerPositiveType | null;
