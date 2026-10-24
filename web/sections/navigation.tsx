@@ -69,8 +69,9 @@ function NavigationDesktop() {
           {t("app.sources")}
         </NavigationLink>
 
-        <NavigationLink aria-label={t("app.profile")} to="/profile">
-          <CircleUser data-size="md" />
+        <NavigationLink to="/profile" {...desktopItem}>
+          <CircleUser data-size="sm" />
+          {t("app.profile")}
         </NavigationLink>
       </div>
     </nav>
