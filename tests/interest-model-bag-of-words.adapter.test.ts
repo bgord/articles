@@ -7,14 +7,6 @@ const deps = { Clock: new bg.ClockFixedAdapter(mocks.T0) };
 
 const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-describe("InterestModelBagOfWordsAdapter.verify", () => {
-  test("happy path", async () => {
-    const result = await adapter.verify();
-
-    expect(result).toEqual(bg.PrerequisiteVerification.success);
-  });
-});
-
 describe("InterestModelBagOfWordsAdapter.train", () => {
   test("happy path", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
@@ -35,7 +27,7 @@ describe("InterestModelBagOfWordsAdapter.train", () => {
   test("holdout without positives", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    await expect(() =>
+    expect(async () =>
       adapter.train(mocks.userId, mocks.interestModelSamplesHoldoutWithoutPositives),
     ).toThrow("Interest model holdout misses a label");
   });

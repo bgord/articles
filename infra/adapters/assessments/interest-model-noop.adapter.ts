@@ -1,4 +1,3 @@
-import * as bg from "@bgord/bun";
 import type * as Assessments from "+assessments";
 import type * as Auth from "+auth";
 
@@ -15,9 +14,5 @@ export class InterestModelNoopAdapter implements Assessments.Ports.InterestModel
     _text: string,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     return null;
-  }
-
-  async verify(): Promise<bg.PrerequisiteVerificationResult> {
-    return bg.PrerequisiteVerification.success;
   }
 }

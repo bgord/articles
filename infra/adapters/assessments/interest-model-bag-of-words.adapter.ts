@@ -128,10 +128,6 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
     };
   }
 
-  async verify(): Promise<bg.PrerequisiteVerificationResult> {
-    return bg.PrerequisiteVerification.success;
-  }
-
   // Tokens: the host (text before the separator), lowercase words and adjacent word pairs, HTML tags stripped.
   // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalised binary value.
   private features(text: string): InterestFeatures {
