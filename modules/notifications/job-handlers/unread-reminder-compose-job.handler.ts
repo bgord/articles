@@ -62,7 +62,7 @@ export const UnreadReminderComposeJobHandler =
       deps,
     );
 
-    const stream = UnreadReminderStream.of(job.payload.userId, job.payload.dayIsoId);
+    const stream = UnreadReminderStream.of(job.payload.userId, job.payload.day);
 
     await deps.EventStore.save([bg.event(UnreadReminderSentEvent, stream, { ...job.payload, count }, deps)]);
     await deps.JobDispatcher.enqueue(email);

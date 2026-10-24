@@ -8,7 +8,7 @@ export const UNREAD_REMINDER_COMPOSE_JOB = "UNREAD_REMINDER_COMPOSE_JOB";
 export const UnreadReminderComposeJobSchema = v.object({
   ...bg.JobEnvelopeSchema,
   name: v.literal(UNREAD_REMINDER_COMPOSE_JOB),
-  payload: v.object({ userId: Auth.VO.UserId, dayIsoId: tools.DayIsoId }),
+  payload: v.object({ userId: Auth.VO.UserId, day: tools.DayIsoId }),
 });
 
 export type UnreadReminderComposeJobType = v.InferOutput<typeof UnreadReminderComposeJobSchema>;

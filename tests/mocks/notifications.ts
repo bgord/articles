@@ -29,7 +29,7 @@ export const GenericHourHasPassedEventMondaySixAM = {
 } satisfies bg.System.Events.HourHasPassedEventType;
 
 const sevenAM = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-06T07:00:00Z"));
-export const unreadReminderDayIsoId = tools.Day.fromTimestamp(sevenAM).toIsoId();
+export const unreadReminderDay = tools.Day.fromTimestamp(sevenAM).toIsoId();
 
 export const GenericHourHasPassedEventSevenAM = {
   id: expectAnyId,
@@ -48,7 +48,7 @@ export const GenericUnreadReminderComposeJob = {
   createdAt: T0.ms,
   name: "UNREAD_REMINDER_COMPOSE_JOB",
   revision: revision.value,
-  payload: { userId, dayIsoId: unreadReminderDayIsoId },
+  payload: { userId, day: unreadReminderDay },
 } satisfies Notifications.Jobs.UnreadReminderComposeJobType;
 
 export const unreadArticleCount = tools.Int.nonNegative(10);
@@ -58,11 +58,11 @@ export const GenericUnreadReminderSentEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Notifications.VO.UnreadReminderStream.of(userId, unreadReminderDayIsoId),
+  stream: Notifications.VO.UnreadReminderStream.of(userId, unreadReminderDay),
   version: 1,
   commit,
   name: "UNREAD_REMINDER_SENT_EVENT",
-  payload: { userId, dayIsoId: unreadReminderDayIsoId, count: unreadArticleCount },
+  payload: { userId, day: unreadReminderDay, count: unreadArticleCount },
 } satisfies Notifications.Events.UnreadReminderSentEventType;
 
 export const unreadReminderNotificationContent: Auth.Services.CallToActionNotificationContent = {

@@ -31,12 +31,12 @@ export class UnreadReminderScheduler {
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
     if (!UnreadReminderSchedule.passes({ timestamp: event.payload.timestamp })) return;
 
-    const dayIsoId = tools.Day.fromTimestampValue(event.payload.timestamp).toIsoId();
+    const day = tools.Day.fromTimestampValue(event.payload.timestamp).toIsoId();
 
     const userIds = await this.deps.UserDirectoryOHQ.listActiveUserIds();
 
     for (const userId of userIds) {
-      const job = bg.job(UnreadReminderComposeJobSchema, { userId, dayIsoId }, this.deps);
+      const job = bg.job(UnreadReminderComposeJobSchema, { userId, day }, this.deps);
 
       try {
         await this.deps.JobDispatcher.enqueue(job);
@@ -47,7 +47,7 @@ export class UnreadReminderScheduler {
           operation: "unread_reminder_scheduler_on_hour_has_passed_event",
           error,
           correlationId: event.correlationId,
-          metadata: { userId, dayIsoId },
+          metadata: { userId, day },
         });
       }
     }

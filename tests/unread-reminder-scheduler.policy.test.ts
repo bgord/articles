@@ -58,7 +58,7 @@ describe("UnreadReminderScheduler", async () => {
       operation: "unread_reminder_scheduler_on_hour_has_passed_event",
       error: new Error("busy"),
       correlationId: mocks.correlationId,
-      metadata: { userId: mocks.userId, dayIsoId: mocks.unreadReminderDayIsoId },
+      metadata: { userId: mocks.userId, day: mocks.unreadReminderDay },
     });
   });
 
@@ -77,7 +77,7 @@ describe("UnreadReminderScheduler", async () => {
     expect(enqueue).toHaveBeenNthCalledWith(1, mocks.GenericUnreadReminderComposeJob);
     expect(enqueue).toHaveBeenNthCalledWith(2, {
       ...mocks.GenericUnreadReminderComposeJob,
-      payload: { userId: mocks.anotherUserId, dayIsoId: mocks.unreadReminderDayIsoId },
+      payload: { userId: mocks.anotherUserId, day: mocks.unreadReminderDay },
     });
   });
 });
