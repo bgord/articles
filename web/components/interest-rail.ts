@@ -5,7 +5,7 @@ export const InterestRail = {
   [InterestBandEnum.likely]: { "data-bcl": "positive-400", "data-bsl": "solid" },
   [InterestBandEnum.maybe]: { "data-bcl": "neutral-600", "data-bsl": "solid" },
   [InterestBandEnum.unlikely]: { "data-bcl": "neutral-800", "data-bsl": "solid" },
-  [InterestBandEnum.unscored]: { "data-bcl": "neutral-600", "data-bsl": "dashed" },
+  [InterestBandEnum.unscored]: { "data-bcl": "alpha-subtle", "data-bsl": "solid" },
 } as const;
 
 export const InterestRailTitle = {
