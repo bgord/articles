@@ -2,9 +2,9 @@
 import * as VO from "+assessments/value-objects";
 
 export class InterestBand {
-  static readonly LIKELY_THRESHOLD = 0.7;
+  static readonly LIKELY_THRESHOLD = 0.25;
 
-  static readonly MAYBE_THRESHOLD = 0.4;
+  static readonly MAYBE_THRESHOLD = 0.1;
 
   static from(probability: VO.ProbabilityType | null): VO.InterestBandEnum {
     if (probability === null) return VO.InterestBandEnum.unscored;

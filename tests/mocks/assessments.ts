@@ -21,10 +21,10 @@ export const articleInterest = v.parse(Assessments.VO.Probability, 0.8);
 
 export const interestProbability = {
   unlikely: v.parse(Assessments.VO.Probability, 0),
-  belowMaybe: v.parse(Assessments.VO.Probability, 0.39),
-  maybe: v.parse(Assessments.VO.Probability, 0.4),
-  belowLikely: v.parse(Assessments.VO.Probability, 0.69),
-  likely: v.parse(Assessments.VO.Probability, 0.7),
+  belowMaybe: v.parse(Assessments.VO.Probability, 0.09),
+  maybe: v.parse(Assessments.VO.Probability, 0.1),
+  belowLikely: v.parse(Assessments.VO.Probability, 0.24),
+  likely: v.parse(Assessments.VO.Probability, 0.25),
 };
 
 export const articleInterests = new Map([[articleId, articleInterest]]);
