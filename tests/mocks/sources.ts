@@ -123,6 +123,46 @@ export const sourcePageDiscoveredLinks = [sourceUrl, sourcePageAtomUrl];
 
 export const sourcePageDiscoveredLinksInvalid = ["not a url", `https://example.com/${"a".repeat(300)}`];
 
+export const sourceYoutubeChannelUrl = v.parse(
+  Sources.VO.SourceUrl,
+  "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+);
+
+export const sourceYoutubeChannelVideosUrl = v.parse(
+  Sources.VO.SourceUrl,
+  "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA/videos",
+);
+
+export const sourceYoutubeChannelUrlWithoutWww = v.parse(
+  Sources.VO.SourceUrl,
+  "https://youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+);
+
+export const sourceYoutubeChannelUrlInvalidId = v.parse(
+  Sources.VO.SourceUrl,
+  "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXAx",
+);
+
+export const sourceYoutubeChannelUrlOtherHost = v.parse(
+  Sources.VO.SourceUrl,
+  "https://example.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+);
+
+export const sourceYoutubeHandleUrl = v.parse(Sources.VO.SourceUrl, "https://www.youtube.com/@veritasium");
+
+export const sourceYoutubeFeedUrl = v.parse(
+  Sources.VO.SourceUrl,
+  "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
+);
+
+export const sourceYoutubeVideoUrl = v.parse(Sources.VO.SourceUrl, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+
+export const sourceYoutubeOembed = { title: "Video", author_url: sourceYoutubeHandleUrl };
+
+export const sourceYoutubeOembedInvalid = { title: "Video" };
+
+export const sourceYoutubeChannelHtml =`<html><head><link rel="alternate" type="application/rss+xml" title="RSS" href="${sourceYoutubeFeedUrl}"></head><body></body></html>`;
+
 export const sourcePageRssUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss");
 
 const sourcePageRssXmlUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss.xml");

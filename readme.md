@@ -400,8 +400,10 @@ infra/
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── sources
+│   │   ├── feed-link-discoverer-composite.adapter.ts
 │   │   ├── feed-link-discoverer-html-rewriter.adapter.ts
 │   │   ├── feed-link-discoverer-noop.adapter.ts
+│   │   ├── feed-link-discoverer-youtube.adapter.ts
 │   │   ├── feed-link-discoverer.adapter.ts
 │   │   ├── feed-reader-fast-xml-parser.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
