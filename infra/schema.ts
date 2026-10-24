@@ -89,28 +89,6 @@ export const userPreferencesRelations = relations(userPreferences, ({ one }) => 
   user: one(users, { fields: [userPreferences.userId], references: [users.id] }),
 }));
 
-export const userProfileAvatars = sqliteTable(
-  "user_profile_avatars",
-  {
-    id,
-    userId: text("userId", { length: 36 })
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" })
-      .$type<UserIdType>(),
-    key: text("key").notNull().$type<tools.ObjectKeyType>(),
-    etag: text("etag").notNull().$type<bg.HashValueType>(),
-    createdAt: timestamp("createdAt").notNull(),
-  },
-  (table) => [
-    index("user_profile_avatars_userId_idx").on(table.userId),
-    uniqueIndex("user_profile_avatars_userId_uniq").on(table.userId),
-  ],
-);
-
-export const userProfileAvatarsRelations = relations(userProfileAvatars, ({ one }) => ({
-  user: one(users, { fields: [userProfileAvatars.userId], references: [users.id] }),
-}));
-
 export const users = sqliteTable("users", {
   id: text("id").primaryKey().$type<UserIdType>(),
   name: text("name").notNull(),

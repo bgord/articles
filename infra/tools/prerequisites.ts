@@ -13,8 +13,6 @@ type Dependencies = {
   CertificateInspector: bg.CertificateInspectorPort;
   Timekeeper: bg.TimekeeperPort;
   CronScheduler: bg.CronSchedulerPort;
-  TemporaryFile: bg.TemporaryFilePort;
-  RemoteFileStorage: bg.RemoteFileStoragePort;
   TranslationsProvider: bg.TranslationsProviderPort;
   Clock: bg.ClockPort;
   Sleeper: bg.SleeperPort;
@@ -76,16 +74,6 @@ export function createPrerequisites(
         new bg.PrerequisiteVerifierMemoryAdapter({ maximum: tools.Size.fromMB(300) }),
         { decorators: [withRetry] },
       ),
-      new bg.Prerequisite(
-        "temporary-files dir",
-        new bg.PrerequisiteVerifierDirectoryAdapter({ directory: deps.TemporaryFile.root }, deps),
-        { enabled: production },
-      ),
-      new bg.Prerequisite(
-        "remote-file-storage dir",
-        new bg.PrerequisiteVerifierDirectoryAdapter({ directory: deps.RemoteFileStorage.root }, deps),
-        { enabled: production },
-      ),
       new bg.Prerequisite("cron-scheduler", new bg.PrerequisiteVerifierCronSchedulerAdapter(deps)),
       new bg.Prerequisite("translations", new bg.PrerequisiteVerifierTranslationsAdapter(languages, deps)),
       new bg.Prerequisite("mailer", new bg.PrerequisiteVerifierMailerAdapter(deps), {
@@ -122,11 +110,6 @@ export function createPrerequisites(
       new bg.Prerequisite(
         "httpie",
         new bg.PrerequisiteVerifierBinaryAdapter({ binary: v.parse(bg.Binary, "http") }),
-        { enabled: production },
-      ),
-      new bg.Prerequisite(
-        "ffmpeg",
-        new bg.PrerequisiteVerifierBinaryAdapter({ binary: v.parse(bg.Binary, "ffmpeg") }),
         { enabled: production },
       ),
       new bg.Prerequisite(

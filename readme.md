@@ -252,25 +252,18 @@ modules/
 ├── preferences
 │   ├── command-handlers
 │   │   ├── handleNewspaperDeliveryEmailSetCommand.ts
-│   │   ├── handleRemoveProfileAvatarCommand.ts
 │   │   ├── handleUnreadReminderSetCommand.ts
-│   │   ├── handleUpdateProfileAvatarCommand.ts
 │   │   ├── handleWeeklySummarySetCommand.ts
 │   ├── commands
 │   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_COMMAND.ts
-│   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
 │   │   ├── UNREAD_REMINDER_SET_COMMAND.ts
-│   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
 │   │   └── WEEKLY_SUMMARY_SET_COMMAND.ts
 │   ├── events
 │   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_EVENT.ts
-│   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
-│   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
 │   │   ├── UNREAD_REMINDER_SET_EVENT.ts
 │   │   └── WEEKLY_SUMMARY_SET_EVENT.ts
 │   ├── invariants
 │   │   ├── newspaper-delivery-email-has-changed.ts
-│   │   ├── profile-avatar-constraints.ts
 │   │   ├── unread-reminder-has-changed.ts
 │   │   └── weekly-summary-has-changed.ts
 │   ├── open-host-queries
@@ -278,7 +271,6 @@ modules/
 │   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
 │   ├── policies
-│   │   ├── profile-avatar-eraser.ts
 │   │   ├── set-default-unread-reminder.ts
 │   │   ├── set-default-user-language.ts
 │   │   └── set-default-weekly-summary.ts
@@ -290,7 +282,6 @@ modules/
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
 │       ├── preferences-stream.ts
-│       ├── profile-avatar.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
 │       ├── weekly-summary-options.ts
@@ -381,12 +372,9 @@ app/
 │   │   └── newspaper-send.ts
 │   ├── preferences
 │   │   ├── get-newspaper-delivery-email.ts
-│   │   ├── get-profile-avatar.ts
 │   │   ├── get-unread-reminder.ts
 │   │   ├── get-weekly-summary.ts
-│   │   ├── remove-profile-avatar.ts
 │   │   ├── update-newspaper-delivery-email.ts
-│   │   ├── update-profile-avatar.ts
 │   │   ├── update-unread-reminder.ts
 │   │   ├── update-user-language.ts
 │   │   └── update-weekly-summary.ts
@@ -462,7 +450,6 @@ infra/
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
 │   └── system
-│       ├── atomic-file-writer.adapter.ts
 │       ├── certificate-inspector.adapter.ts
 │       ├── clock.adapter.ts
 │       ├── disk-space-checker.adapter.ts
@@ -471,18 +458,12 @@ infra/
 │       ├── file-reader-json.adapter.ts
 │       ├── file-reader-raw.adapter.ts
 │       ├── file-renamer.adapter.ts
-│       ├── file-writer.adapter.ts
-│       ├── hash-file.adapter.ts
 │       ├── id-provider.adapter.ts
-│       ├── image-info.adapter.ts
-│       ├── image-processor.adapter.ts
 │       ├── logger.adapter.ts
 │       ├── mailer.adapter.ts
 │       ├── nonce-provider.adapter.ts
-│       ├── remote-file-storage.adapter.ts
 │       ├── secure-key-generator.ts
 │       ├── sleeper.adapter.ts
-│       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
 │       ├── timeout-cancellable-runner.adapter.ts
 │       ├── timeout-runner.adapter.ts
@@ -537,7 +518,6 @@ infra/
 │   ├── assessments.projector.ts
 │   ├── newspapers.projector.ts
 │   ├── preferences.projector.ts
-│   ├── profile-avatars.projector.ts
 │   ├── sources.projector.ts
 │   ├── statistics.projector.ts
 │   └── weekly-summaries.projector.ts

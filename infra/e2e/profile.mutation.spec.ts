@@ -98,27 +98,6 @@ test.describe("Profile - disposable", () => {
   test.use({ storageState: ".auth/disposable.json" });
   test.describe.configure({ mode: "serial" });
 
-  test("uploads an avatar", async ({ page }) => {
-    await page.goto("/profile");
-
-    await page.getByRole("button", { name: "Change avatar" }).click();
-    await page.getByLabel("Select image").setInputFiles("scripts/seed/assets/avatar.webp");
-    await page
-      .getByRole("region", { name: "Avatar" })
-      .getByRole("button", { name: "Save", exact: true })
-      .click();
-
-    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeVisible();
-  });
-
-  test("removes the avatar", async ({ page }) => {
-    await page.goto("/profile");
-
-    await page.getByRole("button", { name: "Delete avatar" }).click();
-
-    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeHidden();
-  });
-
   test("deletes the account", async ({ page }) => {
     await page.goto("/profile");
 

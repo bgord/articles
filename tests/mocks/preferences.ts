@@ -1,12 +1,9 @@
 import type * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
 import { userId } from "./auth";
-import { commit, correlationId, etag, expectAnyId, T0 } from "./shared";
-
-export const profileAvatarObjectKey = v.parse(tools.ObjectKey, `users/${userId}/avatar.webp`);
+import { commit, correlationId, expectAnyId, T0 } from "./shared";
 
 const preferencesStream = Preferences.VO.PreferencesStream.of(userId);
 
@@ -93,25 +90,3 @@ export const GenericNewspaperDeliveryEmailSetEvent = {
   name: "NEWSPAPER_DELIVERY_EMAIL_SET_EVENT",
   payload: { userId, newspaperDeliveryEmail },
 } satisfies Preferences.Events.NewspaperDeliveryEmailSetEventType;
-
-export const GenericProfileAvatarUpdatedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: preferencesStream,
-  version: 1,
-  commit,
-  name: "PROFILE_AVATAR_UPDATED_EVENT",
-  payload: { userId, key: profileAvatarObjectKey, etag: etag.get() },
-} satisfies Preferences.Events.ProfileAvatarUpdatedEventType;
-
-export const GenericProfileAvatarRemovedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: preferencesStream,
-  version: 1,
-  commit,
-  name: "PROFILE_AVATAR_REMOVED_EVENT",
-  payload: { userId },
-} satisfies Preferences.Events.ProfileAvatarRemovedEventType;

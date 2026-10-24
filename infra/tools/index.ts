@@ -22,10 +22,8 @@ type Dependencies = {
   Mailer: bg.MailerPort;
   CertificateInspector: bg.CertificateInspectorPort;
   Timekeeper: bg.TimekeeperPort;
-  TemporaryFile: bg.TemporaryFilePort;
   FileReaderJson: bg.FileReaderJsonPort;
   IdProvider: bg.IdProviderPort;
-  RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
   TimeoutRunner: bg.TimeoutRunnerPort;
   FileInspection: bg.FileInspectionPort;

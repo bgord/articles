@@ -26,16 +26,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
-    PreferencesCommands.UPDATE_PROFILE_AVATAR_COMMAND,
-    PreferencesCommandHandlers.handleUpdateProfileAvatarCommand(deps),
-  );
-
-  Tools.CommandBus.on(
-    PreferencesCommands.REMOVE_PROFILE_AVATAR_COMMAND,
-    PreferencesCommandHandlers.handleRemoveProfileAvatarCommand(deps),
-  );
-
-  Tools.CommandBus.on(
     PreferencesCommands.WEEKLY_SUMMARY_SET_COMMAND,
     PreferencesCommandHandlers.handleWeeklySummarySetCommand({
       ...deps,

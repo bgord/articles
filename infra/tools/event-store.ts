@@ -23,8 +23,6 @@ import type {
 } from "+notifications/events";
 import type {
   NewspaperDeliveryEmailSetEventType,
-  ProfileAvatarRemovedEventType,
-  ProfileAvatarUpdatedEventType,
   UnreadReminderSetEventType,
   WeeklySummarySetEventType,
 } from "+preferences/events";
@@ -42,8 +40,6 @@ export type AcceptedEventType =
   | AccountCreatedEventType
   | AccountDeletedEventType
   | bg.Preferences.Events.UserLanguageSetEventType
-  | ProfileAvatarUpdatedEventType
-  | ProfileAvatarRemovedEventType
   | WeeklySummarySetEventType
   | UnreadReminderSetEventType
   | NewspaperDeliveryEmailSetEventType

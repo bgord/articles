@@ -8,8 +8,6 @@ type Dependencies = { Logger: bg.LoggerPort; Clock: bg.ClockPort };
 
 type AcceptedCommand =
   | bg.Preferences.Commands.SetUserLanguageCommandType
-  | PreferencesCommands.UpdateProfileAvatarCommandType
-  | PreferencesCommands.RemoveProfileAvatarCommandType
   | PreferencesCommands.WeeklySummarySetCommandType
   | PreferencesCommands.UnreadReminderSetCommandType
   | PreferencesCommands.NewspaperDeliveryEmailSetCommandType

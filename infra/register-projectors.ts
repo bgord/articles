@@ -5,7 +5,6 @@ export function registerProjectors({ Adapters, Tools }: Pick<BootstrapType, "Ada
   const deps = { ...Adapters.System, ...Tools };
 
   new Projections.PreferencesProjector(deps);
-  new Projections.ProfileAvatarsProjector(deps);
   new Projections.ArticlesProjector(deps);
   new Projections.ArticleTitleBlacklistProjector(deps);
   new Projections.SourcesProjector(deps);

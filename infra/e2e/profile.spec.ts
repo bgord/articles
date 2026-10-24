@@ -10,7 +10,6 @@ test.describe("Profile - reader", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
     await expect(page.getByText(fixtures.reader.email, { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Avatar" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Language" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
@@ -209,24 +208,6 @@ test.describe("Profile - reader", () => {
     await expect(
       page.getByRole("dialog", { name: "Delete account" }).getByRole("button", { name: "Delete account" }),
     ).toBeEnabled();
-  });
-
-  test("shows the error when uploading the avatar fails", async ({ page }) => {
-    await page.route("**/api/preferences/profile-avatar/update", (route) => route.fulfill({ status: 500 }));
-    await page.goto("/profile");
-
-    await page.getByRole("button", { name: "Change avatar" }).click();
-    await page.getByLabel("Select image").setInputFiles("scripts/seed/assets/avatar.webp");
-    await page
-      .getByRole("region", { name: "Avatar" })
-      .getByRole("button", { name: "Save", exact: true })
-      .click();
-
-    await expect(page.getByText("Could not upload the avatar")).toBeVisible();
-
-    await page.reload();
-
-    await expect(page.getByRole("button", { name: "Delete avatar" })).toBeHidden();
   });
 
   test("shows the error when saving the weekly summary fails", async ({ page }) => {

@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { createLink, type LinkComponent } from "@tanstack/react-router";
-import { Archive, Inbox, Rss } from "lucide-react";
+import { Archive, CircleUser, Inbox, Rss } from "lucide-react";
 import * as ui from "../components";
 
 const link = {
@@ -70,7 +70,7 @@ function NavigationDesktop() {
         </NavigationLink>
 
         <NavigationLink aria-label={t("app.profile")} to="/profile">
-          <ui.Avatar size={ui.AvatarSize.md} />
+          <CircleUser data-size="md" />
         </NavigationLink>
       </div>
     </nav>
@@ -112,7 +112,7 @@ function NavigationMobileDrawer() {
       </NavigationLink>
 
       <NavigationLink aria-label={t("app.profile")} to="/profile" {...drawerItem}>
-        <ui.Avatar size={ui.AvatarSize.sm} />
+        <CircleUser data-size="md" />
       </NavigationLink>
     </nav>
   );

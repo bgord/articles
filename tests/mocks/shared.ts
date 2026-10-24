@@ -9,7 +9,6 @@ export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 export const revision = new tools.Revision(0);
 
 export const T0 = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-01T00:00:00Z"));
-export const T0Date = "Wed, 01 Jan 2025 00:00:00 GMT";
 
 export const hourHasPassedTimestamp = T0;
 
@@ -30,24 +29,4 @@ export const actionAvailable: bg.ActionState = { available: true, enabled: true,
 
 export const actionUnavailable: bg.ActionState = { available: false, enabled: false, hints: [] };
 
-export const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
-
-export const head = {
-  exists: true,
-  etag,
-  size: tools.Size.fromBytes(1234),
-  lastModified: T0,
-  mime: tools.Mimes.webp.mime,
-};
-
 export const passageOfTimeStream = v.parse(bg.EventStream, "passage_of_time");
-
-export const stream = () => new ReadableStream({ start: (controller) => controller.close() });
-
-export const png = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "image.png");
-
-export const pngWithSpaces = new File([png], "My Photo.png");
-
-export const fileWithoutExtension = new File([png], "image");
-
-export const fileWithTrailingDot = new File([png], "image.png.");

@@ -4,7 +4,6 @@ import { Hono } from "hono";
 import { HTTP } from "+app";
 import type * as infra from "+infra";
 import { languages } from "+languages";
-import * as Preferences from "+preferences";
 import type { BootstrapType } from "+infra/bootstrap";
 import { host, localhost } from "+infra/config";
 
@@ -28,7 +27,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
         {
           csrf: { origin },
           cors: { origin },
-          httpLogger: { skip: ["/api/translations", "/api/profile-avatar/get", "/api/auth/get-session"] },
+          httpLogger: { skip: ["/api/translations", "/api/auth/get-session"] },
           I18n: { languages, strategies: [new bg.LanguageDetectorCookieStrategy("language")] },
         },
         { ...Adapters.System, ...Tools, CacheResolver },
@@ -112,34 +111,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateNewspaperDeliveryEmail(deps)),
-  );
-  server.post(
-    "/preferences/profile-avatar/update",
-    Tools.ShieldCaptcha.handle(),
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    new bg.FileUploaderHonoMiddleware(
-      {
-        field: "file",
-        maxSize: Preferences.VO.ProfileAvatar.MaxSize,
-        MimeRegistry: Preferences.VO.ProfileAvatar.MimeRegistry,
-      },
-      { FileTypeDetector: new bg.FileTypeDetectorMagicBytesStrategy() },
-    ).handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateProfileAvatar(deps)),
-  );
-  server.get(
-    "/profile-avatar/get",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.GetProfileAvatar(Adapters.System)),
-  );
-  server.delete(
-    "/preferences/profile-avatar",
-    Tools.ShieldCaptcha.handle(),
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.RemoveProfileAvatar(deps)),
   );
   // =============================
 
