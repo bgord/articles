@@ -47,7 +47,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
       </div>
 
       {article.description && (
-        <p data-color="neutral-500" data-fs="sm" data-transform="line-clamp">
+        <p data-color="neutral-500" data-fs="sm" data-transform="line-clamp" title={article.description}>
           {article.description}
         </p>
       )}

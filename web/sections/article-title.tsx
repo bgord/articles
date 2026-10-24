@@ -31,6 +31,7 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       }
       rel="noopener noreferrer"
       target="_blank"
+      title={props.title ?? props.url.full}
     >
       {props.title ?? (
         <>
