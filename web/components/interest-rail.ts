@@ -14,3 +14,6 @@ export const InterestRailTitle = {
   [InterestBandEnum.unlikely]: "article.interest.unlikely",
   [InterestBandEnum.unscored]: "article.interest.not_scored",
 } as const;
+
+export const InterestRailVariables = (interest: number | null) =>
+  interest === null ? undefined : { percent: Math.round(interest * 100) };

@@ -22,7 +22,10 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
       data-bwb="hairline"
       data-cross="stretch"
       data-stack="x"
-      title={t(ui.InterestRailTitle[props.assessments.band])}
+      title={t(
+        ui.InterestRailTitle[props.assessments.band],
+        ui.InterestRailVariables(props.assessments.interest),
+      )}
       {...ui.Spacing.row}
     >
       <label
