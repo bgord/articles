@@ -6,7 +6,7 @@ test.describe("Sources - empty-mutation", () => {
   test.describe.configure({ mode: "serial" });
 
   test("adds the first source", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "example.com" });
+    const row = page.getByRole("listitem", { name: "example.com" });
 
     await page.goto("/sources");
 

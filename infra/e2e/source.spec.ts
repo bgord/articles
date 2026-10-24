@@ -37,7 +37,7 @@ test.describe("Source - reader", () => {
   test("shows the source quality", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
-    await expect(page.getByTitle("75% of articles kept", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(page.getByText("75%", { exact: true })).toBeVisible();
     await expect(page.getByText("60 of 80 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source")).toBeHidden();
@@ -52,7 +52,7 @@ test.describe("Source - reader", () => {
   test("shows the alarm for a source with no kept articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
-    await expect(page.getByTitle("Alarm: 0% of articles kept", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source")).toBeVisible();
@@ -62,7 +62,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
     await expect(
-      page.getByTitle("Not enough articles yet to rate this source", { exact: true }),
+      page.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
     ).toBeVisible();
     await expect(page.getByText("—", { exact: true }).first()).toBeVisible();
     await expect(
@@ -168,11 +168,9 @@ test.describe("Source - reader", () => {
 
     await page.getByRole("button", { name: "Remove lobste.rs" }).click();
 
-    await expect(
-      page
-        .getByRole("dialog", { name: "Remove source" })
-        .getByText("Removing lobste.rs stops fetching new articles. Articles already added are kept."),
-    ).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Remove source" })).toHaveAccessibleDescription(
+      "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
+    );
 
     await page.getByRole("dialog", { name: "Remove source" }).getByRole("button", { name: "Cancel" }).click();
 

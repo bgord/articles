@@ -14,7 +14,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("keeps the article actions within the viewport", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+    const row = page.getByRole("listitem", { name: "Vector search" });
 
     await page.goto("/");
 
@@ -33,7 +33,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("keeps the newspaper footer within the viewport", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+    const row = page.getByRole("listitem", { name: "Vector search" });
 
     await page.goto("/");
 

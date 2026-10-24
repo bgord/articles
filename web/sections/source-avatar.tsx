@@ -16,7 +16,12 @@ export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes
 
   if (props.quality === null) {
     return (
-      <ui.SourceOutlineDotted size={size.outline} title={t("source.avatar.new")}>
+      <ui.SourceOutlineDotted
+        aria-label={t("source.avatar.new")}
+        role="img"
+        size={size.outline}
+        title={t("source.avatar.new")}
+      >
         {initial}
       </ui.SourceOutlineDotted>
     );
@@ -25,6 +30,8 @@ export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes
   if (props.alarms.quality) {
     return (
       <ui.SourceOutlineDanger
+        aria-label={t("source.avatar.alarm", { quality: props.quality })}
+        role="img"
         size={size.outline}
         title={t("source.avatar.alarm", { quality: props.quality })}
       >
@@ -35,7 +42,9 @@ export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes
 
   return (
     <ui.SourceOutlineFilled
+      aria-label={t("source.avatar.kept", { quality: props.quality })}
       progress={props.quality}
+      role="img"
       size={size.outline}
       title={t("source.avatar.kept", { quality: props.quality })}
     >

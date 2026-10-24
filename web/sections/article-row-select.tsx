@@ -15,6 +15,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
 
   return (
     <li
+      aria-label={props.title ?? props.url}
       data-bcb="alpha-subtle"
       data-bg={selected ? "alpha-subtle" : undefined}
       data-bsb="solid"
@@ -39,7 +40,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
         />
 
         <input
-          aria-label={t("inbox.newspaper.select")}
+          aria-label={t("inbox.newspaper.select", { title: props.title ?? props.url })}
           checked={selected}
           className="c-checkbox"
           data-self="start"

@@ -5,15 +5,16 @@ import { createPortal } from "react-dom";
 import { ButtonCancel } from "./button-cancel";
 import { Gap } from "./gap";
 
-const DialogContext = createContext<{ header: string; swipe: bg.UseSwipeDismissReturnType } | undefined>(
-  undefined,
-);
+const DialogContext = createContext<
+  { header: string; info: string; swipe: bg.UseSwipeDismissReturnType } | undefined
+>(undefined);
 
 export function Dialog(props: bg.DialogPropsType) {
   const hydrated = bg.useHydrated();
   const parent = useContext(DialogContext);
   const { width } = bg.useWindowDimensions();
   const header = `${props.props.target.id}-header`;
+  const info = `${props.props.target.id}-info`;
 
   const swipe = bg.useSwipeDismiss({
     enabled: width !== undefined && width <= 768 && !props.locked,
@@ -23,8 +24,9 @@ export function Dialog(props: bg.DialogPropsType) {
   if (!hydrated) return null;
 
   const dialog = (
-    <DialogContext.Provider value={{ header, swipe }}>
+    <DialogContext.Provider value={{ header, info, swipe }}>
       <bg.Dialog
+        aria-describedby={info}
         aria-labelledby={header}
         data-bc="alpha-soft"
         data-br="xl"
@@ -81,7 +83,9 @@ export function DialogBody(props: React.JSX.IntrinsicElements["div"]) {
 }
 
 export function DialogInfo(props: React.JSX.IntrinsicElements["p"]) {
-  return <p data-color="neutral-300" data-lh="loose" {...props} />;
+  const dialog = useContext(DialogContext);
+
+  return <p data-color="neutral-300" data-lh="loose" id={dialog?.info} {...props} />;
 }
 
 export function DialogStatus(

@@ -10,6 +10,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
 
   return (
     <li
+      aria-label={props.title ?? props.url}
       data-bcb="alpha-subtle"
       data-bsb="solid"
       data-bwb="hairline"

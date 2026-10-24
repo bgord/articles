@@ -61,35 +61,35 @@ test.describe("Sources - reader", () => {
   });
 
   test("shows the source quality", async ({ page }) => {
-    const alarm = page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" });
-    const longUrl = page.getByRole("main").getByRole("listitem").filter({ hasText: "example-company" });
-    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
-    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
-    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
-    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
-    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+    const alarm = page.getByRole("listitem", { name: "theverge.com" });
+    const longUrl = page.getByRole("listitem", { name: "example-company" });
+    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
+    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
+    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
+    const silent = page.getByRole("listitem", { name: "danluu.com" });
+    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
 
     await page.goto("/sources");
 
-    await expect(alarm.getByTitle("Alarm: 0% of articles kept", { exact: true })).toBeVisible();
-    await expect(longUrl.getByTitle("20% of articles kept", { exact: true })).toBeVisible();
-    await expect(mixed.getByTitle("75% of articles kept", { exact: true })).toBeVisible();
-    await expect(healthy.getByTitle("75% of articles kept", { exact: true })).toBeVisible();
-    await expect(sparse.getByTitle("100% of articles kept", { exact: true })).toBeVisible();
-    await expect(silent.getByTitle("100% of articles kept", { exact: true })).toBeVisible();
+    await expect(alarm.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
+    await expect(longUrl.getByRole("img", { name: "20% of articles kept", exact: true })).toBeVisible();
+    await expect(mixed.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
+    await expect(healthy.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
+    await expect(sparse.getByRole("img", { name: "100% of articles kept", exact: true })).toBeVisible();
+    await expect(silent.getByRole("img", { name: "100% of articles kept", exact: true })).toBeVisible();
     await expect(
-      fresh.getByTitle("Not enough articles yet to rate this source", { exact: true }),
+      fresh.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
     ).toBeVisible();
   });
 
   test("shows the source cadence", async ({ page }) => {
-    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
-    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
-    const alarm = page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" });
-    const longUrl = page.getByRole("main").getByRole("listitem").filter({ hasText: "example-company" });
-    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
-    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
-    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
+    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
+    const alarm = page.getByRole("listitem", { name: "theverge.com" });
+    const longUrl = page.getByRole("listitem", { name: "example-company" });
+    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
+    const silent = page.getByRole("listitem", { name: "danluu.com" });
+    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
 
     await page.goto("/sources");
 
@@ -100,14 +100,14 @@ test.describe("Sources - reader", () => {
     await expect(sparse.getByText("Occasionally", { exact: true })).toBeVisible();
     await expect(silent.getByText("None in 30 days", { exact: true })).toBeVisible();
     await expect(fresh.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(mixed.getByTitle("90 articles in the last 30 days", { exact: true })).toBeVisible();
-    await expect(sparse.getByTitle("1 article in the last 30 days", { exact: true })).toBeVisible();
+    await expect(mixed.getByText("90 articles in the last 30 days", { exact: true })).toBeVisible();
+    await expect(sparse.getByText("1 article in the last 30 days", { exact: true })).toBeVisible();
   });
 
   test("shows when the last article was added", async ({ page }) => {
-    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
-    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
-    const fresh = page.getByRole("main").getByRole("listitem").filter({ hasText: "overreacted.io" });
+    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
+    const silent = page.getByRole("listitem", { name: "danluu.com" });
+    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
 
     await page.goto("/sources");
 
@@ -266,11 +266,9 @@ test.describe("Sources - reader", () => {
 
     await page.getByRole("button", { name: "Remove lobste.rs" }).click();
 
-    await expect(
-      page
-        .getByRole("dialog", { name: "Remove source" })
-        .getByText("Removing lobste.rs stops fetching new articles. Articles already added are kept."),
-    ).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Remove source" })).toHaveAccessibleDescription(
+      "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
+    );
     await expect(
       page.getByRole("dialog", { name: "Remove source" }).getByText("Cannot be undone"),
     ).toBeVisible();
@@ -299,18 +297,18 @@ test.describe("Sources - reader", () => {
   });
 
   test("pluralizes the counts in Polish", async ({ page, context, baseURL }) => {
-    const sparse = page.getByRole("main").getByRole("listitem").filter({ hasText: "jvns.ca" });
-    const healthy = page.getByRole("main").getByRole("listitem").filter({ hasText: "simonwillison.net" });
-    const mixed = page.getByRole("main").getByRole("listitem").filter({ hasText: "lobste.rs" });
-    const silent = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
+    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
+    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
+    const silent = page.getByRole("listitem", { name: "danluu.com" });
 
     await context.addCookies([{ name: "language", value: "pl", url: baseURL }]);
     await page.goto("/sources");
 
     await expect(page.getByText("7 kanałów", { exact: true })).toBeVisible();
-    await expect(sparse.getByTitle("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
-    await expect(healthy.getByTitle("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
-    await expect(mixed.getByTitle("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(sparse.getByText("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(healthy.getByText("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(mixed.getByText("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(silent.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
 
     await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill(".com");

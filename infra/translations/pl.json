@@ -69,7 +69,7 @@
   "inbox.newspaper.cta": "Gazeta",
   "inbox.newspaper.hint": "Wybierz do {{max}} artykułów na Kindle",
   "inbox.newspaper.scheduled": "Gazeta zaplanowana do wysyłki",
-  "inbox.newspaper.select": "Dodaj do gazety",
+  "inbox.newspaper.select": "Dodaj do gazety: {{title}}",
   "inbox.newspaper.send.cta": "Wyślij",
   "inbox.newspaper.send.error": "Nie udało się wysłać gazety",
   "notifications.unread_reminder.cta": "Otwórz raok",

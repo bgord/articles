@@ -54,7 +54,7 @@ test.describe("Archive - reader", () => {
   });
 
   test("shows an archived article", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "https://lobste.rs/posts/1" });
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
 
     await page.goto("/archive");
 
@@ -69,14 +69,8 @@ test.describe("Archive - reader", () => {
   });
 
   test("shows restore only for a dismissed article", async ({ page }) => {
-    const read = page
-      .getByRole("main")
-      .getByRole("listitem")
-      .filter({ hasText: "https://lobste.rs/posts/1" });
-    const dismissed = page
-      .getByRole("main")
-      .getByRole("listitem")
-      .filter({ hasText: "https://www.theverge.com/posts/1" });
+    const read = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
+    const dismissed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });
 
     await page.goto("/archive");
 
@@ -109,9 +103,7 @@ test.describe("Archive - reader", () => {
 
     await expect(page).toHaveURL("/archive?query=theverge");
     await expect(page.getByText("10 articles", { exact: true })).toBeVisible();
-    await expect(
-      page.getByRole("main").getByRole("listitem").filter({ hasText: "theverge.com" }),
-    ).toHaveCount(10);
+    await expect(page.getByRole("listitem", { name: "theverge.com" })).toHaveCount(10);
   });
 
   test("ignores a search shorter than three characters", async ({ page }) => {

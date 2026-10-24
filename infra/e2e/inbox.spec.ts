@@ -80,13 +80,13 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows the interest of every article", async ({ page }) => {
-    const likely = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
-    const likelyThreshold = page.getByRole("main").getByRole("listitem").filter({ hasText: "How DNS TTLs" });
-    const maybe = page.getByRole("main").getByRole("listitem").filter({ hasText: "Event sourcing" });
-    const maybeThreshold = page.getByRole("main").getByRole("listitem").filter({ hasText: "ORMs" });
-    const unlikely = page.getByRole("main").getByRole("listitem").filter({ hasText: "Apple cuts" });
-    const belowMaybe = page.getByRole("main").getByRole("listitem").filter({ hasText: "euro zone" });
-    const unscored = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const likely = page.getByRole("listitem", { name: "Vector search" });
+    const likelyThreshold = page.getByRole("listitem", { name: "How DNS TTLs" });
+    const maybe = page.getByRole("listitem", { name: "Event sourcing" });
+    const maybeThreshold = page.getByRole("listitem", { name: "ORMs" });
+    const unlikely = page.getByRole("listitem", { name: "Apple cuts" });
+    const belowMaybe = page.getByRole("listitem", { name: "euro zone" });
+    const unscored = page.getByRole("listitem", { name: "danluu.com" });
 
     await page.goto("/");
 
@@ -100,7 +100,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows a complete article", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+    const row = page.getByRole("listitem", { name: "Vector search" });
     const url = "https://simonwillison.net/2026/Oct/22/sqlite-vectors/";
 
     await page.goto("/");
@@ -126,7 +126,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows an article without metadata", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "danluu.com" });
+    const row = page.getByRole("listitem", { name: "danluu.com" });
     const url = "https://danluu.com/slow-websites-2026/";
 
     await page.goto("/");
@@ -143,7 +143,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows an article without a description", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "The two Reacts" });
+    const row = page.getByRole("listitem", { name: "The two Reacts" });
 
     await page.goto("/");
 
@@ -153,7 +153,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows an article without a reading time", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "euro zone" });
+    const row = page.getByRole("listitem", { name: "euro zone" });
 
     await page.goto("/");
 
@@ -161,7 +161,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows a manually added article", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Apple cuts" });
+    const row = page.getByRole("listitem", { name: "Apple cuts" });
 
     await page.goto("/");
 
@@ -171,7 +171,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "ORMs" });
+    const row = page.getByRole("listitem", { name: "ORMs" });
 
     await page.goto("/");
 
@@ -180,7 +180,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("opens the source of an article", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+    const row = page.getByRole("listitem", { name: "Vector search" });
 
     await page.goto("/");
 
@@ -204,7 +204,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("selects an article for the newspaper by its row", async ({ page }) => {
-    const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Vector search" });
+    const row = page.getByRole("listitem", { name: "Vector search" });
 
     await page.goto("/");
 
@@ -224,20 +224,21 @@ test.describe("Inbox - procrastinator", () => {
 
   test("limits the newspaper to 5 articles", async ({ page }) => {
     const checkboxes = page.getByRole("checkbox", { name: "Add to newspaper" });
+    const vector = page.getByRole("checkbox", { name: "Vector search" });
 
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
-    await checkboxes.nth(0).check();
-    await checkboxes.nth(1).check();
-    await checkboxes.nth(2).check();
-    await checkboxes.nth(3).check();
-    await checkboxes.nth(4).check();
+    await vector.check();
+    await page.getByRole("checkbox", { name: "How DNS TTLs" }).check();
+    await page.getByRole("checkbox", { name: "Event sourcing" }).check();
+    await page.getByRole("checkbox", { name: "ORMs" }).check();
+    await page.getByRole("checkbox", { name: "Apple cuts" }).check();
 
     await expect(page.getByText("5 of 5", { exact: true })).toBeVisible();
     await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(4);
 
-    await checkboxes.nth(0).uncheck();
+    await vector.uncheck();
 
     await expect(page.getByText("4 of 5", { exact: true })).toBeVisible();
     await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(0);
@@ -247,7 +248,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
-    await page.getByRole("checkbox", { name: "Add to newspaper" }).first().check();
+    await page.getByRole("checkbox", { name: "Vector search" }).check();
     await page.getByRole("button", { name: "Cancel" }).click();
 
     await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
@@ -265,7 +266,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
-    await page.getByRole("checkbox", { name: "Add to newspaper" }).first().check();
+    await page.getByRole("checkbox", { name: "Vector search" }).check();
     await page.getByRole("button", { name: "Send", exact: true }).click();
 
     await expect(page.getByText("Could not send the newspaper")).toBeVisible();

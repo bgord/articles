@@ -4,12 +4,15 @@ import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
-import { SourceCadence } from "./source-cadence";
+import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
 
 export function SourceRow(props: SourceListItem & { first: boolean }) {
+  const cadenceTitle = useSourceCadenceTitle(props.cadence);
+
   return (
     <ui.HairlineRow
+      aria-label={props.url.full}
       data-cross="center"
       data-fs="sm"
       data-stack="x"
@@ -39,6 +42,8 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
 
           <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>
             <SourceCadence {...props.cadence} />
+
+            <span className="c-visually-hidden">{cadenceTitle}</span>
 
             {props.lastAddedAt !== null && (
               <span
