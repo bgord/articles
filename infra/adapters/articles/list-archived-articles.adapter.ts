@@ -1,9 +1,9 @@
 import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
+import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { toArticleListSource } from "./article-list-source";
 
 class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles {
   async execute(
@@ -52,7 +52,13 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       data: {
         entries: page.map(({ rssSource, ...article }) => ({
           ...article,
-          source: toArticleListSource(rssSource),
+          source: rssSource
+            ? {
+                type: Articles.VO.ArticleSourceTypeEnum.rss,
+                sourceId: rssSource.id,
+                url: Sources.Services.SourceUrlParts.from(rssSource.url),
+              }
+            : { type: Articles.VO.ArticleSourceTypeEnum.web },
           actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
         })),
         next: articles.length > config.limit && last ? { updatedAt: last.updatedAt, id: last.id } : null,

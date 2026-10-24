@@ -3,9 +3,9 @@ import { and, desc, eq, gt, notExists } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
+import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { toArticleListSource } from "./article-list-source";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -48,7 +48,13 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
 
     return {
       data: articles.map(({ rssSource, ...article }) => {
-        const source = toArticleListSource(rssSource);
+        const source: Articles.Queries.ArticleListSource = rssSource
+          ? {
+              type: Articles.VO.ArticleSourceTypeEnum.rss,
+              sourceId: rssSource.id,
+              url: Sources.Services.SourceUrlParts.from(rssSource.url),
+            }
+          : { type: Articles.VO.ArticleSourceTypeEnum.web };
         const { origin, host } = new URL(article.url);
 
         return {
