@@ -48,7 +48,6 @@ const validation = new bg.ErrorClassifierValidationStrategy([
 ]);
 
 const invariants = new bg.ErrorClassifierInvariantStrategy([
-  Preferences.Invariants,
   Articles.Invariants,
   Sources.Invariants,
   Newspapers.Invariants,

@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import { UnreadReminderOptions } from "./unread-reminder-options";
 
@@ -7,3 +8,10 @@ export const UnreadReminder = v.enum(UnreadReminderOptions, UnreadReminderError.
 export type UnreadReminderType = v.InferOutput<typeof UnreadReminder>;
 
 export const UnreadReminderDefault = UnreadReminderOptions.on;
+
+export const UnreadReminderPreference = {
+  key: "unread_reminder",
+  field: "unreadReminder",
+  schema: UnreadReminder,
+  default: UnreadReminderDefault,
+} as const satisfies bg.Preferences.VO.PreferenceDefinitionType;

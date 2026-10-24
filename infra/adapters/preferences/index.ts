@@ -1,6 +1,7 @@
-import { GetNewspaperDeliveryEmailQuery } from "./get-newspaper-delivery-email.adapter";
-import { GetUnreadReminderQuery } from "./get-unread-reminder.adapter";
-import { GetWeeklySummaryQuery } from "./get-weekly-summary.adapter";
+import * as bg from "@bgord/bun";
+import * as Preferences from "+preferences";
+import { PreferenceReader } from "./preference-reader.adapter";
+import { PreferenceWriter } from "./preference-writer.adapter";
 import { createUserLanguageOHQ } from "./user-language-ohq.adapter";
 import { UserLanguageQuery } from "./user-language-query.adapter";
 
@@ -8,8 +9,19 @@ export function createPreferencesAdapters() {
   return {
     UserLanguageQuery,
     UserLanguageOHQ: createUserLanguageOHQ({ UserLanguageQuery }),
-    GetWeeklySummaryQuery,
-    GetUnreadReminderQuery,
-    GetNewspaperDeliveryEmailQuery,
+    PreferenceReader,
+    PreferenceWriter,
+    WeeklySummaryOHQ: new bg.Preferences.OHQ.PreferenceAdapter(
+      Preferences.VO.WeeklySummaryPreference,
+      PreferenceReader,
+    ),
+    UnreadReminderOHQ: new bg.Preferences.OHQ.PreferenceAdapter(
+      Preferences.VO.UnreadReminderPreference,
+      PreferenceReader,
+    ),
+    NewspaperDeliveryEmailOHQ: new bg.Preferences.OHQ.PreferenceAdapter(
+      Preferences.VO.NewspaperDeliveryEmailPreference,
+      PreferenceReader,
+    ),
   };
 }

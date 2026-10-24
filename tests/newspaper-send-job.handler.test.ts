@@ -14,7 +14,7 @@ describe("NewspaperSendJobHandler", async () => {
       ...di.Tools,
       ArticleContentReader: di.Adapters.Newspapers.ArticleContentReader,
       GetNewspaperToSendQuery: di.Adapters.Newspapers.GetNewspaperToSendQuery,
-      NewspaperDeliveryEmailOHQ: di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+      NewspaperDeliveryEmailOHQ: di.Adapters.Preferences.NewspaperDeliveryEmailOHQ,
     },
   );
 
@@ -61,7 +61,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(null),
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null),
     );
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using send = spyOn(di.Adapters.System.Mailer, "send");
@@ -86,7 +86,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -112,7 +112,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -144,7 +144,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -170,7 +170,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -202,7 +202,7 @@ describe("NewspaperSendJobHandler", async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );

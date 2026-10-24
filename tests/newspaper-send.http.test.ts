@@ -217,7 +217,7 @@ describe(`POST ${url}`, async () => {
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
-      .use(spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute"))
+      .use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get"))
       .mockResolvedValue(null);
 
     const response = await server.request(
@@ -247,7 +247,7 @@ describe(`POST ${url}`, async () => {
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
-      .use(spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute"))
+      .use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get"))
       .mockResolvedValue(mocks.newspaperDeliveryEmail);
 
     const response = await server.request(

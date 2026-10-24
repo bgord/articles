@@ -30,7 +30,7 @@ describe(`GET ${url}`, async () => {
       ),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -58,7 +58,7 @@ describe(`GET ${url}`, async () => {
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );
@@ -87,7 +87,7 @@ describe(`GET ${url}`, async () => {
       ),
     );
     const email = spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(null),
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null),
     );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
@@ -109,7 +109,7 @@ describe(`GET ${url}`, async () => {
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
     spies.use(
-      spyOn(di.Adapters.Preferences.GetNewspaperDeliveryEmailQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
       ),
     );

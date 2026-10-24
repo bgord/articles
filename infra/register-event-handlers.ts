@@ -3,7 +3,6 @@ import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { languages } from "+languages";
 import * as Notifications from "+notifications";
-import * as Preferences from "+preferences";
 import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
@@ -17,8 +16,6 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
 
   // Policies
   new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
-  new Preferences.Policies.SetDefaultWeeklySummary(deps);
-  new Preferences.Policies.SetDefaultUnreadReminder(deps);
   new Notifications.Policies.WeeklySummaryScheduler({
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,

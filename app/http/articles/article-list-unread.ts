@@ -44,7 +44,7 @@ export const ArticleListUnread =
       };
     });
 
-    const email = await deps.NewspaperDeliveryEmailOHQ.execute(userId);
+    const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 
     return Response.json({
       data,

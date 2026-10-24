@@ -1,14 +1,13 @@
 // cSpell:ignore metatags
 import * as bg from "@bgord/bun";
 import { languages } from "+languages";
+import * as Preferences from "+preferences";
 import * as ArticlesCommandHandlers from "+articles/command-handlers";
 import * as ArticlesCommands from "+articles/commands";
 import * as ArticlesServices from "+articles/services";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as NewspapersCommandHandlers from "+newspapers/command-handlers";
 import * as NewspapersCommands from "+newspapers/commands";
-import * as PreferencesCommandHandlers from "+preferences/command-handlers";
-import * as PreferencesCommands from "+preferences/commands";
 import * as SourcesCommandHandlers from "+sources/command-handlers";
 import * as SourcesCommands from "+sources/commands";
 import * as SourcesServices from "+sources/services";
@@ -26,26 +25,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
-    PreferencesCommands.WEEKLY_SUMMARY_SET_COMMAND,
-    PreferencesCommandHandlers.handleWeeklySummarySetCommand({
+    bg.Preferences.Commands.SET_PREFERENCE_COMMAND,
+    bg.Preferences.CommandHandlers.handleSetPreferenceCommand(Preferences.VO.PreferenceDefinitions, {
       ...deps,
-      GetWeeklySummaryQuery: Adapters.Preferences.GetWeeklySummaryQuery,
-    }),
-  );
-
-  Tools.CommandBus.on(
-    PreferencesCommands.UNREAD_REMINDER_SET_COMMAND,
-    PreferencesCommandHandlers.handleUnreadReminderSetCommand({
-      ...deps,
-      GetUnreadReminderQuery: Adapters.Preferences.GetUnreadReminderQuery,
-    }),
-  );
-
-  Tools.CommandBus.on(
-    PreferencesCommands.NEWSPAPER_DELIVERY_EMAIL_SET_COMMAND,
-    PreferencesCommandHandlers.handleNewspaperDeliveryEmailSetCommand({
-      ...deps,
-      GetNewspaperDeliveryEmailQuery: Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+      PreferenceReader: Adapters.Preferences.PreferenceReader,
     }),
   );
 
@@ -139,7 +122,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       ...deps,
       GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
       GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
-      NewspaperDeliveryEmailOHQ: Adapters.Preferences.GetNewspaperDeliveryEmailQuery,
+      NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
     }),
   );
 }

@@ -21,11 +21,6 @@ import type {
   WeeklySummarySentEventType,
   WeeklySummarySkippedEventType,
 } from "+notifications/events";
-import type {
-  NewspaperDeliveryEmailSetEventType,
-  UnreadReminderSetEventType,
-  WeeklySummarySetEventType,
-} from "+preferences/events";
 import type { SourceEventType } from "+sources/aggregates";
 
 type Dependencies = {
@@ -40,9 +35,7 @@ export type AcceptedEventType =
   | AccountCreatedEventType
   | AccountDeletedEventType
   | bg.Preferences.Events.UserLanguageSetEventType
-  | WeeklySummarySetEventType
-  | UnreadReminderSetEventType
-  | NewspaperDeliveryEmailSetEventType
+  | bg.Preferences.Events.PreferenceSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
   | ArticleTitleBlacklistTokenAddedEventType

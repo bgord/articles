@@ -1,3 +1,4 @@
-import type { GetUnreadReminder } from "+preferences/queries/get-unread-reminder";
+import type * as bg from "@bgord/bun";
+import type { UnreadReminderPreference } from "+preferences/value-objects";
 
-export type UnreadReminderOHQ = GetUnreadReminder;
+export type UnreadReminderOHQ = bg.Preferences.OHQ.PreferencePort<typeof UnreadReminderPreference>;

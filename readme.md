@@ -247,37 +247,14 @@ modules/
 │       ├── weekly-summary-status.ts
 │       └── weekly-summary-stream.ts
 ├── preferences
-│   ├── command-handlers
-│   │   ├── handleNewspaperDeliveryEmailSetCommand.ts
-│   │   ├── handleUnreadReminderSetCommand.ts
-│   │   ├── handleWeeklySummarySetCommand.ts
-│   ├── commands
-│   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_COMMAND.ts
-│   │   ├── UNREAD_REMINDER_SET_COMMAND.ts
-│   │   └── WEEKLY_SUMMARY_SET_COMMAND.ts
-│   ├── events
-│   │   ├── NEWSPAPER_DELIVERY_EMAIL_SET_EVENT.ts
-│   │   ├── UNREAD_REMINDER_SET_EVENT.ts
-│   │   └── WEEKLY_SUMMARY_SET_EVENT.ts
-│   ├── invariants
-│   │   ├── newspaper-delivery-email-has-changed.ts
-│   │   ├── unread-reminder-has-changed.ts
-│   │   └── weekly-summary-has-changed.ts
 │   ├── open-host-queries
 │   │   ├── newspaper-delivery-email.ts
 │   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
-│   ├── policies
-│   │   ├── set-default-unread-reminder.ts
-│   │   └── set-default-weekly-summary.ts
-│   ├── queries
-│   │   ├── get-newspaper-delivery-email.ts
-│   │   ├── get-unread-reminder.ts
-│   │   ├── get-weekly-summary.ts
 │   └── value-objects
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
-│       ├── preferences-stream.ts
+│       ├── preference-definitions.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
 │       ├── weekly-summary-options.ts
@@ -366,13 +343,6 @@ app/
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   └── newspaper-send.ts
-│   ├── preferences
-│   │   ├── get-newspaper-delivery-email.ts
-│   │   ├── get-unread-reminder.ts
-│   │   ├── get-weekly-summary.ts
-│   │   ├── update-newspaper-delivery-email.ts
-│   │   ├── update-unread-reminder.ts
-│   │   └── update-weekly-summary.ts
 │   ├── sources
 │   │   ├── source-add.ts
 │   │   ├── source-get.ts
@@ -425,9 +395,8 @@ infra/
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
-│   │   ├── get-newspaper-delivery-email.adapter.ts
-│   │   ├── get-unread-reminder.adapter.ts
-│   │   ├── get-weekly-summary.adapter.ts
+│   │   ├── preference-reader.adapter.ts
+│   │   ├── preference-writer.adapter.ts
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── sources

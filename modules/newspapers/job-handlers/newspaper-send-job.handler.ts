@@ -53,7 +53,7 @@ export const NewspaperSendJobHandler =
       });
 
       const { email } = NewspaperDeliveryEmailIsSet.enforce({
-        email: await deps.NewspaperDeliveryEmailOHQ.execute(newspaper.userId),
+        email: await deps.NewspaperDeliveryEmailOHQ.get(newspaper.userId),
       });
 
       for (const article of newspaper.articles) {

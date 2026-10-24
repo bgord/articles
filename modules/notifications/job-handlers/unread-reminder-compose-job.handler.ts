@@ -31,7 +31,7 @@ type Dependencies = {
 export const UnreadReminderComposeJobHandler =
   (config: Config, deps: Dependencies) =>
   async (job: Notifications.Jobs.UnreadReminderComposeJobType): Promise<void> => {
-    const preference = await deps.UnreadReminderOHQ.execute(job.payload.userId);
+    const preference = await deps.UnreadReminderOHQ.get(job.payload.userId);
     if (preference === Preferences.VO.UnreadReminderOptions.off) return;
 
     const contact = await deps.UserContactOHQ.getPrimary(job.payload.userId);

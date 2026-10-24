@@ -25,8 +25,14 @@ export async function setWeeklySummary(
   const deps = { ...di.Adapters.System, ...di.Tools };
 
   const command = bg.command(
-    Preferences.Commands.WeeklySummarySetCommand,
-    { payload: { userId, weeklySummary: v.parse(Preferences.VO.WeeklySummary, weeklySummary) } },
+    bg.Preferences.Commands.SetPreferenceCommand,
+    {
+      payload: {
+        userId,
+        preference: Preferences.VO.WeeklySummaryPreference.key,
+        value: v.parse(Preferences.VO.WeeklySummary, weeklySummary),
+      },
+    },
     deps,
   );
 
@@ -41,8 +47,14 @@ export async function setUnreadReminder(
   const deps = { ...di.Adapters.System, ...di.Tools };
 
   const command = bg.command(
-    Preferences.Commands.UnreadReminderSetCommand,
-    { payload: { userId, unreadReminder: v.parse(Preferences.VO.UnreadReminder, unreadReminder) } },
+    bg.Preferences.Commands.SetPreferenceCommand,
+    {
+      payload: {
+        userId,
+        preference: Preferences.VO.UnreadReminderPreference.key,
+        value: v.parse(Preferences.VO.UnreadReminder, unreadReminder),
+      },
+    },
     deps,
   );
 
@@ -57,11 +69,12 @@ export async function setNewspaperDeliveryEmail(
   const deps = { ...di.Adapters.System, ...di.Tools };
 
   const command = bg.command(
-    Preferences.Commands.NewspaperDeliveryEmailSetCommand,
+    bg.Preferences.Commands.SetPreferenceCommand,
     {
       payload: {
         userId,
-        newspaperDeliveryEmail: v.parse(Preferences.VO.NewspaperDeliveryEmail, newspaperDeliveryEmail),
+        preference: Preferences.VO.NewspaperDeliveryEmailPreference.key,
+        value: v.parse(Preferences.VO.NewspaperDeliveryEmail, newspaperDeliveryEmail),
       },
     },
     deps,

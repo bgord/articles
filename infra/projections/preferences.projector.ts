@@ -1,17 +1,17 @@
 import * as bg from "@bgord/bun";
 import * as Preferences from "+preferences";
+import type { PreferenceKeyType } from "+infra/adapters/preferences/preference-reader.adapter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 type AcceptedEvent =
   | bg.Preferences.Events.UserLanguageSetEventType
-  | Preferences.Events.WeeklySummarySetEventType
-  | Preferences.Events.UnreadReminderSetEventType
-  | Preferences.Events.NewspaperDeliveryEmailSetEventType;
+  | bg.Preferences.Events.PreferenceSetEventType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
   EventHandler: bg.EventHandlerStrategy;
+  PreferenceWriter: bg.Preferences.Ports.PreferenceWriterPort<PreferenceKeyType>;
 };
 
 export class PreferencesProjector {
@@ -21,16 +21,13 @@ export class PreferencesProjector {
       deps.EventHandler.handle(this.onUserLanguageSetEvent.bind(this)),
     );
     deps.EventBus.on(
-      Preferences.Events.WEEKLY_SUMMARY_SET_EVENT,
-      deps.EventHandler.handle(this.onWeeklySummarySetEvent.bind(this)),
-    );
-    deps.EventBus.on(
-      Preferences.Events.UNREAD_REMINDER_SET_EVENT,
-      deps.EventHandler.handle(this.onUnreadReminderSetEvent.bind(this)),
-    );
-    deps.EventBus.on(
-      Preferences.Events.NEWSPAPER_DELIVERY_EMAIL_SET_EVENT,
-      deps.EventHandler.handle(this.onNewspaperDeliveryEmailSetEvent.bind(this)),
+      bg.Preferences.Events.PREFERENCE_SET_EVENT,
+      deps.EventHandler.handle(
+        bg.Preferences.EventHandlers.onPreferenceSetEvent(
+          Preferences.VO.PreferenceDefinitions,
+          deps.PreferenceWriter,
+        ),
+      ),
     );
   }
 
@@ -49,48 +46,4 @@ export class PreferencesProjector {
       });
   }
 
-  async onWeeklySummarySetEvent(event: Preferences.Events.WeeklySummarySetEventType) {
-    await db
-      .insert(Schema.userPreferences)
-      .values({
-        userId: event.payload.userId,
-        preference: "weekly_summary",
-        value: event.payload.weeklySummary,
-        updatedAt: event.createdAt,
-      })
-      .onConflictDoUpdate({
-        target: [Schema.userPreferences.userId, Schema.userPreferences.preference],
-        set: { value: event.payload.weeklySummary, updatedAt: event.createdAt },
-      });
-  }
-
-  async onUnreadReminderSetEvent(event: Preferences.Events.UnreadReminderSetEventType) {
-    await db
-      .insert(Schema.userPreferences)
-      .values({
-        userId: event.payload.userId,
-        preference: "unread_reminder",
-        value: event.payload.unreadReminder,
-        updatedAt: event.createdAt,
-      })
-      .onConflictDoUpdate({
-        target: [Schema.userPreferences.userId, Schema.userPreferences.preference],
-        set: { value: event.payload.unreadReminder, updatedAt: event.createdAt },
-      });
-  }
-
-  async onNewspaperDeliveryEmailSetEvent(event: Preferences.Events.NewspaperDeliveryEmailSetEventType) {
-    await db
-      .insert(Schema.userPreferences)
-      .values({
-        userId: event.payload.userId,
-        preference: "newspaper_delivery_email",
-        value: event.payload.newspaperDeliveryEmail,
-        updatedAt: event.createdAt,
-      })
-      .onConflictDoUpdate({
-        target: [Schema.userPreferences.userId, Schema.userPreferences.preference],
-        set: { value: event.payload.newspaperDeliveryEmail, updatedAt: event.createdAt },
-      });
-  }
 }

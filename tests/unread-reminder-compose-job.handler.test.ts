@@ -19,7 +19,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
       ...di.Adapters.System,
       ...di.Tools,
       JobDispatcher: di.Tools.JobDispatcher,
-      UnreadReminderOHQ: di.Adapters.Preferences.GetUnreadReminderQuery,
+      UnreadReminderOHQ: di.Adapters.Preferences.UnreadReminderOHQ,
       UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
       UserLanguageOHQ: di.Adapters.Preferences.UserLanguageOHQ,
       GetUnreadArticleCountOHQ: di.Adapters.Articles.GetUnreadArticleCountQuery,
@@ -30,7 +30,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
   test("preference off", async () => {
     using spies = new DisposableStack();
     spies.use(
-      spyOn(di.Adapters.Preferences.GetUnreadReminderQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.UnreadReminderOHQ, "get").mockResolvedValue(
         Preferences.VO.UnreadReminderOptions.off,
       ),
     );
@@ -48,7 +48,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
   test("no contact", async () => {
     using spies = new DisposableStack();
     spies.use(
-      spyOn(di.Adapters.Preferences.GetUnreadReminderQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.UnreadReminderOHQ, "get").mockResolvedValue(
         Preferences.VO.UnreadReminderOptions.on,
       ),
     );
@@ -67,7 +67,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
   test("below threshold", async () => {
     using spies = new DisposableStack();
     spies.use(
-      spyOn(di.Adapters.Preferences.GetUnreadReminderQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.UnreadReminderOHQ, "get").mockResolvedValue(
         Preferences.VO.UnreadReminderOptions.on,
       ),
     );
@@ -89,7 +89,7 @@ describe("UnreadReminderComposeJobHandler", async () => {
   test("happy path", async () => {
     using spies = new DisposableStack();
     spies.use(
-      spyOn(di.Adapters.Preferences.GetUnreadReminderQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Preferences.UnreadReminderOHQ, "get").mockResolvedValue(
         Preferences.VO.UnreadReminderOptions.on,
       ),
     );

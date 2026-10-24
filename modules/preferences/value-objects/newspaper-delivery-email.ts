@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import { NewspaperDeliveryEmailMax } from "./newspaper-delivery-email.validation";
 
@@ -15,3 +16,10 @@ export const NewspaperDeliveryEmail = v.pipe(
 );
 
 export type NewspaperDeliveryEmailType = v.InferOutput<typeof NewspaperDeliveryEmail>;
+
+export const NewspaperDeliveryEmailPreference = {
+  key: "newspaper_delivery_email",
+  field: "newspaperDeliveryEmail",
+  schema: NewspaperDeliveryEmail,
+  default: null,
+} as const satisfies bg.Preferences.VO.PreferenceDefinitionType;
