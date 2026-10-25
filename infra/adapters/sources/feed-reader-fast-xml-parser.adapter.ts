@@ -20,16 +20,20 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<Sources.Ports.FeedItemType>> {
-    const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
+    const response = await this.deps.WebPageFetcher.fetch(url).catch((error) => {
+      throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
+    });
 
-    if (!response?.ok) throw new Error(Sources.Ports.FeedReaderError.Unreadable);
+    if (!response.ok) {
+      throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: `HTTP ${response.status}` });
+    }
 
     let document: unknown;
 
     try {
       document = this.parser.parse(await response.text());
-    } catch {
-      throw new Error(Sources.Ports.FeedReaderError.Unreadable);
+    } catch (error) {
+      throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
     }
 
     for (const format of this.formats) {
@@ -38,6 +42,6 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
       if (items) return items;
     }
 
-    throw new Error(Sources.Ports.FeedReaderError.Unreadable);
+    throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: "Unknown feed format" });
   }
 }
