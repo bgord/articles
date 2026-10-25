@@ -1,5 +1,5 @@
 /* cSpell:disable */
-import * as bg from "@bgord/bun";
+import type * as bg from "@bgord/bun";
 import { Readability } from "@mozilla/readability";
 import { decodeHTMLAttribute } from "entities";
 import { parseHTML } from "linkedom";

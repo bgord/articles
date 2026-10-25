@@ -1,3 +1,4 @@
+// cSpell:ignore oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";

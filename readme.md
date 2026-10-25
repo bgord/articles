@@ -318,9 +318,7 @@ modules/
 │   │   ├── get-week-statistics.ts
 │   └── services
 │       └── statistics-added-per-day-calculator.ts
-├── supported-languages.ts
-└── system
-    └── ports
+└── supported-languages.ts
 ```
 
 ## App:

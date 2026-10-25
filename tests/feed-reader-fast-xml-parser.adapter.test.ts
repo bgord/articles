@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { FeedReaderFastXmlParserAdapter } from "+infra/adapters/sources/feed-reader-fast-xml-parser.adapter";
 import * as bg from "@bgord/bun";
+import { FeedReaderFastXmlParserAdapter } from "+infra/adapters/sources/feed-reader-fast-xml-parser.adapter";
 import * as mocks from "./mocks";
 
 describe("FeedReaderFastXmlParserAdapter", () => {

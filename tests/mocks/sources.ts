@@ -1,3 +1,4 @@
+// cSpell:ignore oembed
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -155,13 +156,16 @@ export const sourceYoutubeFeedUrl = v.parse(
   "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
 );
 
-export const sourceYoutubeVideoUrl = v.parse(Sources.VO.SourceUrl, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+export const sourceYoutubeVideoUrl = v.parse(
+  Sources.VO.SourceUrl,
+  "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+);
 
 export const sourceYoutubeOembed = { title: "Video", author_url: sourceYoutubeHandleUrl };
 
 export const sourceYoutubeOembedInvalid = { title: "Video" };
 
-export const sourceYoutubeChannelHtml =`<html><head><link rel="alternate" type="application/rss+xml" title="RSS" href="${sourceYoutubeFeedUrl}"></head><body></body></html>`;
+export const sourceYoutubeChannelHtml = `<html><head><link rel="alternate" type="application/rss+xml" title="RSS" href="${sourceYoutubeFeedUrl}"></head><body></body></html>`;
 
 export const sourcePageRssUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss");
 

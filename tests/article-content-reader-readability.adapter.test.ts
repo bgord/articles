@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { ArticleContentReaderReadabilityAdapter } from "+infra/adapters/newspapers/article-content-reader-readability.adapter";
 import * as bg from "@bgord/bun";
+import { ArticleContentReaderReadabilityAdapter } from "+infra/adapters/newspapers/article-content-reader-readability.adapter";
 import * as mocks from "./mocks";
 
 describe("ArticleContentReaderReadabilityAdapter", () => {

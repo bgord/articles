@@ -1,6 +1,6 @@
+import type * as bg from "@bgord/bun";
 import { XMLParser } from "fast-xml-parser";
 import * as Sources from "+sources";
-import type * as bg from "@bgord/bun";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 

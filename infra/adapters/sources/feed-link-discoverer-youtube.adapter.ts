@@ -1,6 +1,7 @@
+// cSpell:ignore oembed
+import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Sources from "+sources";
-import type * as bg from "@bgord/bun";
 
 type Dependencies = {
   WebPageFetcher: bg.WebPageFetcherPort;
