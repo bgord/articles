@@ -136,7 +136,7 @@ export async function createJobQueue(
     },
   });
 
-  const JobQueue = new bg.JobQueueAdapter<AcceptedJob>({
+  const inner = new bg.JobQueueAdapter<AcceptedJob>({
     registry,
     enqueuer: new bg.JobEnqueuerSqliteAdapter({ db: store.db, ...deps }),
     claimer: new bg.JobClaimerSqliteAdapter({ db: store.db, ...deps }),
@@ -145,6 +145,8 @@ export async function createJobQueue(
     requeuer: new bg.JobRequeuerSqliteAdapter({ db: store.db, ...deps }),
     serializer: new bg.PayloadSerializerJsonAdapter(),
   });
+
+  const JobQueue = new bg.JobQueueWithLoggerAdapter<AcceptedJob>({ inner, ...deps });
 
   const EnvironmentJobQueue = {
     [bg.NodeEnvironmentEnum.local]: JobQueue,
