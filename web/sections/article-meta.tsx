@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock, Link as LinkIcon, Rss } from "lucide-react";
+import { Clock, Globe, Rss } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import * as ui from "../components";
@@ -48,7 +48,7 @@ export function ArticleMeta(props: ArticleListItem) {
 
       {props.source.type === ArticleSourceTypeEnum.web && (
         <span data-cross="center" data-stack="x" {...ui.Gap.inline}>
-          <LinkIcon data-size="xs" />
+          <Globe data-size="xs" />
           {t("article.source.web")}
         </span>
       )}
