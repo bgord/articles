@@ -1,9 +1,9 @@
 import * as v from "valibot";
 import * as Sources from "+sources";
-import type * as System from "+system";
+import type * as bg from "@bgord/bun";
 
 type Dependencies = {
-  WebPageFetcher: System.Ports.WebPageFetcherPort;
+  WebPageFetcher: bg.WebPageFetcherPort;
   FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
 };
 

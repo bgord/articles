@@ -1,10 +1,10 @@
-import type * as System from "+system";
+import type * as bg from "@bgord/bun";
 import type { EnvironmentResultType } from "+infra/env";
 import { createArticleContentReader } from "./article-content-reader.adapter";
 import { GetNewspaperToSendQuery } from "./get-newspaper-to-send.adapter";
 import { GetReservedArticleCountQuery } from "./get-reserved-article-count.adapter";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export function createNewspapersAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {

@@ -1,10 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";
 import { FeedLinkDiscovererYoutubeAdapter } from "+infra/adapters/sources/feed-link-discoverer-youtube.adapter";
-import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
 
-const WebPageFetcher = new WebPageFetcherBareAdapter();
+const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
 
 const adapter = new FeedLinkDiscovererYoutubeAdapter({
   WebPageFetcher,

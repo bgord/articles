@@ -1,7 +1,7 @@
+import type * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
-import type * as System from "+system";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.FeedLinkDiscovererPort {
   static readonly SELECTOR = [

@@ -1,11 +1,10 @@
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
-import type * as System from "+system";
 import type { EnvironmentResultType } from "+infra/env";
 import { FeedReaderFastXmlParserAdapter } from "./feed-reader-fast-xml-parser.adapter";
 import { FeedReaderNoopAdapter } from "./feed-reader-noop.adapter";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export function createFeedReader(
   Env: EnvironmentResultType,

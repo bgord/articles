@@ -1,7 +1,6 @@
 // cSpell:ignore metatags
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
-import type * as System from "+system";
 import type { EnvironmentResultType } from "+infra/env";
 import { GetArticleContentQuery } from "./get-article-content.adapter";
 import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
@@ -18,7 +17,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Aggregates.ArticleEventType>;
-  WebPageFetcher: System.Ports.WebPageFetcherPort;
+  WebPageFetcher: bg.WebPageFetcherPort;
 };
 
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {

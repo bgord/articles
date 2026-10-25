@@ -1,17 +1,16 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import { MetatagsScraperHtmlRewriterAdapter } from "+infra/adapters/articles/metatags-scraper-html-rewriter.adapter";
-import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
 import * as mocks from "./mocks";
-
-const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher: new WebPageFetcherBareAdapter() });
 
 describe("MetatagsScraperHtmlRewriterAdapter", () => {
   test("happy path", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtml, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -19,9 +18,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - without metatags", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlWithoutMetatags, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -29,9 +29,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - blank metatags", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlBlankMetatags, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -39,9 +40,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - reading time", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtml, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -53,9 +55,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - clipped", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlLongMetatags, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -66,9 +69,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - html entities decoded", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlEncodedMetatags, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -79,9 +83,10 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("happy path - named and out of range entities decoded", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlNamedAndOutOfRangeEntities, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -92,21 +97,24 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("not found", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 404 }));
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 404 }));
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
-    await expect(() => adapter.scrape(mocks.articleUrl)).toThrow("article.not.found");
+    expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.found");
   });
 
   test("not html", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response("{}", { headers: { "content-type": "application/json" } }),
     );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
-    await expect(() => adapter.scrape(mocks.articleUrl)).toThrow("article.not.html");
+    expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.html");
   });
 
   test("server error", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 500 }));
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 }));
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
 
     const result = await adapter.scrape(mocks.articleUrl);
 
@@ -114,6 +122,8 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
   });
 
   test("fetch error", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
     using _ = spyOn(global, "fetch").mockRejectedValue(new Error("network"));
 
     const result = await adapter.scrape(mocks.articleUrl);

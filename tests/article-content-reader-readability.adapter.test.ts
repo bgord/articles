@@ -1,17 +1,14 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { ArticleContentReaderReadabilityAdapter } from "+infra/adapters/newspapers/article-content-reader-readability.adapter";
-import { WebPageFetcherBareAdapter } from "+infra/adapters/system/web-page-fetcher-bare.adapter";
+import * as bg from "@bgord/bun";
 import * as mocks from "./mocks";
-
-const adapter = new ArticleContentReaderReadabilityAdapter({
-  WebPageFetcher: new WebPageFetcherBareAdapter(),
-});
 
 describe("ArticleContentReaderReadabilityAdapter", () => {
   test("happy path", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtml, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
 
     const result = await adapter.read(mocks.articleUrl.get());
 
@@ -19,9 +16,10 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
   });
 
   test("happy path - without title", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtmlWithoutTitle, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
 
     const result = await adapter.read(mocks.articleUrl.get());
 
@@ -29,9 +27,10 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
   });
 
   test("not readable", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtmlEmpty, { headers: mocks.htmlHeaders }),
     );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
 
     const result = await adapter.read(mocks.articleUrl.get());
 
@@ -39,9 +38,10 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
   });
 
   test("not html", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtml, { headers: { "content-type": "application/pdf" } }),
     );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
 
     const result = await adapter.read(mocks.articleUrl.get());
 
@@ -49,7 +49,8 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
   });
 
   test("server error", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 500 }));
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 }));
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
 
     const result = await adapter.read(mocks.articleUrl.get());
 
@@ -57,6 +58,8 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
   });
 
   test("fetch error", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(Response.json({}));
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
     using _ = spyOn(global, "fetch").mockRejectedValue(new Error("network"));
 
     const result = await adapter.read(mocks.articleUrl.get());

@@ -1,12 +1,11 @@
 // cSpell:ignore metatags
 import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
-import type * as System from "+system";
 import type { EnvironmentResultType } from "+infra/env";
 import { MetatagsScraperHtmlRewriterAdapter } from "./metatags-scraper-html-rewriter.adapter";
 import { MetatagsScraperNoopAdapter } from "./metatags-scraper-noop.adapter";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export function createMetatagsScraper(
   Env: EnvironmentResultType,

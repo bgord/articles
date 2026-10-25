@@ -1,14 +1,14 @@
 /* cSpell:disable */
+import * as bg from "@bgord/bun";
 import { Readability } from "@mozilla/readability";
 import { decodeHTMLAttribute } from "entities";
 import { parseHTML } from "linkedom";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import type * as System from "+system";
 import { ArticleDescriptionMax } from "+articles/value-objects/article-description.validation";
 import { ArticleTitleMax } from "+articles/value-objects/article-title.validation";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.MetatagsScraperPort {
   constructor(private readonly deps: Dependencies) {}

@@ -21,7 +21,7 @@ export class NewspaperFile extends bg.FileDraft {
     super(
       v.parse(tools.Basename, `articles-${datetime.replace(/[/ ]/g, "-").replace(":", "")}`),
       v.parse(tools.Extension, "html"),
-      tools.Mime.fromString("text/html"),
+      tools.Mimes.html.mime,
     );
 
     this.title = `Articles - ${datetime}`;

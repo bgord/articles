@@ -1,8 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
 import * as Sources from "+sources";
-import type * as System from "+system";
+import type * as bg from "@bgord/bun";
 
-type Dependencies = { WebPageFetcher: System.Ports.WebPageFetcherPort };
+type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
 export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderPort {
   private readonly formats: ReadonlyArray<Sources.Services.FeedFormatStrategy> = [

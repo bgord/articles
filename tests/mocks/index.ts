@@ -7,3 +7,8 @@ export * from "./preferences";
 export * from "./shared";
 export * from "./sources";
 export * from "./statistics";
+
+export const IntentionalError = "intentional.error" as const;
+export const throwIntentionalError = () => {
+  throw new Error(IntentionalError);
+};
