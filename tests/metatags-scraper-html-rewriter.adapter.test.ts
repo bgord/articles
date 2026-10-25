@@ -54,6 +54,17 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     });
   });
 
+  test("happy path - unreadable content", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlWithoutBody, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({ title: undefined, description: undefined });
+  });
+
   test("happy path - clipped", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlLongMetatags, { headers: mocks.htmlHeaders }),

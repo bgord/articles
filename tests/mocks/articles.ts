@@ -212,6 +212,8 @@ export const articleHtmlBlankMetatags =
 
 export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
 
+export const articleHtmlWithoutBody = `<html><title>Untitled</title><div>${`<p>${"Lorem ipsum, dolor sit amet, consectetur adipiscing elit. ".repeat(10)}</p>`.repeat(3)}</div></html>`;
+
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
 
 export const articleTitleTokens = [

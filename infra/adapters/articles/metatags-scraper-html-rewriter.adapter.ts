@@ -37,7 +37,13 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
       })
       .transform(html);
 
-    const text = new Readability(parseHTML(html).document).parse()?.textContent;
+    let text: string | null | undefined;
+
+    try {
+      text = new Readability(parseHTML(html).document).parse()?.textContent;
+    } catch {
+      text = undefined;
+    }
 
     return {
       title: this.clip(Articles.VO.ArticleTitle, tags.get("og:title"), ArticleTitleMax),
