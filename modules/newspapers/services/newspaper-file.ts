@@ -10,8 +10,6 @@ export type NewspaperFileArticle = {
 };
 
 export class NewspaperFile extends bg.FileDraft {
-  static readonly MIME = tools.Mime.fromString("text/html");
-
   readonly title: string;
 
   constructor(
@@ -23,7 +21,7 @@ export class NewspaperFile extends bg.FileDraft {
     super(
       v.parse(tools.Basename, `articles-${datetime.replace(/[/ ]/g, "-").replace(":", "")}`),
       v.parse(tools.Extension, "html"),
-      NewspaperFile.MIME,
+      tools.Mime.fromString("text/html"),
     );
 
     this.title = `Articles - ${datetime}`;
