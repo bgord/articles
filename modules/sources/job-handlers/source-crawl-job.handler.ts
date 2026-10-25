@@ -27,7 +27,16 @@ export const SourceCrawlJobHandler =
     if (!source) return;
 
     const window = new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt);
-    const items = await deps.FeedReader.read(source.url);
+    const items = await deps.FeedReader.read(source.url).catch((error) => {
+      deps.Logger.error({
+        message: "Source crawl feed failed",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        error,
+        metadata: { sourceId: job.payload.sourceId, url: source.url },
+      });
+      throw error;
+    });
 
     for (const item of items.filter((item) => window.includes(item))) {
       const url = v.safeParse(Articles.VO.ArticleUrlValue, item.url);

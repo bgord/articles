@@ -36,8 +36,18 @@ describe("SourceCrawlJobHandler", async () => {
         new Error(Sources.Ports.FeedReaderError.Unreadable),
       ),
     );
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     await expect(() => handler(mocks.GenericSourceCrawlJob)).toThrow("source.feed.unreadable");
+
+    expect(loggerError).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl feed failed",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.activeSource.url },
+      }),
+    );
   });
 
   test("outside window", async () => {
