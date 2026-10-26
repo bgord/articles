@@ -23,7 +23,7 @@ describe("SourceCrawlJobHandler", async () => {
     using _ = spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute").mockResolvedValue(null);
     using read = spyOn(di.Adapters.Sources.FeedReader, "read");
 
-    await handler(mocks.GenericSourceCrawlJob);
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(read).not.toHaveBeenCalled();
   });
@@ -115,7 +115,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 0,
           rejected: 0,
           failed: 0,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
@@ -160,7 +159,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 0,
           rejected: 1,
           failed: 0,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
@@ -195,7 +193,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 0,
           rejected: 1,
           failed: 0,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
@@ -248,7 +245,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 0,
           rejected: 1,
           failed: 0,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
@@ -347,7 +343,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 0,
           rejected: 0,
           failed: 2,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
@@ -405,7 +400,6 @@ describe("SourceCrawlJobHandler", async () => {
           added: 1,
           rejected: 0,
           failed: 0,
-          duration: tools.Duration.ZERO,
         },
       }),
     );
