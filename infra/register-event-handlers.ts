@@ -7,6 +7,7 @@ import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
 import { registerProjectors } from "+infra/register-projectors";
+import * as SourcesServices from "+sources/services";
 
 export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
@@ -27,6 +28,11 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
   new Sources.Policies.SourceCrawlScheduler({
     ...deps,
     ListActiveSourceIdsQuery: Adapters.Sources.ListActiveSourceIdsQuery,
+  });
+  new Sources.Policies.SourceFeedProber({
+    ...deps,
+    SourceFeedProbes: Adapters.Sources.SourceFeedProbes,
+    SourceUrlResolver: new SourcesServices.SourceUrlResolver(Adapters.Sources),
   });
   new Articles.Policies.ArticleDeliverer(deps);
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);

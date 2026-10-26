@@ -6,6 +6,7 @@ import type * as SourcesVO from "+sources/value-objects";
 type ArticleListUnreadActionsFacts = {
   url: VO.ArticleUrlValueType;
   sourceUrls: ReadonlyArray<SourcesVO.SourceUrlType>;
+  hostsWithoutFeed: ReadonlyArray<string>;
 };
 
 export class ArticleListUnreadActions {
@@ -14,7 +15,8 @@ export class ArticleListUnreadActions {
   calculate(): Queries.ArticleUnreadListItem["actions"] {
     const host = new URL(this.facts.url).host;
     const fromFollowedHost = this.facts.sourceUrls.some((sourceUrl) => new URL(sourceUrl).host === host);
+    const withoutFeed = this.facts.hostsWithoutFeed.includes(host);
 
-    return { sourceAdd: bg.ActionState.of(!fromFollowedHost) };
+    return { sourceAdd: bg.ActionState.of(!(fromFollowedHost || withoutFeed)) };
   }
 }

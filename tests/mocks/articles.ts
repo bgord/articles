@@ -137,7 +137,7 @@ export const articleUnreadListItem = {
   actions: { sourceAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem;
 
-export const articleListSourceRss = {
+const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
   url: sourceUrlParts,
