@@ -1,9 +1,9 @@
 import type * as Articles from "+articles";
 
-type ArticleInterestTextInput = Pick<Articles.Queries.ArticleContent, "url" | "title" | "description">;
+type ArticleAssessmentTextInput = Pick<Articles.Queries.ArticleContent, "url" | "title" | "description">;
 
-export class ArticleInterestText {
-  static compose(article: ArticleInterestTextInput): string | null {
+export class ArticleAssessmentText {
+  static compose(article: ArticleAssessmentTextInput): string | null {
     if (article.title === null) return null;
 
     const host = new URL(article.url).hostname.replace(/^www\./, "");

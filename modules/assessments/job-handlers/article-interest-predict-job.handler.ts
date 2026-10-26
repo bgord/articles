@@ -1,6 +1,6 @@
 import type * as Articles from "+articles";
 import type * as Assessments from "+assessments";
-import { ArticleInterestText } from "../services/article-interest-text";
+import { ArticleAssessmentText } from "../services/article-assessment-text";
 
 type Dependencies = {
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
@@ -14,7 +14,7 @@ export const ArticleInterestPredictJobHandler =
     const article = await deps.GetArticleContentOHQ.execute(job.payload.articleId);
     if (!article) return;
 
-    const text = ArticleInterestText.compose(article);
+    const text = ArticleAssessmentText.compose(article);
     if (text === null) return;
 
     const prediction = await deps.InterestModel.predict(article.userId, text);

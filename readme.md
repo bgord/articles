@@ -166,7 +166,7 @@ modules/
 │   │   ├── list-article-interests.ts
 │   │   └── list-interest-training-samples.ts
 │   ├── services
-│   │   ├── article-interest-text.ts
+│   │   ├── article-assessment-text.ts
 │   │   ├── interest-band.ts
 │   │   ├── interest-labeler.ts
 │   │   └── interest-training-set.ts

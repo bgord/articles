@@ -65,7 +65,7 @@ export const articleArchiveWithoutInterestResponse = {
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);
 
-export const articleInterestText = `example.com — Autumn comfort cat photos. ${articleDescription}`;
+export const articleAssessmentText = `example.com — Autumn comfort cat photos. ${articleDescription}`;
 
 export const articleInterestPrediction = {
   version: interestModelVersion,
@@ -142,12 +142,12 @@ export const interestTrainingArticlesNotEnough = [
 ];
 
 export const interestTrainingSamplePositive = {
-  text: articleInterestText,
+  text: articleAssessmentText,
   label: Assessments.VO.InterestLabelEnum.positive,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
 export const interestTrainingSampleNegative = {
-  text: articleInterestText,
+  text: articleAssessmentText,
   label: Assessments.VO.InterestLabelEnum.negative,
 } satisfies Assessments.Ports.InterestTrainingSample;
 

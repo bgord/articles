@@ -1,7 +1,7 @@
 import * as tools from "@bgord/tools";
 import type * as Assessments from "+assessments";
 import { InterestLabelEnum } from "../value-objects/interest-label";
-import { ArticleInterestText } from "./article-interest-text";
+import { ArticleAssessmentText } from "./article-assessment-text";
 import { InterestLabeler } from "./interest-labeler";
 
 type InterestTrainingCounts = {
@@ -15,7 +15,7 @@ export class InterestTrainingSet {
   constructor(articles: ReadonlyArray<Assessments.Queries.InterestTrainingArticle>) {
     this.samples = articles.flatMap((article) => {
       const label = InterestLabeler.label(article);
-      const text = ArticleInterestText.compose(article);
+      const text = ArticleAssessmentText.compose(article);
 
       return label === null || text === null ? [] : [{ text, label }];
     });
