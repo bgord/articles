@@ -152,6 +152,7 @@ modules/
 │   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
 │   │   └── INTEREST_MODEL_TRAIN_JOB.ts
 │   ├── open-host-queries
+│   │   ├── list-article-clickbaits.ts
 │   │   └── list-article-interests.ts
 │   ├── policies
 │   │   ├── article-clickbait-assessment-scheduler.ts
@@ -163,6 +164,7 @@ modules/
 │   │   ├── clickbait-assessor.ts
 │   │   └── interest-model.ts
 │   ├── queries
+│   │   ├── list-article-clickbaits.ts
 │   │   ├── list-article-interests.ts
 │   │   └── list-interest-training-samples.ts
 │   ├── services
@@ -395,6 +397,7 @@ infra/
 │   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
 │   │   ├── interest-model.adapter.ts
+│   │   ├── list-article-clickbaits.adapter.ts
 │   │   ├── list-article-interests.adapter.ts
 │   │   └── list-interest-training-samples.adapter.ts
 │   ├── auth
