@@ -295,6 +295,17 @@ export const articleInterests = sqliteTable(
   (table) => [index("article_interests_userId_idx").on(table.userId)],
 );
 
+export const articleClickbaits = sqliteTable(
+  "article_clickbaits",
+  {
+    articleId: text("articleId", { length: 36 }).primaryKey().$type<ArticleIdType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    clickbait: integer("clickbait", { mode: "boolean" }).notNull(),
+    assessedAt: timestamp("assessedAt").notNull(),
+  },
+  (table) => [index("article_clickbaits_userId_idx").on(table.userId)],
+);
+
 export const articleOpens = sqliteTable(
   "article_opens",
   {
