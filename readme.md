@@ -144,18 +144,23 @@ modules/
 │   │   ├── interest-model-has-enough-samples.ts
 │   │   └── interest-model-training-schedule.ts
 │   ├── job-handlers
+│   │   ├── article-clickbait-assess-job.handler.ts
 │   │   ├── article-interest-predict-job.handler.ts
 │   │   └── interest-model-train-job.handler.ts
 │   ├── jobs
+│   │   ├── ARTICLE_CLICKBAIT_ASSESS_JOB.ts
 │   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
 │   │   └── INTEREST_MODEL_TRAIN_JOB.ts
 │   ├── open-host-queries
 │   │   └── list-article-interests.ts
 │   ├── policies
+│   │   ├── article-clickbait-assessment-scheduler.ts
 │   │   ├── article-interest-prediction-scheduler.ts
 │   │   └── interest-model-training-scheduler.ts
 │   ├── ports
+│   │   ├── article-clickbait-repository.ts
 │   │   ├── article-interest-repository.ts
+│   │   ├── clickbait-assessor.ts
 │   │   └── interest-model.ts
 │   ├── queries
 │   │   ├── list-article-interests.ts
@@ -382,7 +387,10 @@ infra/
 │   │   ├── metatags-scraper-youtube.adapter.ts
 │   │   └── metatags-scraper.adapter.ts
 │   ├── assessments
+│   │   ├── article-clickbait-repository.adapter.ts
 │   │   ├── article-interest-repository.adapter.ts
+│   │   ├── clickbait-assessor-noop.adapter.ts
+│   │   ├── clickbait-assessor.adapter.ts
 │   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
 │   │   ├── interest-model.adapter.ts

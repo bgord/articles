@@ -1,6 +1,8 @@
 import type * as bg from "@bgord/bun";
 import type { EnvironmentResultType } from "+infra/env";
+import { createArticleClickbaitRepository } from "./article-clickbait-repository.adapter";
 import { createArticleInterestRepository } from "./article-interest-repository.adapter";
+import { createClickbaitAssessor } from "./clickbait-assessor.adapter";
 import { createInterestModel } from "./interest-model.adapter";
 import { ListArticleInterestsQuery } from "./list-article-interests.adapter";
 import { ListInterestTrainingSamplesQuery } from "./list-interest-training-samples.adapter";
@@ -11,6 +13,8 @@ export function createAssessmentsAdapters(Env: EnvironmentResultType, deps: Depe
   return {
     InterestModel: createInterestModel(Env, deps),
     ArticleInterestRepository: createArticleInterestRepository(deps),
+    ClickbaitAssessor: createClickbaitAssessor(Env),
+    ArticleClickbaitRepository: createArticleClickbaitRepository(deps),
     ListArticleInterestsQuery,
     ListInterestTrainingSamplesQuery,
   };
