@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import { eq } from "drizzle-orm";
 import * as Articles from "+articles";

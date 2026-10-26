@@ -1,4 +1,4 @@
-// cSpell:ignore unscored
+// cSpell:ignore unscored groq
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -84,6 +84,18 @@ export const GenericArticleInterestPredictJob = {
 export const articleClickbaitAssessment = {
   clickbait: true,
 } satisfies Assessments.Ports.ClickbaitAssessment;
+
+export const clickbaitAssessorApiKey = "groq-api-key";
+
+export const clickbaitCompletion = {
+  choices: [{ message: { content: JSON.stringify({ clickbait: true }) } }],
+};
+
+export const clickbaitCompletionNotJson = { choices: [{ message: { content: "clickbait" } }] };
+
+export const clickbaitCompletionInvalidAnswer = {
+  choices: [{ message: { content: JSON.stringify({ clickbait: "yes" }) } }],
+};
 
 export const GenericArticleClickbaitAssessJob = {
   id: expectAnyId,
