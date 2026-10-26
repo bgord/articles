@@ -2,22 +2,9 @@ import * as bg from "@bgord/ui";
 import { Plus, Rss } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 
-export function ArticleSourceAdd(
-  props: ArticleUnreadItem & bg.UseToggleReturnType & { onAdded: () => void },
-) {
+export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: ReturnType<typeof bg.useMutation> }) {
   const t = bg.useTranslations();
-  const { toggle: failure, rest: article } = bg.extractUseToggle(props);
-
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/sources/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ url: article.homepage.url }),
-      }),
-    onSuccess: bg.exec([failure.disable, article.onAdded]),
-    onError: failure.enable,
-  });
+  const { mutation, ...article } = props;
 
   if (!article.actions.sourceAdd.available) return null;
 

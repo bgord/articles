@@ -78,6 +78,8 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("adds the site of an article to sources", async ({ page }) => {
+    await page.clock.install();
+
     const row = page.getByRole("listitem", { name: "Apple cuts" });
 
     await page.goto("/");
@@ -85,6 +87,11 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
 
     await expect(row.getByText("www.theverge.com added to sources")).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
+
+    await page.clock.fastForward(5000);
+
+    await expect(row.getByText("www.theverge.com added to sources")).toBeHidden();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
 
     await page.goto("/sources");

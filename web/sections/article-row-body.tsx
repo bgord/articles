@@ -25,6 +25,18 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
+  const sourceAdd = bg.useMutation({
+    perform: () =>
+      fetch("/api/sources/add", {
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({ url: article.homepage.url }),
+      }),
+    autoResetDelayMs: 5000,
+    onSuccess: bg.exec([sourceAddFailure.disable, sourceAdded.enable]),
+    onError: sourceAddFailure.enable,
+  });
+
   return (
     <div
       data-bwl="thin"
@@ -41,9 +53,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
 
         <ArticleTitle {...article} />
 
-        {!article.title && sourceAdded.off && (
-          <ArticleSourceAdd {...article} {...sourceAddFailure} onAdded={sourceAdded.enable} />
-        )}
+        {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
       </div>
 
       {article.description && (
@@ -76,15 +86,13 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
             {article.url.full}
           </a>
 
-          {sourceAdded.off && (
-            <ArticleSourceAdd {...article} {...sourceAddFailure} onAdded={sourceAdded.enable} />
-          )}
+          {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
         </div>
       )}
 
       <ArticleMeta {...article} />
 
-      {sourceAdded.on && (
+      {sourceAdded.on && sourceAdd.isDone && (
         <output aria-live="polite" data-fs="xs" data-tone="positive">
           {t("article.source_add.success", { host: article.homepage.host })}
         </output>
