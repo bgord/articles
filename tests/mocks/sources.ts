@@ -199,6 +199,12 @@ export const sourcePageCandidatesWithoutDiscovered = [
   v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
 ];
 
+export const sourceFailingSince = T0.subtract(tools.Duration.Days(2)).ms;
+
+export const sourceFailingSinceAtThreshold = T0.subtract(tools.Duration.Days(1)).ms;
+
+export const sourceFailingSinceBelowThreshold = T0.subtract(tools.Duration.Hours(1)).ms;
+
 export const sourceArticleCounts = {
   total: tools.Int.nonNegative(10),
   unread: tools.Int.nonNegative(2),
@@ -311,7 +317,8 @@ export const sourceListItem = {
     recent: tools.Int.nonNegative(8),
     window: tools.Int.positive(30),
   },
-  alarms: { quality: false },
+  alarms: { quality: false, failing: false },
+  failure: null,
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;
 

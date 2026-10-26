@@ -41,8 +41,11 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource {
         `,
         recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
         lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
+        failingSince: Schema.sourceCrawlFailures.failingSince,
+        lastError: Schema.sourceCrawlFailures.lastError,
       })
       .from(Schema.sources)
+      .leftJoin(Schema.sourceCrawlFailures, eq(Schema.sourceCrawlFailures.sourceId, Schema.sources.id))
       .leftJoin(
         Schema.articles,
         and(
@@ -95,7 +98,14 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource {
           recent,
           window: tools.Int.positive(Sources.VO.SourceRecentWindow.days),
         },
-        alarms: { quality: quality.isAlarming() },
+        alarms: {
+          quality: quality.isAlarming(),
+          failing: new Sources.Services.SourceFailing(now, source.failingSince).isAlarming(),
+        },
+        failure:
+          source.failingSince === null || source.lastError === null
+            ? null
+            : { since: source.failingSince, error: source.lastError },
         lastAddedAt: source.lastAddedAt,
         counts: {
           kept: quality.kept(),
