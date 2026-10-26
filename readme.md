@@ -389,6 +389,7 @@ infra/
 │   ├── assessments
 │   │   ├── article-clickbait-repository.adapter.ts
 │   │   ├── article-interest-repository.adapter.ts
+│   │   ├── clickbait-assessor-groq.adapter.ts
 │   │   ├── clickbait-assessor-noop.adapter.ts
 │   │   ├── clickbait-assessor.adapter.ts
 │   │   ├── interest-model-bag-of-words.adapter.ts
