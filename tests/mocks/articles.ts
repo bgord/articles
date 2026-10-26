@@ -146,6 +146,7 @@ export const GenericArticleRestoredEvent = {
 const articleListItem = {
   id: articleId,
   url: Articles.Services.ArticleUrlParts.from(articleUrl.get()),
+  commentsUrl: null,
   title: articleTitle,
   description: articleDescription,
   readingTime: articleReadingTime,

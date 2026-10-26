@@ -162,6 +162,7 @@ export const articles = sqliteTable(
   {
     id: identifier<ArticleIdType>(),
     url: text("url").notNull().$type<ArticleUrlValueType>(),
+    commentsUrl: text("commentsUrl").$type<ArticleUrlValueType>(),
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
     readingTime: integer("readingTime").$type<tools.IntegerPositiveType>(),

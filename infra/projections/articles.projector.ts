@@ -43,6 +43,7 @@ export class ArticlesProjector {
     await db.insert(Schema.articles).values({
       id: event.payload.articleId,
       url: event.payload.url,
+      commentsUrl: event.payload.commentsUrl,
       title: event.payload.title,
       description: event.payload.description,
       readingTime: event.payload.readingTime,

@@ -19,6 +19,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       columns: {
         id: true,
         url: true,
+        commentsUrl: true,
         title: true,
         description: true,
         readingTime: true,

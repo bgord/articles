@@ -18,6 +18,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       columns: {
         id: true,
         url: true,
+        commentsUrl: true,
         title: true,
         description: true,
         readingTime: true,
