@@ -81,6 +81,19 @@ export const GenericArticleInterestPredictJob = {
   payload: { articleId },
 } satisfies Assessments.Jobs.ArticleInterestPredictJobType;
 
+export const articleClickbaitAssessment = {
+  clickbait: true,
+} satisfies Assessments.Ports.ClickbaitAssessment;
+
+export const GenericArticleClickbaitAssessJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "ARTICLE_CLICKBAIT_ASSESS_JOB",
+  revision: revision.value,
+  payload: { articleId },
+} satisfies Assessments.Jobs.ArticleClickbaitAssessJobType;
+
 export const interestTrainingArticleRead = {
   articleId,
   url: articleUrl.get(),
