@@ -25,3 +25,11 @@ export async function addSource(
 
   await di.Tools.CommandBus.emit(command);
 }
+
+export async function addSourceCrawlFailure(di: BootstrapType, sourceId: string, error: string) {
+  await di.Adapters.Sources.SourceCrawlFailures.record(
+    v.parse(Sources.VO.SourceId, sourceId),
+    error,
+    bg.CorrelationStorage.get(),
+  );
+}

@@ -14,9 +14,11 @@ const byName: SourceSort = (a, b) =>
 
 const sorts: Record<SourceListSortEnum, SourceSort> = {
   [SourceListSortEnum.quality_lowest]: (a, b) =>
-    (a.quality ?? Number.POSITIVE_INFINITY) - (b.quality ?? Number.POSITIVE_INFINITY) || byActivity(a, b),
+    (a.quality.value ?? Number.POSITIVE_INFINITY) - (b.quality.value ?? Number.POSITIVE_INFINITY) ||
+    byActivity(a, b),
   [SourceListSortEnum.quality_highest]: (a, b) =>
-    (b.quality ?? Number.NEGATIVE_INFINITY) - (a.quality ?? Number.NEGATIVE_INFINITY) || byActivity(a, b),
+    (b.quality.value ?? Number.NEGATIVE_INFINITY) - (a.quality.value ?? Number.NEGATIVE_INFINITY) ||
+    byActivity(a, b),
   [SourceListSortEnum.activity_highest]: (a, b) => byActivity(a, b) || byName(a, b),
   [SourceListSortEnum.activity_lowest]: (a, b) => byActivity(b, a) || byName(a, b),
   [SourceListSortEnum.name_a_z]: byName,

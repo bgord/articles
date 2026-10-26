@@ -5,10 +5,33 @@ import { sourceRoute } from "../router";
 
 export function SourceAlarm() {
   const t = bg.useTranslations();
+  const format = bg.useDateFormat();
   const { source } = sourceRoute.useLoaderData();
 
-  if (!source.data.alarms.quality) return null;
+  const { quality, failure } = source.data;
 
+  return (
+    <>
+      {failure?.alarming && (
+        <SourceAlarmCard>
+          <div data-stack="y" {...ui.Gap.inline}>
+            <span suppressHydrationWarning>
+              {t("source.alarm.failing", { date: format.instantFull(failure.since) })}
+            </span>
+
+            <span data-color="neutral-400" data-fs="xs">
+              {failure.error}
+            </span>
+          </div>
+        </SourceAlarmCard>
+      )}
+
+      {quality.alarming && <SourceAlarmCard>{t("source.alarm.quality")}</SourceAlarmCard>}
+    </>
+  );
+}
+
+function SourceAlarmCard(props: { children: React.ReactNode }) {
   return (
     <div
       className="c-card"
@@ -27,7 +50,7 @@ export function SourceAlarm() {
     >
       <TriangleAlert data-shrink="0" data-size="sm" />
 
-      {t("source.alarm.quality")}
+      {props.children}
     </div>
   );
 }

@@ -58,6 +58,19 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("You never keep articles from this source")).toBeVisible();
   });
 
+  test("shows the alarm for a failing source", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
+
+    await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
+    await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
+  });
+
+  test("hides the alarm for a source failing for less than a day", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
+
+    await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
+  });
+
   test("shows a source that is not rated yet", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 

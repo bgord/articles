@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock } from "lucide-react";
+import { Clock, TriangleAlert } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
@@ -8,6 +8,7 @@ import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
 
 export function SourceRow(props: SourceListItem & { first: boolean }) {
+  const t = bg.useTranslations();
   const cadenceTitle = useSourceCadenceTitle(props.cadence);
 
   return (
@@ -56,6 +57,21 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
                 <Clock data-size="xs" />
 
                 <bg.DateTime format="ago" value={props.lastAddedAt} />
+              </span>
+            )}
+
+            {props.failure?.alarming && (
+              <span
+                data-color="danger-400"
+                data-cross="center"
+                data-shrink="0"
+                data-stack="x"
+                title={props.failure?.error}
+                {...ui.Gap.inline}
+              >
+                <TriangleAlert data-size="xs" />
+
+                {t("source.row.failing")}
               </span>
             )}
           </div>

@@ -31,17 +31,17 @@ export function SourceScore() {
 
       <div data-minw="0" data-stack="y" {...ui.Gap.inline}>
         <strong
-          data-color={quality === null ? "neutral-600" : "neutral-100"}
+          data-color={quality.value === null ? "neutral-600" : "neutral-100"}
           data-fs="3xl"
           data-fw="semibold"
           data-lh="none"
           data-transform="font-variant-numeric"
         >
-          {quality === null ? "—" : `${quality}%`}
+          {quality.value === null ? "—" : `${quality.value}%`}
         </strong>
 
         <span data-color="neutral-500" data-fs="xs">
-          {quality === null ? t("source.score.none", params) : t("source.score.kept", params)}
+          {quality.value === null ? t("source.score.none", params) : t("source.score.kept", params)}
         </span>
       </div>
     </div>

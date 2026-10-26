@@ -5,7 +5,7 @@ import { createAccount } from "../account";
 import { addSourceArticles, addTitleBlacklistToken } from "../articles";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
-import { addSource } from "../sources";
+import { addSource, addSourceCrawlFailure } from "../sources";
 
 export async function seedReader(
   di: BootstrapType,
@@ -23,6 +23,13 @@ export async function seedReader(
     );
 
     await addSourceArticles(di, userId, source);
+
+    if (source.failure !== null) {
+      await withClock(
+        new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(source.failure.failingAgo))),
+        () => addSourceCrawlFailure(di, source.id, source.failure.error),
+      );
+    }
   }
 
   for (const [index, token] of persona.titleBlacklist.entries()) {

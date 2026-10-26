@@ -116,6 +116,18 @@ test.describe("Sources - reader", () => {
     await expect(fresh.getByRole("time")).toBeHidden();
   });
 
+  test("shows the failing sources", async ({ page }) => {
+    const failing = page.getByRole("listitem", { name: "danluu.com" });
+    const recent = page.getByRole("listitem", { name: "jvns.ca" });
+    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
+
+    await page.goto("/sources");
+
+    await expect(failing.getByTitle("timeout.cancellable.exceeded")).toHaveText("Feed failing");
+    await expect(recent.getByText("Feed failing", { exact: true })).toBeHidden();
+    await expect(healthy.getByText("Feed failing", { exact: true })).toBeHidden();
+  });
+
   test("sorts the sources by the highest quality first", async ({ page }) => {
     await page.goto("/sources");
 
