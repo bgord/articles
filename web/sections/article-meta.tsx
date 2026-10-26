@@ -4,6 +4,7 @@ import { Clock, Globe, Rss } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import * as ui from "../components";
+import { ArticleComments } from "./article-comments";
 
 export function ArticleMeta(props: ArticleListItem) {
   const t = bg.useTranslations();
@@ -45,6 +46,8 @@ export function ArticleMeta(props: ArticleListItem) {
           {props.source.url.host}
         </Link>
       )}
+
+      <ArticleComments {...props} />
 
       {props.source.type === ArticleSourceTypeEnum.web && (
         <span data-cross="center" data-stack="x" {...ui.Gap.inline}>
