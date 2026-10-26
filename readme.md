@@ -299,6 +299,7 @@ modules/
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-cadence.ts
+│   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-failure.ts
 │   │   ├── source-quality.ts

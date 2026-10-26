@@ -2,6 +2,7 @@ export * from "./feed-format.strategy";
 export * from "./feed-format-atom.strategy";
 export * from "./feed-format-rss.strategy";
 export * from "./source-cadence";
+export * from "./source-crawl-summary";
 export * from "./source-crawl-window";
 export * from "./source-failure";
 export * from "./source-quality";
