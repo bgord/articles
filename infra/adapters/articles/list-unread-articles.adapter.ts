@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import { and, desc, eq, gt, notExists } from "drizzle-orm";
+import { and, desc, eq, gt, ne, notExists } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
@@ -46,6 +46,17 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       orderBy: desc(Schema.articles.createdAt),
     });
 
+    const sources = await db
+      .select({ url: Schema.sources.url })
+      .from(Schema.sources)
+      .where(
+        and(
+          eq(Schema.sources.userId, userId),
+          ne(Schema.sources.status, Sources.VO.SourceStatusEnum.removed),
+        ),
+      );
+    const sourceUrls = sources.map((source) => source.url);
+
     return {
       data: articles.map(({ rssSource, ...article }) => {
         const source: Articles.Queries.ArticleListSource = rssSource
@@ -62,7 +73,10 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
           url: Articles.Services.ArticleUrlParts.from(article.url),
           homepage: { url: origin, host },
           source,
-          actions: new Articles.Services.ArticleListUnreadActions({ url: article.url, source }).calculate(),
+          actions: new Articles.Services.ArticleListUnreadActions({
+            url: article.url,
+            sourceUrls,
+          }).calculate(),
         };
       }),
     };

@@ -1,17 +1,20 @@
 import * as bg from "@bgord/bun";
 import type * as Queries from "+articles/queries";
-import * as VO from "+articles/value-objects";
+import type * as VO from "+articles/value-objects";
+import type * as SourcesVO from "+sources/value-objects";
 
-type ArticleListUnreadActionsFacts = { url: VO.ArticleUrlValueType; source: Queries.ArticleListSource };
+type ArticleListUnreadActionsFacts = {
+  url: VO.ArticleUrlValueType;
+  sourceUrls: ReadonlyArray<SourcesVO.SourceUrlType>;
+};
 
 export class ArticleListUnreadActions {
   constructor(private readonly facts: ArticleListUnreadActionsFacts) {}
 
   calculate(): Queries.ArticleUnreadListItem["actions"] {
-    const fromSameHostSource =
-      this.facts.source.type === VO.ArticleSourceTypeEnum.rss &&
-      new URL(this.facts.source.url.full).host === new URL(this.facts.url).host;
+    const host = new URL(this.facts.url).host;
+    const fromFollowedHost = this.facts.sourceUrls.some((sourceUrl) => new URL(sourceUrl).host === host);
 
-    return { sourceAdd: bg.ActionState.of(!fromSameHostSource) };
+    return { sourceAdd: bg.ActionState.of(!fromFollowedHost) };
   }
 }
