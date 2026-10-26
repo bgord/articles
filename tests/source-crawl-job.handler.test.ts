@@ -39,11 +39,14 @@ describe("SourceCrawlJobHandler", async () => {
     );
     using loggerWarn = spyOn(di.Adapters.System.Logger, "warn");
 
-    await expect(() => handler(mocks.GenericSourceCrawlJob)).toThrow("source.feed.unreadable");
+    expect(async () =>
+      bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob)),
+    ).toThrow("source.feed.unreadable");
 
     expect(loggerWarn).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl feed failed",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -70,12 +73,13 @@ describe("SourceCrawlJobHandler", async () => {
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
-    await handler(mocks.GenericSourceCrawlJob);
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -104,12 +108,13 @@ describe("SourceCrawlJobHandler", async () => {
     using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
-    await handler(mocks.GenericSourceCrawlJob);
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(emit).not.toHaveBeenCalled();
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: invalid url",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItemInvalidUrl.url },
@@ -118,6 +123,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -144,13 +150,14 @@ describe("SourceCrawlJobHandler", async () => {
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
-    await handler(mocks.GenericSourceCrawlJob);
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(has).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -193,6 +200,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
@@ -201,6 +209,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -250,6 +259,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.title.not.blacklisted",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
@@ -287,6 +297,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerError).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item failed",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
@@ -295,6 +306,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -350,6 +362,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl summary",
+        correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {

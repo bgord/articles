@@ -33,6 +33,7 @@ export const SourceCrawlJobHandler =
     const items = await deps.FeedReader.read(source.url).catch((error) => {
       deps.Logger.warn({
         message: "Source crawl feed failed",
+        correlationId: bg.CorrelationStorage.get(),
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: {
@@ -58,6 +59,7 @@ export const SourceCrawlJobHandler =
         summary.rejected++;
         deps.Logger.debug({
           message: "Source crawl item skipped: invalid url",
+          correlationId: bg.CorrelationStorage.get(),
           component: "sources",
           operation: "source_crawl_job_handler",
           metadata: { sourceId: job.payload.sourceId, url: item.url },
@@ -87,6 +89,7 @@ export const SourceCrawlJobHandler =
           summary.rejected++;
           deps.Logger.debug({
             message: `Source crawl item skipped: ${error.message}`,
+            correlationId: bg.CorrelationStorage.get(),
             component: "sources",
             operation: "source_crawl_job_handler",
             metadata: { sourceId: job.payload.sourceId, url: item.url },
@@ -97,6 +100,7 @@ export const SourceCrawlJobHandler =
         summary.failed++;
         deps.Logger.error({
           message: "Source crawl item failed",
+          correlationId: bg.CorrelationStorage.get(),
           component: "sources",
           operation: "source_crawl_job_handler",
           error,
@@ -107,6 +111,7 @@ export const SourceCrawlJobHandler =
 
     deps.Logger.info({
       message: "Source crawl summary",
+      correlationId: bg.CorrelationStorage.get(),
       component: "sources",
       operation: "source_crawl_job_handler",
       metadata: {
