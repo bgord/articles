@@ -1,4 +1,4 @@
-// cSpell:ignore unscored
+// cSpell:ignore unscored groq clickbaits
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -29,14 +29,21 @@ export const interestProbability = {
 
 export const articleInterests = new Map([[articleId, articleInterest]]);
 
+export const articleClickbaits = new Map([[articleId, true]]);
+
 export const articleUnreadItem = {
   ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
 };
 
 export const articleUnreadItemWithoutInterest = {
   ...articleUnreadListItem,
-  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+};
+
+export const articleUnreadItemWithoutClickbait = {
+  ...articleUnreadListItem,
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: null },
 };
 
 export const articleArchiveInterestResponse = {
@@ -44,7 +51,11 @@ export const articleArchiveInterestResponse = {
     entries: [
       {
         ...articleArchiveItem,
-        assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+        assessments: {
+          interest: articleInterest,
+          band: Assessments.VO.InterestBandEnum.likely,
+          clickbait: true,
+        },
       },
     ],
     next: articleArchiveCursor,
@@ -56,7 +67,23 @@ export const articleArchiveWithoutInterestResponse = {
     entries: [
       {
         ...articleArchiveItem,
-        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+      },
+    ],
+    next: articleArchiveCursor,
+  },
+};
+
+export const articleArchiveWithoutClickbaitResponse = {
+  data: {
+    entries: [
+      {
+        ...articleArchiveItem,
+        assessments: {
+          interest: articleInterest,
+          band: Assessments.VO.InterestBandEnum.likely,
+          clickbait: null,
+        },
       },
     ],
     next: articleArchiveCursor,
@@ -65,7 +92,7 @@ export const articleArchiveWithoutInterestResponse = {
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);
 
-export const articleInterestText = `example.com — Autumn comfort cat photos. ${articleDescription}`;
+export const articleAssessmentText = `example.com — Autumn comfort cat photos. ${articleDescription}`;
 
 export const articleInterestPrediction = {
   version: interestModelVersion,
@@ -80,6 +107,31 @@ export const GenericArticleInterestPredictJob = {
   revision: revision.value,
   payload: { articleId },
 } satisfies Assessments.Jobs.ArticleInterestPredictJobType;
+
+export const articleClickbaitAssessment = {
+  clickbait: true,
+} satisfies Assessments.Ports.ClickbaitAssessment;
+
+export const clickbaitAssessorApiKey = "groq-api-key";
+
+export const clickbaitCompletion = {
+  choices: [{ message: { content: JSON.stringify({ clickbait: true }) } }],
+};
+
+export const clickbaitCompletionNotJson = { choices: [{ message: { content: "clickbait" } }] };
+
+export const clickbaitCompletionInvalidAnswer = {
+  choices: [{ message: { content: JSON.stringify({ clickbait: "yes" }) } }],
+};
+
+export const GenericArticleClickbaitAssessJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "ARTICLE_CLICKBAIT_ASSESS_JOB",
+  revision: revision.value,
+  payload: { articleId },
+} satisfies Assessments.Jobs.ArticleClickbaitAssessJobType;
 
 export const interestTrainingArticleRead = {
   articleId,
@@ -129,12 +181,12 @@ export const interestTrainingArticlesNotEnough = [
 ];
 
 export const interestTrainingSamplePositive = {
-  text: articleInterestText,
+  text: articleAssessmentText,
   label: Assessments.VO.InterestLabelEnum.positive,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
 export const interestTrainingSampleNegative = {
-  text: articleInterestText,
+  text: articleAssessmentText,
   label: Assessments.VO.InterestLabelEnum.negative,
 } satisfies Assessments.Ports.InterestTrainingSample;
 

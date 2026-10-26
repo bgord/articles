@@ -99,6 +99,18 @@ test.describe("Inbox - procrastinator", () => {
     await expect(unscored).toHaveAttribute("title", "Not scored yet");
   });
 
+  test("shows the clickbait marker", async ({ page }) => {
+    const clickbait = page.getByRole("listitem", { name: "How DNS TTLs" });
+    const notClickbait = page.getByRole("listitem", { name: "Vector search" });
+    const unassessed = page.getByRole("listitem", { name: "danluu.com" });
+
+    await page.goto("/");
+
+    await expect(clickbait.getByRole("img", { name: "Clickbait" })).toBeVisible();
+    await expect(notClickbait.getByRole("img", { name: "Clickbait" })).toBeHidden();
+    await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
+  });
+
   test("shows a complete article", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Vector search" });
     const url = "https://simonwillison.net/2026/Oct/22/sqlite-vectors/";

@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import type { BootstrapType } from "+infra/bootstrap";
 import { createAccount } from "../account";
 import { addArticle } from "../articles";
-import { setArticleInterest } from "../assessments";
+import { setArticleClickbait, setArticleInterest } from "../assessments";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
 import { setNewspaperDeliveryEmail } from "../preferences";
@@ -30,6 +30,7 @@ export async function seedProcrastinator(
       const articleId = await addArticle(di, userId, article, article.rss ? persona.source.id : null);
 
       if (article.interest !== null) await setArticleInterest(di, userId, articleId, article.interest);
+      if (article.clickbait !== null) await setArticleClickbait(di, userId, articleId, article.clickbait);
     });
   }
 

@@ -64,6 +64,16 @@ test.describe("Archive - reader", () => {
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeVisible();
   });
 
+  test("shows the clickbait marker", async ({ page }) => {
+    const clickbait = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
+    const unassessed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });
+
+    await page.goto("/archive");
+
+    await expect(clickbait.getByRole("img", { name: "Clickbait" })).toBeVisible();
+    await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
+  });
+
   test("shows restore only for a dismissed article", async ({ page }) => {
     const read = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
     const dismissed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });

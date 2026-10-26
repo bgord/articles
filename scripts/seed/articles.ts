@@ -5,6 +5,7 @@ import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
+import { setArticleClickbait } from "./assessments";
 import { now, withClock } from "./clock";
 
 type ArticleCounts = { read: number; delivered: number; dismissed: number; unread: number };
@@ -14,7 +15,7 @@ const SPACING = tools.Duration.Hours(6);
 export async function addSourceArticles(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,
-  source: { id: string; url: string; newestAgo: number; articles: ArticleCounts },
+  source: { id: string; url: string; newestAgo: number; articles: ArticleCounts; clickbait: number },
 ) {
   const deps = { ...di.Adapters.System, ...di.Tools };
 
@@ -48,6 +49,8 @@ export async function addSourceArticles(
       );
 
       await di.Tools.CommandBus.emit(add);
+
+      if (index < source.clickbait) await setArticleClickbait(di, userId, articleId, true);
 
       if (status === "unread") return;
 

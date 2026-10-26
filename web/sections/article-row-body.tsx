@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
+import { ArticleClickbait } from "./article-clickbait";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleMeta } from "./article-meta";
 import { ArticleSourceAdd } from "./article-source-add";
@@ -43,11 +44,15 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
       data-grow="1"
       data-minw="0"
       data-pl="3"
+      data-position="relative"
       data-stack="y"
       {...variants[variant]}
       {...ui.InterestRail[article.assessments.band]}
+      {...(article.assessments.clickbait && { "data-bsl": "dashed" })}
       {...ui.Gap.inline}
     >
+      <ArticleClickbait {...article} />
+
       <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
         {!article.title && <ArticleHomepage {...article} />}
 

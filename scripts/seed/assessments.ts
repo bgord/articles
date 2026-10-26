@@ -17,3 +17,12 @@ export async function setArticleInterest(
     modelVersion: v.parse(Assessments.VO.InterestModelVersion, 1),
   });
 }
+
+export async function setArticleClickbait(
+  di: BootstrapType,
+  userId: Auth.VO.UserIdType,
+  articleId: Articles.VO.ArticleIdType,
+  clickbait: boolean,
+) {
+  await di.Adapters.Assessments.ArticleClickbaitRepository.save({ articleId, userId, clickbait });
+}

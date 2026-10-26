@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import * as Assessments from "+assessments";
@@ -7,6 +8,7 @@ import type * as Preferences from "+preferences";
 export type ArticleAssessments = {
   interest: Assessments.VO.ProbabilityType | null;
   band: Assessments.VO.InterestBandEnum;
+  clickbait: boolean | null;
 };
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
@@ -21,6 +23,7 @@ export type ArticleUnreadResponse = {
 type Dependencies = {
   ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
   ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
+  ListArticleClickbaitsOHQ: Assessments.OHQ.ListArticleClickbaitsOHQ;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
@@ -30,17 +33,17 @@ export const ArticleListUnread =
     const userId = context.identity.authenticatedUserId();
 
     const articles = await deps.ListUnreadArticlesQuery.execute(userId);
-    const interests = await deps.ListArticleInterestsOHQ.execute(
-      userId,
-      articles.data.map((article) => article.id),
-    );
+    const articleIds = articles.data.map((article) => article.id);
+    const interests = await deps.ListArticleInterestsOHQ.execute(userId, articleIds);
+    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, articleIds);
 
     const data = articles.data.map((article) => {
       const interest = interests.get(article.id) ?? null;
+      const clickbait = clickbaits.get(article.id) ?? null;
 
       return {
         ...article,
-        assessments: { interest, band: Assessments.Services.InterestBand.from(interest) },
+        assessments: { interest, band: Assessments.Services.InterestBand.from(interest), clickbait },
       };
     });
 

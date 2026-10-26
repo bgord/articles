@@ -52,6 +52,8 @@ export async function bootstrap() {
     InterestModel: Assessments.InterestModel,
     ArticleInterestRepository: Assessments.ArticleInterestRepository,
     ListInterestTrainingSamplesQuery: Assessments.ListInterestTrainingSamplesQuery,
+    ClickbaitAssessor: Assessments.ClickbaitAssessor,
+    ArticleClickbaitRepository: Assessments.ArticleClickbaitRepository,
   });
 
   return {

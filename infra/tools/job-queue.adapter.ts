@@ -47,6 +47,8 @@ type Dependencies = {
   InterestModel: Assessments.Ports.InterestModelPort;
   ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
   ListInterestTrainingSamplesQuery: Assessments.Queries.ListInterestTrainingSamples;
+  ClickbaitAssessor: Assessments.Ports.ClickbaitAssessorPort;
+  ArticleClickbaitRepository: Assessments.Ports.ArticleClickbaitRepositoryPort;
 };
 
 type AcceptedJob =
@@ -56,7 +58,8 @@ type AcceptedJob =
   | Sources.Jobs.SourceCrawlJobType
   | Newspapers.Jobs.NewspaperSendJobType
   | Assessments.Jobs.ArticleInterestPredictJobType
-  | Assessments.Jobs.InterestModelTrainJobType;
+  | Assessments.Jobs.InterestModelTrainJobType
+  | Assessments.Jobs.ArticleClickbaitAssessJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
   new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
@@ -135,6 +138,11 @@ export async function createJobQueue(
       schema: Assessments.Jobs.InterestModelTrainJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
       handler: JobHandler.handle(Assessments.JobHandlers.InterestModelTrainJobHandler(deps)),
+    },
+    [Assessments.Jobs.ARTICLE_CLICKBAIT_ASSESS_JOB]: {
+      schema: Assessments.Jobs.ArticleClickbaitAssessJobSchema,
+      retry,
+      handler: JobHandler.handle(Assessments.JobHandlers.ArticleClickbaitAssessJobHandler(deps)),
     },
   });
 

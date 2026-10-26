@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import { describe, expect, spyOn, test } from "bun:test";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
@@ -29,6 +30,11 @@ describe(`GET ${url}`, async () => {
         mocks.articleInterests,
       ),
     );
+    const clickbaits = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
@@ -44,6 +50,7 @@ describe(`GET ${url}`, async () => {
       actions: { newspaperSend: mocks.actionAvailable },
     });
     expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+    expect(clickbaits).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
   });
 
   test("happy path - without interest", async () => {
@@ -56,6 +63,11 @@ describe(`GET ${url}`, async () => {
     );
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
     );
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
@@ -73,6 +85,38 @@ describe(`GET ${url}`, async () => {
     });
   });
 
+  test("happy path - without clickbait", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
+        data: [mocks.articleUnreadListItem],
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+    const json = await response.json();
+
+    expect(response.status).toEqual(200);
+    expect(json).toEqual({
+      data: [mocks.articleUnreadItemWithoutClickbait],
+      actions: { newspaperSend: mocks.actionAvailable },
+    });
+  });
+
   test("happy path - without newspaper delivery email", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
@@ -84,6 +128,11 @@ describe(`GET ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
         mocks.articleInterests,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
       ),
     );
     const email = spies.use(
@@ -107,6 +156,9 @@ describe(`GET ${url}`, async () => {
     spies.use(spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({ data: [] }));
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
     );
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(

@@ -4,7 +4,7 @@ import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import * as mocks from "./mocks";
 
-describe("ArticleInterestText", () => {
+describe("ArticleAssessmentText", () => {
   test("happy path", () => {
     const article = {
       url: mocks.articleUrl.get(),
@@ -12,7 +12,7 @@ describe("ArticleInterestText", () => {
       description: mocks.articleDescription,
     };
 
-    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+    expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
       `example.com — Autumn comfort cat photos. ${mocks.articleDescription}`,
     );
   });
@@ -20,7 +20,7 @@ describe("ArticleInterestText", () => {
   test("without description", () => {
     const article = { url: mocks.articleUrl.get(), title: mocks.articleTitle, description: null };
 
-    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+    expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
       "example.com — Autumn comfort cat photos",
     );
   });
@@ -28,14 +28,14 @@ describe("ArticleInterestText", () => {
   test("without title", () => {
     const article = { url: mocks.articleUrl.get(), title: null, description: mocks.articleDescription };
 
-    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(null);
+    expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(null);
   });
 
   test("strips www", () => {
     const url = v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/autumn-comfort-cat-photos");
     const article = { url, title: mocks.articleTitle, description: null };
 
-    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+    expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
       "example.com — Autumn comfort cat photos",
     );
   });
@@ -47,7 +47,7 @@ describe("ArticleInterestText", () => {
     );
     const article = { url, title: mocks.articleTitle, description: null };
 
-    expect(Assessments.Services.ArticleInterestText.compose(article)).toEqual(
+    expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
       "blog.www.example.com — Autumn comfort cat photos",
     );
   });

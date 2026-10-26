@@ -33,7 +33,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
   test("predict - no active model", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    const result = await adapter.predict(mocks.userId, mocks.articleInterestText);
+    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentText);
 
     expect(result).toEqual(null);
   });

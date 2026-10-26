@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import { eq } from "drizzle-orm";
 import * as Articles from "+articles";
@@ -34,6 +35,7 @@ export class AssessmentsProjector {
   }
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
+    await db.delete(Schema.articleClickbaits).where(eq(Schema.articleClickbaits.userId, event.payload.userId));
     await db.delete(Schema.articleInterests).where(eq(Schema.articleInterests.userId, event.payload.userId));
     await db.delete(Schema.articleOpens).where(eq(Schema.articleOpens.userId, event.payload.userId));
   }

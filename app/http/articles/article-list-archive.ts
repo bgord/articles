@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
@@ -15,6 +16,7 @@ export type ArticleArchiveListResponse = {
 type Dependencies = {
   ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles;
   ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
+  ListArticleClickbaitsOHQ: Assessments.OHQ.ListArticleClickbaitsOHQ;
 };
 
 export const ArticleListArchive =
@@ -33,17 +35,17 @@ export const ArticleListArchive =
       before,
       limit: Articles.VO.ArticleArchivePageLimit,
     });
-    const interests = await deps.ListArticleInterestsOHQ.execute(
-      userId,
-      articles.data.entries.map((article) => article.id),
-    );
+    const articleIds = articles.data.entries.map((article) => article.id);
+    const interests = await deps.ListArticleInterestsOHQ.execute(userId, articleIds);
+    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, articleIds);
 
     const entries = articles.data.entries.map((article) => {
       const interest = interests.get(article.id) ?? null;
+      const clickbait = clickbaits.get(article.id) ?? null;
 
       return {
         ...article,
-        assessments: { interest, band: Assessments.Services.InterestBand.from(interest) },
+        assessments: { interest, band: Assessments.Services.InterestBand.from(interest), clickbait },
       };
     });
 

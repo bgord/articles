@@ -19,6 +19,7 @@ export const EnvironmentSchema = v.object({
   SIGNUP_ENABLED: tools.FeatureFlagValue,
   ADMIN_USERNAME: tools.Email,
   ADMIN_PASSWORD: bg.BasicAuthPassword,
+  GROQ_API_KEY: v.pipe(v.string(), v.minLength(1), v.brand("GROQ_API_KEY")),
 });
 
 type EnvironmentType = v.InferOutput<typeof EnvironmentSchema>;
