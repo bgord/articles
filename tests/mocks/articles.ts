@@ -359,6 +359,17 @@ export const GenericArticleHomepageOpenedEvent = {
   payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.homepage, requesterId: userId },
 } satisfies Articles.Events.ArticleOpenedEventType;
 
+export const GenericArticleCommentsOpenedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleSignalsStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_OPENED_EVENT",
+  payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.comments, requesterId: userId },
+} satisfies Articles.Events.ArticleOpenedEventType;
+
 export const articleOwnership = {
   status: Articles.VO.ArticleStatusEnum.unread,
   userId,

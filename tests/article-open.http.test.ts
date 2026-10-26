@@ -134,4 +134,26 @@ describe("POST /api/articles/:articleId/open", async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleHomepageOpenedEvent]);
   });
+
+  test("happy path - comments", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
+      .mockResolvedValue(mocks.articleOwnership);
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdHeaders,
+        body: JSON.stringify({ target: Articles.VO.ArticleOpenTargetOptions.comments }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleCommentsOpenedEvent]);
+  });
 });
