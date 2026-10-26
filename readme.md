@@ -285,6 +285,7 @@ modules/
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
+│   │   ├── source-crawl-rejections.ts
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
@@ -409,7 +410,10 @@ infra/
 │   │   ├── get-source-url-for-owner-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
-│   │   └── list-sources.adapter.ts
+│   │   ├── list-sources.adapter.ts
+│   │   ├── source-crawl-rejections-in-memory.adapter.ts
+│   │   ├── source-crawl-rejections-noop.adapter.ts
+│   │   └── source-crawl-rejections.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts

@@ -43,6 +43,7 @@ export async function bootstrap() {
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
     FeedReader: Sources.FeedReader,
     GetActiveSourceQuery: Sources.GetActiveSourceQuery,
+    SourceCrawlRejections: Sources.SourceCrawlRejections,
     ArticleContentReader: Newspapers.ArticleContentReader,
     GetNewspaperToSendQuery: Newspapers.GetNewspaperToSendQuery,
     NewspaperDeliveryEmailOHQ: Preferences.NewspaperDeliveryEmailOHQ,

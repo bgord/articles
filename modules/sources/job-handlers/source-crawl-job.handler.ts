@@ -18,6 +18,7 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
+  SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
 };
 
 export const SourceCrawlJobHandler =
@@ -39,6 +40,8 @@ export const SourceCrawlJobHandler =
     });
 
     for (const item of items.filter((item) => window.includes(item))) {
+      if (await deps.SourceCrawlRejections.has(job.payload.sourceId, item.url)) continue;
+
       const url = v.safeParse(Articles.VO.ArticleUrlValue, item.url);
 
       if (!url.success) {
@@ -68,6 +71,7 @@ export const SourceCrawlJobHandler =
         await deps.CommandBus.emit(command);
       } catch (error) {
         if (error instanceof Error && EXPECTED_REJECTIONS.includes(error.message)) {
+          await deps.SourceCrawlRejections.add(job.payload.sourceId, item.url);
           deps.Logger.info({
             message: `Source crawl item skipped: ${error.message}`,
             component: "sources",

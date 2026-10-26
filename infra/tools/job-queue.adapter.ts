@@ -38,6 +38,7 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
+  SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
   GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;

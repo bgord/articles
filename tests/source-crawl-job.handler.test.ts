@@ -15,6 +15,7 @@ describe("SourceCrawlJobHandler", async () => {
     ...di.Tools,
     FeedReader: di.Adapters.Sources.FeedReader,
     GetActiveSourceQuery: di.Adapters.Sources.GetActiveSourceQuery,
+    SourceCrawlRejections: di.Adapters.Sources.SourceCrawlRejections,
   });
 
   test("source not active", async () => {
@@ -93,6 +94,21 @@ describe("SourceCrawlJobHandler", async () => {
     );
   });
 
+  test("previously rejected", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    using has = spyOn(di.Adapters.Sources.SourceCrawlRejections, "has").mockResolvedValue(true);
+    using emit = spyOn(di.Tools.CommandBus, "emit");
+
+    await handler(mocks.GenericSourceCrawlJob);
+
+    expect(has).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(emit).not.toHaveBeenCalled();
+  });
+
   test("ArticleUrlIsUnique", async () => {
     using spies = new DisposableStack();
     spies
@@ -106,6 +122,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     using scrape = spyOn(di.Adapters.Articles.MetatagsScraper, "scrape");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
@@ -113,6 +130,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
@@ -146,11 +164,13 @@ describe("SourceCrawlJobHandler", async () => {
       ),
     );
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.title.not.blacklisted",
@@ -180,11 +200,13 @@ describe("SourceCrawlJobHandler", async () => {
     const scrape = spies.use(
       spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockRejectedValue(new Error("network")),
     );
+    using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
     using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(scrape).toHaveBeenCalledTimes(2);
+    expect(add).not.toHaveBeenCalled();
     expect(loggerError).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item failed",
