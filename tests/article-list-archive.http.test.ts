@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
@@ -90,6 +91,11 @@ describe(`QUERY ${url}`, async () => {
         mocks.articleInterests,
       ),
     );
+    const clickbaits = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
 
@@ -102,6 +108,7 @@ describe(`QUERY ${url}`, async () => {
       limit: tools.Int.positive(20),
     });
     expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+    expect(clickbaits).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
   });
 
   test("happy path - without interest", async () => {
@@ -115,11 +122,39 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
 
     expect(response.status).toEqual(200);
     expect(await response.json()).toEqual(mocks.articleArchiveWithoutInterestResponse);
+  });
+
+  test("happy path - without clickbait", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
+
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual(mocks.articleArchiveWithoutClickbaitResponse);
   });
 
   test("happy path - status", async () => {
@@ -132,6 +167,9 @@ describe(`QUERY ${url}`, async () => {
     );
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
     );
 
     const response = await server.request(
@@ -160,6 +198,9 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const response = await server.request(
       url,
@@ -187,6 +228,9 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const response = await server.request(
       url,
@@ -213,6 +257,9 @@ describe(`QUERY ${url}`, async () => {
     );
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
     );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);

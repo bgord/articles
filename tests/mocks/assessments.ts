@@ -1,4 +1,4 @@
-// cSpell:ignore unscored groq
+// cSpell:ignore unscored groq clickbaits
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -29,14 +29,21 @@ export const interestProbability = {
 
 export const articleInterests = new Map([[articleId, articleInterest]]);
 
+export const articleClickbaits = new Map([[articleId, true]]);
+
 export const articleUnreadItem = {
   ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
 };
 
 export const articleUnreadItemWithoutInterest = {
   ...articleUnreadListItem,
-  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+};
+
+export const articleUnreadItemWithoutClickbait = {
+  ...articleUnreadListItem,
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: null },
 };
 
 export const articleArchiveInterestResponse = {
@@ -44,7 +51,11 @@ export const articleArchiveInterestResponse = {
     entries: [
       {
         ...articleArchiveItem,
-        assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely },
+        assessments: {
+          interest: articleInterest,
+          band: Assessments.VO.InterestBandEnum.likely,
+          clickbait: true,
+        },
       },
     ],
     next: articleArchiveCursor,
@@ -56,7 +67,23 @@ export const articleArchiveWithoutInterestResponse = {
     entries: [
       {
         ...articleArchiveItem,
-        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored },
+        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+      },
+    ],
+    next: articleArchiveCursor,
+  },
+};
+
+export const articleArchiveWithoutClickbaitResponse = {
+  data: {
+    entries: [
+      {
+        ...articleArchiveItem,
+        assessments: {
+          interest: articleInterest,
+          band: Assessments.VO.InterestBandEnum.likely,
+          clickbait: null,
+        },
       },
     ],
     next: articleArchiveCursor,
