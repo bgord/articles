@@ -266,6 +266,28 @@ export const GenericArticleTitleBlacklistTokenRemovedEvent = {
   payload: { token: articleTitleBlacklistToken, userId },
 } satisfies Articles.Events.ArticleTitleBlacklistTokenRemovedEventType;
 
+export const articleUrlWithWww = v.parse(
+  Articles.VO.ArticleUrlValue,
+  "https://www.example.com/autumn-comfort-cat-photos?format=amp",
+);
+
+export const articleUrlWithWwwParts = {
+  full: articleUrlWithWww,
+  host: "example.com",
+  path: "/autumn-comfort-cat-photos?format=amp",
+} satisfies Articles.Services.ArticleUrlPartsType;
+
+export const articleUrlSubdomain = v.parse(
+  Articles.VO.ArticleUrlValue,
+  "https://blog.www.example.com/autumn-comfort-cat-photos",
+);
+
+export const articleUrlSubdomainParts = {
+  full: articleUrlSubdomain,
+  host: "blog.www.example.com",
+  path: "/autumn-comfort-cat-photos",
+} satisfies Articles.Services.ArticleUrlPartsType;
+
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 
 export const GenericArticleOpenedEvent = {
