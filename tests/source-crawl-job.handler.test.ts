@@ -37,16 +37,20 @@ describe("SourceCrawlJobHandler", async () => {
         new Error(Sources.Ports.FeedReaderError.Unreadable),
       ),
     );
-    using loggerError = spyOn(di.Adapters.System.Logger, "error");
+    using loggerWarn = spyOn(di.Adapters.System.Logger, "warn");
 
     await expect(() => handler(mocks.GenericSourceCrawlJob)).toThrow("source.feed.unreadable");
 
-    expect(loggerError).toHaveBeenCalledWith(
+    expect(loggerWarn).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl feed failed",
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.activeSource.url },
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          error: expect.objectContaining({ message: "source.feed.unreadable" }),
+        },
       }),
     );
   });
@@ -64,10 +68,28 @@ describe("SourceCrawlJobHandler", async () => {
       ]),
     );
     using emit = spyOn(di.Tools.CommandBus, "emit");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await handler(mocks.GenericSourceCrawlJob);
 
     expect(emit).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 3,
+          inWindow: 0,
+          added: 0,
+          rejected: 0,
+          failed: 0,
+          duration: tools.Duration.ZERO,
+        },
+      }),
+    );
   });
 
   test("invalid item url", async () => {
@@ -79,17 +101,35 @@ describe("SourceCrawlJobHandler", async () => {
       .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
       .mockResolvedValue([mocks.sourceCrawlWindowItemInvalidUrl]);
     using emit = spyOn(di.Tools.CommandBus, "emit");
+    using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await handler(mocks.GenericSourceCrawlJob);
 
     expect(emit).not.toHaveBeenCalled();
-    expect(loggerInfo).toHaveBeenCalledWith(
+    expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: invalid url",
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItemInvalidUrl.url },
+      }),
+    );
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 1,
+          inWindow: 1,
+          added: 0,
+          rejected: 1,
+          failed: 0,
+          duration: tools.Duration.ZERO,
+        },
       }),
     );
   });
@@ -102,11 +142,29 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
     using has = spyOn(di.Adapters.Sources.SourceCrawlRejections, "has").mockResolvedValue(true);
     using emit = spyOn(di.Tools.CommandBus, "emit");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await handler(mocks.GenericSourceCrawlJob);
 
     expect(has).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
     expect(emit).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 1,
+          inWindow: 1,
+          added: 0,
+          rejected: 1,
+          failed: 0,
+          duration: tools.Duration.ZERO,
+        },
+      }),
+    );
   });
 
   test("ArticleUrlIsUnique", async () => {
@@ -123,6 +181,7 @@ describe("SourceCrawlJobHandler", async () => {
     using scrape = spyOn(di.Adapters.Articles.MetatagsScraper, "scrape");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
+    using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
@@ -131,12 +190,29 @@ describe("SourceCrawlJobHandler", async () => {
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
-    expect(loggerInfo).toHaveBeenCalledWith(
+    expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
+    );
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 1,
+          inWindow: 1,
+          added: 0,
+          rejected: 1,
+          failed: 0,
+          duration: tools.Duration.ZERO,
+        },
       }),
     );
   });
@@ -165,13 +241,13 @@ describe("SourceCrawlJobHandler", async () => {
     );
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
-    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+    using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
-    expect(loggerInfo).toHaveBeenCalledWith(
+    expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.title.not.blacklisted",
         component: "sources",
@@ -202,6 +278,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
     using loggerError = spyOn(di.Adapters.System.Logger, "error");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
@@ -213,6 +290,23 @@ describe("SourceCrawlJobHandler", async () => {
         component: "sources",
         operation: "source_crawl_job_handler",
         metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
+    );
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 2,
+          inWindow: 2,
+          added: 0,
+          rejected: 0,
+          failed: 2,
+          duration: tools.Duration.ZERO,
+        },
       }),
     );
   });
@@ -247,10 +341,28 @@ describe("SourceCrawlJobHandler", async () => {
       ),
     );
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(eventStoreSave).toHaveBeenCalledTimes(1);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssEvent]);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 2,
+          inWindow: 1,
+          added: 1,
+          rejected: 0,
+          failed: 0,
+          duration: tools.Duration.ZERO,
+        },
+      }),
+    );
   });
 });

@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
@@ -27,25 +28,35 @@ export const SourceCrawlJobHandler =
     const source = await deps.GetActiveSourceQuery.execute(job.payload.sourceId);
     if (!source) return;
 
+    const duration = new bg.Stopwatch(deps);
     const window = new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt);
     const items = await deps.FeedReader.read(source.url).catch((error) => {
-      deps.Logger.error({
+      deps.Logger.warn({
         message: "Source crawl feed failed",
         component: "sources",
         operation: "source_crawl_job_handler",
-        error,
-        metadata: { sourceId: job.payload.sourceId, url: source.url },
+        metadata: {
+          sourceId: job.payload.sourceId,
+          url: source.url,
+          error: tools.ErrorNormalizer.normalize(error),
+        },
       });
       throw error;
     });
+    const inWindow = items.filter((item) => window.includes(item));
+    const summary = { added: 0, rejected: 0, failed: 0 };
 
-    for (const item of items.filter((item) => window.includes(item))) {
-      if (await deps.SourceCrawlRejections.has(job.payload.sourceId, item.url)) continue;
+    for (const item of inWindow) {
+      if (await deps.SourceCrawlRejections.has(job.payload.sourceId, item.url)) {
+        summary.rejected++;
+        continue;
+      }
 
       const url = v.safeParse(Articles.VO.ArticleUrlValue, item.url);
 
       if (!url.success) {
-        deps.Logger.info({
+        summary.rejected++;
+        deps.Logger.debug({
           message: "Source crawl item skipped: invalid url",
           component: "sources",
           operation: "source_crawl_job_handler",
@@ -69,10 +80,12 @@ export const SourceCrawlJobHandler =
 
       try {
         await deps.CommandBus.emit(command);
+        summary.added++;
       } catch (error) {
         if (error instanceof Error && EXPECTED_REJECTIONS.includes(error.message)) {
           await deps.SourceCrawlRejections.add(job.payload.sourceId, item.url);
-          deps.Logger.info({
+          summary.rejected++;
+          deps.Logger.debug({
             message: `Source crawl item skipped: ${error.message}`,
             component: "sources",
             operation: "source_crawl_job_handler",
@@ -81,6 +94,7 @@ export const SourceCrawlJobHandler =
           continue;
         }
 
+        summary.failed++;
         deps.Logger.error({
           message: "Source crawl item failed",
           component: "sources",
@@ -90,4 +104,18 @@ export const SourceCrawlJobHandler =
         });
       }
     }
+
+    deps.Logger.info({
+      message: "Source crawl summary",
+      component: "sources",
+      operation: "source_crawl_job_handler",
+      metadata: {
+        sourceId: job.payload.sourceId,
+        url: source.url,
+        fetched: items.length,
+        inWindow: inWindow.length,
+        ...summary,
+        duration: duration.stop(),
+      },
+    });
   };
