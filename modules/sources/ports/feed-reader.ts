@@ -2,7 +2,11 @@ import type * as VO from "+sources/value-objects";
 
 export const FeedReaderError = { Unreadable: "source.feed.unreadable" };
 
-export type FeedItemType = { url: string; publishedAt?: VO.FeedItemPublishedAtType };
+export type FeedItemType = {
+  url: string;
+  commentsUrl?: string;
+  publishedAt?: VO.FeedItemPublishedAtType;
+};
 
 export interface FeedReaderPort {
   read(url: VO.SourceUrlType): Promise<ReadonlyArray<FeedItemType>>;

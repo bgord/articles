@@ -12,7 +12,11 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     const result = await adapter.read(mocks.sourceUrl);
 
     expect(result).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
+      {
+        url: mocks.sourceFeedItemUrl,
+        commentsUrl: mocks.sourceFeedItemCommentsUrl,
+        publishedAt: mocks.sourceFeedItemPublishedAt,
+      },
       { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
     ]);
   });

@@ -7,7 +7,11 @@ const strategy = new Sources.Services.FeedFormatRssStrategy();
 describe("FeedFormatRssStrategy", () => {
   test("happy path", () => {
     expect(strategy.read(mocks.sourceFeedRssDocument)).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
+      {
+        url: mocks.sourceFeedItemUrl,
+        commentsUrl: mocks.sourceFeedItemCommentsUrl,
+        publishedAt: mocks.sourceFeedItemPublishedAt,
+      },
       { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
     ]);
   });

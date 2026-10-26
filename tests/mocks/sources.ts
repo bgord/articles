@@ -38,11 +38,13 @@ export const sourceFeedItemUrl = "https://example.com/autumn-comfort-cat-photos"
 
 export const sourceFeedItemAnotherUrl = "https://example.com/winter-comfort-cat-photos";
 
+export const sourceFeedItemCommentsUrl = "https://news.example.com/item?id=1";
+
 export const sourceFeedItemPublishedAt = v.parse(tools.TimestampValue, 1727776800000);
 
 export const sourceFeedItemUpdatedAt = v.parse(tools.TimestampValue, 1727863200000);
 
-export const sourceFeedRss = `<?xml version="1.0"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Example</title><link>https://example.com</link><atom:link href="${sourceUrl}" rel="self"/><item><title>Autumn</title><link>${sourceFeedItemUrl}</link><pubDate>Tue, 01 Oct 2024 10:00:00 GMT</pubDate></item><item><title>Winter</title><link> ${sourceFeedItemAnotherUrl} </link></item></channel></rss>`;
+export const sourceFeedRss = `<?xml version="1.0"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Example</title><link>https://example.com</link><atom:link href="${sourceUrl}" rel="self"/><item><title>Autumn</title><link>${sourceFeedItemUrl}</link><comments>${sourceFeedItemCommentsUrl}</comments><pubDate>Tue, 01 Oct 2024 10:00:00 GMT</pubDate></item><item><title>Winter</title><link> ${sourceFeedItemAnotherUrl} </link></item></channel></rss>`;
 
 export const sourceFeedAtom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Example</title><link href="https://example.com/"/><entry><link rel="replies" href="${sourceFeedItemUrl}#comments"/><link rel="alternate" href="${sourceFeedItemUrl}"/><published>2024-10-01T10:00:00Z</published><updated>2024-10-02T10:00:00Z</updated></entry><entry><link href="${sourceFeedItemAnotherUrl}"/><updated>2024-10-02T10:00:00Z</updated></entry></feed>`;
 
@@ -51,7 +53,12 @@ export const sourceFeedRssDocument = {
     channel: {
       title: "Example",
       item: [
-        { title: "Autumn", link: [sourceFeedItemUrl], pubDate: "Tue, 01 Oct 2024 10:00:00 GMT" },
+        {
+          title: "Autumn",
+          link: [sourceFeedItemUrl],
+          comments: sourceFeedItemCommentsUrl,
+          pubDate: "Tue, 01 Oct 2024 10:00:00 GMT",
+        },
         { title: "Winter", link: [sourceFeedItemAnotherUrl] },
       ],
     },
@@ -66,7 +73,7 @@ export const sourceFeedRssDocumentInvalidItems = {
         { title: "No link" },
         { title: "Empty link", link: [] },
         { title: "Link with attributes", link: [{ href: sourceFeedItemAnotherUrl }] },
-        { link: [sourceFeedItemUrl], pubDate: "yesterday" },
+        { link: [sourceFeedItemUrl], comments: { href: sourceFeedItemCommentsUrl }, pubDate: "yesterday" },
       ],
     },
   },

@@ -10,6 +10,7 @@ const RssDocument = v.object({
 
 const RssItem = v.object({
   link: v.array(v.string()),
+  comments: v.fallback(v.optional(v.string()), undefined),
   pubDate: v.fallback(v.optional(VO.FeedItemPublishedAt), undefined),
 });
 
@@ -27,6 +28,8 @@ export class FeedFormatRssStrategy implements FeedFormatStrategy {
 
     if (!(item.success && item.output.link[0])) return [];
 
-    return [{ url: item.output.link[0], publishedAt: item.output.pubDate }];
+    return [
+      { url: item.output.link[0], commentsUrl: item.output.comments, publishedAt: item.output.pubDate },
+    ];
   }
 }
