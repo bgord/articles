@@ -13,6 +13,7 @@ export function ArticleClickbait(props: { assessments: ArticleAssessments }) {
       data-color="danger-400"
       data-opacity="high"
       data-rail-marker
+      role="img"
       title={t("article.clickbait")}
     >
       <FishingHook data-size="xs" />
