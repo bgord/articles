@@ -19,6 +19,7 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
+  SourceCrawlFailures: Sources.Ports.SourceCrawlFailuresPort;
   SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
 };
 
@@ -30,20 +31,24 @@ export const SourceCrawlJobHandler =
 
     const duration = new bg.Stopwatch(deps);
     const window = new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt);
-    const items = await deps.FeedReader.read(source.url).catch((error) => {
+    const items = await deps.FeedReader.read(source.url).catch(async (error) => {
+      const normalized = tools.ErrorNormalizer.normalize(error);
+
+      await deps.SourceCrawlFailures.record(
+        job.payload.sourceId,
+        normalized.cause?.message ?? normalized.message,
+        bg.CorrelationStorage.get(),
+      );
       deps.Logger.warn({
         message: "Source crawl feed failed",
         correlationId: bg.CorrelationStorage.get(),
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: {
-          sourceId: job.payload.sourceId,
-          url: source.url,
-          error: tools.ErrorNormalizer.normalize(error),
-        },
+        metadata: { sourceId: job.payload.sourceId, url: source.url, error: normalized },
       });
       throw error;
     });
+    await deps.SourceCrawlFailures.clear(job.payload.sourceId);
     const inWindow = items.filter((item) => window.includes(item));
     const summary = { added: 0, rejected: 0, failed: 0 };
 

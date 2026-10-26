@@ -15,6 +15,7 @@ describe("SourceCrawlJobHandler", async () => {
     ...di.Tools,
     FeedReader: di.Adapters.Sources.FeedReader,
     GetActiveSourceQuery: di.Adapters.Sources.GetActiveSourceQuery,
+    SourceCrawlFailures: di.Adapters.Sources.SourceCrawlFailures,
     SourceCrawlRejections: di.Adapters.Sources.SourceCrawlRejections,
   });
 
@@ -37,12 +38,14 @@ describe("SourceCrawlJobHandler", async () => {
         new Error(Sources.Ports.FeedReaderError.Unreadable),
       ),
     );
+    const record = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "record").mockResolvedValue());
     using loggerWarn = spyOn(di.Adapters.System.Logger, "warn");
 
     expect(async () =>
       bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob)),
     ).toThrow("source.feed.unreadable");
 
+    expect(record).toHaveBeenCalledWith(mocks.sourceId, "source.feed.unreadable", mocks.correlationId);
     expect(loggerWarn).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl feed failed",
@@ -58,6 +61,27 @@ describe("SourceCrawlJobHandler", async () => {
     );
   });
 
+  test("feed unreadable - cause", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockRejectedValue(
+        new Error(Sources.Ports.FeedReaderError.Unreadable, {
+          cause: new Error("timeout.cancellable.exceeded"),
+        }),
+      ),
+    );
+    const record = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "record").mockResolvedValue());
+
+    expect(async () =>
+      bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob)),
+    ).toThrow("source.feed.unreadable");
+
+    expect(record).toHaveBeenCalledWith(mocks.sourceId, "timeout.cancellable.exceeded", mocks.correlationId);
+  });
+
   test("outside window", async () => {
     using spies = new DisposableStack();
     spies
@@ -70,6 +94,7 @@ describe("SourceCrawlJobHandler", async () => {
         mocks.sourceCrawlWindowItemUndated,
       ]),
     );
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
@@ -104,6 +129,7 @@ describe("SourceCrawlJobHandler", async () => {
     spies
       .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
       .mockResolvedValue([mocks.sourceCrawlWindowItemInvalidUrl]);
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
@@ -146,6 +172,7 @@ describe("SourceCrawlJobHandler", async () => {
       .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
       .mockResolvedValue(mocks.activeSource);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     using has = spyOn(di.Adapters.Sources.SourceCrawlRejections, "has").mockResolvedValue(true);
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
@@ -180,6 +207,7 @@ describe("SourceCrawlJobHandler", async () => {
       .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
       .mockResolvedValue(mocks.activeSource);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     const count = spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(1),
@@ -232,6 +260,7 @@ describe("SourceCrawlJobHandler", async () => {
       .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
       .mockResolvedValue(mocks.activeSource);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
@@ -278,6 +307,7 @@ describe("SourceCrawlJobHandler", async () => {
         mocks.sourceCrawlWindowItemAnother,
       ]),
     );
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
@@ -335,6 +365,7 @@ describe("SourceCrawlJobHandler", async () => {
         mocks.sourceCrawlWindowItemTooOld,
       ]),
     );
+    const clear = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear").mockResolvedValue());
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
@@ -357,6 +388,7 @@ describe("SourceCrawlJobHandler", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
+    expect(clear).toHaveBeenCalledWith(mocks.sourceId);
     expect(eventStoreSave).toHaveBeenCalledTimes(1);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssEvent]);
     expect(loggerInfo).toHaveBeenCalledWith(

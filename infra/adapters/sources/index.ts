@@ -8,6 +8,7 @@ import { createGetSourceQuery } from "./get-source.adapter";
 import { GetSourceUrlForOwnerCountQuery } from "./get-source-url-for-owner-count.adapter";
 import { ListActiveSourceIdsQuery } from "./list-active-source-ids.adapter";
 import { createListSourcesQuery } from "./list-sources.adapter";
+import { createSourceCrawlFailures } from "./source-crawl-failures.adapter";
 import { createSourceCrawlRejections } from "./source-crawl-rejections.adapter";
 
 type Dependencies = {
@@ -27,6 +28,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     GetSourceUrlForOwnerCountQuery,
     ListActiveSourceIdsQuery,
     ListSourcesQuery: createListSourcesQuery(deps),
+    SourceCrawlFailures: createSourceCrawlFailures(deps),
     SourceCrawlRejections: createSourceCrawlRejections(Env),
     SourceRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Sources.Aggregates.Source }, deps),
   };
