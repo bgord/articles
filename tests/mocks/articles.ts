@@ -1,3 +1,4 @@
+// cSpell:ignore oembed
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -215,6 +216,29 @@ export const articleHtmlLongMetatags = `<html><head><meta property="og:title" co
 export const articleHtmlWithoutBody = `<html><title>Untitled</title><div>${`<p>${"This is an example".repeat(10)}</p>`.repeat(3)}</div></html>`;
 
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
+
+export const articleYoutubeVideoUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeVideoUrlWithoutWww = Articles.VO.ArticleUrl.fromString(
+  "https://youtube.com/watch?v=dQw4w9WgXcQ",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeHandleUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/@veritasium",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeOembed = { title: articleTitle };
+
+export const articleYoutubeOembedLongTitle = { title: "a".repeat(300) };
+
+export const articleYoutubeOembedBlankTitle = { title: "   " };
+
+export const articleYoutubeOembedInvalid = { author_name: "Author" };
 
 export const articleTitleTokens = [
   v.parse(Articles.VO.ArticleTitleToken, "autumn"),

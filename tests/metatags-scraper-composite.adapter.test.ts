@@ -1,3 +1,4 @@
+// cSpell:ignore Oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { MetatagsScraperCompositeAdapter } from "+infra/adapters/articles/metatags-scraper-composite.adapter";
