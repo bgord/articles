@@ -199,11 +199,20 @@ export const sourcePageCandidatesWithoutDiscovered = [
   v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
 ];
 
-export const sourceFailingSince = T0.subtract(tools.Duration.Days(2)).ms;
+export const sourceFailure = {
+  since: T0.subtract(tools.Duration.Days(2)).ms,
+  error: "timeout.cancellable.exceeded",
+} satisfies Sources.Services.SourceFailureRecord;
 
-export const sourceFailingSinceAtThreshold = T0.subtract(tools.Duration.Days(1)).ms;
+export const sourceFailureAtThreshold = {
+  since: T0.subtract(tools.Duration.Days(1)).ms,
+  error: "timeout.cancellable.exceeded",
+} satisfies Sources.Services.SourceFailureRecord;
 
-export const sourceFailingSinceBelowThreshold = T0.subtract(tools.Duration.Hours(1)).ms;
+export const sourceFailureBelowThreshold = {
+  since: T0.subtract(tools.Duration.Hours(1)).ms,
+  error: "timeout.cancellable.exceeded",
+} satisfies Sources.Services.SourceFailureRecord;
 
 export const sourceArticleCounts = {
   total: tools.Int.nonNegative(10),
@@ -311,13 +320,12 @@ export const sourceListItem = {
   url: sourceUrlParts,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
-  quality: tools.Int.nonNegative(50),
+  quality: { value: tools.Int.nonNegative(50), alarming: false },
   cadence: {
     value: Sources.VO.SourceCadenceEnum.weekly,
     recent: tools.Int.nonNegative(8),
     window: tools.Int.positive(30),
   },
-  alarms: { quality: false, failing: false },
   failure: null,
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;

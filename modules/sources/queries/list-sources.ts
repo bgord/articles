@@ -1,5 +1,7 @@
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
+import type { SourceFailureView } from "+sources/services/source-failure";
+import type { SourceQualityView } from "+sources/services/source-quality";
 import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as VO from "+sources/value-objects";
 
@@ -9,19 +11,14 @@ export type SourceCadenceView = {
   window: tools.IntegerPositiveType;
 };
 
-export type SourceAlarms = { quality: boolean; failing: boolean };
-
-export type SourceFailure = { since: tools.TimestampValueType; error: string };
-
 export type SourceListItem = {
   id: VO.SourceIdType;
   url: SourceUrlPartsType;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
-  quality: tools.IntegerNonNegativeType | null;
+  quality: SourceQualityView;
   cadence: SourceCadenceView;
-  alarms: SourceAlarms;
-  failure: SourceFailure | null;
+  failure: SourceFailureView | null;
   lastAddedAt: tools.TimestampValueType | null;
 };
 

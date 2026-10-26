@@ -7,6 +7,8 @@ export type SourceArticleCounts = {
   delivered: tools.IntegerNonNegativeType;
 };
 
+export type SourceQualityView = { value: tools.IntegerNonNegativeType | null; alarming: boolean };
+
 export class SourceQuality {
   static readonly WINDOW = tools.Duration.Days(90);
 
@@ -30,5 +32,9 @@ export class SourceQuality {
 
   isAlarming(): boolean {
     return this.considered() >= SourceQuality.ALARM_CONSIDERED_THRESHOLD && this.kept() === 0;
+  }
+
+  view(): SourceQualityView {
+    return { value: this.value(), alarming: this.isAlarming() };
   }
 }

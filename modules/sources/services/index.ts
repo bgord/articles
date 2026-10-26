@@ -3,7 +3,7 @@ export * from "./feed-format-atom.strategy";
 export * from "./feed-format-rss.strategy";
 export * from "./source-cadence";
 export * from "./source-crawl-window";
-export * from "./source-failing";
+export * from "./source-failure";
 export * from "./source-quality";
 export * from "./source-url-candidates";
 export * from "./source-url-parts";

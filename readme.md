@@ -300,7 +300,7 @@ modules/
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-cadence.ts
 │   │   ├── source-crawl-window.ts
-│   │   ├── source-failing.ts
+│   │   ├── source-failure.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts

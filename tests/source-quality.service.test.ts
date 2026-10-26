@@ -81,4 +81,16 @@ describe("SourceQuality", () => {
 
     expect(quality.isAlarming()).toEqual(false);
   });
+
+  test("view - happy path", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
+
+    expect(quality.view()).toEqual({ value: tools.Int.nonNegative(50), alarming: false });
+  });
+
+  test("view - happy path - alarming", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed);
+
+    expect(quality.view()).toEqual({ value: tools.Int.nonNegative(0), alarming: true });
+  });
 });
