@@ -110,6 +110,10 @@ export const sourceFeedHtml = "<html><head><title>Example</title></head><body></
 
 export const sourceFeedMalformed = "not xml <<<";
 
+export const sourceFeedEtag = '"5f2a-1727776800"';
+
+export const sourceFeedLastModified = "Tue, 01 Oct 2024 10:00:00 GMT";
+
 export const sourcePageUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/blog");
 
 export const sourcePageAtomUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/atom.xml");

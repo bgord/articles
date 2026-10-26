@@ -30,6 +30,46 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     ]);
   });
 
+  test("not modified", async () => {
+    const adapter = new FeedReaderFastXmlParserAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 304 })),
+    });
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual([]);
+  });
+
+  test("conditional request", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.sourceFeedRss, {
+        headers: { etag: mocks.sourceFeedEtag, "last-modified": mocks.sourceFeedLastModified },
+      }),
+    );
+    const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
+    await adapter.read(mocks.sourceUrl);
+    using fetch = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(null, { status: 304 }));
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual([]);
+    expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, {
+      headers: { "if-none-match": mocks.sourceFeedEtag, "if-modified-since": mocks.sourceFeedLastModified },
+    });
+  });
+
+  test("conditional request - no validators", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRss));
+    const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
+    await adapter.read(mocks.sourceUrl);
+    using fetch = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(null, { status: 304 }));
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual([]);
+    expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, { headers: {} });
+  });
+
   test("not a feed", async () => {
     const adapter = new FeedReaderFastXmlParserAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedHtml)),

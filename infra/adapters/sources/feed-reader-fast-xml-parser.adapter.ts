@@ -17,12 +17,17 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     isArray: (name) => ["item", "entry", "link"].includes(name),
   });
 
+  private readonly validators = new Map<Sources.VO.SourceUrlType, Record<string, string>>();
+
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<Sources.Ports.FeedItemType>> {
-    const response = await this.deps.WebPageFetcher.fetch(url).catch((error) => {
+    const headers = this.validators.get(url);
+    const response = await this.deps.WebPageFetcher.fetch(url, { headers }).catch((error) => {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
     });
+
+    if (response.status === 304) return [];
 
     if (!response.ok) {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: `HTTP ${response.status}` });
@@ -39,7 +44,17 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     for (const format of this.formats) {
       const items = format.read(document);
 
-      if (items) return items;
+      if (!items) continue;
+
+      const etag = response.headers.get("etag");
+      const lastModified = response.headers.get("last-modified");
+
+      this.validators.set(url, {
+        ...(etag ? { "if-none-match": etag } : {}),
+        ...(lastModified ? { "if-modified-since": lastModified } : {}),
+      });
+
+      return items;
     }
 
     throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: "Unknown feed format" });
