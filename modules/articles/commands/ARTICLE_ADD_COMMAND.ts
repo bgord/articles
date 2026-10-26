@@ -14,6 +14,7 @@ export const ArticleAddCommand = v.object({
   payload: v.object({
     articleId: ArticleId,
     url: ArticleUrlValue,
+    commentsUrl: v.optional(ArticleUrlValue),
     source: ArticleSource,
     userId: Auth.VO.UserId,
   }),

@@ -13,6 +13,7 @@ describe("Article.add", async () => {
       const article = Articles.Aggregates.Article.add(
         mocks.articleId,
         mocks.articleUrl,
+        undefined,
         mocks.articleTitle,
         mocks.articleDescription,
         mocks.articleReadingTime,
@@ -34,6 +35,7 @@ describe("Article.add", async () => {
         undefined,
         undefined,
         undefined,
+        undefined,
         mocks.articleSourceWeb,
         mocks.userId,
         deps,
@@ -48,6 +50,7 @@ describe("Article.add", async () => {
       const article = Articles.Aggregates.Article.add(
         mocks.articleId,
         mocks.articleUrl,
+        mocks.articleCommentsUrl,
         mocks.articleTitle,
         mocks.articleDescription,
         mocks.articleReadingTime,

@@ -339,6 +339,7 @@ export const sourceListItem = {
 
 export const sourceCrawlWindowItem = {
   url: sourceFeedItemUrl,
+  commentsUrl: sourceFeedItemCommentsUrl,
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
@@ -398,6 +399,12 @@ export const sourceCrawlWindowItemAnother = {
 
 export const sourceCrawlWindowItemInvalidUrl = {
   url: "not a url",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlWindowItemInvalidCommentsUrl = {
+  url: sourceFeedItemUrl,
+  commentsUrl: "not a url",
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 

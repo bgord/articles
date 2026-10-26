@@ -57,6 +57,7 @@ export const handleArticleAddCommand =
     const article = Article.add(
       command.payload.articleId,
       url,
+      command.payload.commentsUrl,
       metatags.title,
       metatags.description,
       metatags.readingTime,

@@ -21,6 +21,8 @@ export const articleUrl = Articles.VO.ArticleUrl.fromString(
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
 
+export const articleCommentsUrl = v.parse(Articles.VO.ArticleUrlValue, "https://news.example.com/item?id=1");
+
 export const articleTitle = v.parse(Articles.VO.ArticleTitle, "Autumn comfort cat photos");
 
 export const articleDescription = v.parse(
@@ -59,6 +61,26 @@ export const GenericArticleAddedEvent = {
 } satisfies Articles.Events.ArticleAddedEventType;
 
 export const GenericArticleAddedFromRssEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_ADDED_EVENT",
+  payload: {
+    articleId,
+    url: articleUrl.get(),
+    commentsUrl: articleCommentsUrl,
+    title: articleTitle,
+    description: articleDescription,
+    readingTime: articleReadingTime,
+    source: articleSourceRss,
+    userId,
+  },
+} satisfies Articles.Events.ArticleAddedEventType;
+
+export const GenericArticleAddedFromRssWithoutCommentsEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,

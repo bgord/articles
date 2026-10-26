@@ -12,6 +12,7 @@ export const ArticleAddedEvent = v.object({
   payload: v.object({
     articleId: VO.ArticleId,
     url: VO.ArticleUrlValue,
+    commentsUrl: v.optional(VO.ArticleUrlValue),
     title: v.optional(VO.ArticleTitle),
     description: v.optional(VO.ArticleDescription),
     readingTime: v.optional(tools.IntegerPositive),
