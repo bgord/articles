@@ -308,6 +308,7 @@ modules/
 │       ├── feed-item-published-at.ts
 │       ├── source-articles-preview-limit.ts
 │       ├── source-cadence.ts
+│       ├── source-failing-threshold.ts
 │       ├── source-id.ts
 │       ├── source-recent-window.ts
 │       ├── source-status.ts

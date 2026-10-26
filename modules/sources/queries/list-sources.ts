@@ -9,7 +9,9 @@ export type SourceCadenceView = {
   window: tools.IntegerPositiveType;
 };
 
-export type SourceAlarms = { quality: boolean };
+export type SourceAlarms = { quality: boolean; failing: boolean };
+
+export type SourceFailure = { since: tools.TimestampValueType; error: string };
 
 export type SourceListItem = {
   id: VO.SourceIdType;
@@ -19,6 +21,7 @@ export type SourceListItem = {
   quality: tools.IntegerNonNegativeType | null;
   cadence: SourceCadenceView;
   alarms: SourceAlarms;
+  failure: SourceFailure | null;
   lastAddedAt: tools.TimestampValueType | null;
 };
 
