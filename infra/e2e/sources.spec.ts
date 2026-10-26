@@ -1,4 +1,4 @@
-// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł
+// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł działa
 import { expect, test } from "./test";
 
 test.describe("Sources - empty", () => {
@@ -126,6 +126,18 @@ test.describe("Sources - reader", () => {
     await expect(failing.getByTitle("timeout.cancellable.exceeded")).toHaveText("Feed failing");
     await expect(recent.getByText("Feed failing", { exact: true })).toBeHidden();
     await expect(healthy.getByText("Feed failing", { exact: true })).toBeHidden();
+  });
+
+  test("marks the avatar of the failing sources", async ({ page }) => {
+    const failing = page.getByRole("listitem", { name: "danluu.com" });
+    const recent = page.getByRole("listitem", { name: "jvns.ca" });
+    const alarm = page.getByRole("listitem", { name: "theverge.com" });
+
+    await page.goto("/sources");
+
+    await expect(failing.getByText("!", { exact: true })).toBeVisible();
+    await expect(recent.getByText("!", { exact: true })).toBeHidden();
+    await expect(alarm.getByText("!", { exact: true })).toBeHidden();
   });
 
   test("sorts the sources by the highest quality first", async ({ page }) => {
@@ -322,6 +334,7 @@ test.describe("Sources - reader", () => {
     await expect(healthy.getByText("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(mixed.getByText("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(silent.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
+    await expect(silent.getByText("Kanał nie działa", { exact: true })).toBeVisible();
 
     await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill(".com");
 

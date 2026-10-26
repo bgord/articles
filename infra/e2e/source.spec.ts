@@ -56,6 +56,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source")).toBeVisible();
+    await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
   });
 
   test("shows the alarm for a failing source", async ({ page }) => {
@@ -63,6 +64,8 @@ test.describe("Source - reader", () => {
 
     await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
     await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
+    await expect(page.getByText("You never keep articles from this source")).toBeHidden();
+    await expect(page.getByText("!", { exact: true })).toBeHidden();
   });
 
   test("hides the alarm for a source failing for less than a day", async ({ page }) => {
