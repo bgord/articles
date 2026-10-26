@@ -109,6 +109,7 @@ export const procrastinator = {
   inbox: [
     {
       url: "https://simonwillison.net/2026/Oct/22/sqlite-vectors/",
+      commentsUrl: "https://lobste.rs/s/x1y2z3/vector_search_in_sqlite",
       title: "Vector search in SQLite is now good enough for most side projects",
       description:
         "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",

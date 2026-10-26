@@ -101,7 +101,7 @@ export async function addTitleBlacklistToken(di: BootstrapType, userId: Auth.VO.
 export async function addArticle(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,
-  article: { url: string },
+  article: { url: string; commentsUrl?: string },
   sourceId: string | null,
 ) {
   const deps = { ...di.Adapters.System, ...di.Tools };
@@ -114,6 +114,9 @@ export async function addArticle(
       payload: {
         articleId,
         url: v.parse(Articles.VO.ArticleUrlValue, article.url),
+        commentsUrl: article.commentsUrl
+          ? v.parse(Articles.VO.ArticleUrlValue, article.commentsUrl)
+          : undefined,
         source: sourceId
           ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: v.parse(Sources.VO.SourceId, sourceId) }
           : { type: Articles.VO.ArticleSourceTypeEnum.web },

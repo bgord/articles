@@ -120,6 +120,10 @@ test.describe("Inbox - procrastinator", () => {
       "href",
       `/sources/${fixtures.procrastinator.source.id}`,
     );
+    await expect(row.getByRole("link", { name: "Open comments" })).toHaveAttribute(
+      "href",
+      "https://lobste.rs/s/x1y2z3/vector_search_in_sqlite",
+    );
     await expect(row.getByRole("button", { name: "Add simonwillison.net to sources" })).toBeVisible();
     await expect(row.getByRole("button", { name: "Mark as read" })).toBeVisible();
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
