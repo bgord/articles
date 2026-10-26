@@ -105,6 +105,7 @@ export const procrastinator = {
   email: "procrastinator@example.com",
   newspaperDeliveryEmail: "procrastinator@kindle.example.com",
   source: { id: "b8d4e1f2-7a3c-4e95-8b06-1c2d3e4f5a6b", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  hostWithoutFeed: "www.economist.com",
   inbox: [
     {
       url: "https://simonwillison.net/2026/Oct/22/sqlite-vectors/",
@@ -197,6 +198,7 @@ export const procrastinatorMutation = {
   email: "procrastinator-mutation@example.com",
   newspaperDeliveryEmail: "procrastinator-mutation@kindle.example.com",
   source: { id: "d1e2f3a4-5b6c-4d7e-8f90-a1b2c3d4e5f6", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  hostWithoutFeed: procrastinator.hostWithoutFeed,
   inbox: procrastinator.inbox,
 };
 

@@ -33,3 +33,7 @@ export async function addSourceCrawlFailure(di: BootstrapType, sourceId: string,
     bg.CorrelationStorage.get(),
   );
 }
+
+export async function addSourceFeedProbeWithoutFeed(di: BootstrapType, host: string) {
+  await di.Adapters.Sources.SourceFeedProbes.record(host, null);
+}

@@ -99,14 +99,30 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("button", { name: "Remove theverge.com" })).toBeVisible();
   });
 
-  test("rejects adding the same site to sources again", async ({ page }) => {
+  test("hides adding a site already in sources", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Apple cuts" });
 
     await page.goto("/");
 
-    await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
+  });
 
-    await expect(row.getByText("Could not add www.theverge.com to sources")).toBeVisible();
+  test("shows adding a site again after removing it from sources", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Apple cuts" });
+
+    await page.goto("/sources");
+
+    await page.getByRole("button", { name: "Remove theverge.com" }).click();
+    await page
+      .getByRole("dialog", { name: "Remove source" })
+      .getByRole("button", { name: "Remove", exact: true })
+      .click();
+
+    await expect(page.getByRole("button", { name: "Remove theverge.com" })).toBeHidden();
+
+    await page.goto("/");
+
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
   });
 

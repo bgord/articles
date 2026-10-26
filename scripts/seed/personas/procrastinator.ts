@@ -7,7 +7,7 @@ import { setArticleInterest } from "../assessments";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
 import { setNewspaperDeliveryEmail } from "../preferences";
-import { addSource } from "../sources";
+import { addSource, addSourceFeedProbeWithoutFeed } from "../sources";
 
 export async function seedProcrastinator(
   di: BootstrapType,
@@ -22,6 +22,8 @@ export async function seedProcrastinator(
   await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(persona.source.addedAgo))), () =>
     addSource(di, userId, persona.source),
   );
+
+  await addSourceFeedProbeWithoutFeed(di, persona.hostWithoutFeed);
 
   for (const article of persona.inbox) {
     await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(article.addedAgo))), async () => {

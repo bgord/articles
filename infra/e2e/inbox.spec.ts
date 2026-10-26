@@ -181,6 +181,15 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Add lobste.rs to sources" })).toBeHidden();
   });
 
+  test("hides adding to sources for an article from a site without a feed", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "euro zone" });
+
+    await page.goto("/");
+
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add www.economist.com to sources" })).toBeHidden();
+  });
+
   test("opens the source of an article", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Vector search" });
 
