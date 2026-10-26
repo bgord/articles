@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
+import { ArticleClickbait } from "./article-clickbait";
 import { ArticleMeta } from "./article-meta";
 import { ArticleRestore } from "./article-restore";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
@@ -46,10 +47,14 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         data-grow="1"
         data-minw="0"
         data-pl="3"
+        data-position="relative"
         data-stack="y"
         {...ui.InterestRail[props.assessments.band]}
+        {...(props.assessments.clickbait && { "data-bsl": "dashed" })}
         {...ui.Gap.inline}
       >
+        <ArticleClickbait {...props} />
+
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
         <div data-cross="center" data-stack="x" {...ui.Gap.block}>
