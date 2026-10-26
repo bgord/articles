@@ -300,6 +300,7 @@ modules/
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-cadence.ts
 │   │   ├── source-crawl-window.ts
+│   │   ├── source-failing.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
@@ -308,7 +309,6 @@ modules/
 │       ├── feed-item-published-at.ts
 │       ├── source-articles-preview-limit.ts
 │       ├── source-cadence.ts
-│       ├── source-failing-threshold.ts
 │       ├── source-id.ts
 │       ├── source-recent-window.ts
 │       ├── source-status.ts
