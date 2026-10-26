@@ -30,7 +30,9 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
         to="/sources/$sourceId"
         {...ui.Gap.cluster}
       >
-        <SourceAvatar {...props} />
+        <SourceAvatar {...props}>
+          {props.failure?.alarming && <ui.SourceAvatarBadge>!</ui.SourceAvatarBadge>}
+        </SourceAvatar>
 
         <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
           <div data-transform="truncate" title={props.url.full}>
