@@ -165,6 +165,7 @@ const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
   url: sourceUrlParts,
+  status: Sources.VO.SourceStatusEnum.active,
 } satisfies Articles.Queries.ArticleListSource;
 
 export const articleListSourceRssAnotherHost = {

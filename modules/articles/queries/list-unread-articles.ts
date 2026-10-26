@@ -8,7 +8,12 @@ import type * as SourcesVO from "+sources/value-objects";
 
 export type ArticleListSource =
   | { type: VO.ArticleSourceTypeEnum.web }
-  | { type: VO.ArticleSourceTypeEnum.rss; sourceId: SourcesVO.SourceIdType; url: SourceUrlPartsType };
+  | {
+      type: VO.ArticleSourceTypeEnum.rss;
+      sourceId: SourcesVO.SourceIdType;
+      url: SourceUrlPartsType;
+      status: SourcesVO.SourceStatusEnum;
+    };
 
 export type ArticleListItem = {
   id: VO.ArticleIdType;

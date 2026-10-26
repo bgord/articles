@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock, Globe, Rss } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
+import { SourceStatusEnum } from "../../modules/sources/value-objects/source-status";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 
@@ -32,7 +33,15 @@ export function ArticleMeta(props: ArticleListItem) {
           : t("article.reading_time", { minutes: props.readingTime })}
       </span>
 
-      {props.source.type === ArticleSourceTypeEnum.rss && (
+      {props.source.type === ArticleSourceTypeEnum.rss &&
+        props.source.status === SourceStatusEnum.removed && (
+          <span data-color="neutral-500" data-cross="center" data-stack="x" {...ui.Gap.inline}>
+            <Rss data-size="xs" />
+            {props.source.url.host}
+          </span>
+        )}
+
+      {props.source.type === ArticleSourceTypeEnum.rss && props.source.status === SourceStatusEnum.active && (
         <Link
           data-color="neutral-500"
           data-cross="center"

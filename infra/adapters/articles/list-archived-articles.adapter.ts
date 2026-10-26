@@ -27,7 +27,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         createdAt: true,
         updatedAt: true,
       },
-      with: { rssSource: { columns: { id: true, url: true } } },
+      with: { rssSource: { columns: { id: true, url: true, status: true } } },
       where: and(
         eq(Schema.articles.userId, userId),
         inArray(Schema.articles.status, statuses),
@@ -59,6 +59,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
                 type: Articles.VO.ArticleSourceTypeEnum.rss,
                 sourceId: rssSource.id,
                 url: Sources.Services.SourceUrlParts.from(rssSource.url),
+                status: rssSource.status,
               }
             : { type: Articles.VO.ArticleSourceTypeEnum.web },
           actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),

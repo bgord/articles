@@ -61,6 +61,15 @@ test.describe("Sources - reader-mutation", () => {
     await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
   });
 
+  test("shows the removed source of an archived article without a link", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://jvns.ca/posts/1" });
+
+    await page.goto("/archive");
+
+    await expect(row.getByText("jvns.ca", { exact: true })).toBeVisible();
+    await expect(row.getByRole("link", { name: "jvns.ca", exact: true })).toBeHidden();
+  });
+
   test("removes the last source", async ({ page }) => {
     await page.goto("/sources");
 

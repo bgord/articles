@@ -26,7 +26,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
         revision: true,
         createdAt: true,
       },
-      with: { rssSource: { columns: { id: true, url: true } } },
+      with: { rssSource: { columns: { id: true, url: true, status: true } } },
       where: and(
         eq(Schema.articles.userId, userId),
         eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
@@ -71,6 +71,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
               type: Articles.VO.ArticleSourceTypeEnum.rss,
               sourceId: rssSource.id,
               url: Sources.Services.SourceUrlParts.from(rssSource.url),
+              status: rssSource.status,
             }
           : { type: Articles.VO.ArticleSourceTypeEnum.web };
         const { origin, host } = new URL(article.url);
