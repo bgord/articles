@@ -207,6 +207,14 @@ export const sources = sqliteTable(
   ],
 );
 
+export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
+  sourceId: text("sourceId", { length: 36 }).primaryKey().$type<SourceIdType>(),
+  failingSince: timestamp("failingSince").notNull(),
+  lastFailedAt: timestamp("lastFailedAt").notNull(),
+  lastCorrelationId: text("lastCorrelationId").notNull().$type<bg.CorrelationIdType>(),
+  lastError: text("lastError").notNull(),
+});
+
 export const titleBlacklist = sqliteTable(
   "title_blacklist",
   {

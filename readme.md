@@ -285,6 +285,7 @@ modules/
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
+│   │   ├── source-crawl-failures.ts
 │   │   ├── source-crawl-rejections.ts
 │   │   └── source-repository.ts
 │   ├── queries
@@ -411,6 +412,7 @@ infra/
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
 │   │   ├── list-sources.adapter.ts
+│   │   ├── source-crawl-failures.adapter.ts
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts
 │   │   ├── source-crawl-rejections-noop.adapter.ts
 │   │   └── source-crawl-rejections.adapter.ts
