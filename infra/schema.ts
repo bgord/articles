@@ -215,6 +215,12 @@ export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
   lastError: text("lastError").notNull(),
 });
 
+export const sourceFeedProbes = sqliteTable("source_feed_probes", {
+  host: text("host").primaryKey(),
+  feedUrl: text("feedUrl").$type<SourceUrlType>(),
+  checkedAt: timestamp("checkedAt").notNull(),
+});
+
 export const titleBlacklist = sqliteTable(
   "title_blacklist",
   {

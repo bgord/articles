@@ -281,12 +281,14 @@ modules/
 │   ├── jobs
 │   │   └── SOURCE_CRAWL_JOB.ts
 │   ├── policies
-│   │   └── source-crawl-scheduler.ts
+│   │   ├── source-crawl-scheduler.ts
+│   │   └── source-feed-prober.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
 │   │   ├── source-crawl-failures.ts
 │   │   ├── source-crawl-rejections.ts
+│   │   ├── source-feed-probes.ts
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
@@ -417,7 +419,8 @@ infra/
 │   │   ├── source-crawl-failures.adapter.ts
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts
 │   │   ├── source-crawl-rejections-noop.adapter.ts
-│   │   └── source-crawl-rejections.adapter.ts
+│   │   ├── source-crawl-rejections.adapter.ts
+│   │   └── source-feed-probes.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
