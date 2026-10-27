@@ -1,15 +1,18 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import type { ArticleDismissResponse } from "../../app/http/articles/article-dismiss";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function ArticleDismiss(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
   const router = useRouter();
+  const undo = useArticleUndo();
   const shortcut = useArticleShortcut<HTMLButtonElement>(ShortcutDefinitions.DismissArticle, props.id);
 
   const mutation = bg.useMutation({
@@ -19,7 +22,9 @@ export function ArticleDismiss(props: ArticleUnreadItem) {
         credentials: "include",
         headers: bg.WeakETag.fromRevision(props.revision),
       }),
-    onSuccess: async () => {
+    onSuccess: async (response) => {
+      const { revision }: ArticleDismissResponse = await response.json();
+      undo.set({ id: props.id, revision, kind: ArticleUndoKind.dismissed });
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
     },
   });
