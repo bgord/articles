@@ -48,7 +48,7 @@ test.describe("Sources - reader", () => {
     await page.goto("/sources");
 
     await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
-    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
       /theverge\.com/,
       /example-company-with-a-very-long-domain-name\.com/,
@@ -239,14 +239,13 @@ test.describe("Sources - reader", () => {
     await page.getByRole("searchbox", { name: "Search sources" }).fill("lobste");
 
     await expect(page).toHaveURL("/sources?query=lobste");
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/lobste\.rs/]);
 
     await page.getByRole("search").getByRole("button", { name: "Clear" }).click();
 
     await expect(page).toHaveURL("/sources");
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue("");
-    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
   });
 
   test("keeps the search and the sort from the url", async ({ page }) => {
@@ -254,7 +253,6 @@ test.describe("Sources - reader", () => {
 
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue(".com");
     await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("name_z_a");
-    await expect(page.getByText("3 feeds", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
       /theverge\.com/,
       /example-company-with-a-very-long-domain-name\.com/,
@@ -267,7 +265,6 @@ test.describe("Sources - reader", () => {
 
     await page.getByRole("searchbox", { name: "Search sources" }).fill("no-such-source");
 
-    await expect(page.getByText("0 feeds", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
     await expect(page.getByText("No sources yet")).toBeHidden();
   });
@@ -282,7 +279,7 @@ test.describe("Sources - reader", () => {
 
     await page.reload();
 
-    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
   });
 
   test("keeps the source when removing is cancelled", async ({ page }) => {
@@ -329,19 +326,11 @@ test.describe("Sources - reader", () => {
     await context.addCookies([{ name: "language", value: "pl", url: baseURL }]);
     await page.goto("/sources");
 
-    await expect(page.getByText("7 kanałów", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
     await expect(sparse.getByText("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(healthy.getByText("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(mixed.getByText("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(silent.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
     await expect(silent.getByText("Kanał nie działa", { exact: true })).toBeVisible();
-
-    await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill(".com");
-
-    await expect(page.getByText("3 kanały", { exact: true })).toBeVisible();
-
-    await page.getByRole("searchbox", { name: "Szukaj źródeł" }).fill("jvns");
-
-    await expect(page.getByText("1 kanał", { exact: true })).toBeVisible();
   });
 });

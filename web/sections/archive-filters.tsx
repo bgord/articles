@@ -7,9 +7,8 @@ import {
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 
-export function ArchiveFilters(props: { count: number }) {
+export function ArchiveFilters() {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
   const navigate = archiveRoute.useNavigate();
   const search = archiveRoute.useSearch();
 
@@ -64,18 +63,6 @@ export function ArchiveFilters(props: { count: number }) {
           disabled={pristine}
           onClick={() => navigate({ replace: true, resetScroll: false, search: {}, to: "/archive" })}
         />
-
-        <small data-color="neutral-500" data-ml="auto" data-shrink="0">
-          {t("archive.count", {
-            count: props.count,
-            noun: pluralize({
-              value: props.count,
-              singular: t("archive.noun.singular"),
-              plural: t("archive.noun.plural"),
-              genitive: t("archive.noun.genitive"),
-            }),
-          })}
-        </small>
       </div>
     </search>
   );

@@ -1,12 +1,10 @@
 import * as bg from "@bgord/ui";
 import * as SourceListFiltersForm from "../../app/services/source-list-filters-form";
-import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
 
-export function SourceListFilters(props: { matching: ReadonlyArray<SourceListItem> }) {
+export function SourceListFilters() {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
   const navigate = sourcesRoute.useNavigate();
   const search = sourcesRoute.useSearch();
 
@@ -62,18 +60,6 @@ export function SourceListFilters(props: { matching: ReadonlyArray<SourceListIte
           disabled={pristine}
           onClick={() => navigate({ replace: true, resetScroll: false, search: {}, to: "/sources" })}
         />
-
-        <small data-color="neutral-500" data-ml="auto" data-shrink="0">
-          {t("source.list.count", {
-            count: props.matching.length,
-            noun: pluralize({
-              value: props.matching.length,
-              singular: t("source.list.noun.singular"),
-              plural: t("source.list.noun.plural"),
-              genitive: t("source.list.noun.genitive"),
-            }),
-          })}
-        </small>
       </div>
     </search>
   );

@@ -41,11 +41,14 @@ export const ArticleListArchive =
 
     const entries = articles.data.entries.map((article) => {
       const interest = interests.get(article.id) ?? null;
-      const clickbait = clickbaits.get(article.id) ?? null;
 
       return {
         ...article,
-        assessments: { interest, band: Assessments.Services.InterestBand.from(interest), clickbait },
+        assessments: {
+          interest,
+          band: Assessments.Services.InterestBand.from(interest),
+          clickbait: clickbaits.get(article.id) ?? null,
+        },
       };
     });
 

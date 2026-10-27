@@ -16,18 +16,7 @@ export function InboxHeader() {
         <h1 data-cross="center" data-stack="x">
           {t("app.inbox")}
 
-          {articles.count > 0 && (
-            <span
-              data-color="neutral-500"
-              data-fs="base"
-              data-fw="medium"
-              data-lh="none"
-              data-ml="2"
-              data-transform="font-variant-numeric"
-            >
-              {articles.count}
-            </span>
-          )}
+          {articles.count > 0 && <ui.HeadingCount count={articles.count} />}
         </h1>
 
         <NewspaperStart />

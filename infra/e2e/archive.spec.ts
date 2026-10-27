@@ -40,7 +40,7 @@ test.describe("Archive - reader", () => {
     await page.goto("/archive");
 
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
-    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("20", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
     await expect(page.getByRole("main").getByRole("listitem").nth(0)).toContainText("lobste.rs/posts/1");
     await expect(page.getByRole("main").getByRole("listitem").nth(1)).toContainText("theverge.com/posts/1");
@@ -92,7 +92,7 @@ test.describe("Archive - reader", () => {
     await page.getByRole("combobox", { name: "Status" }).selectOption("delivered");
 
     await expect(page).toHaveURL("/archive?status=delivered");
-    await expect(page.getByText("10 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: "Delivered" })).toHaveCount(
       10,
     );
@@ -106,7 +106,7 @@ test.describe("Archive - reader", () => {
     await page.getByRole("searchbox", { name: "Search archive" }).fill("theverge");
 
     await expect(page).toHaveURL("/archive?query=theverge");
-    await expect(page.getByText("10 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
     await expect(page.getByRole("listitem", { name: "theverge.com" })).toHaveCount(10);
   });
 
@@ -116,7 +116,7 @@ test.describe("Archive - reader", () => {
     await page.getByRole("searchbox", { name: "Search archive" }).fill("ve");
 
     await expect(page).toHaveURL("/archive?query=ve");
-    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("20", { exact: true })).toBeVisible();
   });
 
   test("shows no matches for a search", async ({ page }) => {
@@ -124,7 +124,7 @@ test.describe("Archive - reader", () => {
 
     await expect(page.getByText("No articles match")).toBeVisible();
     await expect(page.getByText("Try another word or status")).toBeVisible();
-    await expect(page.getByText("0 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("0", { exact: true })).toBeHidden();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
     await expect(page.getByText("Nothing archived yet")).toBeHidden();
   });
@@ -137,7 +137,7 @@ test.describe("Archive - reader", () => {
     await expect(page).toHaveURL("/archive");
     await expect(page.getByRole("searchbox", { name: "Search archive" })).toHaveValue("");
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
-    await expect(page.getByText("20 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("20", { exact: true })).toBeVisible();
   });
 
   test("loads more articles", async ({ page }) => {
@@ -145,7 +145,7 @@ test.describe("Archive - reader", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("40 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("40", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
   });
 

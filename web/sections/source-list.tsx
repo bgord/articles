@@ -39,7 +39,7 @@ export function SourceList() {
 
   return (
     <div data-stack="y" {...ui.Gap.block}>
-      <SourceListFilters matching={matching} />
+      <SourceListFilters />
 
       <ul data-stack="y">
         {matching.map((source, index) => (

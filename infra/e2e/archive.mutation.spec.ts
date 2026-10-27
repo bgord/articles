@@ -12,12 +12,12 @@ test.describe("Archive - reader-archive-mutation", () => {
     await row.getByRole("button", { name: "Restore to inbox" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByText("4 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("4", { exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByText("4 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("4", { exact: true })).toBeVisible();
 
     await page.goto("/");
 
@@ -33,12 +33,12 @@ test.describe("Archive - reader-archive-mutation", () => {
     await row.getByRole("button", { name: "Restore to inbox" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByText("3 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("3", { exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByText("3 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("3", { exact: true })).toBeVisible();
 
     await page.goto("/");
 
