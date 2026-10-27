@@ -6,6 +6,7 @@ import type * as Preferences from "+preferences";
 import * as ArticlesInvariants from "+articles/invariants";
 import { NewspaperScheduledEvent } from "../events/NEWSPAPER_SCHEDULED_EVENT";
 import { NewspaperArticleCount } from "../invariants/newspaper-article-count";
+import { NewspaperArticleIsLegible } from "../invariants/newspaper-article-is-legible";
 import { NewspaperArticlesAreDistinct } from "../invariants/newspaper-articles-are-distinct";
 import { NewspaperArticlesAreNotReserved } from "../invariants/newspaper-articles-are-not-reserved";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
@@ -38,6 +39,7 @@ export const handleNewspaperSendCommand =
         requesterId: command.payload.userId,
       });
       ArticlesInvariants.ArticleIsUnread.enforce({ status: article.status });
+      NewspaperArticleIsLegible.enforce({ kind: article.kind });
     }
 
     const since = new NewspaperReservationWindow(deps.Clock.now()).start();

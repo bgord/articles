@@ -181,6 +181,28 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("NewspaperArticleIsLegible", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
+      .mockResolvedValue(mocks.articleOwnershipVideo);
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdHeaders,
+        body: JSON.stringify({ articleIds: [mocks.articleId, mocks.anotherArticleId] }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "newspaper.article.is.legible");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("NewspaperArticlesAreNotReserved", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -216,9 +238,7 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
-    spies
-      .use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get"))
-      .mockResolvedValue(null);
+    spies.use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get")).mockResolvedValue(null);
 
     const response = await server.request(
       url,
