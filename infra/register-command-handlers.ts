@@ -41,6 +41,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       MetatagsScraper: Adapters.Articles.MetatagsScraper,
       ArticleUrlNormalizer: new ArticlesServices.ArticleUrlNormalizerMarketingParamsStrategy(),
       GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
+      ListArticleHostBlacklistQuery: Adapters.Articles.ListArticleHostBlacklistQuery,
       ListArticleTitleBlacklistQuery: Adapters.Articles.ListArticleTitleBlacklistQuery,
     }),
   );

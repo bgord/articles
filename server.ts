@@ -194,6 +194,10 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistTokenRemove(deps)),
   );
+  articles.get(
+    "/host-blacklist",
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistList(Adapters.Articles)),
+  );
   articles.post(
     "/host-blacklist/add",
     Tools.ShieldCaptcha.handle(),
