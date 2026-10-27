@@ -77,14 +77,21 @@ export function ArticleUndo(props: ArticleUndoEntry) {
         {...ui.Gap.inline}
         {...swipe}
       >
-        <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-          <output aria-live="polite" data-fs="sm" data-grow="1">
-            {t(labels[props.kind])}
+        <div data-cross="center" data-md-gap="1" data-stack="x" {...ui.Gap.cluster}>
+          <output aria-live="polite" data-grow="1" data-minw="0" data-stack="y">
+            <span data-color="neutral-500" data-fs="xs">
+              {t(labels[props.kind])}
+            </span>
+
+            <span data-fs="sm" data-transform="truncate" title={props.title ?? props.url.full}>
+              {props.title ?? props.url.full}
+            </span>
           </output>
 
           <button
             aria-busy={mutation.isLoading}
             className="c-button"
+            data-md-px="2"
             data-variant="ghost"
             disabled={mutation.isLoading}
             onClick={() => mutation.mutate()}

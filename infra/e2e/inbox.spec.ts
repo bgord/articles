@@ -360,6 +360,19 @@ test.describe("Inbox - procrastinator", () => {
     await expect(undo).toBeHidden();
   });
 
+  test("shows the url in the undo for an article without a title", async ({ page }) => {
+    await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "danluu.com" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Dismiss" }).click();
+
+    await expect(undo.getByText("https://danluu.com/slow-websites-2026/")).toBeVisible();
+  });
+
   test("keeps the undo while hovered", async ({ page }) => {
     await page.clock.install();
     await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));

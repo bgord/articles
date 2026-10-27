@@ -9,6 +9,8 @@ export enum ArticleUndoKind {
 export type ArticleUndoEntry = {
   id: ArticleUnreadItem["id"];
   revision: ArticleUnreadItem["revision"];
+  title: ArticleUnreadItem["title"];
+  url: ArticleUnreadItem["url"];
   kind: ArticleUndoKind;
 };
 

@@ -197,6 +197,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+    await expect(undo.getByText("Why I stopped using ORMs")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 4", exact: true })).toBeVisible();
 
     await undo.getByRole("button", { name: "Undo" }).click();
@@ -223,6 +224,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
+    await expect(undo.getByText("Why I stopped using ORMs")).toBeVisible();
 
     await page.keyboard.press("j");
 

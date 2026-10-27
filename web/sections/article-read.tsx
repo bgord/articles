@@ -24,7 +24,7 @@ export function ArticleRead(props: ArticleUnreadItem) {
       }),
     onSuccess: async (response) => {
       const { revision }: ArticleReadResponse = await response.json();
-      undo.set({ id: props.id, revision, kind: ArticleUndoKind.read });
+      undo.set({ id: props.id, revision, kind: ArticleUndoKind.read, title: props.title, url: props.url });
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
     },
   });

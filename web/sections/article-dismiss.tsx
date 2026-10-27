@@ -24,7 +24,13 @@ export function ArticleDismiss(props: ArticleUnreadItem) {
       }),
     onSuccess: async (response) => {
       const { revision }: ArticleDismissResponse = await response.json();
-      undo.set({ id: props.id, revision, kind: ArticleUndoKind.dismissed });
+      undo.set({
+        id: props.id,
+        revision,
+        kind: ArticleUndoKind.dismissed,
+        title: props.title,
+        url: props.url,
+      });
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
     },
   });
