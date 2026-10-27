@@ -20,6 +20,13 @@ export const StartNewspaper: ShortcutType = {
   label: "inbox.shortcuts.newspaper",
 };
 
+export const NextArticle: ShortcutType = { keys: "j", trigger: "j", label: "article.shortcuts.next" };
+export const PreviousArticle: ShortcutType = {
+  keys: "k",
+  trigger: "k",
+  label: "article.shortcuts.previous",
+};
+
 export const FocusArchiveSearch: ShortcutType = {
   keys: "/",
   trigger: "/",
@@ -43,7 +50,12 @@ export const FocusTitleBlacklist: ShortcutType = {
   label: "profile.title_blacklist.shortcuts.focus",
 };
 
-export const InboxGroup: Array<ShortcutType> = [FocusArticleAdd, StartNewspaper];
+export const InboxGroup: Array<ShortcutType> = [
+  FocusArticleAdd,
+  StartNewspaper,
+  NextArticle,
+  PreviousArticle,
+];
 
 export const ArchiveGroup: Array<ShortcutType> = [FocusArchiveSearch];
 
