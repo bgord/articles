@@ -4,7 +4,7 @@ import type * as VO from "+articles/value-objects";
 class ArticleHostNotBlacklistedError extends Error {}
 
 type ArticleHostNotBlacklistedConfigType = {
-  host: string;
+  host: VO.ArticleHostType;
   blacklist: ReadonlyArray<VO.ArticleHostType>;
 };
 

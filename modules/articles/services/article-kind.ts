@@ -2,9 +2,9 @@
 import * as VO from "+articles/value-objects";
 
 export class ArticleKind {
-  static from(url: VO.ArticleUrlValueType): VO.ArticleKindEnum {
-    const { hostname, pathname } = new URL(url);
-    const host = hostname.replace(/^www\./, "");
+  static from(url: VO.ArticleUrl): VO.ArticleKindEnum {
+    const host = url.host();
+    const { pathname } = new URL(url.get());
 
     if (host === "youtu.be") return VO.ArticleKindEnum.video;
 

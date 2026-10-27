@@ -1,4 +1,4 @@
-// cSpell:ignore oembed nytimes
+// cSpell:ignore oembed nytimes anexample
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -145,7 +145,7 @@ export const GenericArticleRestoredEvent = {
 
 const articleListItem = {
   id: articleId,
-  url: Articles.Services.ArticleUrlParts.from(articleUrl.get()),
+  url: { full: articleUrl.get(), host: articleUrl.host(), path: articleUrl.path() },
   kind: Articles.VO.ArticleKindEnum.article,
   commentsUrl: null,
   title: articleTitle,
@@ -303,6 +303,12 @@ export const articleHostBlacklistMatching = [v.parse(Articles.VO.ArticleHost, "e
 
 export const articleHostBlacklistHost = v.parse(Articles.VO.ArticleHost, "nytimes.com");
 
+export const articleHost = v.parse(Articles.VO.ArticleHost, "example.com");
+
+export const articleHostSubdomain = v.parse(Articles.VO.ArticleHost, "blog.www.example.com");
+
+export const articleHostWithoutLabelBoundary = v.parse(Articles.VO.ArticleHost, "anexample.com");
+
 export const articleHostBlacklistItem = {
   host: articleHostBlacklistHost,
   createdAt: T0.ms,
@@ -376,28 +382,6 @@ export const GenericArticleHostBlacklistHostRemovedEvent = {
   name: "ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT",
   payload: { host: articleHostBlacklistHost, userId },
 } satisfies Articles.Events.ArticleHostBlacklistHostRemovedEventType;
-
-export const articleUrlWithWww = v.parse(
-  Articles.VO.ArticleUrlValue,
-  "https://www.example.com/autumn-comfort-cat-photos?format=amp",
-);
-
-export const articleUrlWithWwwParts = {
-  full: articleUrlWithWww,
-  host: "example.com",
-  path: "/autumn-comfort-cat-photos?format=amp",
-} satisfies Articles.Services.ArticleUrlPartsType;
-
-export const articleUrlSubdomain = v.parse(
-  Articles.VO.ArticleUrlValue,
-  "https://blog.www.example.com/autumn-comfort-cat-photos",
-);
-
-export const articleUrlSubdomainParts = {
-  full: articleUrlSubdomain,
-  host: "blog.www.example.com",
-  path: "/autumn-comfort-cat-photos",
-} satisfies Articles.Services.ArticleUrlPartsType;
 
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 

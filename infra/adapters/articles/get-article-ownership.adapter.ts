@@ -14,7 +14,7 @@ class GetArticleOwnershipQueryDrizzle implements Articles.Queries.GetArticleOwne
 
     return {
       status: article.status,
-      kind: Articles.Services.ArticleKind.from(article.url),
+      kind: Articles.Services.ArticleKind.from(Articles.VO.ArticleUrl.fromValue(article.url)),
       userId: article.userId,
     };
   }

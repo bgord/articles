@@ -8,7 +8,6 @@ import { ArticleUrlIsUnique } from "../invariants/article-url-is-unique";
 import { ArticleUrlIsUniqueAmongUnread } from "../invariants/article-url-is-unique-among-unread";
 import { ArticleTitleTokenizer } from "../services/article-title-tokenizer";
 import type { ArticleUrlNormalizerStrategy } from "../services/article-url-normalizer.strategy";
-import { ArticleUrlParts } from "../services/article-url-parts";
 import { ArticleSourceTypeEnum } from "../value-objects/article-source-type";
 import { ArticleStatusEnum } from "../value-objects/article-status";
 import { ArticleUrl } from "../value-objects/article-url";
@@ -52,7 +51,7 @@ export const handleArticleAddCommand =
     const hostBlacklist = await deps.ListArticleHostBlacklistQuery.execute(command.payload.userId);
 
     ArticleHostNotBlacklisted.enforce({
-      host: ArticleUrlParts.from(url.get()).host,
+      host: url.host(),
       blacklist: hostBlacklist.data.map((item) => item.host),
     });
 

@@ -5,43 +5,43 @@ import * as mocks from "./mocks";
 
 describe("ArticleKind", () => {
   test("happy path - youtube watch", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeVideoUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeVideoUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.video);
   });
 
   test("happy path - youtube watch without www", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeVideoUrlWithoutWww.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeVideoUrlWithoutWww);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.video);
   });
 
   test("happy path - youtube shorts", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeShortsUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeShortsUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.video);
   });
 
   test("happy path - youtube live", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeLiveUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeLiveUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.video);
   });
 
   test("happy path - youtu.be", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeShortUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeShortUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.video);
   });
 
   test("happy path - youtube handle", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeHandleUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeHandleUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
   });
 
   test("happy path - article", () => {
-    const result = Articles.Services.ArticleKind.from(mocks.articleUrl.get());
+    const result = Articles.Services.ArticleKind.from(mocks.articleUrl);
 
     expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
   });

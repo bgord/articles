@@ -45,20 +45,24 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       limit: bg.Page.take(config.limit),
     });
 
-    const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
-      ...article,
-      url: Articles.Services.ArticleUrlParts.from(article.url),
-      kind: Articles.Services.ArticleKind.from(article.url),
-      source: rssSource
-        ? {
-            type: Articles.VO.ArticleSourceTypeEnum.rss,
-            sourceId: rssSource.id,
-            url: Sources.Services.SourceUrlParts.from(rssSource.url),
-            status: rssSource.status,
-          }
-        : { type: Articles.VO.ArticleSourceTypeEnum.web },
-      actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
-    }));
+    const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => {
+      const url = Articles.VO.ArticleUrl.fromValue(article.url);
+
+      return {
+        ...article,
+        url: { full: url.get(), host: url.host(), path: url.path() },
+        kind: Articles.Services.ArticleKind.from(url),
+        source: rssSource
+          ? {
+              type: Articles.VO.ArticleSourceTypeEnum.rss,
+              sourceId: rssSource.id,
+              url: Sources.Services.SourceUrlParts.from(rssSource.url),
+              status: rssSource.status,
+            }
+          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+        actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
+      };
+    });
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),
