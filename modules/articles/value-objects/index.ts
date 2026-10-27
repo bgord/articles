@@ -13,5 +13,7 @@ export * from "./article-status";
 export * from "./article-title";
 export * from "./article-title-blacklist-stream";
 export * from "./article-title-token";
+export * from "./article-unread-cursor";
+export * from "./article-unread-page-limit";
 export * from "./article-url";
 export * from "./article-url-value";
