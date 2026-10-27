@@ -63,6 +63,19 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByText("Inbox zero")).toBeHidden();
   });
 
+  test("refreshes the inbox when the app becomes visible", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 10 } });
+    });
+
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+
+    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
+  });
+
   test("lists the unread articles by the newest first", async ({ page }) => {
     await page.goto("/");
 
