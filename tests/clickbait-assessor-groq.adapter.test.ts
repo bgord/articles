@@ -15,7 +15,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
 
     const result = await adapter.assess(mocks.articleAssessmentText);
 
-    expect(result).toEqual(mocks.articleClickbaitAssessment);
+    expect(result).toEqual(true);
     expect(fetch).toHaveBeenCalledWith("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       signal: expect.any(AbortSignal),

@@ -108,10 +108,6 @@ export const GenericArticleInterestPredictJob = {
   payload: { articleId },
 } satisfies Assessments.Jobs.ArticleInterestPredictJobType;
 
-export const articleClickbaitAssessment = {
-  clickbait: true,
-} satisfies Assessments.Ports.ClickbaitAssessment;
-
 export const clickbaitAssessorApiKey = "groq-api-key";
 
 export const clickbaitCompletion = {

@@ -27,7 +27,7 @@ Answer only with JSON: {"clickbait": true|false}`;
     private readonly deps: Dependencies,
   ) {}
 
-  async assess(text: string): Promise<Assessments.Ports.ClickbaitAssessment> {
+  async assess(text: string): Promise<boolean> {
     const response = await this.deps.TimeoutCancellableRunner.cancellable(
       (signal) =>
         fetch(ClickbaitAssessorGroqAdapter.URL, {
@@ -53,6 +53,6 @@ Answer only with JSON: {"clickbait": true|false}`;
     const completion = v.safeParse(Completion, await response.json().catch(() => null));
     if (!completion.success) throw new Error(Assessments.Ports.ClickbaitAssessorError.Unavailable);
 
-    return { clickbait: completion.output.choices[0].message.content.clickbait };
+    return completion.output.choices[0].message.content.clickbait;
   }
 }

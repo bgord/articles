@@ -17,12 +17,12 @@ export const ArticleClickbaitAssessJobHandler =
     const text = ArticleAssessmentText.compose(article);
     if (text === null) return;
 
-    const assessment = await deps.ClickbaitAssessor.assess(text);
-    if (!assessment) return;
+    const clickbait = await deps.ClickbaitAssessor.assess(text);
+    if (clickbait === null) return;
 
     await deps.ArticleClickbaitRepository.save({
       articleId: job.payload.articleId,
       userId: article.userId,
-      clickbait: assessment.clickbait,
+      clickbait,
     });
   };

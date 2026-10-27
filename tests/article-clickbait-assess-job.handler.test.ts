@@ -52,7 +52,7 @@ describe("ArticleClickbaitAssessJobHandler", async () => {
       .mockResolvedValue(mocks.articleContent);
     const assess = spies
       .use(spyOn(di.Adapters.Assessments.ClickbaitAssessor, "assess"))
-      .mockResolvedValue(mocks.articleClickbaitAssessment);
+      .mockResolvedValue(true);
     const save = spies
       .use(spyOn(di.Adapters.Assessments.ArticleClickbaitRepository, "save"))
       .mockResolvedValue(undefined);
