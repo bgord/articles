@@ -186,4 +186,55 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
     await expect(page.getByRole("listitem", { name: "danluu.com" })).toHaveAttribute("aria-current", "true");
   });
+
+  test("undoes marking an article as read", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(row).toBeHidden();
+    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 4", exact: true })).toBeVisible();
+
+    await undo.getByRole("button", { name: "Undo" }).click();
+
+    await expect(undo).toBeHidden();
+    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toHaveText(/Why I stopped using ORMs/);
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(row).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+  });
+
+  test("undoes dismissing an article with the keyboard", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("j");
+    await page.keyboard.press("d");
+
+    await expect(row).toBeHidden();
+    await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
+
+    await page.keyboard.press("j");
+
+    await expect(page.getByRole("listitem", { name: "Making Architecture Matter" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    await page.keyboard.press("u");
+
+    await expect(undo).toBeHidden();
+    await expect(row).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+  });
 });

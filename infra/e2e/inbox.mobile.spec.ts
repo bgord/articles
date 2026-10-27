@@ -22,6 +22,20 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeInViewport({ ratio: 1 });
   });
 
+  test("keeps the undo within the viewport", async ({ page }) => {
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(undo.getByRole("button", { name: "Undo" })).toBeInViewport({ ratio: 1 });
+    await expect(undo.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
+  });
+
   test("shows the disabled clear button before the article url is typed", async ({ page }) => {
     await page.goto("/");
 
