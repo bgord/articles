@@ -8,6 +8,7 @@ test.describe("Inbox - empty", () => {
   test("shows the inbox empty state", async ({ page }) => {
     await page.goto("/");
 
+    await expect(page).toHaveTitle("Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Inbox");
     await expect(page.getByText("Inbox zero")).toBeVisible();
     await expect(
@@ -59,6 +60,7 @@ test.describe("Inbox - procrastinator", () => {
   test("shows the unread count", async ({ page }) => {
     await page.goto("/");
 
+    await expect(page).toHaveTitle("[10] Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
     await expect(page.getByText("Inbox zero")).toBeHidden();
   });

@@ -11,6 +11,7 @@ test.describe("Source - reader", () => {
     await page.getByRole("link", { name: /lobste\.rs/ }).click();
 
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
+    await expect(page).toHaveTitle("lobste.rs - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "lobste.rs" })).toBeVisible();
 
     await page.getByRole("link", { name: "Back" }).click();

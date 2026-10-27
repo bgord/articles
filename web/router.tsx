@@ -18,12 +18,12 @@ import { Shell } from "./shell";
 type RouterContext = { request: Request | null; nonce: string; assetVersion: string };
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
-  head: ({ match }: { match: { context: RouterContext } }) => ({
+  head: ({ match }: { match: { context: RouterContext; _notFound?: boolean } }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "color-scheme", content: "dark" },
-      { title: "Articles" },
+      { title: match._notFound ? "Not found - Articles" : "Articles" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -61,7 +61,9 @@ export const inboxRoute = createRoute({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: loaderData?.articles.count ? `[${loaderData.articles.count}] Articles` : "Articles",
+        title: loaderData?.articles.count
+          ? `[${loaderData.articles.count}] Inbox - Articles`
+          : "Inbox - Articles",
       },
     ],
   }),
@@ -85,6 +87,7 @@ export const archiveRoute = createRoute({
 
     return { articles, statistics, filters: deps };
   },
+  head: () => ({ meta: [{ title: "Archive - Articles" }] }),
 });
 
 export const profileRoute = createRoute({
@@ -102,6 +105,7 @@ export const profileRoute = createRoute({
 
     return { weeklySummary, unreadReminder, newspaperDeliveryEmail, titleBlacklist };
   },
+  head: () => ({ meta: [{ title: "Profile - Articles" }] }),
 });
 
 export const sourcesRoute = createRoute({
@@ -110,6 +114,7 @@ export const sourcesRoute = createRoute({
   component: SourcesPage,
   validateSearch: SourceListFiltersForm.Form.validate,
   loader: async ({ context }) => ({ sources: await Sources.list(context.request) }),
+  head: () => ({ meta: [{ title: "Sources - Articles" }] }),
 });
 
 export const sourceRoute = createRoute({
@@ -124,6 +129,9 @@ export const sourceRoute = createRoute({
 
     return { source };
   },
+  head: ({ loaderData }) => ({
+    meta: [{ title: loaderData ? `${loaderData.source.data.url.host} - Articles` : "Not found - Articles" }],
+  }),
 });
 
 const routeTree = rootRoute.addChildren([inboxRoute, archiveRoute, profileRoute, sourcesRoute, sourceRoute]);

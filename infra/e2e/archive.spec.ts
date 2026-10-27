@@ -7,6 +7,7 @@ test.describe("Archive - empty", () => {
   test("shows the archive empty state", async ({ page }) => {
     await page.goto("/archive");
 
+    await expect(page).toHaveTitle("Archive - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Archive" })).toBeVisible();
     await expect(page.getByText("Nothing archived yet")).toBeVisible();
     await expect(

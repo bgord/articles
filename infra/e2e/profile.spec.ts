@@ -8,6 +8,7 @@ test.describe("Profile - reader", () => {
   test("shows the account email and the settings sections", async ({ page }) => {
     await page.goto("/profile");
 
+    await expect(page).toHaveTitle("Profile - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
     await expect(page.getByText(fixtures.reader.email, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Language" })).toBeVisible();

@@ -7,6 +7,7 @@ test.describe("Sources - empty", () => {
   test("shows the sources empty state", async ({ page }) => {
     await page.goto("/sources");
 
+    await expect(page).toHaveTitle("Sources - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Sources" })).toBeVisible();
     await expect(page.getByText("No sources yet")).toBeVisible();
     await expect(

@@ -109,6 +109,7 @@ test.describe("Profile - disposable", () => {
       .click();
 
     await expect(page).toHaveURL("/public/login.html");
+    await expect(page).toHaveTitle("Login - Articles");
   });
 
   test("rejects signing in to the deleted account", async ({ page }) => {
