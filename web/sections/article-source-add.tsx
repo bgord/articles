@@ -2,7 +2,7 @@ import * as bg from "@bgord/ui";
 import { Plus, Rss } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 
-export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: ReturnType<typeof bg.useMutation> }) {
+export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: bg.UseMutationReturnType }) {
   const t = bg.useTranslations();
   const { mutation, ...article } = props;
 

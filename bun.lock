@@ -7,7 +7,7 @@
       "dependencies": {
         "@bgord/bun": "1.24.12",
         "@bgord/design": "2.1.5",
-        "@bgord/ui": "0.10.16",
+        "@bgord/ui": "0.10.17",
         "@mozilla/readability": "0.6.0",
         "@tanstack/react-router": "1.170.46",
         "better-auth": "1.7.12",
@@ -143,7 +143,7 @@
 
     "@bgord/tools": ["@bgord/tools@1.6.16", "", { "dependencies": { "valibot": "1.5.0" } }, "sha512-GDGlxPvG5qIDWsbCyIdE2u7ZgKZ5I3V8xDGuPDTAB4ikylnz81aRi4WA1l+ti0vAkNoaWfXOAlesfmjVByPkOg=="],
 
-    "@bgord/ui": ["@bgord/ui@0.10.16", "", { "dependencies": { "polish-plurals": "1.1.0", "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-kRARIPrGb61tTRn31qsg/DJkVgQxylSwCKDN2+y7XGST7eHu+OMD65wfLe1sTwMlH/rdS/Q/3Ef8yy/HQGuomw=="],
+    "@bgord/ui": ["@bgord/ui@0.10.17", "", { "dependencies": { "polish-plurals": "1.1.0", "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-wAgEBO8QqlLGU/+Jwzl8CXBYT6bCxDMpjblP0bHmuK6t5AWmZPUICcYRzOHeFURcZc13mXymibrEgv0viKRK1w=="],
 
     "@biomejs/biome": ["@biomejs/biome@2.6.3", "", { "optionalDependencies": { "@biomejs/cli-android-arm64": "2.6.3", "@biomejs/cli-android-x64": "2.6.3", "@biomejs/cli-darwin-arm64": "2.6.3", "@biomejs/cli-darwin-x64": "2.6.3", "@biomejs/cli-linux-arm64": "2.6.3", "@biomejs/cli-linux-arm64-musl": "2.6.3", "@biomejs/cli-linux-x64": "2.6.3", "@biomejs/cli-linux-x64-musl": "2.6.3", "@biomejs/cli-win32-arm64": "2.6.3", "@biomejs/cli-win32-x64": "2.6.3" }, "bin": { "biome": "bin/biome" } }, "sha512-va/0xPku7wnfzv+D8Zpdm5uKiGJWiV8neqoEPnRjvNQQwhl4tVXS4fETs4H0CCB2rGeqJ4cu9y4iOZOnOYKAUA=="],
 
