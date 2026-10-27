@@ -3,6 +3,8 @@ import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { ArticleEventType } from "+articles/aggregates";
 import type {
+  ArticleHostBlacklistHostAddedEventType,
+  ArticleHostBlacklistHostRemovedEventType,
   ArticleOpenedEventType,
   ArticleTitleBlacklistTokenAddedEventType,
   ArticleTitleBlacklistTokenRemovedEventType,
@@ -40,6 +42,8 @@ export type AcceptedEventType =
   | ArticleOpenedEventType
   | ArticleTitleBlacklistTokenAddedEventType
   | ArticleTitleBlacklistTokenRemovedEventType
+  | ArticleHostBlacklistHostAddedEventType
+  | ArticleHostBlacklistHostRemovedEventType
   | SourceEventType
   | NewspaperScheduledEventType
   | NewspaperSentEventType
