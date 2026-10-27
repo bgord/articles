@@ -59,7 +59,7 @@ test.describe("Inbox - procrastinator", () => {
   test("shows the unread count", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("9", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
     await expect(page.getByText("Inbox zero")).toBeHidden();
   });
 
@@ -68,12 +68,12 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 10 } });
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
     });
 
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("11", { exact: true })).toBeVisible();
   });
 
   test("lists the unread articles by the newest first", async ({ page }) => {
@@ -87,6 +87,7 @@ test.describe("Inbox - procrastinator", () => {
       /danluu\.com\/slow-websites-2026\//,
       /Why I stopped using ORMs/,
       /The euro zone's quiet recovery/,
+      /Making Architecture Matter/,
       /The two Reacts/,
       /Notes on a very long URL/,
     ]);
@@ -192,6 +193,15 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByText("– min", { exact: true })).toBeVisible();
   });
 
+  test("shows a video", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Making Architecture Matter" });
+
+    await page.goto("/");
+
+    await expect(row.getByText("Video", { exact: true })).toBeVisible();
+    await expect(row.getByText("1 min", { exact: true })).toBeHidden();
+  });
+
   test("shows a manually added article", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Apple cuts" });
 
@@ -263,6 +273,17 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
   });
 
+  test("hides the newspaper selection for a video", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Making Architecture Matter" });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(0);
+  });
+
   test("limits the newspaper to 5 articles", async ({ page }) => {
     const checkboxes = page.getByRole("checkbox", { name: "Add to newspaper" });
     const vector = page.getByRole("checkbox", { name: "Vector search" });
@@ -295,7 +316,7 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
     await expect(page.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(9);
+    await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(10);
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 

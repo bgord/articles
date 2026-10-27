@@ -13,12 +13,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await row.getByRole("button", { name: "Mark as read" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
   });
 
   test("dismisses an article", async ({ page }) => {
@@ -29,12 +29,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await row.getByRole("button", { name: "Dismiss" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 7", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 7", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
   });
 
   test("adds an article", async ({ page }) => {
@@ -49,13 +49,13 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(
       /example\.com\/inbox-article/,
     );
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
 
     await page.reload();
 
     await expect(row).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
   });
 
   test("rejects adding an article already in the inbox", async ({ page }) => {
@@ -74,7 +74,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.reload();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 8", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
   });
 
   test("adds the site of an article to sources", async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByText("Newspaper scheduled")).toBeVisible();
     await expect(first).toBeHidden();
     await expect(second).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 6", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 7", exact: true })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
 
     await page.getByRole("button", { name: "Close" }).click();

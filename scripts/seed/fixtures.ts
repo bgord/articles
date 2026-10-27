@@ -205,6 +205,16 @@ export const procrastinator = {
       addedAgo: 2 * DAY,
     },
     {
+      url: "https://www.youtube.com/watch?v=DngAZyWMGR0",
+      title: "Making Architecture Matter",
+      description: null,
+      readingTime: 1,
+      interest: 0.3,
+      clickbait: null,
+      rss: false,
+      addedAgo: 3 * DAY,
+    },
+    {
       url: "https://overreacted.io/the-two-reacts/",
       title: "The two Reacts",
       description: null,
