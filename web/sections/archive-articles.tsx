@@ -1,6 +1,5 @@
 import * as bg from "@bgord/ui";
 import { ChevronsDown } from "lucide-react";
-import { useState } from "react";
 import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import * as ui from "../components";
@@ -14,53 +13,50 @@ export function ArchiveArticles() {
   const { articles, filters } = archiveRoute.useLoaderData();
   const search = archiveRoute.useSearch();
 
-  const [more, setMore] = useState<{
-    first: ArticleArchiveListResponse;
-    pages: ReadonlyArray<ArticleArchiveListResponse>;
-  }>({ first: articles, pages: [] });
-
-  const pages = more.first === articles ? [articles, ...more.pages] : [articles];
-  const entries = pages.flatMap((page) => page.data.entries);
-  const next = pages.at(-1)?.data.next ?? null;
-
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/articles/archive", {
+  const list = bg.useLoadMore({
+    key: filters,
+    first: articles.data,
+    load: async (cursor) => {
+      const response = await fetch("/api/articles/archive", {
         method: "QUERY",
         credentials: "include",
-        body: JSON.stringify({ ...filters, before: next }),
-      }),
-    onSuccess: async (response) => {
+        body: JSON.stringify({ ...filters, cursor }),
+      });
+
+      if (!response.ok) return null;
+
       const page: ArticleArchiveListResponse = await response.json();
 
-      setMore({ first: articles, pages: [...pages.slice(1), page] });
+      return page.data;
     },
   });
 
-  if (entries.length === 0 && ArticleArchiveFiltersForm.Form.isDefault(search)) return null;
+  const loading = list.state === bg.LoadMoreState.loading;
+
+  if (list.entries.length === 0 && ArticleArchiveFiltersForm.Form.isDefault(search)) return null;
 
   return (
     <div data-stack="y" {...ui.Gap.block}>
-      <ArchiveFilters count={entries.length} />
+      <ArchiveFilters count={list.entries.length} />
 
       <ArchiveNoMatches />
 
-      {entries.length > 0 && (
+      {list.entries.length > 0 && (
         <ui.HairlineList>
-          {entries.map((article) => (
+          {list.entries.map((article) => (
             <ArchiveArticleRow key={article.id} {...article} />
           ))}
         </ui.HairlineList>
       )}
 
-      {next && (
+      {list.next && (
         <button
-          aria-busy={mutation.isLoading}
+          aria-busy={loading}
           className="c-button"
           data-self="center"
           data-variant="ghost"
-          disabled={mutation.isLoading}
-          onClick={() => mutation.mutate()}
+          disabled={loading}
+          onClick={list.more}
           type="button"
         >
           <ChevronsDown data-size="sm" />
@@ -68,7 +64,7 @@ export function ArchiveArticles() {
         </button>
       )}
 
-      {mutation.isError && (
+      {list.state === bg.LoadMoreState.error && (
         <output aria-live="assertive" data-fs="xs" data-self="center" data-tone="danger">
           {t("archive.more.error")}
         </output>

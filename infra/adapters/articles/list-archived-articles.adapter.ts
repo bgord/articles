@@ -1,3 +1,4 @@
+import * as bg from "@bgord/bun";
 import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
@@ -37,35 +38,31 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
               sql`${Schema.articles.url} like ${pattern} escape '\\'`,
             )
           : undefined,
-        config.before
+        config.cursor
           ? sql`(${Schema.articles.updatedAt}, ${Schema.articles.id})
-              < (${config.before.updatedAt}, ${config.before.id})`
+              < (${config.cursor.updatedAt}, ${config.cursor.id})`
           : undefined,
       ),
       orderBy: [desc(Schema.articles.updatedAt), desc(Schema.articles.id)],
-      limit: config.limit + 1,
+      limit: bg.Page.take(config.limit),
     });
 
-    const page = articles.slice(0, config.limit);
-    const last = page.at(-1);
+    const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
+      ...article,
+      url: Articles.Services.ArticleUrlParts.from(article.url),
+      source: rssSource
+        ? {
+            type: Articles.VO.ArticleSourceTypeEnum.rss,
+            sourceId: rssSource.id,
+            url: Sources.Services.SourceUrlParts.from(rssSource.url),
+            status: rssSource.status,
+          }
+        : { type: Articles.VO.ArticleSourceTypeEnum.web },
+      actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
+    }));
 
     return {
-      data: {
-        entries: page.map(({ rssSource, ...article }) => ({
-          ...article,
-          url: Articles.Services.ArticleUrlParts.from(article.url),
-          source: rssSource
-            ? {
-                type: Articles.VO.ArticleSourceTypeEnum.rss,
-                sourceId: rssSource.id,
-                url: Sources.Services.SourceUrlParts.from(rssSource.url),
-                status: rssSource.status,
-              }
-            : { type: Articles.VO.ArticleSourceTypeEnum.web },
-          actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
-        })),
-        next: articles.length > config.limit && last ? { updatedAt: last.updatedAt, id: last.id } : null,
-      },
+      data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),
     };
   }
 }

@@ -42,36 +42,36 @@ describe(`QUERY ${url}`, async () => {
     await testcases.assertErrorResponse(response, 400, "article.archive.search.invalid");
   });
 
-  test("validation - incorrect before", async () => {
+  test("validation - incorrect cursor", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ before: "abc" }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: "abc" }) },
       mocks.ip,
     );
 
     await testcases.assertErrorResponse(response, 400, "article.archive.cursor.invalid");
   });
 
-  test("validation - incorrect before updatedAt", async () => {
+  test("validation - incorrect cursor updatedAt", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ before: { updatedAt: "abc", id: mocks.articleId } }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: { updatedAt: "abc", id: mocks.articleId } }) },
       mocks.ip,
     );
 
     await testcases.assertErrorResponse(response, 400, "timestamp.type");
   });
 
-  test("validation - incorrect before id", async () => {
+  test("validation - incorrect cursor id", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ before: { updatedAt: mocks.T0.ms, id: "abc" } }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: { updatedAt: mocks.T0.ms, id: "abc" } }) },
       mocks.ip,
     );
 
@@ -104,7 +104,7 @@ describe(`QUERY ${url}`, async () => {
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
       search: undefined,
-      before: undefined,
+      cursor: undefined,
       limit: tools.Int.positive(20),
     });
     expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
@@ -182,7 +182,7 @@ describe(`QUERY ${url}`, async () => {
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: "dismissed",
       search: undefined,
-      before: undefined,
+      cursor: undefined,
       limit: tools.Int.positive(20),
     });
   });
@@ -212,12 +212,12 @@ describe(`QUERY ${url}`, async () => {
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
       search: mocks.articleArchiveSearch,
-      before: undefined,
+      cursor: undefined,
       limit: tools.Int.positive(20),
     });
   });
 
-  test("happy path - before", async () => {
+  test("happy path - cursor", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     const listArchivedArticles = spies.use(
@@ -234,7 +234,7 @@ describe(`QUERY ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ before: mocks.articleArchiveCursor }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: mocks.articleArchiveCursor }) },
       mocks.ip,
     );
 
@@ -242,7 +242,7 @@ describe(`QUERY ${url}`, async () => {
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
       search: undefined,
-      before: mocks.articleArchiveCursor,
+      cursor: mocks.articleArchiveCursor,
       limit: tools.Int.positive(20),
     });
   });

@@ -10,7 +10,7 @@ export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem & {
 };
 
 export type ArticleArchiveListResponse = {
-  data: { entries: ReadonlyArray<ArticleArchiveEntry>; next: Articles.VO.ArticleArchiveCursorType | null };
+  data: bg.Page<ArticleArchiveEntry, Articles.VO.ArticleArchiveCursorType>;
 };
 
 type Dependencies = {
@@ -27,12 +27,12 @@ export const ArticleListArchive =
     const userId = context.identity.authenticatedUserId();
     const status = v.parse(v.optional(Articles.VO.ArticleArchiveStatus), body["status"]);
     const search = v.parse(v.optional(Articles.VO.ArticleArchiveSearch), body["search"]);
-    const before = v.parse(v.optional(Articles.VO.ArticleArchiveCursor), body["before"]);
+    const cursor = v.parse(v.optional(Articles.VO.ArticleArchiveCursor), body["cursor"]);
 
     const articles = await deps.ListArchivedArticlesQuery.execute(userId, {
       status,
       search,
-      before,
+      cursor,
       limit: Articles.VO.ArticleArchivePageLimit,
     });
     const articleIds = articles.data.entries.map((article) => article.id);

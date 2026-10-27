@@ -14,7 +14,7 @@ export class Articles {
 
   static async listArchive(
     request: Request | null,
-    filters: Pick<ArticleArchivePageConfig, "status" | "search" | "before">,
+    filters: Pick<ArticleArchivePageConfig, "status" | "search" | "cursor">,
   ): Promise<ArticleArchiveListResponse> {
     return bg.ApiClient.json<ArticleArchiveListResponse>(
       "/api/articles/archive",

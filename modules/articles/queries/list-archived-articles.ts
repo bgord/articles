@@ -10,15 +10,12 @@ export type ArticleArchiveItem = ArticleListItem & {
   actions: { restore: bg.ActionState };
 };
 
-export type ArticleArchivePage = {
-  entries: ReadonlyArray<ArticleArchiveItem>;
-  next: VO.ArticleArchiveCursorType | null;
-};
+export type ArticleArchivePage = bg.Page<ArticleArchiveItem, VO.ArticleArchiveCursorType>;
 
 export type ArticleArchivePageConfig = {
   status?: VO.ArticleArchiveStatusType;
   search?: VO.ArticleArchiveSearchType;
-  before?: VO.ArticleArchiveCursorType;
+  cursor?: VO.ArticleArchiveCursorType;
   limit: tools.IntegerPositiveType;
 };
 
