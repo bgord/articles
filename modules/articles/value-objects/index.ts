@@ -4,6 +4,7 @@ export * from "./article-archive-search";
 export * from "./article-archive-status";
 export * from "./article-description";
 export * from "./article-id";
+export * from "./article-kind";
 export * from "./article-open-target";
 export * from "./article-open-target-options";
 export * from "./article-signals-stream";

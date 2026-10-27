@@ -108,6 +108,7 @@ modules/
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
+│   │   ├── article-kind.ts
 │   │   ├── article-list-archive-actions.ts
 │   │   ├── article-list-unread-actions.ts
 │   │   ├── article-title-tokenizer.ts
@@ -124,6 +125,7 @@ modules/
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
 │       ├── article-id.ts
+│       ├── article-kind.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
 │       ├── article-signals-stream.ts
