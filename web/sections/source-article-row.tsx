@@ -14,18 +14,16 @@ export function SourceArticleRow(props: SourceArticle) {
       data-stack="x"
       {...ui.Gap.related}
     >
-      <a
+      <ui.ExternalLink
         data-color="neutral-300"
         data-grow="1"
         data-hover-color="neutral-0"
         data-minw="0"
         data-transform="truncate"
         href={props.url}
-        rel="noopener noreferrer"
-        target="_blank"
       >
         {props.title ?? props.url}
-      </a>
+      </ui.ExternalLink>
 
       <bg.DateTime
         data-color="neutral-600"

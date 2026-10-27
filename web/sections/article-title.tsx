@@ -1,5 +1,6 @@
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
+import { ArticleOpenLink } from "./article-open-link";
 
 export enum ArticleTitleVariant {
   full = "full",
@@ -13,7 +14,8 @@ const variants = {
 
 export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVariant }) {
   return (
-    <a
+    <ArticleOpenLink
+      articleId={props.id}
       data-color="neutral-200"
       data-fw="medium"
       data-hover-color="neutral-0"
@@ -21,16 +23,7 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       {...variants[props.variant ?? ArticleTitleVariant.full]}
       {...(!props.title && { "data-transform": "truncate" })}
       href={props.url.full}
-      onClick={() =>
-        fetch(`/api/articles/${props.id}/open`, {
-          method: "POST",
-          credentials: "include",
-          keepalive: true,
-          body: JSON.stringify({ target: ArticleOpenTargetOptions.article }),
-        })
-      }
-      rel="noopener noreferrer"
-      target="_blank"
+      open={ArticleOpenTargetOptions.article}
       title={props.title ?? props.url.full}
     >
       {props.title ?? (
@@ -41,6 +34,6 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
           </span>
         </>
       )}
-    </a>
+    </ArticleOpenLink>
   );
 }

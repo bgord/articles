@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import { MessageSquare } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
+import { ArticleOpenLink } from "./article-open-link";
 
 export function ArticleComments(props: ArticleListItem) {
   const t = bg.useTranslations();
@@ -9,26 +10,18 @@ export function ArticleComments(props: ArticleListItem) {
   if (!props.commentsUrl) return null;
 
   return (
-    <a
+    <ArticleOpenLink
       aria-label={t("article.comments.cta")}
+      articleId={props.id}
       data-color="neutral-500"
       data-cross="center"
       data-hover-color="neutral-100"
       data-stack="x"
       href={props.commentsUrl}
-      onClick={() =>
-        fetch(`/api/articles/${props.id}/open`, {
-          method: "POST",
-          credentials: "include",
-          keepalive: true,
-          body: JSON.stringify({ target: ArticleOpenTargetOptions.comments }),
-        })
-      }
-      rel="noopener noreferrer"
-      target="_blank"
+      open={ArticleOpenTargetOptions.comments}
       title={t("article.comments.cta")}
     >
       <MessageSquare data-size="xs" />
-    </a>
+    </ArticleOpenLink>
   );
 }

@@ -77,19 +77,17 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
         <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
           <ArticleHomepage {...article} />
 
-          <a
+          <ui.ExternalLink
             data-color="neutral-600"
             data-fs="xs"
             data-hover-color="neutral-200"
             data-minw="0"
             data-transform="truncate"
             href={article.url.full}
-            rel="noopener noreferrer"
-            target="_blank"
             title={article.url.full}
           >
             {article.url.full}
-          </a>
+          </ui.ExternalLink>
 
           {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
         </div>

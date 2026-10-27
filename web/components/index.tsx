@@ -2,6 +2,7 @@ export * from "./button-back";
 export * from "./button-cancel";
 export * from "./dialog";
 export * from "./empty-state";
+export * from "./external-link";
 export * from "./gap";
 export * from "./hairline";
 export * from "./icon-button";
