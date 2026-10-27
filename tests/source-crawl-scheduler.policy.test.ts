@@ -42,4 +42,14 @@ describe("SourceCrawlScheduler", async () => {
       payload: { sourceId: mocks.anotherSourceId },
     });
   });
+
+  test("onSourceAddedEvent", async () => {
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      policy.onSourceAddedEvent(mocks.GenericSourceAddedEvent),
+    );
+
+    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceCrawlJob);
+  });
 });
