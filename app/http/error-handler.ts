@@ -29,6 +29,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   Articles.VO.ArticleArchiveStatusError,
   Articles.VO.ArticleOpenTargetError,
   Articles.VO.ArticleTitleTokenError,
+  Articles.VO.ArticleUnreadCursorError,
   Articles.VO.ArticleUrlValueError,
   Preferences.VO.NewspaperDeliveryEmailError,
   Preferences.VO.UnreadReminderError,

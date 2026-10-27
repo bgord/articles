@@ -32,8 +32,15 @@ export type ArticleUnreadListItem = ArticleListItem & {
   actions: { sourceAdd: bg.ActionState };
 };
 
-export type ArticleListResponse = { data: ReadonlyArray<ArticleUnreadListItem> };
+export type ArticleUnreadPage = bg.Page<ArticleUnreadListItem, VO.ArticleUnreadCursorType>;
+
+export type ArticleUnreadPageConfig = {
+  cursor?: VO.ArticleUnreadCursorType;
+  limit: tools.IntegerPositiveType;
+};
+
+export type ArticleListResponse = { data: ArticleUnreadPage; count: tools.IntegerNonNegativeType };
 
 export interface ListUnreadArticles {
-  execute(userId: Auth.VO.UserIdType): Promise<ArticleListResponse>;
+  execute(userId: Auth.VO.UserIdType, config: ArticleUnreadPageConfig): Promise<ArticleListResponse>;
 }

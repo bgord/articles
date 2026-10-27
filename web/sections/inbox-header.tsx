@@ -16,7 +16,7 @@ export function InboxHeader() {
         <h1 data-cross="center" data-stack="x">
           {t("app.inbox")}
 
-          {articles.data.length > 0 && (
+          {articles.data.entries.length > 0 && (
             <span
               data-color="neutral-500"
               data-fs="base"
@@ -25,7 +25,7 @@ export function InboxHeader() {
               data-ml="2"
               data-transform="font-variant-numeric"
             >
-              {articles.data.length}
+              {articles.data.entries.length}
             </span>
           )}
         </h1>

@@ -1,6 +1,8 @@
 // cSpell:ignore clickbaits
 import * as bg from "@bgord/bun";
-import type * as Articles from "+articles";
+import type * as tools from "@bgord/tools";
+import * as v from "valibot";
+import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
@@ -16,7 +18,8 @@ export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
 };
 
 export type ArticleUnreadResponse = {
-  data: ReadonlyArray<ArticleUnreadItem>;
+  data: bg.Page<ArticleUnreadItem, Articles.VO.ArticleUnreadCursorType>;
+  count: tools.IntegerNonNegativeType;
   actions: { newspaperSend: bg.ActionState };
 };
 
@@ -30,14 +33,20 @@ type Dependencies = {
 export const ArticleListUnread =
   (deps: Dependencies): bg.EndpointPort =>
   async (context) => {
+    const body = await context.request.json();
+
     const userId = context.identity.authenticatedUserId();
+    const cursor = v.parse(v.optional(Articles.VO.ArticleUnreadCursor), body["cursor"]);
 
-    const articles = await deps.ListUnreadArticlesQuery.execute(userId);
-    const articleIds = articles.data.map((article) => article.id);
-    const interests = await deps.ListArticleInterestsOHQ.execute(userId, articleIds);
-    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, articleIds);
+    const articles = await deps.ListUnreadArticlesQuery.execute(userId, {
+      cursor,
+      limit: Articles.VO.ArticleUnreadPageLimit,
+    });
+    const ids = articles.data.entries.map((article) => article.id);
+    const interests = await deps.ListArticleInterestsOHQ.execute(userId, ids);
+    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, ids);
 
-    const data = articles.data.map((article) => {
+    const entries = articles.data.entries.map((article) => {
       const interest = interests.get(article.id) ?? null;
       const clickbait = clickbaits.get(article.id) ?? null;
 
@@ -50,7 +59,8 @@ export const ArticleListUnread =
     const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 
     return Response.json({
-      data,
+      data: { ...articles.data, entries },
+      count: articles.count,
       actions: {
         newspaperSend: bg.ActionState.of(Newspapers.Invariants.NewspaperDeliveryEmailIsSet.passes({ email })),
       },

@@ -7,7 +7,7 @@ export function InboxEmpty() {
   const t = bg.useTranslations();
   const { articles } = inboxRoute.useLoaderData();
 
-  if (articles.data.length > 0) return null;
+  if (articles.data.entries.length > 0) return null;
 
   return (
     <ui.EmptyState>

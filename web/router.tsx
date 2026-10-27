@@ -61,8 +61,8 @@ export const inboxRoute = createRoute({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: loaderData?.articles.data.length
-          ? `[${loaderData.articles.data.length}] Articles`
+        title: loaderData?.articles.data.entries.length
+          ? `[${loaderData.articles.data.entries.length}] Articles`
           : "Articles",
       },
     ],

@@ -1,3 +1,4 @@
+import type * as tools from "@bgord/tools";
 import * as bg from "@bgord/ui";
 import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
 import type { ArticleUnreadResponse } from "../../app/http/articles/article-list-unread";
@@ -6,10 +7,16 @@ import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queri
 
 export class Articles {
   static async listUnread(request: Request | null): Promise<ArticleUnreadResponse> {
-    return bg.ApiClient.json<ArticleUnreadResponse>("/api/articles/unread", request, {
-      data: [],
-      actions: { newspaperSend: { available: false, enabled: false, hints: [] } },
-    });
+    return bg.ApiClient.json<ArticleUnreadResponse>(
+      "/api/articles/unread",
+      request,
+      {
+        data: { entries: [], next: null },
+        count: 0 as tools.IntegerNonNegativeType,
+        actions: { newspaperSend: { available: false, enabled: false, hints: [] } },
+      },
+      { method: "QUERY" },
+    );
   }
 
   static async listArchive(

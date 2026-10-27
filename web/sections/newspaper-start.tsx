@@ -9,7 +9,7 @@ export function NewspaperStart() {
   const newspaper = useNewspaper();
 
   if (!articles.actions.newspaperSend.available) return null;
-  if (articles.data.length === 0 || newspaper.active) return null;
+  if (articles.data.entries.length === 0 || newspaper.active) return null;
 
   return (
     <button className="c-button" data-ml="auto" data-variant="ghost" onClick={newspaper.open} type="button">

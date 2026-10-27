@@ -215,6 +215,11 @@ export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
   id: articleId,
 });
 
+export const articleUnreadCursor = v.parse(Articles.VO.ArticleUnreadCursor, {
+  createdAt: T0.ms,
+  id: articleId,
+});
+
 export const articleArchiveSearch = v.parse(Articles.VO.ArticleArchiveSearch, "comfort");
 
 export const articleArchiveResponse = {

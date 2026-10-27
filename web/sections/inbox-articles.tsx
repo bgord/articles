@@ -8,11 +8,11 @@ export function InboxArticles() {
   const { articles } = inboxRoute.useLoaderData();
   const newspaper = useNewspaper();
 
-  if (articles.data.length === 0) return null;
+  if (articles.data.entries.length === 0) return null;
 
   return (
     <ui.HairlineList>
-      {articles.data.map((article) =>
+      {articles.data.entries.map((article) =>
         newspaper.active ? (
           <ArticleRowSelect key={article.id} {...article} />
         ) : (
