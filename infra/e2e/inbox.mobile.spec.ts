@@ -39,7 +39,7 @@ test.describe("Inbox - procrastinator", () => {
     await row.getByRole("button", { name: "Mark as read" }).click();
 
     await expect(undo.getByRole("button", { name: "Undo" })).toBeInViewport({ ratio: 1 });
-    await expect(undo.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
+    await expect(undo.getByRole("button", { name: "Close" })).toBeHidden();
   });
 
   test("shows the disabled clear button before the article url is typed", async ({ page }) => {
