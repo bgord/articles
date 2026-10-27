@@ -6,13 +6,10 @@ export function ProfileLanguageSelector() {
   const t = bg.useTranslations();
 
   return (
-    <section className="c-card" data-variant="flat" {...ui.Spacing.surface} {...ui.Gap.related}>
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <Languages data-color="neutral-400" data-size="sm" />
-        <h2>{t("profile.change_language.header")}</h2>
-      </div>
+    <ui.Card>
+      <ui.CardHeader icon={Languages}>{t("profile.change_language.header")}</ui.CardHeader>
 
       <ui.LanguageSelector />
-    </section>
+    </ui.Card>
   );
 }

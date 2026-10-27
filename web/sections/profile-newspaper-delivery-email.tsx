@@ -25,13 +25,10 @@ export function ProfileNewspaperDeliveryEmail() {
   });
 
   return (
-    <section className="c-card" data-variant="flat" {...ui.Spacing.surface} {...ui.Gap.related}>
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <Newspaper data-color="neutral-400" data-size="sm" />
-        <h2>{t("profile.newspaper_delivery_email.header")}</h2>
-      </div>
+    <ui.Card>
+      <ui.CardHeader icon={Newspaper}>{t("profile.newspaper_delivery_email.header")}</ui.CardHeader>
 
-      <div data-color="neutral-500">{t("profile.newspaper_delivery_email.hint")}</div>
+      <ui.CardHint>{t("profile.newspaper_delivery_email.hint")}</ui.CardHint>
 
       <form
         aria-busy={mutation.isLoading}
@@ -66,6 +63,6 @@ export function ProfileNewspaperDeliveryEmail() {
           {t("profile.newspaper_delivery_email.error")}
         </output>
       )}
-    </section>
+    </ui.Card>
   );
 }

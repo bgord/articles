@@ -20,13 +20,10 @@ export function ProfilePasswordChange() {
   });
 
   return (
-    <section className="c-card" data-variant="flat" {...ui.Spacing.surface} {...ui.Gap.related}>
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <KeyRound data-color="neutral-400" data-size="sm" />
-        <h2>{t("auth.change_password.header")}</h2>
-      </div>
+    <ui.Card>
+      <ui.CardHeader icon={KeyRound}>{t("auth.change_password.header")}</ui.CardHeader>
 
-      <div data-color="neutral-500">{t("auth.change_password.desc")}</div>
+      <ui.CardHint>{t("auth.change_password.desc")}</ui.CardHint>
 
       <form
         aria-busy={mutation.isLoading}
@@ -53,6 +50,6 @@ export function ProfilePasswordChange() {
           </output>
         )}
       </form>
-    </section>
+    </ui.Card>
   );
 }

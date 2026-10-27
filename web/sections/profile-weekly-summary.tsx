@@ -31,19 +31,10 @@ export function ProfileWeeklySummary() {
   });
 
   return (
-    <section
-      aria-busy={mutation.isLoading}
-      className="c-card"
-      data-variant="flat"
-      {...ui.Spacing.surface}
-      {...ui.Gap.related}
-    >
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <Mail data-color="neutral-400" data-size="sm" />
-        <h2>{t("profile.weekly_summary.header")}</h2>
-      </div>
+    <ui.Card aria-busy={mutation.isLoading}>
+      <ui.CardHeader icon={Mail}>{t("profile.weekly_summary.header")}</ui.CardHeader>
 
-      <div data-color="neutral-500">{t("profile.weekly_summary.hint")}</div>
+      <ui.CardHint>{t("profile.weekly_summary.hint")}</ui.CardHint>
 
       <ui.Select
         aria-label={t("profile.weekly_summary.header")}
@@ -66,6 +57,6 @@ export function ProfileWeeklySummary() {
           {t("profile.weekly_summary.error")}
         </output>
       )}
-    </section>
+    </ui.Card>
   );
 }

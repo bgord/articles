@@ -29,18 +29,21 @@ export function ProfileTitleBlacklist() {
   });
 
   return (
-    <section className="c-card" data-variant="flat" {...ui.Spacing.surface} {...ui.Gap.related}>
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <Ban data-color="neutral-400" data-size="sm" />
-        <h2 data-grow="1">{t("profile.title_blacklist.header")}</h2>
-        {titleBlacklist.data.length > 0 && (
-          <span className="c-badge" data-tone="soft" data-variant="outline">
-            {titleBlacklist.data.length}
-          </span>
-        )}
-      </div>
+    <ui.Card>
+      <ui.CardHeader
+        end={
+          titleBlacklist.data.length > 0 && (
+            <span className="c-badge" data-tone="soft" data-variant="outline">
+              {titleBlacklist.data.length}
+            </span>
+          )
+        }
+        icon={Ban}
+      >
+        {t("profile.title_blacklist.header")}
+      </ui.CardHeader>
 
-      <div data-color="neutral-500">{t("profile.title_blacklist.hint")}</div>
+      <ui.CardHint>{t("profile.title_blacklist.hint")}</ui.CardHint>
 
       <form
         aria-busy={mutation.isLoading}
@@ -113,6 +116,6 @@ export function ProfileTitleBlacklist() {
           {t("profile.title_blacklist.remove.error")}
         </output>
       )}
-    </section>
+    </ui.Card>
   );
 }

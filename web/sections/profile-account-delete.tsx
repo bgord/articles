@@ -21,18 +21,10 @@ export function ProfileAccountDelete() {
   });
 
   return (
-    <section
-      className="c-card"
-      data-main="between"
-      data-stack="x"
-      data-variant="danger"
-      {...ui.Spacing.surface}
-      {...ui.Gap.related}
-    >
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <UserX data-color="danger-400" data-size="sm" />
-        <h2>{t("profile.delete_account.header")}</h2>
-      </div>
+    <ui.Card data-main="between" data-stack="x" data-variant="danger">
+      <ui.CardHeader icon={UserX} tone="danger">
+        {t("profile.delete_account.header")}
+      </ui.CardHeader>
 
       <button
         className="c-button"
@@ -90,6 +82,6 @@ export function ProfileAccountDelete() {
           </ui.DialogFooter>
         </form>
       </ui.Dialog>
-    </section>
+    </ui.Card>
   );
 }

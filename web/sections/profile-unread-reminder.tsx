@@ -31,19 +31,10 @@ export function ProfileUnreadReminder() {
   });
 
   return (
-    <section
-      aria-busy={mutation.isLoading}
-      className="c-card"
-      data-variant="flat"
-      {...ui.Spacing.surface}
-      {...ui.Gap.related}
-    >
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <BellRing data-color="neutral-400" data-size="sm" />
-        <h2>{t("profile.unread_reminder.header")}</h2>
-      </div>
+    <ui.Card aria-busy={mutation.isLoading}>
+      <ui.CardHeader icon={BellRing}>{t("profile.unread_reminder.header")}</ui.CardHeader>
 
-      <div data-color="neutral-500">{t("profile.unread_reminder.hint")}</div>
+      <ui.CardHint>{t("profile.unread_reminder.hint")}</ui.CardHint>
 
       <ui.Select
         aria-label={t("profile.unread_reminder.header")}
@@ -66,6 +57,6 @@ export function ProfileUnreadReminder() {
           {t("profile.unread_reminder.error")}
         </output>
       )}
-    </section>
+    </ui.Card>
   );
 }
