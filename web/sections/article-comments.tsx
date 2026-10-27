@@ -2,10 +2,13 @@ import * as bg from "@bgord/ui";
 import { MessageSquare } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
+import { useArticleShortcut } from "../hooks/use-article-cursor";
+import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleOpenLink } from "./article-open-link";
 
 export function ArticleComments(props: ArticleListItem) {
   const t = bg.useTranslations();
+  const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenComments, props.id);
 
   if (!props.commentsUrl) return null;
 
@@ -19,6 +22,7 @@ export function ArticleComments(props: ArticleListItem) {
       data-stack="x"
       href={props.commentsUrl}
       open={ArticleOpenTargetOptions.comments}
+      ref={shortcut.ref}
       title={t("article.comments.cta")}
     >
       <MessageSquare data-size="xs" />

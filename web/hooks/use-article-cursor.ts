@@ -1,5 +1,7 @@
-import { createContext, useContext, useState } from "react";
+import * as bg from "@bgord/ui";
+import { createContext, useContext, useRef, useState } from "react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
+import type { ShortcutType } from "../services/shortcuts";
 
 type ArticleId = ArticleListItem["id"];
 
@@ -33,4 +35,13 @@ export const ArticleCursorContext = createContext<ReturnType<typeof useArticleCu
 
 export function useArticleCursorActive(id: ArticleId) {
   return useContext(ArticleCursorContext)?.active === id;
+}
+
+export function useArticleShortcut<T extends HTMLElement>(shortcut: ShortcutType, id: ArticleId) {
+  const ref = useRef<T>(null);
+  const active = useArticleCursorActive(id);
+
+  bg.useShortcuts({ [shortcut.trigger]: () => ref.current?.click() }, { enabled: active });
+
+  return { ref };
 }

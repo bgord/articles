@@ -1,5 +1,7 @@
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
+import { useArticleShortcut } from "../hooks/use-article-cursor";
+import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleOpenLink } from "./article-open-link";
 
 export enum ArticleTitleVariant {
@@ -13,6 +15,8 @@ const variants = {
 } as const;
 
 export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVariant }) {
+  const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenArticle, props.id);
+
   return (
     <ArticleOpenLink
       articleId={props.id}
@@ -24,6 +28,7 @@ export function ArticleTitle(props: ArticleListItem & { variant?: ArticleTitleVa
       {...(!props.title && { "data-transform": "truncate" })}
       href={props.url.full}
       open={ArticleOpenTargetOptions.article}
+      ref={shortcut.ref}
       title={props.title ?? props.url.full}
     >
       {props.title ?? (

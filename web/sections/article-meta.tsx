@@ -6,10 +6,13 @@ import { ArticleKindEnum } from "../../modules/articles/value-objects/article-ki
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import { SourceStatusEnum } from "../../modules/sources/value-objects/source-status";
 import * as ui from "../components";
+import { useArticleShortcut } from "../hooks/use-article-cursor";
+import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleComments } from "./article-comments";
 
 export function ArticleMeta(props: ArticleListItem) {
   const t = bg.useTranslations();
+  const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenSource, props.id);
 
   return (
     <div
@@ -64,6 +67,7 @@ export function ArticleMeta(props: ArticleListItem) {
           data-hover-color="neutral-100"
           data-stack="x"
           params={{ sourceId: props.source.sourceId }}
+          ref={shortcut.ref}
           to="/sources/$sourceId"
           {...ui.Gap.inline}
         >
