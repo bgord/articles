@@ -120,7 +120,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     NewspapersCommands.NEWSPAPER_SEND_COMMAND,
     NewspapersCommandHandlers.handleNewspaperSendCommand({
       ...deps,
-      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+      GetArticleOwnershipOHQ: Adapters.Articles.GetArticleOwnershipQuery,
       GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
       NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
     }),

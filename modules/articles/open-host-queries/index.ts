@@ -1,6 +1,9 @@
-import type { GetArticleContent } from "+articles/queries/get-article-content";
-import type { GetUnreadArticleCount } from "+articles/queries/get-unread-article-count";
+import type * as Queries from "+articles/queries";
 
-export type GetArticleContentOHQ = GetArticleContent;
+export type ArticleContent = Queries.ArticleContent;
 
-export type GetUnreadArticleCountOHQ = GetUnreadArticleCount;
+export type GetArticleContentOHQ = Queries.GetArticleContent;
+
+export type GetArticleOwnershipOHQ = Queries.GetArticleOwnership;
+
+export type GetUnreadArticleCountOHQ = Queries.GetUnreadArticleCount;

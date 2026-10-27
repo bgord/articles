@@ -19,7 +19,7 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Newspapers.Events.NewspaperScheduledEventType>;
   JobDispatcher: bg.JobDispatcherPort<Newspapers.Jobs.NewspaperSendJobType>;
-  GetArticleOwnershipQuery: Articles.Queries.GetArticleOwnership;
+  GetArticleOwnershipOHQ: Articles.OHQ.GetArticleOwnershipOHQ;
   GetReservedArticleCountQuery: Newspapers.Queries.GetReservedArticleCount;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
@@ -31,7 +31,7 @@ export const handleNewspaperSendCommand =
 
     for (const articleId of command.payload.articleIds) {
       const { article } = ArticlesInvariants.ArticleOwnershipExists.enforce({
-        article: await deps.GetArticleOwnershipQuery.execute(articleId),
+        article: await deps.GetArticleOwnershipOHQ.execute(articleId),
       });
       ArticlesInvariants.ArticleBelongsToUser.enforce({
         userId: article.userId,

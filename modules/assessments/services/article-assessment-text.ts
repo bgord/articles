@@ -1,6 +1,6 @@
 import type * as Articles from "+articles";
 
-type ArticleAssessmentTextInput = Pick<Articles.Queries.ArticleContent, "url" | "title" | "description">;
+type ArticleAssessmentTextInput = Pick<Articles.OHQ.ArticleContent, "url" | "title" | "description">;
 
 export class ArticleAssessmentText {
   static compose(article: ArticleAssessmentTextInput): string | null {
