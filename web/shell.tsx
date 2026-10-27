@@ -3,6 +3,7 @@ import { HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { NavigationProgress } from "./components/navigation-progress";
 import { rootRoute } from "./router";
 import { Navigation } from "./sections/navigation";
+import { Shortcuts } from "./sections/shortcuts";
 
 export function Shell() {
   const { i18n, timeZone } = rootRoute.useLoaderData();
@@ -19,6 +20,7 @@ export function Shell() {
               <NavigationProgress />
               <Navigation />
               <Outlet />
+              <Shortcuts />
             </bg.TimeZoneContext.Provider>
           </bg.TranslationsContext.Provider>
         </div>

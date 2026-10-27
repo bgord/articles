@@ -3,6 +3,7 @@ import { CircleAlert, RotateCcw } from "lucide-react";
 import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
 import { ButtonCancel } from "./button-cancel";
+import { ButtonClose } from "./button-close";
 import { Gap } from "./gap";
 
 const DialogContext = createContext<
@@ -136,6 +137,14 @@ export function DialogFooter(
         <ButtonCancel disabled={disabled} onClick={onCancel} />
         {children}
       </div>
+    </div>
+  );
+}
+
+export function DialogDismiss(props: React.JSX.IntrinsicElements["button"]) {
+  return (
+    <div data-main="end" data-stack="x">
+      <ButtonClose {...props} />
     </div>
   );
 }

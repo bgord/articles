@@ -1,5 +1,6 @@
 export * from "./button-back";
 export * from "./button-cancel";
+export * from "./button-close";
 export * from "./card";
 export * from "./clear-button";
 export * from "./dialog";
