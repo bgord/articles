@@ -13,7 +13,8 @@ export async function seedReader(
     | typeof fixtures.reader
     | typeof fixtures.readerMutation
     | typeof fixtures.readerSourceMutation
-    | typeof fixtures.readerArchiveMutation,
+    | typeof fixtures.readerArchiveMutation
+    | typeof fixtures.hoarder,
 ) {
   const userId = await createAccount(di, persona.email);
 

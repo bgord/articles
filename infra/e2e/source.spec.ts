@@ -145,7 +145,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
     await expect(page.getByRole("heading", { level: 2, name: "Articles" })).toBeVisible();
-    await expect(page.getByRole("main").getByText("3", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2 }).getByText("3", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /^https:\/\/danluu\.com\/posts\// })).toHaveText([
       "https://danluu.com/posts/1",
       "https://danluu.com/posts/2",
@@ -163,11 +163,43 @@ test.describe("Source - reader", () => {
     await expect(article).toHaveAttribute("target", "_blank");
   });
 
-  test("limits the article list to the latest articles", async ({ page }) => {
+  test("shows the first page of articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
-    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(50);
-    await expect(page.getByRole("main").getByText("50", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(20);
+    await expect(page.getByRole("heading", { level: 2 }).getByText("90", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
+  });
+
+  test("loads more articles", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(40);
+    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// }).nth(20)).toHaveText(
+      "https://lobste.rs/posts/21",
+    );
+    await expect(page.getByRole("heading", { level: 2 }).getByText("90", { exact: true })).toBeVisible();
+  });
+
+  test("hides load more for a source with a single page of articles", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
+
+    await expect(page.getByRole("heading", { level: 2, name: "Articles" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
+  });
+
+  test("shows the error when loading more articles fails", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+    await page.route(`**/api/sources/${fixtures.reader.sources.mixed.id}`, (route) =>
+      route.fulfill({ status: 500 }),
+    );
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByText("Could not load more articles")).toBeVisible();
+    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(20);
   });
 
   test("shows the empty state for a source with no articles", async ({ page }) => {

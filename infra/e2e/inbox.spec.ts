@@ -77,6 +77,7 @@ test.describe("Inbox - procrastinator", () => {
       /The two Reacts/,
       /Notes on a very long URL/,
     ]);
+    await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 
   test("shows the interest of every article", async ({ page }) => {
@@ -314,5 +315,40 @@ test.describe("Inbox - reader", () => {
 
     await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+  });
+});
+
+test.describe("Inbox - hoarder", () => {
+  test.use({ storageState: ".auth/hoarder.json" });
+
+  test("shows the first page of unread articles", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1 }).getByText("25", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
+    await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
+  });
+
+  test("loads more unread articles", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(25);
+    await expect(page.getByRole("main").getByRole("listitem").nth(20)).toHaveText(
+      /martinfowler\.com\/posts\/21/,
+    );
+    await expect(page.getByRole("heading", { level: 1 }).getByText("25", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
+  });
+
+  test("shows the error when loading more unread articles fails", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByText("Could not load more articles")).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
   });
 });

@@ -62,6 +62,14 @@ export const feeds = {
     clickbait: 0,
     failure: null,
   },
+  backlog: {
+    url: "https://martinfowler.com/feed.atom",
+    addedAgo: 30 * DAY,
+    newestAgo: 1 * HOUR,
+    articles: { read: 0, delivered: 0, dismissed: 0, unread: 25 },
+    clickbait: 0,
+    failure: null,
+  },
 };
 
 export const empty = { email: "empty@example.com" };
@@ -104,6 +112,14 @@ export const readerArchiveMutation = {
   email: "reader-archive-mutation@example.com",
   sources: {
     longUrl: { id: "70a4d675-277a-4055-b67a-4f2a49ac5026", ...feeds.longUrl },
+  },
+  titleBlacklist: [],
+};
+
+export const hoarder = {
+  email: "hoarder@example.com",
+  sources: {
+    backlog: { id: "9c3e5a71-4b2d-4f86-a0e9-3d7c1b5f8e24", ...feeds.backlog },
   },
   titleBlacklist: [],
 };
