@@ -52,16 +52,7 @@ export function ArticleAdd() {
           {t("article.add.submit.cta")}
         </button>
 
-        <ui.IconButton
-          aria-label={t("app.clear")}
-          data-disp={url.unchanged ? "none" : undefined}
-          data-md-disp={url.unchanged ? "flex" : undefined}
-          disabled={url.unchanged}
-          onClick={bg.exec([url.clear, mutation.reset])}
-          title={t("app.clear")}
-        >
-          <X data-size="sm" />
-        </ui.IconButton>
+        <ui.ClearButton disabled={url.unchanged} onClick={bg.exec([url.clear, mutation.reset])} />
       </div>
 
       {mutation.isError && (

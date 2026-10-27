@@ -70,16 +70,10 @@ export function ArchiveFilters(props: { count: number }) {
           ))}
         </ui.Select>
 
-        <ui.IconButton
-          aria-label={t("app.clear")}
-          data-disp={pristine ? "none" : "flex"}
-          data-md-disp="flex"
+        <ui.ClearButton
           disabled={pristine}
           onClick={() => navigate({ replace: true, resetScroll: false, search: {}, to: "/archive" })}
-          title={t("app.clear")}
-        >
-          <X data-size="sm" />
-        </ui.IconButton>
+        />
 
         <small data-color="neutral-500" data-ml="auto" data-shrink="0">
           {t("archive.count", {

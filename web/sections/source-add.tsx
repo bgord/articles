@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Plus, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
@@ -52,16 +52,7 @@ export function SourceAdd() {
           {t("source.add.submit.cta")}
         </button>
 
-        <ui.IconButton
-          aria-label={t("app.clear")}
-          data-disp={url.unchanged ? "none" : undefined}
-          data-md-disp={url.unchanged ? "flex" : undefined}
-          disabled={url.unchanged}
-          onClick={bg.exec([url.clear, mutation.reset])}
-          title={t("app.clear")}
-        >
-          <X data-size="sm" />
-        </ui.IconButton>
+        <ui.ClearButton disabled={url.unchanged} onClick={bg.exec([url.clear, mutation.reset])} />
       </div>
 
       {mutation.isError && (
