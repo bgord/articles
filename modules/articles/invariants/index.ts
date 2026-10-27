@@ -1,6 +1,6 @@
 export * from "./article-belongs-to-user";
 export * from "./article-exists";
-export * from "./article-is-dismissed";
+export * from "./article-is-restorable";
 export * from "./article-is-unread";
 export * from "./article-ownership-exists";
 export * from "./article-title-blacklist-token-exists";

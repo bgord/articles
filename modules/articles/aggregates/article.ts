@@ -110,7 +110,7 @@ export class Article {
 
   restore(requesterId: Auth.VO.UserIdType) {
     Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
-    Invariants.ArticleIsDismissed.enforce({ status: this.status });
+    Invariants.ArticleIsRestorable.enforce({ status: this.status });
 
     const event = bg.event(
       Events.ArticleRestoredEvent,

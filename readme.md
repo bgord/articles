@@ -84,7 +84,7 @@ modules/
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
-│   │   ├── article-is-dismissed.ts
+│   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
 │   │   ├── article-ownership-exists.ts
 │   │   ├── article-title-blacklist-token-exists.ts

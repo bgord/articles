@@ -63,7 +63,7 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("ArticleIsDismissed - unread", async () => {
+  test("ArticleIsRestorable - unread", async () => {
     const events = [mocks.GenericArticleAddedEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -76,12 +76,12 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "article.is.dismissed");
+    await testcases.assertErrorResponse(response, 403, "article.is.restorable");
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("ArticleIsDismissed - read", async () => {
-    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent];
+  test("ArticleIsRestorable - delivered", async () => {
+    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
@@ -93,7 +93,7 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "article.is.dismissed");
+    await testcases.assertErrorResponse(response, 403, "article.is.restorable");
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
@@ -134,6 +134,26 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
 
   test("happy path", async () => {
     const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent];
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+
+    const response = await server.request(
+      url,
+      { method: "PATCH", headers: mocks.headers(events.length) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleRestoredEvent]);
+  });
+
+  test("happy path - read", async () => {
+    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

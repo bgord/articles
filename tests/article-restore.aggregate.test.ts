@@ -20,30 +20,42 @@ describe("Article.restore", async () => {
     );
   });
 
-  test("ArticleIsDismissed - unread", () => {
+  test("ArticleIsRestorable - unread", () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
       [mocks.GenericArticleAddedEvent],
       deps,
     );
 
-    expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsDismissed.error);
+    expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsRestorable.error);
   });
 
-  test("ArticleIsDismissed - read", () => {
+  test("ArticleIsRestorable - delivered", () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
-      [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent],
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent],
       deps,
     );
 
-    expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsDismissed.error);
+    expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsRestorable.error);
   });
 
   test("happy path", async () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
       [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => article.restore(mocks.userId));
+
+    expect(article.pullEvents()).toEqual([mocks.GenericArticleRestoredEvent]);
+  });
+
+  test("happy path - read", async () => {
+    const article = Articles.Aggregates.Article.build(
+      mocks.articleId,
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent],
       deps,
     );
 

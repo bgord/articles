@@ -8,7 +8,7 @@ describe("ArticleListArchiveActions", () => {
       status: Articles.VO.ArticleStatusEnum.read,
     });
 
-    expect(actions.calculate()).toEqual({ restore: mocks.actionUnavailable });
+    expect(actions.calculate()).toEqual({ restore: mocks.actionAvailable });
   });
 
   test("dismissed", () => {
