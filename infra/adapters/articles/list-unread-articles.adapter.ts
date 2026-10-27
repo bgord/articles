@@ -89,11 +89,12 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
           }
         : { type: Articles.VO.ArticleSourceTypeEnum.web };
       const { origin, host } = new URL(article.url);
+      const url = Articles.VO.ArticleUrl.fromValue(article.url);
 
       return {
         ...article,
-        url: Articles.Services.ArticleUrlParts.from(article.url),
-        kind: Articles.Services.ArticleKind.from(article.url),
+        url: { full: url.get(), host: url.host(), path: url.path() },
+        kind: Articles.Services.ArticleKind.from(url),
         homepage: { url: origin, host },
         source,
         actions: new Articles.Services.ArticleListUnreadActions({

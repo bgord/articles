@@ -2,6 +2,7 @@
 import type * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { Article } from "../aggregates/article";
+import { ArticleHostNotBlacklisted } from "../invariants/article-host-not-blacklisted";
 import { ArticleTitleNotBlacklisted } from "../invariants/article-title-not-blacklisted";
 import { ArticleUrlIsUnique } from "../invariants/article-url-is-unique";
 import { ArticleUrlIsUniqueAmongUnread } from "../invariants/article-url-is-unique-among-unread";
@@ -19,6 +20,7 @@ type Dependencies = {
   MetatagsScraper: Articles.Ports.MetatagsScraperPort;
   ArticleUrlNormalizer: ArticleUrlNormalizerStrategy;
   GetArticleUrlForOwnerCountQuery: Articles.Queries.GetArticleUrlForOwnerCount;
+  ListArticleHostBlacklistQuery: Articles.Queries.ListArticleHostBlacklist;
   ListArticleTitleBlacklistQuery: Articles.Queries.ListArticleTitleBlacklist;
 };
 
@@ -45,6 +47,13 @@ export const handleArticleAddCommand =
     );
 
     invariant.enforce({ count });
+
+    const hostBlacklist = await deps.ListArticleHostBlacklistQuery.execute(command.payload.userId);
+
+    ArticleHostNotBlacklisted.enforce({
+      host: url.host(),
+      blacklist: hostBlacklist.data.map((item) => item.host),
+    });
 
     const metatags = await deps.MetatagsScraper.scrape(url);
     const blacklist = await deps.ListArticleTitleBlacklistQuery.execute(command.payload.userId);

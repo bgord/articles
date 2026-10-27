@@ -50,6 +50,7 @@ export const NewspaperContext = createContext<ReturnType<typeof useNewspaperStat
 export function useNewspaper() {
   const newspaper = useContext(NewspaperContext);
 
+  /* v8 ignore next */
   if (!newspaper) throw new Error("useNewspaper used outside NewspaperContext");
 
   return newspaper;

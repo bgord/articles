@@ -250,6 +250,44 @@ describe("SourceCrawlJobHandler", async () => {
     );
   });
 
+  test("ArticleHostNotBlacklisted", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistMatchingResponse,
+      ),
+    );
+    using scrape = spyOn(di.Adapters.Articles.MetatagsScraper, "scrape");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using add = spyOn(di.Adapters.Sources.SourceCrawlRejections, "add");
+    using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(scrape).not.toHaveBeenCalled();
+    expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(loggerDebug).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl item skipped: article.host.not.blacklisted",
+        correlationId: mocks.correlationId,
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+      }),
+    );
+  });
+
   test("ArticleTitleNotBlacklisted", async () => {
     using spies = new DisposableStack();
     spies
@@ -260,6 +298,11 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
       ),
     );
     spies.use(
@@ -307,6 +350,11 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
       ),
     );
     const scrape = spies.use(
@@ -367,6 +415,11 @@ describe("SourceCrawlJobHandler", async () => {
       ),
     );
     spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
+      ),
+    );
+    spies.use(
       spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
         title: mocks.articleTitle,
         description: mocks.articleDescription,
@@ -418,6 +471,11 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
       ),
     );
     spies.use(

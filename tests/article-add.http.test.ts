@@ -63,6 +63,33 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("ArticleHostNotBlacklisted", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistMatchingResponse);
+    const scrape = spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"));
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdHeaders,
+        body: JSON.stringify({ url: mocks.articleUrl.get() }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "article.host.not.blacklisted");
+    expect(scrape).not.toHaveBeenCalled();
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("validation - scraper - not found", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -70,6 +97,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
       .mockRejectedValue(new Error("article.not.found"));
@@ -96,6 +126,9 @@ describe(`POST ${url}`, async () => {
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
+    spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
       .mockRejectedValue(new Error("article.not.html"));
 
@@ -120,6 +153,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
       .mockResolvedValue({ title: mocks.articleTitle, description: mocks.articleDescription });
@@ -149,6 +185,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
       .mockResolvedValue({
@@ -183,6 +222,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({});
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
@@ -211,6 +253,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
       .mockResolvedValue({

@@ -3,6 +3,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
 import type { ArticleUnreadResponse } from "../../app/http/articles/article-list-unread";
 import type { ArticleArchivePageConfig } from "../../modules/articles/queries/list-archived-articles";
+import type { ArticleHostBlacklistResponse } from "../../modules/articles/queries/list-article-host-blacklist";
 import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queries/list-article-title-blacklist";
 
 export class Articles {
@@ -33,6 +34,12 @@ export class Articles {
 
   static async listTitleBlacklist(request: Request | null): Promise<ArticleTitleBlacklistResponse> {
     return bg.ApiClient.json<ArticleTitleBlacklistResponse>("/api/articles/title-blacklist", request, {
+      data: [],
+    });
+  }
+
+  static async listHostBlacklist(request: Request | null): Promise<ArticleHostBlacklistResponse> {
+    return bg.ApiClient.json<ArticleHostBlacklistResponse>("/api/articles/host-blacklist", request, {
       data: [],
     });
   }

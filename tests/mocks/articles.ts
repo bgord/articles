@@ -1,4 +1,4 @@
-// cSpell:ignore oembed
+// cSpell:ignore oembed nytimes anexample
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -145,7 +145,7 @@ export const GenericArticleRestoredEvent = {
 
 const articleListItem = {
   id: articleId,
-  url: Articles.Services.ArticleUrlParts.from(articleUrl.get()),
+  url: { full: articleUrl.get(), host: articleUrl.host(), path: articleUrl.path() },
   kind: Articles.VO.ArticleKindEnum.article,
   commentsUrl: null,
   title: articleTitle,
@@ -297,6 +297,31 @@ export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleTo
 
 export const articleTitleBlacklistToken = v.parse(Articles.VO.ArticleTitleToken, "kubernetes");
 
+export const articleHostBlacklist = [v.parse(Articles.VO.ArticleHost, "nytimes.com")];
+
+export const articleHostBlacklistMatching = [v.parse(Articles.VO.ArticleHost, "example.com")];
+
+export const articleHostBlacklistHost = v.parse(Articles.VO.ArticleHost, "nytimes.com");
+
+export const articleHost = v.parse(Articles.VO.ArticleHost, "example.com");
+
+export const articleHostSubdomain = v.parse(Articles.VO.ArticleHost, "blog.www.example.com");
+
+export const articleHostWithoutLabelBoundary = v.parse(Articles.VO.ArticleHost, "anexample.com");
+
+export const articleHostBlacklistItem = {
+  host: articleHostBlacklistHost,
+  createdAt: T0.ms,
+} satisfies Articles.Queries.ArticleHostBlacklistItem;
+
+export const articleHostBlacklistResponse = {
+  data: [articleHostBlacklistItem],
+} satisfies Articles.Queries.ArticleHostBlacklistResponse;
+
+export const articleHostBlacklistMatchingResponse = {
+  data: [{ host: v.parse(Articles.VO.ArticleHost, "example.com"), createdAt: T0.ms }],
+} satisfies Articles.Queries.ArticleHostBlacklistResponse;
+
 export const articleTitleBlacklistItem = {
   token: articleTitleBlacklistToken,
   createdAt: T0.ms,
@@ -334,27 +359,29 @@ export const GenericArticleTitleBlacklistTokenRemovedEvent = {
   payload: { token: articleTitleBlacklistToken, userId },
 } satisfies Articles.Events.ArticleTitleBlacklistTokenRemovedEventType;
 
-export const articleUrlWithWww = v.parse(
-  Articles.VO.ArticleUrlValue,
-  "https://www.example.com/autumn-comfort-cat-photos?format=amp",
-);
+const articleHostBlacklistStream = v.parse(bg.EventStream, `article_host_blacklist_${userId}`);
 
-export const articleUrlWithWwwParts = {
-  full: articleUrlWithWww,
-  host: "example.com",
-  path: "/autumn-comfort-cat-photos?format=amp",
-} satisfies Articles.Services.ArticleUrlPartsType;
+export const GenericArticleHostBlacklistHostAddedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleHostBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT",
+  payload: { host: articleHostBlacklistHost, userId },
+} satisfies Articles.Events.ArticleHostBlacklistHostAddedEventType;
 
-export const articleUrlSubdomain = v.parse(
-  Articles.VO.ArticleUrlValue,
-  "https://blog.www.example.com/autumn-comfort-cat-photos",
-);
-
-export const articleUrlSubdomainParts = {
-  full: articleUrlSubdomain,
-  host: "blog.www.example.com",
-  path: "/autumn-comfort-cat-photos",
-} satisfies Articles.Services.ArticleUrlPartsType;
+export const GenericArticleHostBlacklistHostRemovedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleHostBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT",
+  payload: { host: articleHostBlacklistHost, userId },
+} satisfies Articles.Events.ArticleHostBlacklistHostRemovedEventType;
 
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 

@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { rootRoute } from "../router";
 import { ProfileAccountDelete } from "../sections/profile-account-delete";
+import { ProfileHostBlacklist } from "../sections/profile-host-blacklist";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfileNewspaperDeliveryEmail } from "../sections/profile-newspaper-delivery-email";
 import { ProfilePasswordChange } from "../sections/profile-password-change";
@@ -23,6 +24,8 @@ export function Profile() {
       <div>{session.user.email}</div>
 
       <ProfileTitleBlacklist />
+
+      <ProfileHostBlacklist />
 
       <ProfileNewspaperDeliveryEmail />
 

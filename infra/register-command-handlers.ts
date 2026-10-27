@@ -41,6 +41,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       MetatagsScraper: Adapters.Articles.MetatagsScraper,
       ArticleUrlNormalizer: new ArticlesServices.ArticleUrlNormalizerMarketingParamsStrategy(),
       GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
+      ListArticleHostBlacklistQuery: Adapters.Articles.ListArticleHostBlacklistQuery,
       ListArticleTitleBlacklistQuery: Adapters.Articles.ListArticleTitleBlacklistQuery,
     }),
   );
@@ -96,6 +97,22 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommandHandlers.handleArticleTitleBlacklistTokenRemoveCommand({
       ...deps,
       GetArticleTitleBlacklistTokenCountQuery: Adapters.Articles.GetArticleTitleBlacklistTokenCountQuery,
+    }),
+  );
+
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND,
+    ArticlesCommandHandlers.handleArticleHostBlacklistHostAddCommand({
+      ...deps,
+      GetArticleHostBlacklistHostCountQuery: Adapters.Articles.GetArticleHostBlacklistHostCountQuery,
+    }),
+  );
+
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND,
+    ArticlesCommandHandlers.handleArticleHostBlacklistHostRemoveCommand({
+      ...deps,
+      GetArticleHostBlacklistHostCountQuery: Adapters.Articles.GetArticleHostBlacklistHostCountQuery,
     }),
   );
 

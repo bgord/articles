@@ -70,6 +70,12 @@ export const FocusTitleBlacklist: ShortcutType = {
   label: "profile.title_blacklist.shortcuts.focus",
 };
 
+export const FocusHostBlacklist: ShortcutType = {
+  keys: "Shift+H",
+  trigger: "Shift+h",
+  label: "profile.host_blacklist.shortcuts.focus",
+};
+
 export const InboxGroup: Array<ShortcutType> = [
   FocusArticleAdd,
   StartNewspaper,
@@ -103,7 +109,7 @@ export const ArchiveGroup: Array<ShortcutType> = [
 
 export const SourcesGroup: Array<ShortcutType> = [FocusSourceAdd, FocusSourceSearch];
 
-export const ProfileGroup: Array<ShortcutType> = [FocusTitleBlacklist];
+export const ProfileGroup: Array<ShortcutType> = [FocusTitleBlacklist, FocusHostBlacklist];
 
 export const GlobalGroup: Array<ShortcutType> = [
   GoToInbox,

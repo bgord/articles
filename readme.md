@@ -58,6 +58,8 @@ modules/
 │   │   ├── handleArticleAddCommand.ts
 │   │   ├── handleArticleDeliverCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleHostBlacklistHostAddCommand.ts
+│   │   ├── handleArticleHostBlacklistHostRemoveCommand.ts
 │   │   ├── handleArticleOpenCommand.ts
 │   │   ├── handleArticleReadCommand.ts
 │   │   ├── handleArticleRestoreCommand.ts
@@ -67,6 +69,8 @@ modules/
 │   │   ├── ARTICLE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_DELIVER_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND.ts
 │   │   ├── ARTICLE_OPEN_COMMAND.ts
 │   │   ├── ARTICLE_READ_COMMAND.ts
 │   │   ├── ARTICLE_RESTORE_COMMAND.ts
@@ -76,6 +80,8 @@ modules/
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DELIVERED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_OPENED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
 │   │   ├── ARTICLE_RESTORED_EVENT.ts
@@ -84,6 +90,9 @@ modules/
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
+│   │   ├── article-host-blacklist-host-exists.ts
+│   │   ├── article-host-blacklist-host-is-unique.ts
+│   │   ├── article-host-not-blacklisted.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
 │   │   ├── article-ownership-exists.ts
@@ -100,11 +109,13 @@ modules/
 │   │   └── metatags-scraper.ts
 │   ├── queries
 │   │   ├── get-article-content.ts
+│   │   ├── get-article-host-blacklist-host-count.ts
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
+│   │   ├── list-article-host-blacklist.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -115,7 +126,6 @@ modules/
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
-│   │   ├── article-url-parts.ts
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
@@ -124,6 +134,9 @@ modules/
 │       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
+│       ├── article-host-blacklist-stream.ts
+│       ├── article-host.ts
+│       ├── article-host.validation.ts
 │       ├── article-id.ts
 │       ├── article-kind.ts
 │       ├── article-open-target-options.ts
@@ -347,6 +360,9 @@ app/
 │   ├── articles
 │   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
+│   │   ├── article-host-blacklist-host-add.ts
+│   │   ├── article-host-blacklist-host-remove.ts
+│   │   ├── article-host-blacklist-list.ts
 │   │   ├── article-list-archive.ts
 │   │   ├── article-list-unread.ts
 │   │   ├── article-open.ts
@@ -368,6 +384,7 @@ app/
 └── services
     ├── article-add-form.ts
     ├── article-archive-filters-form.ts
+    ├── article-host-blacklist-host-add-form.ts
     ├── article-title-blacklist-token-add-form.ts
     ├── newspaper-delivery-email-form.ts
     ├── source-add-form.ts
@@ -381,11 +398,13 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── get-article-content.adapter.ts
+│   │   ├── get-article-host-blacklist-host-count.adapter.ts
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
+│   │   ├── list-article-host-blacklist.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
@@ -505,6 +524,7 @@ infra/
 │   └── theme.ts
 ├── env.ts
 ├── projections
+│   ├── article-host-blacklist.projector.ts
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
 │   ├── assessments.projector.ts

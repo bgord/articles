@@ -46,7 +46,7 @@ export function ProfileAccountDelete() {
 
         <ui.DialogBody>
           <ui.DialogInfo>{t("profile.delete_account.info")}</ui.DialogInfo>
-          <ui.DialogStatus variant="irreversible" />
+          <ui.DialogStatus />
         </ui.DialogBody>
 
         <form

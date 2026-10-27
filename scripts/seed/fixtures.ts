@@ -1,4 +1,4 @@
-// cSpell:ignore pgvector upcasting
+// cSpell:ignore pgvector upcasting nytimes
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -88,6 +88,7 @@ export const reader = {
     fresh: { id: "e2c5ed13-f233-4767-8407-0cf1223f3486", ...feeds.fresh },
   },
   titleBlacklist: ["crypto", "webinar", "slop"],
+  hostBlacklist: ["nytimes.com", "wsj.com"],
   archive: [
     {
       url: "https://simonwillison.net/posts/2",
@@ -103,6 +104,7 @@ export const readerMutation = {
     fresh: { id: "e2929b43-254d-4d87-80ce-6c79a43b42a9", ...feeds.fresh },
   },
   titleBlacklist: ["crypto", "webinar", "slop"],
+  hostBlacklist: ["nytimes.com", "wsj.com"],
 };
 
 export const readerSourceMutation = {
@@ -112,6 +114,7 @@ export const readerSourceMutation = {
     fresh: { id: "a3f1c9e2-6d47-4b8a-8c15-2e9b7d0f4a61", ...feeds.fresh },
   },
   titleBlacklist: [],
+  hostBlacklist: [],
 };
 
 export const readerArchiveMutation = {
@@ -120,6 +123,7 @@ export const readerArchiveMutation = {
     longUrl: { id: "70a4d675-277a-4055-b67a-4f2a49ac5026", ...feeds.longUrl },
   },
   titleBlacklist: [],
+  hostBlacklist: [],
 };
 
 export const hoarder = {
@@ -128,6 +132,7 @@ export const hoarder = {
     backlog: { id: "9c3e5a71-4b2d-4f86-a0e9-3d7c1b5f8e24", ...feeds.backlog },
   },
   titleBlacklist: [],
+  hostBlacklist: [],
 };
 
 export const procrastinator = {

@@ -176,6 +176,16 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
   });
 
+  test("shows the error when loading more articles fails", async ({ page }) => {
+    await page.goto("/archive");
+    await page.route("**/api/articles/archive", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("button", { name: "Load more" }).click();
+
+    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
+  });
+
   test("shows the statistics", async ({ page }) => {
     await page.goto("/archive");
 

@@ -5,6 +5,7 @@ import type * as tools from "@bgord/tools";
 import { relations, sql } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
+import type { ArticleHostType } from "../modules/articles/value-objects/article-host";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
 import { ArticleSourceTypeEnum } from "../modules/articles/value-objects/article-source-type";
 import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
@@ -230,6 +231,16 @@ export const titleBlacklist = sqliteTable(
     createdAt: timestamp("createdAt").notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.token] })],
+);
+
+export const hostBlacklist = sqliteTable(
+  "host_blacklist",
+  {
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    host: text("host").notNull().$type<ArticleHostType>(),
+    createdAt: timestamp("createdAt").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.host] })],
 );
 
 export const statisticsDaily = sqliteTable(

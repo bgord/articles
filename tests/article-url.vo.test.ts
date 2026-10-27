@@ -39,6 +39,32 @@ describe("ArticleUrl", () => {
     ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article?id=1"));
   });
 
+  test("host", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromString(
+        "https://www.example.com/article",
+        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+      ).host(),
+    ).toEqual(v.parse(Articles.VO.ArticleHost, "example.com"));
+  });
+
+  test("host - subdomain", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromString(
+        "https://blog.www.example.com/article",
+        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+      ).host(),
+    ).toEqual(v.parse(Articles.VO.ArticleHost, "blog.www.example.com"));
+  });
+
+  test("path", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article?id=1"),
+      ).path(),
+    ).toEqual("/article?id=1");
+  });
+
   test("rejects invalid", () => {
     expect(() =>
       Articles.VO.ArticleUrl.fromString(
