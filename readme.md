@@ -76,6 +76,8 @@ modules/
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DELIVERED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_OPENED_EVENT.ts
 │   │   ├── ARTICLE_READ_EVENT.ts
 │   │   ├── ARTICLE_RESTORED_EVENT.ts
@@ -101,11 +103,13 @@ modules/
 │   │   └── metatags-scraper.ts
 │   ├── queries
 │   │   ├── get-article-content.ts
+│   │   ├── get-article-host-blacklist-host-count.ts
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
+│   │   ├── list-article-host-blacklist.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -125,6 +129,7 @@ modules/
 │       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
+│       ├── article-host-blacklist-stream.ts
 │       ├── article-host.ts
 │       ├── article-host.validation.ts
 │       ├── article-id.ts
@@ -384,11 +389,13 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── get-article-content.adapter.ts
+│   │   ├── get-article-host-blacklist-host-count.adapter.ts
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
+│   │   ├── list-article-host-blacklist.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
@@ -508,6 +515,7 @@ infra/
 │   └── theme.ts
 ├── env.ts
 ├── projections
+│   ├── article-host-blacklist.projector.ts
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
 │   ├── assessments.projector.ts
