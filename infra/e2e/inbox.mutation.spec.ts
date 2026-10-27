@@ -209,7 +209,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    await page.keyboard.press("d");
+    await page.keyboard.press("x");
 
     await expect(row).toBeHidden();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
@@ -256,7 +256,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.keyboard.press("j");
     await page.keyboard.press("j");
-    await page.keyboard.press("d");
+    await page.keyboard.press("x");
 
     await expect(row).toBeHidden();
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
