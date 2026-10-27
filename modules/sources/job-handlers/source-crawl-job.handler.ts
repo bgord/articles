@@ -8,6 +8,7 @@ import { SourceCrawlWindow } from "../services/source-crawl-window";
 
 const EXPECTED_REJECTIONS: ReadonlyArray<string> = [
   Articles.Invariants.ArticleUrlIsUnique.message,
+  Articles.Invariants.ArticleHostNotBlacklisted.message,
   Articles.Invariants.ArticleTitleNotBlacklisted.message,
   Articles.Ports.MetatagsScraperError.NotFound,
   Articles.Ports.MetatagsScraperError.NotHtml,

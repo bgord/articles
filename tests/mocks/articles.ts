@@ -303,6 +303,19 @@ export const articleHostBlacklistMatching = [v.parse(Articles.VO.ArticleHost, "e
 
 export const articleHostBlacklistHost = v.parse(Articles.VO.ArticleHost, "nytimes.com");
 
+export const articleHostBlacklistItem = {
+  host: articleHostBlacklistHost,
+  createdAt: T0.ms,
+} satisfies Articles.Queries.ArticleHostBlacklistItem;
+
+export const articleHostBlacklistResponse = {
+  data: [articleHostBlacklistItem],
+} satisfies Articles.Queries.ArticleHostBlacklistResponse;
+
+export const articleHostBlacklistMatchingResponse = {
+  data: [{ host: v.parse(Articles.VO.ArticleHost, "example.com"), createdAt: T0.ms }],
+} satisfies Articles.Queries.ArticleHostBlacklistResponse;
+
 export const articleTitleBlacklistItem = {
   token: articleTitleBlacklistToken,
   createdAt: T0.ms,
