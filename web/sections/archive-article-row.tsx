@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
+import { archiveRoute } from "../router";
 import { ArticleMeta } from "./article-meta";
 import { ArticleRail } from "./article-rail";
 import { ArticleRestore } from "./article-restore";
@@ -27,12 +28,28 @@ const badge = {
 export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const t = bg.useTranslations();
 
+  const { filters } = archiveRoute.useLoaderData();
+
   const restoreFailure = bg.useToggle({ name: `article-restore-failure-${props.id}` });
+
+  const descriptionMatches =
+    filters.search && props.description?.toLowerCase().includes(filters.search.toLowerCase());
 
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
       <ArticleRail assessments={props.assessments}>
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
+
+        {descriptionMatches && (
+          <p
+            data-color="neutral-500"
+            data-fs="sm"
+            data-transform="line-clamp"
+            title={props.description ?? undefined}
+          >
+            {props.description}
+          </p>
+        )}
 
         <div data-cross="center" data-stack="x" {...ui.Gap.block}>
           <span className="c-badge" data-mt="1" data-shrink="0" {...badge[props.status]}>

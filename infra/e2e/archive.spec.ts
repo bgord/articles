@@ -47,6 +47,10 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("main").getByRole("listitem").nth(2)).toContainText(
       "simonwillison.net/posts/1",
     );
+    await expect(page.getByRole("listitem", { name: "simonwillison.net/posts/2" })).toBeVisible();
+    await expect(
+      page.getByText("Running a personal search engine on a Raspberry Pi for a year."),
+    ).toBeHidden();
   });
 
   test("shows an archived article", async ({ page }) => {
@@ -118,6 +122,9 @@ test.describe("Archive - reader", () => {
     await expect(page).toHaveURL("/archive?query=raspberry");
     await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
     await expect(page.getByRole("listitem", { name: "simonwillison.net/posts/2" })).toHaveCount(1);
+    await expect(
+      page.getByText("Running a personal search engine on a Raspberry Pi for a year."),
+    ).toBeVisible();
   });
 
   test("ignores a search shorter than three characters", async ({ page }) => {
