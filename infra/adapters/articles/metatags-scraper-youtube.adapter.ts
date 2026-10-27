@@ -2,7 +2,6 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import { ArticleTitleMax } from "+articles/value-objects/article-title.validation";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
@@ -28,7 +27,7 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
 
     if (!oembed.success) return {};
 
-    const title = v.safeParse(Articles.VO.ArticleTitle, oembed.output.title.trim().slice(0, ArticleTitleMax));
+    const title = v.safeParse(Articles.VO.ArticleTitle, oembed.output.title);
 
     return title.success ? { title: title.output } : {};
   }

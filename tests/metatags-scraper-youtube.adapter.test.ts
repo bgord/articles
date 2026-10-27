@@ -1,8 +1,6 @@
 // cSpell:ignore oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
-import * as Articles from "+articles";
 import { MetatagsScraperYoutubeAdapter } from "+infra/adapters/articles/metatags-scraper-youtube.adapter";
 import * as mocks from "./mocks";
 
@@ -29,12 +27,12 @@ describe("MetatagsScraperYoutubeAdapter", () => {
     expect(result).toEqual({ title: mocks.articleTitle });
   });
 
-  test("happy path - clipped", async () => {
+  test("title too long", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembedLongTitle));
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ title: v.parse(Articles.VO.ArticleTitle, "a".repeat(256)) });
+    expect(result).toEqual({});
   });
 
   test("blank title", async () => {
