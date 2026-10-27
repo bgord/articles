@@ -1,6 +1,7 @@
 export * from "./article-add";
 export * from "./article-dismiss";
 export * from "./article-host-blacklist-host-add";
+export * from "./article-host-blacklist-host-remove";
 export * from "./article-list-archive";
 export * from "./article-list-unread";
 export * from "./article-open";

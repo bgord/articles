@@ -17,6 +17,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleTitleBlacklistTokenAddCommandType
   | ArticlesCommands.ArticleTitleBlacklistTokenRemoveCommandType
   | ArticlesCommands.ArticleHostBlacklistHostAddCommandType
+  | ArticlesCommands.ArticleHostBlacklistHostRemoveCommandType
   | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType
   | NewspapersCommands.NewspaperSendCommandType;

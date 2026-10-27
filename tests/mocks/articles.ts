@@ -353,6 +353,17 @@ export const GenericArticleHostBlacklistHostAddedEvent = {
   payload: { host: articleHostBlacklistHost, userId },
 } satisfies Articles.Events.ArticleHostBlacklistHostAddedEventType;
 
+export const GenericArticleHostBlacklistHostRemovedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleHostBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT",
+  payload: { host: articleHostBlacklistHost, userId },
+} satisfies Articles.Events.ArticleHostBlacklistHostRemovedEventType;
+
 export const articleUrlWithWww = v.parse(
   Articles.VO.ArticleUrlValue,
   "https://www.example.com/autumn-comfort-cat-photos?format=amp",
