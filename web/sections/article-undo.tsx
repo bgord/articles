@@ -54,7 +54,6 @@ export function ArticleUndo(props: ArticleUndoEntry) {
       data-maxw="md"
       data-mx="auto"
       data-position="fixed"
-      data-py="5"
       data-right="0"
       data-safe-area="bottom"
       data-z="3"
@@ -67,6 +66,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
         data-br="lg"
         data-bs="solid"
         data-bw="hairline"
+        data-mb="8"
         data-shadow="lg"
         data-stack="y"
         onBlur={paused.disable}
