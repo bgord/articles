@@ -233,6 +233,28 @@ test.describe("Shortcuts - procrastinator", () => {
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
   });
 
+  test("closes the newspaper", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("n");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeVisible();
+  });
+
+  test("keeps the newspaper open when closing the shortcuts help", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("n");
+    await page.keyboard.press("Shift+?");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeHidden();
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
+  });
+
   test("moves between the inbox articles", async ({ page }) => {
     const first = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",

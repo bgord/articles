@@ -86,6 +86,7 @@
   "inbox.newspaper.send.error": "Nie udało się wysłać gazety",
   "inbox.shortcuts.add": "Przejdź do pola dodawania artykułu",
   "inbox.shortcuts.newspaper": "Rozpocznij gazetę",
+  "inbox.shortcuts.newspaper_close": "Zamknij gazetę",
   "list.more.cta": "Wczytaj więcej",
   "list.more.error": "Nie udało się wczytać kolejnych artykułów",
   "notifications.unread_reminder.cta": "Otwórz Articles",

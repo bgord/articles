@@ -86,6 +86,7 @@
   "inbox.newspaper.send.error": "Could not send the newspaper",
   "inbox.shortcuts.add": "Focus add article input",
   "inbox.shortcuts.newspaper": "Start newspaper",
+  "inbox.shortcuts.newspaper_close": "Close newspaper",
   "list.more.cta": "Load more",
   "list.more.error": "Could not load more articles",
   "notifications.unread_reminder.cta": "Open Articles",

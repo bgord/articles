@@ -5,6 +5,7 @@ import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 const slots = Array.from({ length: NewspaperArticleCountMax }, (_, slot) => slot);
 
@@ -25,6 +26,17 @@ export function NewspaperFooter() {
       newspaper.schedule();
     },
   });
+
+  bg.useShortcuts(
+    {
+      [ShortcutDefinitions.CloseNewspaper.trigger]: (event) => {
+        if (event.target instanceof Element && event.target.closest("dialog")) return;
+        mutation.reset();
+        newspaper.close();
+      },
+    },
+    { enabled: newspaper.active },
+  );
 
   if (!(newspaper.active || newspaper.scheduled)) return null;
 

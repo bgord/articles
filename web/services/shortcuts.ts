@@ -19,6 +19,11 @@ export const StartNewspaper: ShortcutType = {
   trigger: "n",
   label: "inbox.shortcuts.newspaper",
 };
+export const CloseNewspaper: ShortcutType = {
+  keys: "Esc",
+  trigger: "Escape",
+  label: "inbox.shortcuts.newspaper_close",
+};
 
 export const NextArticle: ShortcutType = { keys: "j", trigger: "j", label: "article.shortcuts.next" };
 export const PreviousArticle: ShortcutType = {
