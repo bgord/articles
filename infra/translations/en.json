@@ -36,6 +36,7 @@
   "article.comments.cta": "Open comments",
   "article.dismiss.cta": "Dismiss",
   "article.homepage.cta": "Open homepage",
+  "article.kind.video": "Video",
   "article.interest.likely": "Likely interesting ({{percent}}%)",
   "article.interest.maybe": "Maybe interesting ({{percent}}%)",
   "article.interest.not_scored": "Not scored yet",

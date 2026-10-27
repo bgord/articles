@@ -1,3 +1,4 @@
+// cSpell:ignore youtu
 import * as VO from "+articles/value-objects";
 
 export class ArticleKind {

@@ -36,6 +36,7 @@
   "article.comments.cta": "Otwórz komentarze",
   "article.dismiss.cta": "Odrzuć",
   "article.homepage.cta": "Otwórz stronę główną",
+  "article.kind.video": "Wideo",
   "article.interest.likely": "Prawdopodobnie ciekawy ({{percent}}%)",
   "article.interest.maybe": "Może ciekawy ({{percent}}%)",
   "article.interest.not_scored": "Jeszcze nieoceniony",

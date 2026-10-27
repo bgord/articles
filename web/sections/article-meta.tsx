@@ -1,7 +1,8 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock, Globe, Rss } from "lucide-react";
+import { Clock, Globe, Rss, Video } from "lucide-react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
+import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import { SourceStatusEnum } from "../../modules/sources/value-objects/source-status";
 import * as ui from "../components";
@@ -20,18 +21,27 @@ export function ArticleMeta(props: ArticleListItem) {
       data-wrap="wrap"
       {...ui.Gap.block}
     >
-      <span
-        data-color="neutral-400"
-        data-cross="center"
-        data-stack="x"
-        data-transform="font-variant-numeric"
-        {...ui.Gap.inline}
-      >
-        <Clock data-size="xs" />
-        {props.readingTime === null
-          ? t("article.reading_time.unknown")
-          : t("article.reading_time", { minutes: props.readingTime })}
-      </span>
+      {props.kind === ArticleKindEnum.video && (
+        <span data-color="neutral-400" data-cross="center" data-stack="x" {...ui.Gap.inline}>
+          <Video data-size="xs" />
+          {t("article.kind.video")}
+        </span>
+      )}
+
+      {props.kind === ArticleKindEnum.article && (
+        <span
+          data-color="neutral-400"
+          data-cross="center"
+          data-stack="x"
+          data-transform="font-variant-numeric"
+          {...ui.Gap.inline}
+        >
+          <Clock data-size="xs" />
+          {props.readingTime === null
+            ? t("article.reading_time.unknown")
+            : t("article.reading_time", { minutes: props.readingTime })}
+        </span>
+      )}
 
       {props.source.type === ArticleSourceTypeEnum.rss &&
         props.source.status === SourceStatusEnum.removed && (
