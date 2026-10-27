@@ -15,7 +15,7 @@ export function ArticleRowItem(
   const item = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    if (active) item.current?.scrollIntoView({ block: "nearest" });
+    if (active) item.current?.scrollIntoView({ block: "center" });
   }, [active]);
 
   return (
@@ -28,7 +28,7 @@ export function ArticleRowItem(
       data-bwb="hairline"
       data-stack="x"
       ref={item}
-      style={{ scrollMarginTop: bg.Rhythm(70).times(1).px }}
+      style={{ scrollMarginTop: "-100px" }}
       title={t(
         ui.InterestRailTitle[article.assessments.band],
         ui.InterestRailVariables(article.assessments.interest),
