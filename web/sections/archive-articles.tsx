@@ -19,7 +19,13 @@ export function ArchiveArticles(props: {
   const cursor = useArticleCursorState(list.entries.map((article) => article.id));
 
   bg.useShortcuts({
-    [ShortcutDefinitions.NextArticle.trigger]: cursor.next,
+    [ShortcutDefinitions.NextArticle.trigger]: () => {
+      cursor.next();
+
+      const nearEnd = cursor.index >= list.entries.length - 3;
+
+      if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) list.more();
+    },
     [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
     [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
     [ShortcutDefinitions.LastArticle.trigger]: cursor.last,

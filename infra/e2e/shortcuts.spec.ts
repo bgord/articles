@@ -164,6 +164,21 @@ test.describe("Shortcuts - reader", () => {
     await expect(rows.last()).not.toHaveAttribute("aria-current");
   });
 
+  test("loads more archived articles when moving to the end", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/archive");
+
+    await page.keyboard.press("Shift+G");
+    await page.keyboard.press("j");
+
+    await expect(rows).toHaveCount(40);
+
+    await page.keyboard.press("j");
+
+    await expect(rows.nth(20)).toHaveAttribute("aria-current", "true");
+  });
+
   test("opens the source of an archived article", async ({ page }) => {
     await page.goto("/archive");
 
@@ -313,5 +328,24 @@ test.describe("Shortcuts - procrastinator", () => {
 
     await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
     await expect(current).toHaveCount(0);
+  });
+});
+
+test.describe("Shortcuts - hoarder", () => {
+  test.use({ storageState: ".auth/hoarder.json" });
+
+  test("loads more inbox articles when moving to the end", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+G");
+    await page.keyboard.press("j");
+
+    await expect(rows).toHaveCount(25);
+
+    await page.keyboard.press("j");
+
+    await expect(rows.nth(20)).toHaveAttribute("aria-current", "true");
   });
 });
