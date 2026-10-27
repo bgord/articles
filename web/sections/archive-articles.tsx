@@ -46,11 +46,11 @@ export function ArchiveArticles() {
       <ArchiveNoMatches />
 
       {entries.length > 0 && (
-        <ul data-bct="alpha-subtle" data-bst="solid" data-bwt="hairline" data-stack="y">
+        <ui.HairlineList>
           {entries.map((article) => (
             <ArchiveArticleRow key={article.id} {...article} />
           ))}
-        </ul>
+        </ui.HairlineList>
       )}
 
       {next && (

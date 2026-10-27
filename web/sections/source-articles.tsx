@@ -21,11 +21,11 @@ export function SourceArticles() {
         </small>
       </div>
 
-      <ul data-bct="alpha-subtle" data-bst="solid" data-bwt="hairline" data-stack="y">
+      <ui.HairlineList>
         {source.articles.map((article) => (
           <SourceArticleRow key={article.id} {...article} />
         ))}
-      </ul>
+      </ui.HairlineList>
     </div>
   );
 }

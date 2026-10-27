@@ -22,3 +22,7 @@ export function HairlineRow(props: React.JSX.IntrinsicElements["li"] & HairlineP
 
   return <li {...hairline({ tone, first })} {...rest} {...edges({ first, last })} />;
 }
+
+export function HairlineList(props: React.JSX.IntrinsicElements["ul"]) {
+  return <ul data-bct="alpha-subtle" data-bst="solid" data-bwt="hairline" data-stack="y" {...props} />;
+}

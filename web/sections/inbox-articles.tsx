@@ -1,3 +1,4 @@
+import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import { ArticleRow } from "./article-row";
@@ -10,7 +11,7 @@ export function InboxArticles() {
   if (articles.data.length === 0) return null;
 
   return (
-    <ul data-bct="alpha-subtle" data-bst="solid" data-bwt="hairline" data-stack="y">
+    <ui.HairlineList>
       {articles.data.map((article) =>
         newspaper.active ? (
           <ArticleRowSelect key={article.id} {...article} />
@@ -18,6 +19,6 @@ export function InboxArticles() {
           <ArticleRow key={article.id} {...article} />
         ),
       )}
-    </ul>
+    </ui.HairlineList>
   );
 }

@@ -4,6 +4,7 @@ import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unr
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { ArticleRowBody, ArticleRowBodyVariant } from "./article-row-body";
+import { ArticleRowItem } from "./article-row-item";
 
 export function ArticleRowSelect(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
@@ -14,18 +15,10 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
   const locked = newspaper.full && !selected;
 
   return (
-    <li
-      aria-label={props.title ?? props.url.full}
-      data-bcb="alpha-subtle"
+    <ArticleRowItem
+      article={props}
       data-bg={selected ? "alpha-subtle" : undefined}
-      data-bsb="solid"
-      data-bwb="hairline"
       data-cross="stretch"
-      data-stack="x"
-      title={t(
-        ui.InterestRailTitle[props.assessments.band],
-        ui.InterestRailVariables(props.assessments.interest),
-      )}
       {...ui.Spacing.row}
     >
       <label
@@ -54,6 +47,6 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
           type="checkbox"
         />
       </label>
-    </li>
+    </ArticleRowItem>
   );
 }

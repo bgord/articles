@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
-import { ArticleClickbait } from "./article-clickbait";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleMeta } from "./article-meta";
+import { ArticleRail } from "./article-rail";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle } from "./article-title";
 
@@ -39,20 +39,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   });
 
   return (
-    <div
-      data-bwl="thin"
-      data-grow="1"
-      data-minw="0"
-      data-pl="3"
-      data-position="relative"
-      data-stack="y"
-      {...variants[variant]}
-      {...ui.InterestRail[article.assessments.band]}
-      {...(article.assessments.clickbait && { "data-bsl": "dashed" })}
-      {...ui.Gap.inline}
-    >
-      <ArticleClickbait {...article} />
-
+    <ArticleRail assessments={article.assessments} {...variants[variant]}>
       <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
         {!article.title && <ArticleHomepage {...article} />}
 
@@ -106,6 +93,6 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
           {t("article.source_add.error", { host: article.homepage.host })}
         </output>
       )}
-    </div>
+    </ArticleRail>
   );
 }
