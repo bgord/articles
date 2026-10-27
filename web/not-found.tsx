@@ -3,7 +3,7 @@ import * as ui from "./components";
 export function NotFound() {
   return (
     <ui.Main>
-      <div>not found</div>
+      <h1>not found</h1>
     </ui.Main>
   );
 }

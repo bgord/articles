@@ -5,19 +5,22 @@ test.describe("Archive - reader-archive-mutation", () => {
   test.describe.configure({ mode: "serial" });
 
   test("restores a dismissed article to the inbox", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "/posts/2" });
+    const row = page.getByRole("listitem", {
+      name: "https://engineering.example-company-with-a-very-long-domain-name.com/posts/2",
+      exact: true,
+    });
 
     await page.goto("/archive");
 
     await row.getByRole("button", { name: "Restore to inbox" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("4", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 4", exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("4", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 4", exact: true })).toBeVisible();
 
     await page.goto("/");
 
@@ -26,19 +29,22 @@ test.describe("Archive - reader-archive-mutation", () => {
   });
 
   test("restores a read article to the inbox", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "/posts/1" });
+    const row = page.getByRole("listitem", {
+      name: "https://engineering.example-company-with-a-very-long-domain-name.com/posts/1",
+      exact: true,
+    });
 
     await page.goto("/archive");
 
     await row.getByRole("button", { name: "Restore to inbox" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("3", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 3", exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("3", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 3", exact: true })).toBeVisible();
 
     await page.goto("/");
 
@@ -54,7 +60,7 @@ test.describe("Archive - reader-archive-mutation", () => {
     await page.keyboard.press("j");
     await page.keyboard.press("u");
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("2", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 2", exact: true })).toBeVisible();
     await expect(rows).toHaveCount(2);
     await expect(rows.first()).toHaveAttribute("aria-current", "true");
 

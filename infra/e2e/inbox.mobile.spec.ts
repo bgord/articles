@@ -14,7 +14,10 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("keeps the article actions within the viewport", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -25,7 +28,10 @@ test.describe("Inbox - procrastinator", () => {
   test("keeps the undo within the viewport", async ({ page }) => {
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -47,7 +53,10 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("keeps the newspaper footer within the viewport", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 

@@ -11,7 +11,7 @@ test.describe("Errors - reader", () => {
 
     await page.getByRole("navigation").getByRole("link", { name: "Sources" }).click();
 
-    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
   });
 
   test("shows the source not found when the source fails to load", async ({ page }) => {
@@ -20,7 +20,7 @@ test.describe("Errors - reader", () => {
       route.fulfill({ status: 500 }),
     );
 
-    await page.getByRole("link", { name: /lobste\.rs/ }).click();
+    await page.getByRole("link", { name: fixtures.reader.sources.mixed.url, exact: true }).click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Source not found" })).toBeVisible();
 
@@ -35,7 +35,7 @@ test.describe("Errors - reader", () => {
 
     await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Archive" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 20", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Statistics" })).toBeHidden();
   });
 });

@@ -22,6 +22,7 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
       {...ui.Spacing.row}
     >
       <Link
+        aria-label={props.url.full}
         data-cross="center"
         data-grow="1"
         data-minw="0"

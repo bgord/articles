@@ -13,7 +13,7 @@ test.describe("Shortcuts - reader", () => {
     const help = page.getByRole("dialog", { name: "Keyboard shortcuts" });
 
     await expect(help).toBeVisible();
-    await expect(help.getByText("Global")).toBeVisible();
+    await expect(help.getByText("Global", { exact: true })).toBeVisible();
     await expect(help.getByRole("heading", { name: "Inbox", exact: true })).toBeVisible();
     await expect(help.getByText("Shift+A", { exact: true })).toBeVisible();
     await expect(help.getByText("n", { exact: true })).toBeVisible();
@@ -132,8 +132,8 @@ test.describe("Shortcuts - reader", () => {
   });
 
   test("moves between the archived articles", async ({ page }) => {
-    const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
-    const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });
+    const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+    const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
 
     await page.goto("/archive");
 
@@ -194,7 +194,7 @@ test.describe("Shortcuts - reader", () => {
 
     await page.keyboard.press("n");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
   });
 });
@@ -207,13 +207,19 @@ test.describe("Shortcuts - procrastinator", () => {
 
     await page.keyboard.press("n");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
   });
 
   test("moves between the inbox articles", async ({ page }) => {
-    const first = page.getByRole("listitem", { name: "Vector search" });
-    const second = page.getByRole("listitem", { name: "How DNS TTLs" });
+    const first = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const second = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -230,8 +236,11 @@ test.describe("Shortcuts - procrastinator", () => {
   });
 
   test("jumps to the first and last inbox articles", async ({ page }) => {
-    const first = page.getByRole("listitem", { name: "Vector search" });
-    const last = page.getByRole("listitem", { name: "Notes on a very long URL" });
+    const first = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const last = page.getByRole("listitem", { name: "Notes on a very long URL", exact: true });
 
     await page.goto("/");
 
@@ -247,7 +256,10 @@ test.describe("Shortcuts - procrastinator", () => {
   });
 
   test("deselects the inbox article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -261,7 +273,10 @@ test.describe("Shortcuts - procrastinator", () => {
   });
 
   test("keeps the inbox article selected when closing the shortcuts help", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -336,7 +351,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.keyboard.press("n");
     await page.keyboard.press("j");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
     await expect(current).toHaveCount(0);
   });
 });

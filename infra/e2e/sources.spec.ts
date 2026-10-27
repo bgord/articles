@@ -1,4 +1,5 @@
 // cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł działa
+import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
 test.describe("Sources - empty", () => {
@@ -8,10 +9,10 @@ test.describe("Sources - empty", () => {
     await page.goto("/sources");
 
     await expect(page).toHaveTitle("Sources - Articles");
-    await expect(page.getByRole("heading", { level: 1, name: "Sources" })).toBeVisible();
-    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources", exact: true })).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
     await expect(
-      page.getByText("Add an RSS or Atom feed and new articles land in your unread list"),
+      page.getByText("Add an RSS or Atom feed and new articles land in your unread list", { exact: true }),
     ).toBeVisible();
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toBeHidden();
     await expect(page.getByRole("combobox", { name: "Sort" })).toBeHidden();
@@ -38,7 +39,7 @@ test.describe("Sources - empty", () => {
 
     await page.reload();
 
-    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
   });
 });
 
@@ -49,7 +50,7 @@ test.describe("Sources - reader", () => {
     await page.goto("/sources");
 
     await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
-    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
       /theverge\.com/,
       /example-company-with-a-very-long-domain-name\.com/,
@@ -62,13 +63,13 @@ test.describe("Sources - reader", () => {
   });
 
   test("shows the source quality", async ({ page }) => {
-    const alarm = page.getByRole("listitem", { name: "theverge.com" });
-    const longUrl = page.getByRole("listitem", { name: "example-company" });
-    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
-    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
-    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
-    const silent = page.getByRole("listitem", { name: "danluu.com" });
-    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
+    const alarm = page.getByRole("listitem", { name: fixtures.reader.sources.alarm.url, exact: true });
+    const longUrl = page.getByRole("listitem", { name: fixtures.reader.sources.longUrl.url, exact: true });
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
+    const sparse = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
+    const silent = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
+    const fresh = page.getByRole("listitem", { name: fixtures.reader.sources.fresh.url, exact: true });
 
     await page.goto("/sources");
 
@@ -84,13 +85,13 @@ test.describe("Sources - reader", () => {
   });
 
   test("shows the source cadence", async ({ page }) => {
-    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
-    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
-    const alarm = page.getByRole("listitem", { name: "theverge.com" });
-    const longUrl = page.getByRole("listitem", { name: "example-company" });
-    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
-    const silent = page.getByRole("listitem", { name: "danluu.com" });
-    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
+    const alarm = page.getByRole("listitem", { name: fixtures.reader.sources.alarm.url, exact: true });
+    const longUrl = page.getByRole("listitem", { name: fixtures.reader.sources.longUrl.url, exact: true });
+    const sparse = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
+    const silent = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
+    const fresh = page.getByRole("listitem", { name: fixtures.reader.sources.fresh.url, exact: true });
 
     await page.goto("/sources");
 
@@ -106,9 +107,9 @@ test.describe("Sources - reader", () => {
   });
 
   test("shows when the last article was added", async ({ page }) => {
-    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
-    const silent = page.getByRole("listitem", { name: "danluu.com" });
-    const fresh = page.getByRole("listitem", { name: "overreacted.io" });
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+    const silent = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
+    const fresh = page.getByRole("listitem", { name: fixtures.reader.sources.fresh.url, exact: true });
 
     await page.goto("/sources");
 
@@ -118,9 +119,9 @@ test.describe("Sources - reader", () => {
   });
 
   test("shows the failing sources", async ({ page }) => {
-    const failing = page.getByRole("listitem", { name: "danluu.com" });
-    const recent = page.getByRole("listitem", { name: "jvns.ca" });
-    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
+    const failing = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
+    const recent = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
 
     await page.goto("/sources");
 
@@ -130,9 +131,9 @@ test.describe("Sources - reader", () => {
   });
 
   test("marks the avatar of the failing sources", async ({ page }) => {
-    const failing = page.getByRole("listitem", { name: "danluu.com" });
-    const recent = page.getByRole("listitem", { name: "jvns.ca" });
-    const alarm = page.getByRole("listitem", { name: "theverge.com" });
+    const failing = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
+    const recent = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
+    const alarm = page.getByRole("listitem", { name: fixtures.reader.sources.alarm.url, exact: true });
 
     await page.goto("/sources");
 
@@ -246,7 +247,7 @@ test.describe("Sources - reader", () => {
 
     await expect(page).toHaveURL("/sources");
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue("");
-    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
   });
 
   test("keeps the search and the sort from the url", async ({ page }) => {
@@ -267,7 +268,7 @@ test.describe("Sources - reader", () => {
     await page.getByRole("searchbox", { name: "Search sources" }).fill("no-such-source");
 
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
-    await expect(page.getByText("No sources yet")).toBeHidden();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeHidden();
   });
 
   test("rejects adding an already added source", async ({ page }) => {
@@ -276,11 +277,11 @@ test.describe("Sources - reader", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the source")).toBeVisible();
+    await expect(page.getByText("Could not add the source", { exact: true })).toBeVisible();
 
     await page.reload();
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
   });
 
   test("keeps the source when removing is cancelled", async ({ page }) => {
@@ -292,7 +293,7 @@ test.describe("Sources - reader", () => {
       "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
     );
     await expect(
-      page.getByRole("dialog", { name: "Remove source" }).getByText("Cannot be undone"),
+      page.getByRole("dialog", { name: "Remove source" }).getByText("Cannot be undone", { exact: true }),
     ).toBeVisible();
 
     await page.getByRole("dialog", { name: "Remove source" }).getByRole("button", { name: "Cancel" }).click();
@@ -311,7 +312,7 @@ test.describe("Sources - reader", () => {
       .getByRole("button", { name: "Remove", exact: true })
       .click();
 
-    await expect(page.getByText("Could not remove the source")).toBeVisible();
+    await expect(page.getByText("Could not remove the source", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -319,15 +320,15 @@ test.describe("Sources - reader", () => {
   });
 
   test("pluralizes the counts in Polish", async ({ page, context, baseURL }) => {
-    const sparse = page.getByRole("listitem", { name: "jvns.ca" });
-    const healthy = page.getByRole("listitem", { name: "simonwillison.net" });
-    const mixed = page.getByRole("listitem", { name: "lobste.rs" });
-    const silent = page.getByRole("listitem", { name: "danluu.com" });
+    const sparse = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+    const silent = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
 
     await context.addCookies([{ name: "language", value: "pl", url: baseURL }]);
     await page.goto("/sources");
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Źródła 7", exact: true })).toBeVisible();
     await expect(sparse.getByText("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(healthy.getByText("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(mixed.getByText("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();

@@ -8,7 +8,7 @@ test.describe("Source - reader", () => {
   test("opens the source from the list and goes back", async ({ page }) => {
     await page.goto("/sources");
 
-    await page.getByRole("link", { name: /lobste\.rs/ }).click();
+    await page.getByRole("link", { name: fixtures.reader.sources.mixed.url, exact: true }).click();
 
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
     await expect(page).toHaveTitle("lobste.rs - Articles");
@@ -17,7 +17,7 @@ test.describe("Source - reader", () => {
     await page.getByRole("link", { name: "Back" }).click();
 
     await expect(page).toHaveURL("/sources");
-    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
   });
 
   test("shows the source address", async ({ page }) => {
@@ -32,7 +32,12 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByText("/blog/category/distributed-systems/feed.xml", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Remove engineering.example-company" })).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: "Remove engineering.example-company-with-a-very-long-domain-name.com",
+        exact: true,
+      }),
+    ).toBeVisible();
   });
 
   test("shows the source quality", async ({ page }) => {
@@ -41,7 +46,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(page.getByText("75%", { exact: true })).toBeVisible();
     await expect(page.getByText("60 of 80 articles kept in the last 90 days", { exact: true })).toBeVisible();
-    await expect(page.getByText("You never keep articles from this source")).toBeHidden();
+    await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
   });
 
   test("pluralizes the source quality for a single article", async ({ page }) => {
@@ -56,7 +61,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
-    await expect(page.getByText("You never keep articles from this source")).toBeVisible();
+    await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeVisible();
     await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
   });
 
@@ -65,7 +70,7 @@ test.describe("Source - reader", () => {
 
     await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
     await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
-    await expect(page.getByText("You never keep articles from this source")).toBeHidden();
+    await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
     await expect(page.getByText("!", { exact: true })).toBeHidden();
   });
 
@@ -81,11 +86,11 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("—", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("—", { exact: true })).toHaveCount(2);
     await expect(
       page.getByText("Not enough articles in the last 90 days to rate this source", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("You never keep articles from this source")).toBeHidden();
+    await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
   });
 
   test("shows the source cadence", async ({ page }) => {
@@ -121,7 +126,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
     await expect(lastArticle.getByRole("time")).toBeVisible();
-    await expect(lastArticle.getByText("Nothing fetched yet")).toBeHidden();
+    await expect(lastArticle.getByText("Nothing fetched yet", { exact: true })).toBeHidden();
   });
 
   test("shows no last article for a source with no articles", async ({ page }) => {
@@ -145,20 +150,19 @@ test.describe("Source - reader", () => {
   test("lists the newest articles first", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
-    await expect(page.getByRole("heading", { level: 2, name: "Articles" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2 }).getByText("3", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: /^https:\/\/danluu\.com\/posts\// })).toHaveText([
+    await expect(page.getByRole("heading", { level: 2, name: "Articles 3", exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveText([
       "https://danluu.com/posts/1",
       "https://danluu.com/posts/2",
       "https://danluu.com/posts/3",
     ]);
-    await expect(page.getByText("No articles yet")).toBeHidden();
+    await expect(page.getByText("No articles yet", { exact: true })).toBeHidden();
   });
 
   test("opens an article in a new tab", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
-    const article = page.getByRole("link", { name: "https://jvns.ca/posts/1" });
+    const article = page.getByRole("link", { name: "https://jvns.ca/posts/1", exact: true });
 
     await expect(article).toHaveAttribute("href", "https://jvns.ca/posts/1");
     await expect(article).toHaveAttribute("target", "_blank");
@@ -167,8 +171,8 @@ test.describe("Source - reader", () => {
   test("shows the first page of articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
-    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(20);
-    await expect(page.getByRole("heading", { level: 2 }).getByText("90", { exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveCount(20);
+    await expect(page.getByRole("heading", { level: 2, name: "Articles 90", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
   });
 
@@ -177,17 +181,17 @@ test.describe("Source - reader", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(40);
-    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// }).nth(20)).toHaveText(
-      "https://lobste.rs/posts/21",
-    );
-    await expect(page.getByRole("heading", { level: 2 }).getByText("90", { exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveCount(40);
+    await expect(
+      page.getByRole("list", { name: "Articles", exact: true }).getByRole("link").nth(20),
+    ).toHaveText("https://lobste.rs/posts/21");
+    await expect(page.getByRole("heading", { level: 2, name: "Articles 90", exact: true })).toBeVisible();
   });
 
   test("hides load more for a source with a single page of articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
-    await expect(page.getByRole("heading", { level: 2, name: "Articles" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Articles 3", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 
@@ -199,15 +203,17 @@ test.describe("Source - reader", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles")).toBeVisible();
-    await expect(page.getByRole("link", { name: /^https:\/\/lobste\.rs\/posts\// })).toHaveCount(20);
+    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveCount(20);
   });
 
   test("shows the empty state for a source with no articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
     await expect(
-      page.getByText("New articles from this feed will show up here and in your unread list"),
+      page.getByText("New articles from this feed will show up here and in your unread list", {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Articles" })).toBeHidden();
   });
@@ -238,7 +244,7 @@ test.describe("Source - reader", () => {
       .getByRole("button", { name: "Remove", exact: true })
       .click();
 
-    await expect(page.getByText("Could not remove the source")).toBeVisible();
+    await expect(page.getByText("Could not remove the source", { exact: true })).toBeVisible();
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
   });
 

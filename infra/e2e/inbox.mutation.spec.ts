@@ -6,7 +6,10 @@ test.describe("Inbox - procrastinator-mutation", () => {
   test.describe.configure({ mode: "serial" });
 
   test("marks an article as read", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -22,7 +25,10 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("dismisses an article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "How DNS TTLs" });
+    const row = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -38,7 +44,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("adds an article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "https://example.com/inbox-article" });
+    const row = page.getByRole("listitem", { name: "https://example.com/inbox-article", exact: true });
 
     await page.goto("/");
 
@@ -46,8 +52,8 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(row.getByText("Manual", { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByRole("listitem").first()).toHaveText(
-      /example\.com\/inbox-article/,
+    await expect(page.getByRole("main").getByRole("listitem").first()).toHaveAccessibleName(
+      "https://example.com/inbox-article",
     );
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
@@ -66,11 +72,11 @@ test.describe("Inbox - procrastinator-mutation", () => {
       .fill("https://www.economist.com/finance-and-economics/2026/10/20/the-euro-zones-quiet-recovery");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the article")).toBeVisible();
+    await expect(page.getByText("Could not add the article", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear" }).click();
 
-    await expect(page.getByText("Could not add the article")).toBeHidden();
+    await expect(page.getByText("Could not add the article", { exact: true })).toBeHidden();
 
     await page.reload();
 
@@ -80,18 +86,21 @@ test.describe("Inbox - procrastinator-mutation", () => {
   test("adds the site of an article to sources", async ({ page }) => {
     await page.clock.install();
 
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/");
 
     await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
 
-    await expect(row.getByText("www.theverge.com added to sources")).toBeVisible();
+    await expect(row.getByText("www.theverge.com added to sources", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
 
     await page.clock.fastForward(5000);
 
-    await expect(row.getByText("www.theverge.com added to sources")).toBeHidden();
+    await expect(row.getByText("www.theverge.com added to sources", { exact: true })).toBeHidden();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
 
     await page.goto("/sources");
@@ -100,7 +109,10 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("hides adding a site already in sources", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -109,7 +121,10 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("shows adding a site again after removing it from sources", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/sources");
 
@@ -127,8 +142,11 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("sends a newspaper", async ({ page }) => {
-    const first = page.getByRole("listitem", { name: "Event sourcing" });
-    const second = page.getByRole("listitem", { name: "The two Reacts" });
+    const first = page.getByRole("listitem", {
+      name: "Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
+      exact: true,
+    });
+    const second = page.getByRole("listitem", { name: "The two Reacts", exact: true });
 
     await page.goto("/");
 
@@ -137,7 +155,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await second.click();
     await page.getByRole("button", { name: "Send", exact: true }).click();
 
-    await expect(page.getByText("Newspaper scheduled")).toBeVisible();
+    await expect(page.getByText("Newspaper scheduled", { exact: true })).toBeVisible();
     await expect(first).toBeHidden();
     await expect(second).toBeHidden();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 7", exact: true })).toBeVisible();
@@ -145,11 +163,14 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.getByRole("button", { name: "Close" }).click();
 
-    await expect(page.getByText("Newspaper scheduled")).toBeHidden();
+    await expect(page.getByText("Newspaper scheduled", { exact: true })).toBeHidden();
   });
 
   test("adds the site of an article to sources with the keyboard", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -157,12 +178,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.keyboard.press("j");
     await page.keyboard.press("Shift+F");
 
-    await expect(row.getByText("www.theverge.com added to sources")).toBeVisible();
+    await expect(row.getByText("www.theverge.com added to sources", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
   });
 
   test("marks an article as read with the keyboard", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "https://example.com/inbox-article" });
+    const row = page.getByRole("listitem", { name: "https://example.com/inbox-article", exact: true });
 
     await page.goto("/");
 
@@ -171,11 +192,19 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 6", exact: true })).toBeVisible();
-    await expect(page.getByRole("listitem", { name: "Apple cuts" })).toHaveAttribute("aria-current", "true");
+    await expect(
+      page.getByRole("listitem", {
+        name: "Apple cuts the Vision Pro price again as sales stall",
+        exact: true,
+      }),
+    ).toHaveAttribute("aria-current", "true");
   });
 
   test("dismisses an article with the keyboard", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -184,11 +213,16 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
-    await expect(page.getByRole("listitem", { name: "danluu.com" })).toHaveAttribute("aria-current", "true");
+    await expect(
+      page.getByRole("listitem", {
+        name: "https://danluu.com/slow-websites-2026/",
+        exact: true,
+      }),
+    ).toHaveAttribute("aria-current", "true");
   });
 
   test("undoes marking an article as read", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs" });
+    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -197,13 +231,15 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
-    await expect(undo.getByText("Why I stopped using ORMs")).toBeVisible();
+    await expect(undo.getByText("Why I stopped using ORMs", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 4", exact: true })).toBeVisible();
 
     await undo.getByRole("button", { name: "Undo" }).click();
 
     await expect(undo).toBeHidden();
-    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toHaveText(/Why I stopped using ORMs/);
+    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toHaveAccessibleName(
+      "Why I stopped using ORMs",
+    );
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
 
     await page.reload();
@@ -213,7 +249,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
   });
 
   test("undoes dismissing an article with the keyboard", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs" });
+    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -224,14 +260,13 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
-    await expect(undo.getByText("Why I stopped using ORMs")).toBeVisible();
+    await expect(undo.getByText("Why I stopped using ORMs", { exact: true })).toBeVisible();
 
     await page.keyboard.press("j");
 
-    await expect(page.getByRole("listitem", { name: "Making Architecture Matter" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    await expect(
+      page.getByRole("listitem", { name: "Making Architecture Matter", exact: true }),
+    ).toHaveAttribute("aria-current", "true");
 
     await page.keyboard.press("u");
 

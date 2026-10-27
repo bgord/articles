@@ -89,7 +89,7 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("list", { name: "Title blacklist" }).getByRole("listitem")).toHaveText(
       fixtures.reader.titleBlacklist,
     );
-    await expect(page.getByText("No words yet")).toBeHidden();
+    await expect(page.getByText("No words yet", { exact: true })).toBeHidden();
   });
 
   test("disables adding a title blacklist word until it is typed", async ({ page }) => {
@@ -138,7 +138,7 @@ test.describe("Profile - reader", () => {
     await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the word")).toBeVisible();
+    await expect(page.getByText("Could not add the word", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -154,7 +154,7 @@ test.describe("Profile - reader", () => {
     await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the word")).toBeVisible();
+    await expect(page.getByText("Could not add the word", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -169,11 +169,11 @@ test.describe("Profile - reader", () => {
     await page.getByRole("textbox", { name: "Title blacklist" }).fill("crypto");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the word")).toBeVisible();
+    await expect(page.getByText("Could not add the word", { exact: true })).toBeVisible();
 
     await page.getByRole("textbox", { name: "Title blacklist" }).fill("kubernetes");
 
-    await expect(page.getByText("Could not add the word")).toBeHidden();
+    await expect(page.getByText("Could not add the word", { exact: true })).toBeHidden();
   });
 
   test("shows the error when removing a title blacklist word fails", async ({ page }) => {
@@ -182,7 +182,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("button", { name: "Remove crypto" }).click();
 
-    await expect(page.getByText("Could not remove the word")).toBeVisible();
+    await expect(page.getByText("Could not remove the word", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -217,7 +217,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("combobox", { name: "Weekly summary" }).selectOption("off");
 
-    await expect(page.getByText("Could not save the preference")).toBeVisible();
+    await expect(page.getByText("Could not save the preference", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -230,7 +230,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("combobox", { name: "Unread reminder" }).selectOption("off");
 
-    await expect(page.getByText("Could not save the preference")).toBeVisible();
+    await expect(page.getByText("Could not save the preference", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -246,7 +246,7 @@ test.describe("Profile - reader", () => {
     await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("reader@kindle.example.com");
     await page.getByRole("button", { name: "Save", exact: true }).click();
 
-    await expect(page.getByText("Could not save the email")).toBeVisible();
+    await expect(page.getByText("Could not save the email", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -259,8 +259,8 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("button", { name: "Send reset link" }).click();
 
-    await expect(page.getByText("Could not send the reset link")).toBeVisible();
-    await expect(page.getByText("Check your inbox")).toBeHidden();
+    await expect(page.getByText("Could not send the reset link", { exact: true })).toBeVisible();
+    await expect(page.getByText("Check your inbox", { exact: true })).toBeHidden();
   });
 
   test("shows the error when deleting the account fails", async ({ page }) => {
@@ -274,7 +274,7 @@ test.describe("Profile - reader", () => {
       .getByRole("button", { name: "Delete account" })
       .click();
 
-    await expect(page.getByText("Could not delete the account")).toBeVisible();
+    await expect(page.getByText("Could not delete the account", { exact: true })).toBeVisible();
     await expect(page).toHaveURL("/profile");
   });
 });
@@ -285,7 +285,7 @@ test.describe("Profile - empty", () => {
   test("shows the empty title blacklist", async ({ page }) => {
     await page.goto("/profile");
 
-    await expect(page.getByText("No words yet")).toBeVisible();
+    await expect(page.getByText("No words yet", { exact: true })).toBeVisible();
     await expect(page.getByRole("list", { name: "Title blacklist" })).toBeHidden();
   });
 });

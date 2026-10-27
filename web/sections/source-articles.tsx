@@ -45,7 +45,7 @@ export function SourceArticles() {
         </span>
       </h2>
 
-      <ui.HairlineList>
+      <ui.HairlineList aria-label={t("source.articles.header")}>
         {list.entries.map((article) => (
           <SourceArticleRow key={article.id} {...article} />
         ))}

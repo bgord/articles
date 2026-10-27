@@ -15,7 +15,7 @@ test.describe("Archive - reader", () => {
   });
 
   test("keeps the restore button within the viewport", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });
+    const row = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
 
     await page.goto("/archive");
 

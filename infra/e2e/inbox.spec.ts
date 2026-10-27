@@ -10,9 +10,9 @@ test.describe("Inbox - empty", () => {
 
     await expect(page).toHaveTitle("Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Inbox");
-    await expect(page.getByText("Inbox zero")).toBeVisible();
+    await expect(page.getByText("Inbox zero", { exact: true })).toBeVisible();
     await expect(
-      page.getByText("Paste a URL above, or add an RSS source and new articles land here"),
+      page.getByText("Paste a URL above, or add an RSS source and new articles land here", { exact: true }),
     ).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
   });
@@ -50,7 +50,7 @@ test.describe("Inbox - empty", () => {
 
     await page.reload();
 
-    await expect(page.getByText("Inbox zero")).toBeVisible();
+    await expect(page.getByText("Inbox zero", { exact: true })).toBeVisible();
   });
 });
 
@@ -61,8 +61,8 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await expect(page).toHaveTitle("[10] Inbox - Articles");
-    await expect(page.getByRole("heading", { level: 1 }).getByText("10", { exact: true })).toBeVisible();
-    await expect(page.getByText("Inbox zero")).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+    await expect(page.getByText("Inbox zero", { exact: true })).toBeHidden();
   });
 
   test("refreshes the inbox when the app becomes visible", async ({ page }) => {
@@ -75,7 +75,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("11", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
   });
 
   test("lists the unread articles by the newest first", async ({ page }) => {
@@ -97,13 +97,28 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows the interest of every article", async ({ page }) => {
-    const likely = page.getByRole("listitem", { name: "Vector search" });
-    const likelyThreshold = page.getByRole("listitem", { name: "How DNS TTLs" });
-    const maybe = page.getByRole("listitem", { name: "Event sourcing" });
-    const maybeThreshold = page.getByRole("listitem", { name: "ORMs" });
-    const unlikely = page.getByRole("listitem", { name: "Apple cuts" });
-    const belowMaybe = page.getByRole("listitem", { name: "euro zone" });
-    const unscored = page.getByRole("listitem", { name: "danluu.com" });
+    const likely = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const likelyThreshold = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
+    const maybe = page.getByRole("listitem", {
+      name: "Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
+      exact: true,
+    });
+    const maybeThreshold = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
+    const unlikely = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+    const belowMaybe = page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true });
+    const unscored = page.getByRole("listitem", {
+      name: "https://danluu.com/slow-websites-2026/",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -117,9 +132,18 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows the clickbait marker", async ({ page }) => {
-    const clickbait = page.getByRole("listitem", { name: "How DNS TTLs" });
-    const notClickbait = page.getByRole("listitem", { name: "Vector search" });
-    const unassessed = page.getByRole("listitem", { name: "danluu.com" });
+    const clickbait = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
+    const notClickbait = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const unassessed = page.getByRole("listitem", {
+      name: "https://danluu.com/slow-websites-2026/",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -129,7 +153,10 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows a complete article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const url = "https://simonwillison.net/2026/Oct/22/sqlite-vectors/";
 
     await page.goto("/");
@@ -137,7 +164,12 @@ test.describe("Inbox - procrastinator", () => {
     await expect(
       row.getByRole("link", { name: "Vector search in SQLite is now good enough for most side projects" }),
     ).toHaveAttribute("href", url);
-    await expect(row.getByText("Notes on sqlite-vec 0.3")).toBeVisible();
+    await expect(
+      row.getByText(
+        "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",
+        { exact: true },
+      ),
+    ).toBeVisible();
     await expect(row.getByRole("link", { name: url, exact: true })).toHaveAttribute("href", url);
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute(
       "href",
@@ -159,7 +191,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows an article without metadata", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "danluu.com" });
+    const row = page.getByRole("listitem", { name: "https://danluu.com/slow-websites-2026/", exact: true });
     const url = "https://danluu.com/slow-websites-2026/";
 
     await page.goto("/");
@@ -178,17 +210,17 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows an article without a description", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "The two Reacts" });
+    const row = page.getByRole("listitem", { name: "The two Reacts", exact: true });
 
     await page.goto("/");
 
-    await expect(row.getByRole("link", { name: "The two Reacts" })).toBeVisible();
+    await expect(row.getByRole("link", { name: "The two Reacts", exact: true })).toBeVisible();
     await expect(row.getByRole("paragraph")).toHaveCount(0);
     await expect(row.getByText("14 min", { exact: true })).toBeVisible();
   });
 
   test("shows an article without a reading time", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "euro zone" });
+    const row = page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true });
 
     await page.goto("/");
 
@@ -196,7 +228,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows a video", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Making Architecture Matter" });
+    const row = page.getByRole("listitem", { name: "Making Architecture Matter", exact: true });
 
     await page.goto("/");
 
@@ -205,7 +237,10 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("shows a manually added article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Apple cuts" });
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -215,7 +250,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "ORMs" });
+    const row = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
 
     await page.goto("/");
 
@@ -224,7 +259,7 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("hides adding to sources for an article from a site without a feed", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "euro zone" });
+    const row = page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true });
 
     await page.goto("/");
 
@@ -233,7 +268,10 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("opens the source of an article", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
@@ -247,76 +285,106 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeHidden();
-    await expect(page.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(9);
+    await expect(page.getByRole("checkbox")).toHaveCount(9);
     await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
   });
 
   test("selects an article for the newspaper by its row", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
     await row.click();
 
-    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).toBeChecked();
+    await expect(row.getByRole("checkbox")).toBeChecked();
     await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Send", exact: true })).toBeEnabled();
     await expect(page).toHaveURL("/");
 
     await row.click();
 
-    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).not.toBeChecked();
+    await expect(row.getByRole("checkbox")).not.toBeChecked();
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
   });
 
   test("hides the newspaper selection for a video", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "Making Architecture Matter" });
+    const row = page.getByRole("listitem", { name: "Making Architecture Matter", exact: true });
 
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
     await expect(row).toBeVisible();
-    await expect(row.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(0);
+    await expect(row.getByRole("checkbox")).toHaveCount(0);
   });
 
   test("limits the newspaper to 5 articles", async ({ page }) => {
-    const checkboxes = page.getByRole("checkbox", { name: "Add to newspaper" });
-    const vector = page.getByRole("checkbox", { name: "Vector search" });
+    const vector = page.getByRole("checkbox", {
+      name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
     await vector.check();
-    await page.getByRole("checkbox", { name: "How DNS TTLs" }).check();
-    await page.getByRole("checkbox", { name: "Event sourcing" }).check();
-    await page.getByRole("checkbox", { name: "ORMs" }).check();
-    await page.getByRole("checkbox", { name: "Apple cuts" }).check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: How DNS TTLs actually work (and why your change took 3 hours)",
+        exact: true,
+      })
+      .check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
+        exact: true,
+      })
+      .check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Why I stopped using ORMs",
+        exact: true,
+      })
+      .check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Apple cuts the Vision Pro price again as sales stall",
+        exact: true,
+      })
+      .check();
 
     await expect(page.getByText("5 of 5", { exact: true })).toBeVisible();
-    await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(4);
+    await expect(page.getByRole("checkbox", { disabled: true })).toHaveCount(4);
 
     await vector.uncheck();
 
     await expect(page.getByText("4 of 5", { exact: true })).toBeVisible();
-    await expect(checkboxes.and(page.locator(":disabled"))).toHaveCount(0);
+    await expect(page.getByRole("checkbox", { disabled: true })).toHaveCount(0);
   });
 
   test("cancels the newspaper selection", async ({ page }) => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
-    await page.getByRole("checkbox", { name: "Vector search" }).check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      })
+      .check();
     await page.getByRole("button", { name: "Cancel" }).click();
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
-    await expect(page.getByRole("checkbox", { name: "Add to newspaper" })).toHaveCount(0);
+    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(10);
 
@@ -330,23 +398,31 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
-    await page.getByRole("checkbox", { name: "Vector search" }).check();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      })
+      .check();
     await page.getByRole("button", { name: "Send", exact: true }).click();
 
-    await expect(page.getByText("Could not send the newspaper")).toBeVisible();
+    await expect(page.getByText("Could not send the newspaper", { exact: true })).toBeVisible();
     await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Cancel" }).click();
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
-    await expect(page.getByText("Could not send the newspaper")).toBeHidden();
+    await expect(page.getByText("Could not send the newspaper", { exact: true })).toBeHidden();
   });
 
   test("hides the undo after a timeout", async ({ page }) => {
     await page.clock.install();
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -363,21 +439,24 @@ test.describe("Inbox - procrastinator", () => {
   test("shows the url in the undo for an article without a title", async ({ page }) => {
     await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "danluu.com" });
+    const row = page.getByRole("listitem", { name: "https://danluu.com/slow-websites-2026/", exact: true });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
 
     await row.getByRole("button", { name: "Dismiss" }).click();
 
-    await expect(undo.getByText("https://danluu.com/slow-websites-2026/")).toBeVisible();
+    await expect(undo.getByText("https://danluu.com/slow-websites-2026/", { exact: true })).toBeVisible();
   });
 
   test("keeps the undo while hovered", async ({ page }) => {
     await page.clock.install();
     await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -397,7 +476,10 @@ test.describe("Inbox - procrastinator", () => {
   test("closes the undo", async ({ page }) => {
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -411,7 +493,10 @@ test.describe("Inbox - procrastinator", () => {
   test("hides the undo when entering the newspaper selection", async ({ page }) => {
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -430,7 +515,10 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
     await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 500 }));
 
-    const row = page.getByRole("listitem", { name: "Vector search" });
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
     const undo = page.getByRole("region", { name: "Undo" });
 
     await page.goto("/");
@@ -438,7 +526,7 @@ test.describe("Inbox - procrastinator", () => {
     await row.getByRole("button", { name: "Mark as read" }).click();
     await undo.getByRole("button", { name: "Undo" }).click();
 
-    await expect(undo.getByText("Could not restore the article")).toBeVisible();
+    await expect(undo.getByText("Could not restore the article", { exact: true })).toBeVisible();
   });
 });
 
@@ -459,7 +547,7 @@ test.describe("Inbox - hoarder", () => {
   test("shows the first page of unread articles", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("25", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 25", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
     await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
   });
@@ -470,10 +558,10 @@ test.describe("Inbox - hoarder", () => {
     await page.getByRole("button", { name: "Load more" }).click();
 
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(25);
-    await expect(page.getByRole("main").getByRole("listitem").nth(20)).toHaveText(
-      /martinfowler\.com\/posts\/21/,
+    await expect(page.getByRole("main").getByRole("listitem").nth(20)).toHaveAccessibleName(
+      "https://martinfowler.com/posts/21",
     );
-    await expect(page.getByRole("heading", { level: 1 }).getByText("25", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 25", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 
@@ -483,7 +571,7 @@ test.describe("Inbox - hoarder", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles")).toBeVisible();
+    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
   });
 });

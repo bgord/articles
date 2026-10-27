@@ -6,7 +6,7 @@ test.describe("Sources - empty-mutation", () => {
   test.describe.configure({ mode: "serial" });
 
   test("adds the first source", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "example.com" });
+    const row = page.getByRole("listitem", { name: "https://example.com/feed.xml", exact: true });
 
     await page.goto("/sources");
 
@@ -14,14 +14,14 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
-    await expect(page.getByText("No sources yet")).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Feed URL" })).toHaveValue("");
 
     await page.reload();
 
     await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
   });
 
   test("rejects adding the same source again", async ({ page }) => {
@@ -30,11 +30,11 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the source")).toBeVisible();
+    await expect(page.getByText("Could not add the source", { exact: true })).toBeVisible();
 
     await page.reload();
 
-    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
   });
 });
 
@@ -53,16 +53,16 @@ test.describe("Sources - reader-mutation", () => {
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
   });
 
   test("shows the removed source of an archived article without a link", async ({ page }) => {
-    const row = page.getByRole("listitem", { name: "https://jvns.ca/posts/1" });
+    const row = page.getByRole("listitem", { name: "https://jvns.ca/posts/1", exact: true });
 
     await page.goto("/archive");
 
@@ -79,10 +79,10 @@ test.describe("Sources - reader-mutation", () => {
       .getByRole("button", { name: "Remove", exact: true })
       .click();
 
-    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
 
     await page.reload();
 
-    await expect(page.getByText("No sources yet")).toBeVisible();
+    await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
   });
 });

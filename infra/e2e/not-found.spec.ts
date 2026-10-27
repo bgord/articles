@@ -9,7 +9,7 @@ test.describe("Not found - reader", () => {
     await page.goto("/no-such-page");
 
     await expect(page).toHaveTitle("Not found - Articles");
-    await expect(page.getByText("not found", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "not found", exact: true })).toBeVisible();
   });
 
   test("shows the source not found for an unknown source", async ({ page }) => {
@@ -17,7 +17,9 @@ test.describe("Not found - reader", () => {
 
     await expect(page).toHaveTitle("Not found - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Source not found" })).toBeVisible();
-    await expect(page.getByText("It may have been removed, or the link is wrong")).toBeVisible();
+    await expect(
+      page.getByText("It may have been removed, or the link is wrong", { exact: true }),
+    ).toBeVisible();
 
     await page.getByRole("link", { name: "Go to sources" }).click();
 
