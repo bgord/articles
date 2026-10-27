@@ -38,8 +38,12 @@ export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "art
 export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
 export const ReadArticle: ShortcutType = { keys: "r", trigger: "r", label: "article.read.cta" };
 export const DismissArticle: ShortcutType = { keys: "d", trigger: "d", label: "article.dismiss.cta" };
-export const OpenSource: ShortcutType = { keys: "s", trigger: "s", label: "article.shortcuts.source" };
-export const AddSource: ShortcutType = { keys: "a", trigger: "a", label: "article.shortcuts.source_add" };
+export const OpenSource: ShortcutType = { keys: "f", trigger: "f", label: "article.shortcuts.source" };
+export const AddSource: ShortcutType = {
+  keys: "F",
+  trigger: "Shift+f",
+  label: "article.shortcuts.source_add",
+};
 export const RestoreArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.restore.cta" };
 
 export const FocusArchiveSearch: ShortcutType = {

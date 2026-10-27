@@ -31,8 +31,8 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("c", { exact: true })).toBeVisible();
     await expect(help.getByText("r", { exact: true })).toBeVisible();
     await expect(help.getByText("d", { exact: true })).toBeVisible();
-    await expect(help.getByText("s", { exact: true })).toBeVisible();
-    await expect(help.getByText("a", { exact: true })).toBeVisible();
+    await expect(help.getByText("f", { exact: true })).toBeVisible();
+    await expect(help.getByText("F", { exact: true })).toBeVisible();
 
     await page.keyboard.press("Escape");
 
@@ -168,7 +168,7 @@ test.describe("Shortcuts - reader", () => {
     await page.goto("/archive");
 
     await page.keyboard.press("j");
-    await page.keyboard.press("s");
+    await page.keyboard.press("f");
 
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
   });
@@ -288,9 +288,19 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    await page.keyboard.press("s");
+    await page.keyboard.press("f");
 
     await expect(page).toHaveURL(`/sources/${fixtures.procrastinator.source.id}`);
+  });
+
+  test("goes to sources with an article selected", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("g");
+    await page.keyboard.press("s");
+
+    await expect(page).toHaveURL("/sources");
   });
 
   test("ignores the article shortcuts in the newspaper selection", async ({ page }) => {

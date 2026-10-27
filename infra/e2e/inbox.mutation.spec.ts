@@ -155,7 +155,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.keyboard.press("j");
     await page.keyboard.press("j");
-    await page.keyboard.press("a");
+    await page.keyboard.press("Shift+F");
 
     await expect(row.getByText("www.theverge.com added to sources")).toBeVisible();
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
