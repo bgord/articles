@@ -3,12 +3,15 @@ import { useRouter } from "@tanstack/react-router";
 import { ArchiveRestore } from "lucide-react";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import * as ui from "../components";
+import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { archiveRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnType) {
   const t = bg.useTranslations();
   const router = useRouter();
   const { toggle: failure, rest: article } = bg.extractUseToggle(props);
+  const shortcut = useArticleShortcut<HTMLButtonElement>(ShortcutDefinitions.RestoreArticle, article.id);
 
   const mutation = bg.useMutation({
     perform: () =>
@@ -30,6 +33,7 @@ export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnTy
       aria-label={t("article.restore.cta")}
       disabled={mutation.isLoading}
       onClick={() => mutation.mutate()}
+      ref={shortcut.ref}
       title={t("article.restore.cta")}
     >
       <ArchiveRestore data-size="sm" />

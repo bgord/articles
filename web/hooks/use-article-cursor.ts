@@ -1,0 +1,49 @@
+import * as bg from "@bgord/ui";
+import { createContext, useContext, useRef, useState } from "react";
+import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
+import type { ShortcutType } from "../services/shortcuts";
+
+type ArticleId = ArticleListItem["id"];
+
+type Selection = { id: ArticleId; index: number };
+
+export function useArticleCursorState(ids: ReadonlyArray<ArticleId>) {
+  const [selection, setSelection] = useState<Selection | null>(null);
+
+  const found = selection ? ids.indexOf(selection.id) : -1;
+  const index = !selection ? -1 : found >= 0 ? found : Math.min(selection.index, ids.length - 1);
+
+  const moveTo = (target: number) => {
+    const clamped = Math.min(Math.max(target, 0), ids.length - 1);
+    const id = ids[clamped];
+
+    if (id) setSelection({ id, index: clamped });
+  };
+
+  return {
+    active: ids[index] ?? null,
+    index,
+    next: () => moveTo(index + 1),
+    previous: () => moveTo(index - 1),
+    first: () => moveTo(0),
+    last: () => moveTo(ids.length - 1),
+    clear: () => setSelection(null),
+  };
+}
+
+export const ArticleCursorContext = createContext<ReturnType<typeof useArticleCursorState> | undefined>(
+  undefined,
+);
+
+export function useArticleCursorActive(id: ArticleId) {
+  return useContext(ArticleCursorContext)?.active === id;
+}
+
+export function useArticleShortcut<T extends HTMLElement>(shortcut: ShortcutType, id: ArticleId) {
+  const ref = useRef<T>(null);
+  const active = useArticleCursorActive(id);
+
+  bg.useShortcuts({ [shortcut.trigger]: () => ref.current?.click() }, { enabled: active });
+
+  return { ref };
+}

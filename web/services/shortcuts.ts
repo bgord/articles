@@ -20,6 +20,32 @@ export const StartNewspaper: ShortcutType = {
   label: "inbox.shortcuts.newspaper",
 };
 
+export const NextArticle: ShortcutType = { keys: "j", trigger: "j", label: "article.shortcuts.next" };
+export const PreviousArticle: ShortcutType = {
+  keys: "k",
+  trigger: "k",
+  label: "article.shortcuts.previous",
+};
+export const FirstArticle: ShortcutType = { keys: "g g", trigger: "g g", label: "article.shortcuts.first" };
+export const LastArticle: ShortcutType = { keys: "G", trigger: "Shift+g", label: "article.shortcuts.last" };
+export const DeselectArticle: ShortcutType = {
+  keys: "Esc",
+  trigger: "Escape",
+  label: "article.shortcuts.deselect",
+};
+export const OpenArticle: ShortcutType = { keys: "o", trigger: "o", label: "article.shortcuts.open" };
+export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "article.homepage.cta" };
+export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
+export const ReadArticle: ShortcutType = { keys: "r", trigger: "r", label: "article.read.cta" };
+export const DismissArticle: ShortcutType = { keys: "d", trigger: "d", label: "article.dismiss.cta" };
+export const OpenSource: ShortcutType = { keys: "f", trigger: "f", label: "article.shortcuts.source" };
+export const AddSource: ShortcutType = {
+  keys: "F",
+  trigger: "Shift+f",
+  label: "article.shortcuts.source_add",
+};
+export const RestoreArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.restore.cta" };
+
 export const FocusArchiveSearch: ShortcutType = {
   keys: "/",
   trigger: "/",
@@ -43,9 +69,35 @@ export const FocusTitleBlacklist: ShortcutType = {
   label: "profile.title_blacklist.shortcuts.focus",
 };
 
-export const InboxGroup: Array<ShortcutType> = [FocusArticleAdd, StartNewspaper];
+export const InboxGroup: Array<ShortcutType> = [
+  FocusArticleAdd,
+  StartNewspaper,
+  NextArticle,
+  PreviousArticle,
+  FirstArticle,
+  LastArticle,
+  DeselectArticle,
+  OpenArticle,
+  OpenHomepage,
+  OpenComments,
+  ReadArticle,
+  DismissArticle,
+  OpenSource,
+  AddSource,
+];
 
-export const ArchiveGroup: Array<ShortcutType> = [FocusArchiveSearch];
+export const ArchiveGroup: Array<ShortcutType> = [
+  FocusArchiveSearch,
+  NextArticle,
+  PreviousArticle,
+  FirstArticle,
+  LastArticle,
+  DeselectArticle,
+  OpenArticle,
+  OpenComments,
+  OpenSource,
+  RestoreArticle,
+];
 
 export const SourcesGroup: Array<ShortcutType> = [FocusSourceAdd, FocusSourceSearch];
 
