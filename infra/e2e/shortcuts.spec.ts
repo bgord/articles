@@ -188,6 +188,20 @@ test.describe("Shortcuts - reader", () => {
     await expect(rows.nth(20)).toHaveAttribute("aria-current", "true");
   });
 
+  test("deselects the archived article", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+
+    await page.goto("/archive");
+
+    await page.keyboard.press("j");
+
+    await expect(row).toHaveAttribute("aria-current", "true");
+
+    await page.keyboard.press("Escape");
+
+    await expect(row).not.toHaveAttribute("aria-current");
+  });
+
   test("opens the source of an archived article", async ({ page }) => {
     await page.goto("/archive");
 

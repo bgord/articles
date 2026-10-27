@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { CircleAlert, RotateCcw } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
 import { ButtonCancel } from "./button-cancel";
@@ -12,7 +12,6 @@ const DialogContext = createContext<
 
 export function Dialog(props: bg.DialogPropsType) {
   const hydrated = bg.useHydrated();
-  const parent = useContext(DialogContext);
   const { width } = bg.useWindowDimensions();
   const header = `${props.props.target.id}-header`;
   const info = `${props.props.target.id}-info`;
@@ -59,7 +58,7 @@ export function Dialog(props: bg.DialogPropsType) {
     </DialogContext.Provider>
   );
 
-  return parent ? dialog : createPortal(dialog, document.body);
+  return createPortal(dialog, document.body);
 }
 
 export function DialogHeader(props: React.JSX.IntrinsicElements["strong"]) {
@@ -89,22 +88,13 @@ export function DialogInfo(props: React.JSX.IntrinsicElements["p"]) {
   return <p data-color="neutral-300" data-lh="loose" id={dialog?.info} {...props} />;
 }
 
-export function DialogStatus(
-  props: React.JSX.IntrinsicElements["div"] & { variant: "irreversible" | "restorable" },
-) {
+export function DialogStatus(props: React.JSX.IntrinsicElements["div"]) {
   const t = bg.useTranslations();
-  const { variant, ...rest } = props;
 
   return (
-    <div
-      data-color={variant === "irreversible" ? "danger-400" : "positive-400"}
-      data-stack="x"
-      {...Gap.cluster}
-      {...rest}
-    >
-      {variant === "irreversible" && <CircleAlert data-shrink="0" data-size="sm" />}
-      {variant === "restorable" && <RotateCcw data-shrink="0" data-size="sm" />}
-      {t(`app.dialog.${variant}`)}
+    <div data-color="danger-400" data-stack="x" {...Gap.cluster} {...props}>
+      <CircleAlert data-shrink="0" data-size="sm" />
+      {t("app.dialog.irreversible")}
     </div>
   );
 }

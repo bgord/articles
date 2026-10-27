@@ -43,7 +43,7 @@ export function SourceRemove(props: SourceListItem & { onRemoved?: () => Promise
 
         <ui.DialogBody>
           <ui.DialogInfo>{t("source.remove.info", { host: props.url.host })}</ui.DialogInfo>
-          <ui.DialogStatus variant="irreversible" />
+          <ui.DialogStatus />
         </ui.DialogBody>
 
         <form

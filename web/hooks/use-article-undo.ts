@@ -29,6 +29,7 @@ export const ArticleUndoContext = createContext<ReturnType<typeof useArticleUndo
 export function useArticleUndo() {
   const undo = useContext(ArticleUndoContext);
 
+  /* v8 ignore next */
   if (!undo) throw new Error("useArticleUndo used outside ArticleUndoContext");
 
   return undo;

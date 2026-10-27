@@ -5,7 +5,6 @@
   "app.clear": "Clear",
   "app.close": "Close",
   "app.dialog.irreversible": "Cannot be undone",
-  "app.dialog.restorable": "Can be restored later",
   "app.home": "Home",
   "app.inbox": "Inbox",
   "app.name": "Articles",
