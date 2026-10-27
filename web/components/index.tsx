@@ -7,6 +7,7 @@ export * from "./empty-state";
 export * from "./external-link";
 export * from "./gap";
 export * from "./hairline";
+export * from "./heading-count";
 export * from "./icon-button";
 export * from "./inline-edit-actions";
 export * from "./interest-rail";
