@@ -297,6 +297,10 @@ export const articleTitleBlacklistMatching = [v.parse(Articles.VO.ArticleTitleTo
 
 export const articleTitleBlacklistToken = v.parse(Articles.VO.ArticleTitleToken, "kubernetes");
 
+export const articleHostBlacklist = [v.parse(Articles.VO.ArticleHost, "nytimes.com")];
+
+export const articleHostBlacklistMatching = [v.parse(Articles.VO.ArticleHost, "example.com")];
+
 export const articleTitleBlacklistItem = {
   token: articleTitleBlacklistToken,
   createdAt: T0.ms,

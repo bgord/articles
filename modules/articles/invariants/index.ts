@@ -1,5 +1,6 @@
 export * from "./article-belongs-to-user";
 export * from "./article-exists";
+export * from "./article-host-not-blacklisted";
 export * from "./article-is-restorable";
 export * from "./article-is-unread";
 export * from "./article-ownership-exists";

@@ -84,6 +84,7 @@ modules/
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
+│   │   ├── article-host-not-blacklisted.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
 │   │   ├── article-ownership-exists.ts
@@ -124,6 +125,8 @@ modules/
 │       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
+│       ├── article-host.ts
+│       ├── article-host.validation.ts
 │       ├── article-id.ts
 │       ├── article-kind.ts
 │       ├── article-open-target-options.ts
