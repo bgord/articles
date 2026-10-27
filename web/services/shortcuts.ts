@@ -33,6 +33,7 @@ export const ReadArticle: ShortcutType = { keys: "r", trigger: "r", label: "arti
 export const DismissArticle: ShortcutType = { keys: "d", trigger: "d", label: "article.dismiss.cta" };
 export const OpenSource: ShortcutType = { keys: "s", trigger: "s", label: "article.shortcuts.source" };
 export const AddSource: ShortcutType = { keys: "a", trigger: "a", label: "article.shortcuts.source_add" };
+export const RestoreArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.restore.cta" };
 
 export const FocusArchiveSearch: ShortcutType = {
   keys: "/",
@@ -71,7 +72,15 @@ export const InboxGroup: Array<ShortcutType> = [
   AddSource,
 ];
 
-export const ArchiveGroup: Array<ShortcutType> = [FocusArchiveSearch];
+export const ArchiveGroup: Array<ShortcutType> = [
+  FocusArchiveSearch,
+  NextArticle,
+  PreviousArticle,
+  OpenArticle,
+  OpenComments,
+  OpenSource,
+  RestoreArticle,
+];
 
 export const SourcesGroup: Array<ShortcutType> = [FocusSourceAdd, FocusSourceSearch];
 

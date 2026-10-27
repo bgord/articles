@@ -1,9 +1,11 @@
-import type * as bg from "@bgord/ui";
+import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import type { ArticleArchiveCursorType } from "../../modules/articles/value-objects/article-archive-cursor";
 import * as ui from "../components";
+import { ArticleCursorContext, useArticleCursorState } from "../hooks/use-article-cursor";
 import { archiveRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArchiveArticleRow } from "./archive-article-row";
 import { ArchiveFilters } from "./archive-filters";
 import { ArchiveNoMatches } from "./archive-no-matches";
@@ -14,6 +16,13 @@ export function ArchiveArticles(props: {
   const { list } = props;
   const search = archiveRoute.useSearch();
 
+  const cursor = useArticleCursorState(list.entries.map((article) => article.id));
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.NextArticle.trigger]: cursor.next,
+    [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
+  });
+
   if (list.entries.length === 0 && ArticleArchiveFiltersForm.Form.isDefault(search)) return null;
 
   return (
@@ -23,11 +32,13 @@ export function ArchiveArticles(props: {
       <ArchiveNoMatches />
 
       {list.entries.length > 0 && (
-        <ui.HairlineList>
-          {list.entries.map((article) => (
-            <ArchiveArticleRow key={article.id} {...article} />
-          ))}
-        </ui.HairlineList>
+        <ArticleCursorContext.Provider value={cursor}>
+          <ui.HairlineList>
+            {list.entries.map((article) => (
+              <ArchiveArticleRow key={article.id} {...article} />
+            ))}
+          </ui.HairlineList>
+        </ArticleCursorContext.Provider>
       )}
 
       <ui.LoadMore list={list} />
