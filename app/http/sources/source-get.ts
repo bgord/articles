@@ -8,11 +8,16 @@ export const SourceGet =
   (deps: Dependencies): bg.EndpointPort =>
   async (context) => {
     const params = context.request.params();
+    const body = await context.request.json();
 
     const userId = context.identity.authenticatedUserId();
     const sourceId = v.parse(Sources.VO.SourceId, params["sourceId"]);
+    const cursor = v.parse(v.optional(Sources.VO.SourceArticleCursor), body["cursor"]);
 
-    const source = await deps.GetSourceQuery.execute(userId, sourceId);
+    const source = await deps.GetSourceQuery.execute(userId, sourceId, {
+      cursor,
+      limit: Sources.VO.SourceArticlePageLimit,
+    });
 
     if (!source) return new Response(null, { status: 404 });
 

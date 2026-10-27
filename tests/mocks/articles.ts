@@ -207,8 +207,14 @@ const sourceArticle = {
 
 export const sourceGetResponse = {
   data: sourceListItem,
-  articles: [sourceArticle],
+  articles: { entries: [sourceArticle], next: null },
+  count: tools.Int.nonNegative(1),
 } satisfies Sources.Queries.SourceGetResponse;
+
+export const sourceArticleCursor = v.parse(Sources.VO.SourceArticleCursor, {
+  createdAt: T0.ms,
+  id: articleId,
+});
 
 export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
   updatedAt: T0.ms,

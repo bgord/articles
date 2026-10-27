@@ -8,6 +8,8 @@ export class Sources {
   }
 
   static async get(request: Request | null, params: { sourceId: string }): Promise<SourceGetResponse | null> {
-    return bg.ApiClient.json<SourceGetResponse | null>(`/api/sources/${params.sourceId}`, request, null);
+    return bg.ApiClient.json<SourceGetResponse | null>(`/api/sources/${params.sourceId}`, request, null, {
+      method: "QUERY",
+    });
   }
 }

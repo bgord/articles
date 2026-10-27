@@ -34,6 +34,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   Preferences.VO.NewspaperDeliveryEmailError,
   Preferences.VO.UnreadReminderError,
   Preferences.VO.WeeklySummaryError,
+  Sources.VO.SourceArticleCursorError,
   Sources.VO.SourceUrlError,
   bg.HashValueError,
   bg.UUIDError,

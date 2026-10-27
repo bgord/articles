@@ -7,7 +7,7 @@ export function SourceArticlesEmpty() {
   const t = bg.useTranslations();
   const { source } = sourceRoute.useLoaderData();
 
-  if (source.articles.length > 0) return null;
+  if (source.articles.entries.length > 0) return null;
 
   return (
     <ui.EmptyState>

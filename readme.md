@@ -318,7 +318,8 @@ modules/
 │   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts
-│       ├── source-articles-preview-limit.ts
+│       ├── source-article-cursor.ts
+│       ├── source-article-page-limit.ts
 │       ├── source-cadence.ts
 │       ├── source-id.ts
 │       ├── source-recent-window.ts
