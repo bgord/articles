@@ -72,18 +72,18 @@ export const archiveRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ArchivePage,
   validateSearch: ArticleArchiveFiltersForm.Form.validate,
-  loaderDeps: ({ search }) => search,
+  loaderDeps: ({ search }) => {
+    const query = v.safeParse(ArticleArchiveSearch, search.query);
+
+    return { status: search.status, search: query.success ? query.output : undefined };
+  },
   loader: async ({ context, deps }) => {
-    const search = v.safeParse(ArticleArchiveSearch, deps.query);
-
-    const filters = { status: deps.status, search: search.success ? search.output : undefined };
-
     const [articles, statistics] = await Promise.all([
-      Articles.listArchive(context.request, filters),
+      Articles.listArchive(context.request, deps),
       Statistics.get(context.request),
     ]);
 
-    return { articles, statistics, filters };
+    return { articles, statistics, filters: deps };
   },
 });
 

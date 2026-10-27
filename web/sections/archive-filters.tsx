@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import { useLocation } from "@tanstack/react-router";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import {
   ArticleArchiveStatusOptions,
@@ -14,6 +15,8 @@ export function ArchiveFilters() {
 
   const pristine = ArticleArchiveFiltersForm.Form.isDefault(search);
 
+  const query = useLocation({ select: (location) => location.search.query });
+
   return (
     <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
       <ui.SearchInput
@@ -23,12 +26,12 @@ export function ArchiveFilters() {
           navigate({
             replace: true,
             resetScroll: false,
-            search: { ...search, query: event.currentTarget.value || undefined },
+            search: (prev) => ({ ...prev, query: event.currentTarget.value || undefined }),
             to: "/archive",
           })
         }
         placeholder={t("archive.search.placeholder")}
-        value={search.query ?? ""}
+        value={query ?? ""}
       />
 
       <div data-cross="center" data-grow="1" data-md-width="100%" data-stack="x" {...ui.Gap.cluster}>
