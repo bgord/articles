@@ -34,12 +34,11 @@ export class NewspaperFile extends bg.FileDraft {
       return {
         anchor: `article-${index + 1}`,
         heading: article.readingTime === null ? title : `${title} (${article.readingTime} min)`,
-        readingTime: article.readingTime,
         html: article.content.html,
       };
     });
 
-    const total = entries.reduce((sum, entry) => sum + (entry.readingTime ?? 0), 0);
+    const total = this.articles.reduce((sum, article) => sum + (article.readingTime ?? 0), 0);
     const contents = entries.map((entry) => `<li><a href="#${entry.anchor}">${entry.heading}</a></li>`);
     const sections = entries.map(
       (entry) =>
