@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import { Search, X } from "lucide-react";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import {
   ArticleArchiveStatusOptions,
@@ -18,29 +17,20 @@ export function ArchiveFilters(props: { count: number }) {
 
   return (
     <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
-      <div data-md-width="100%" data-position="relative" data-stack="x">
-        <Search data-color="neutral-500" data-left="2-5" data-position="absolute" data-size="sm" />
-
-        <input
-          aria-label={t("archive.search.label")}
-          className="c-input"
-          data-md-width="100%"
-          data-pl="8"
-          name={ArticleArchiveFiltersForm.Form.query.field.name}
-          onChange={(event) =>
-            navigate({
-              replace: true,
-              resetScroll: false,
-              search: { status: search.status, query: event.currentTarget.value || undefined },
-              to: "/archive",
-            })
-          }
-          placeholder={t("archive.search.placeholder")}
-          type="search"
-          value={search.query ?? ""}
-          {...bg.Autocomplete.off}
-        />
-      </div>
+      <ui.SearchInput
+        aria-label={t("archive.search.label")}
+        name={ArticleArchiveFiltersForm.Form.query.field.name}
+        onChange={(event) =>
+          navigate({
+            replace: true,
+            resetScroll: false,
+            search: { ...search, query: event.currentTarget.value || undefined },
+            to: "/archive",
+          })
+        }
+        placeholder={t("archive.search.placeholder")}
+        value={search.query ?? ""}
+      />
 
       <div data-cross="center" data-grow="1" data-md-width="100%" data-stack="x" {...ui.Gap.cluster}>
         <ui.Select
@@ -52,8 +42,8 @@ export function ArchiveFilters(props: { count: number }) {
               replace: true,
               resetScroll: false,
               search: {
+                ...search,
                 status: (event.currentTarget.value as ArticleArchiveStatusType) || undefined,
-                query: search.query,
               },
               to: "/archive",
             })

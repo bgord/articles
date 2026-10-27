@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import { Search, X } from "lucide-react";
 import * as SourceListFiltersForm from "../../app/services/source-list-filters-form";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
@@ -15,29 +14,20 @@ export function SourceListFilters(props: { matching: ReadonlyArray<SourceListIte
 
   return (
     <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
-      <div data-md-width="100%" data-position="relative" data-stack="x">
-        <Search data-color="neutral-500" data-left="2-5" data-position="absolute" data-size="sm" />
-
-        <input
-          aria-label={t("source.list.search.label")}
-          className="c-input"
-          data-md-width="100%"
-          data-pl="8"
-          name={SourceListFiltersForm.Form.query.field.name}
-          onChange={(event) =>
-            navigate({
-              replace: true,
-              resetScroll: false,
-              search: { sort: search.sort, query: event.currentTarget.value || undefined },
-              to: "/sources",
-            })
-          }
-          placeholder={t("source.list.search.placeholder")}
-          type="search"
-          value={search.query ?? ""}
-          {...bg.Autocomplete.off}
-        />
-      </div>
+      <ui.SearchInput
+        aria-label={t("source.list.search.label")}
+        name={SourceListFiltersForm.Form.query.field.name}
+        onChange={(event) =>
+          navigate({
+            replace: true,
+            resetScroll: false,
+            search: { ...search, query: event.currentTarget.value || undefined },
+            to: "/sources",
+          })
+        }
+        placeholder={t("source.list.search.placeholder")}
+        value={search.query ?? ""}
+      />
 
       <div data-cross="center" data-grow="1" data-md-width="100%" data-stack="x" {...ui.Gap.cluster}>
         <ui.Select
@@ -49,11 +39,11 @@ export function SourceListFilters(props: { matching: ReadonlyArray<SourceListIte
               replace: true,
               resetScroll: false,
               search: {
+                ...search,
                 sort:
                   event.currentTarget.value === SourceListFiltersForm.SourceListSortEnum.quality_lowest
                     ? undefined
                     : (event.currentTarget.value as SourceListFiltersForm.SourceListSortEnum),
-                query: search.query,
               },
               to: "/sources",
             })

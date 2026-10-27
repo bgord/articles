@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Plus, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Form } from "../../app/services/article-add-form";
 import * as ui from "../components";
 import { inboxRoute } from "../router";

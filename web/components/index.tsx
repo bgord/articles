@@ -15,6 +15,7 @@ export * from "./logo-mark";
 export * from "./logout";
 export * from "./main";
 export * from "./navigation-progress";
+export * from "./search-input";
 export * from "./select";
 export * from "./source-avatar";
 export * from "./source-avatar-badge";
