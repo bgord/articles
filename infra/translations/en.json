@@ -17,7 +17,7 @@
   "archive.no_matches": "No articles match",
   "archive.no_matches.hint": "Try another word or status",
   "archive.search.label": "Search archive",
-  "archive.search.placeholder": "Search by title or address",
+  "archive.search.placeholder": "Search by title, address or description",
   "archive.statistics.added": "Added",
   "archive.statistics.added_per_day": "~{{count}} per day",
   "archive.statistics.delivered": "Delivered",

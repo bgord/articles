@@ -17,7 +17,7 @@
   "archive.no_matches": "Brak pasujących artykułów",
   "archive.no_matches.hint": "Spróbuj innego słowa lub statusu",
   "archive.search.label": "Szukaj w archiwum",
-  "archive.search.placeholder": "Szukaj po tytule lub adresie",
+  "archive.search.placeholder": "Szukaj po tytule, adresie lub opisie",
   "archive.statistics.added": "Dodane",
   "archive.statistics.added_per_day": "~{{count}} dziennie",
   "archive.statistics.delivered": "Dostarczone",
