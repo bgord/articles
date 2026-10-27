@@ -29,7 +29,7 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("o", { exact: true })).toBeVisible();
     await expect(help.getByText("h", { exact: true })).toBeVisible();
     await expect(help.getByText("c", { exact: true })).toBeVisible();
-    await expect(help.getByText("r", { exact: true })).toBeVisible();
+    await expect(help.getByText("y", { exact: true })).toBeVisible();
     await expect(help.getByText("x", { exact: true })).toBeVisible();
     await expect(help.getByText("u", { exact: true })).toBeVisible();
     await expect(help.getByText("f", { exact: true })).toBeVisible();

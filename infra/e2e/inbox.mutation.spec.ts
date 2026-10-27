@@ -188,7 +188,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    await page.keyboard.press("r");
+    await page.keyboard.press("y");
 
     await expect(row).toBeHidden();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 6", exact: true })).toBeVisible();
