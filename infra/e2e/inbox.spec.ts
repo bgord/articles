@@ -198,7 +198,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(row.getByText("Video", { exact: true })).toBeVisible();
+    await expect(row.getByRole("img", { name: "Video", exact: true })).toBeVisible();
     await expect(row.getByText("1 min", { exact: true })).toBeHidden();
   });
 

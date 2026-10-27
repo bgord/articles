@@ -22,9 +22,15 @@ export function ArticleMeta(props: ArticleListItem) {
       {...ui.Gap.block}
     >
       {props.kind === ArticleKindEnum.video && (
-        <span data-color="neutral-400" data-cross="center" data-stack="x" {...ui.Gap.inline}>
+        <span
+          aria-label={t("article.kind.video")}
+          data-color="neutral-400"
+          data-cross="center"
+          data-stack="x"
+          role="img"
+          {...ui.Gap.inline}
+        >
           <Video data-size="xs" />
-          {t("article.kind.video")}
         </span>
       )}
 
