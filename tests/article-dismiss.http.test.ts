@@ -133,6 +133,7 @@ describe("PATCH /api/articles/:articleId/dismiss", async () => {
     );
 
     expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ revision: 2 });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleDismissedEvent]);
   });
 
@@ -154,6 +155,7 @@ describe("PATCH /api/articles/:articleId/dismiss", async () => {
     );
 
     expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ revision: 4 });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleDismissedEvent]);
   });
 });
