@@ -45,4 +45,21 @@ test.describe("Archive - reader-archive-mutation", () => {
     await expect(row).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 2", exact: true })).toBeVisible();
   });
+
+  test("restores an article to the inbox with the keyboard", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/archive");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("u");
+
+    await expect(page.getByRole("heading", { level: 1 }).getByText("2", { exact: true })).toBeVisible();
+    await expect(rows).toHaveCount(2);
+    await expect(rows.first()).toHaveAttribute("aria-current", "true");
+
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 3", exact: true })).toBeVisible();
+  });
 });

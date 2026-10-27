@@ -147,4 +147,43 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(page.getByText("Newspaper scheduled")).toBeHidden();
   });
+
+  test("adds the site of an article to sources with the keyboard", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Apple cuts" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("j");
+    await page.keyboard.press("a");
+
+    await expect(row.getByText("www.theverge.com added to sources")).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeHidden();
+  });
+
+  test("marks an article as read with the keyboard", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://example.com/inbox-article" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("r");
+
+    await expect(row).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 6", exact: true })).toBeVisible();
+    await expect(page.getByRole("listitem", { name: "Apple cuts" })).toHaveAttribute("aria-current", "true");
+  });
+
+  test("dismisses an article with the keyboard", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Apple cuts" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("d");
+
+    await expect(row).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+    await expect(page.getByRole("listitem", { name: "danluu.com" })).toHaveAttribute("aria-current", "true");
+  });
 });

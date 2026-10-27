@@ -1,3 +1,5 @@
+// cSpell:ignore simonwillison lobste
+import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
 test.describe("Shortcuts - reader", () => {
@@ -19,6 +21,15 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("g a", { exact: true })).toBeVisible();
     await expect(help.getByText("g s", { exact: true })).toBeVisible();
     await expect(help.getByText("g p", { exact: true })).toBeVisible();
+    await expect(help.getByText("j", { exact: true })).toBeVisible();
+    await expect(help.getByText("k", { exact: true })).toBeVisible();
+    await expect(help.getByText("o", { exact: true })).toBeVisible();
+    await expect(help.getByText("h", { exact: true })).toBeVisible();
+    await expect(help.getByText("c", { exact: true })).toBeVisible();
+    await expect(help.getByText("r", { exact: true })).toBeVisible();
+    await expect(help.getByText("d", { exact: true })).toBeVisible();
+    await expect(help.getByText("s", { exact: true })).toBeVisible();
+    await expect(help.getByText("a", { exact: true })).toBeVisible();
 
     await page.keyboard.press("Escape");
 
@@ -115,6 +126,33 @@ test.describe("Shortcuts - reader", () => {
 
     await expect(page.getByRole("textbox", { name: "Title blacklist" })).toBeFocused();
   });
+
+  test("moves between the archived articles", async ({ page }) => {
+    const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1" });
+    const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1" });
+
+    await page.goto("/archive");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("j");
+
+    await expect(second).toHaveAttribute("aria-current", "true");
+    await expect(first).not.toHaveAttribute("aria-current");
+
+    await page.keyboard.press("k");
+
+    await expect(first).toHaveAttribute("aria-current", "true");
+    await expect(second).not.toHaveAttribute("aria-current");
+  });
+
+  test("opens the source of an archived article", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("s");
+
+    await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
+  });
 });
 
 test.describe("Shortcuts - procrastinator", () => {
@@ -127,5 +165,80 @@ test.describe("Shortcuts - procrastinator", () => {
 
     await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+  });
+
+  test("moves between the inbox articles", async ({ page }) => {
+    const first = page.getByRole("listitem", { name: "Vector search" });
+    const second = page.getByRole("listitem", { name: "How DNS TTLs" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("j");
+
+    await expect(second).toHaveAttribute("aria-current", "true");
+    await expect(first).not.toHaveAttribute("aria-current");
+
+    await page.keyboard.press("k");
+
+    await expect(first).toHaveAttribute("aria-current", "true");
+    await expect(second).not.toHaveAttribute("aria-current");
+  });
+
+  test("opens an article", async ({ context, page }) => {
+    await context.route("https://simonwillison.net/**", (route) => route.fulfill({ body: "" }));
+    await page.route("**/api/articles/*/open", (route) => route.fulfill({ status: 200 }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    await page.keyboard.press("o");
+
+    await expect(await popup).toHaveURL("https://simonwillison.net/2026/Oct/22/sqlite-vectors/");
+  });
+
+  test("opens the homepage of an article", async ({ context, page }) => {
+    await context.route("https://simonwillison.net/**", (route) => route.fulfill({ body: "" }));
+    await page.route("**/api/articles/*/open", (route) => route.fulfill({ status: 200 }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    await page.keyboard.press("h");
+
+    await expect(await popup).toHaveURL("https://simonwillison.net/");
+  });
+
+  test("opens the comments of an article", async ({ context, page }) => {
+    await context.route("https://lobste.rs/**", (route) => route.fulfill({ body: "" }));
+    await page.route("**/api/articles/*/open", (route) => route.fulfill({ status: 200 }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    await page.keyboard.press("c");
+
+    await expect(await popup).toHaveURL("https://lobste.rs/s/x1y2z3/vector_search_in_sqlite");
+  });
+
+  test("opens the source of an article", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("s");
+
+    await expect(page).toHaveURL(`/sources/${fixtures.procrastinator.source.id}`);
+  });
+
+  test("ignores the article shortcuts in the newspaper selection", async ({ page }) => {
+    const current = page.getByRole("main").getByRole("listitem").and(page.locator("[aria-current]"));
+
+    await page.goto("/");
+
+    await page.keyboard.press("n");
+    await page.keyboard.press("j");
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(current).toHaveCount(0);
   });
 });
