@@ -21,6 +21,6 @@ export class ArticleContentReaderReadabilityAdapter implements Newspapers.Ports.
 
     if (!(article?.content && article.textContent)) return null;
 
-    return { title: article.title || url, html: article.content, text: article.textContent };
+    return { title: article.title || url, html: article.content };
   }
 }

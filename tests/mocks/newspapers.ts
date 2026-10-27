@@ -20,13 +20,11 @@ export const readingTimeTextBlank = " \n\t ";
 export const readableArticle = {
   title: "Cats & dogs <3",
   html: "<div><p>Autumn comfort.</p></div>",
-  text: readingTimeText,
 } satisfies Newspapers.Services.ReadableArticle;
 
 export const anotherReadableArticle = {
   title: "Short note",
   html: "<div><p>Brief.</p></div>",
-  text: "Brief.",
 } satisfies Newspapers.Services.ReadableArticle;
 
 const readableArticleReadingTime = tools.Int.positive(3);
@@ -95,7 +93,6 @@ export const articlePageHtmlEmpty =
 export const articlePageReadable = {
   title: "Autumn cats | Example",
   html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}</p><p>${articlePageParagraph}</p></article></DIV>`,
-  text: articlePageParagraph.repeat(2),
 } satisfies Newspapers.Services.ReadableArticle;
 
 const newspaperStream = Newspapers.VO.NewspaperStream.of(newspaperId);
