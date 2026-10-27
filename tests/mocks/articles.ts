@@ -1,4 +1,4 @@
-// cSpell:ignore oembed
+// cSpell:ignore oembed nytimes
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
@@ -301,6 +301,8 @@ export const articleHostBlacklist = [v.parse(Articles.VO.ArticleHost, "nytimes.c
 
 export const articleHostBlacklistMatching = [v.parse(Articles.VO.ArticleHost, "example.com")];
 
+export const articleHostBlacklistHost = v.parse(Articles.VO.ArticleHost, "nytimes.com");
+
 export const articleTitleBlacklistItem = {
   token: articleTitleBlacklistToken,
   createdAt: T0.ms,
@@ -337,6 +339,19 @@ export const GenericArticleTitleBlacklistTokenRemovedEvent = {
   name: "ARTICLE_TITLE_BLACKLIST_TOKEN_REMOVED_EVENT",
   payload: { token: articleTitleBlacklistToken, userId },
 } satisfies Articles.Events.ArticleTitleBlacklistTokenRemovedEventType;
+
+const articleHostBlacklistStream = v.parse(bg.EventStream, `article_host_blacklist_${userId}`);
+
+export const GenericArticleHostBlacklistHostAddedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleHostBlacklistStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT",
+  payload: { host: articleHostBlacklistHost, userId },
+} satisfies Articles.Events.ArticleHostBlacklistHostAddedEventType;
 
 export const articleUrlWithWww = v.parse(
   Articles.VO.ArticleUrlValue,

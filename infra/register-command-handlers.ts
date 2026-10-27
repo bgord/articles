@@ -99,6 +99,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
 
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND,
+    ArticlesCommandHandlers.handleArticleHostBlacklistHostAddCommand({
+      ...deps,
+      GetArticleHostBlacklistHostCountQuery: Adapters.Articles.GetArticleHostBlacklistHostCountQuery,
+    }),
+  );
+
   // Sources ================================================================
   Tools.CommandBus.on(
     SourcesCommands.SOURCE_ADD_COMMAND,

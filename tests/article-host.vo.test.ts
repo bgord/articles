@@ -1,3 +1,4 @@
+// cSpell:ignore nytimes
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import * as Articles from "+articles";

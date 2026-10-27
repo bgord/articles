@@ -1,3 +1,4 @@
+// cSpell:ignore anexample
 import { describe, expect, test } from "bun:test";
 import * as Articles from "+articles";
 import * as mocks from "./mocks";
