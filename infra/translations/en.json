@@ -114,7 +114,7 @@
   "profile.delete_account.info": "Deleting your account removes all your data.",
   "profile.delete_account.input.placeholder": "delete",
   "profile.header": "Profile",
-  "profile.host_blacklist.add.cta": "Add",
+  "profile.host_blacklist.add.cta": "Add site",
   "profile.host_blacklist.add.error": "Could not add the site",
   "profile.host_blacklist.empty": "No sites yet",
   "profile.host_blacklist.header": "Host blacklist",

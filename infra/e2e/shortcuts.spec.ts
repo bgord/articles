@@ -131,6 +131,14 @@ test.describe("Shortcuts - reader", () => {
     await expect(page.getByRole("textbox", { name: "Title blacklist" })).toBeFocused();
   });
 
+  test("focuses the host blacklist add input", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.keyboard.press("Shift+H");
+
+    await expect(page.getByRole("textbox", { name: "Host blacklist" })).toBeFocused();
+  });
+
   test("moves between the archived articles", async ({ page }) => {
     const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
     const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });

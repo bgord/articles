@@ -92,6 +92,37 @@ test.describe("Profile - reader-mutation", () => {
       fixtures.readerMutation.titleBlacklist,
     );
   });
+
+  test("adds a site to the host blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("FT.com");
+    await page.getByRole("button", { name: "Add site", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Remove ft.com" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Host blacklist" })).toHaveValue("");
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Host blacklist" }).getByRole("listitem")).toHaveText([
+      "ft.com",
+      ...fixtures.readerMutation.hostBlacklist,
+    ]);
+  });
+
+  test("removes a site from the host blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Remove ft.com" }).click();
+
+    await expect(page.getByRole("button", { name: "Remove ft.com" })).toBeHidden();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Host blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.readerMutation.hostBlacklist,
+    );
+  });
 });
 
 test.describe("Profile - disposable", () => {

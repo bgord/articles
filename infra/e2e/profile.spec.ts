@@ -1,4 +1,4 @@
-// cSpell:ignore Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet Zapisz Anuluj
+// cSpell:ignore nytimes Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet Zapisz Anuluj
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -16,6 +16,7 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Title blacklist" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Host blacklist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Change password" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Delete account" })).toBeVisible();
   });
@@ -189,6 +190,112 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("button", { name: "Remove crypto" })).toBeVisible();
   });
 
+  test("shows the host blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("list", { name: "Host blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.hostBlacklist,
+    );
+    await expect(page.getByText("No sites yet", { exact: true })).toBeHidden();
+  });
+
+  test("disables adding a host blacklist site until it is typed", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByRole("button", { name: "Add site", exact: true })).toBeDisabled();
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("ft.com");
+
+    await expect(page.getByRole("button", { name: "Add site", exact: true })).toBeEnabled();
+  });
+
+  test("rejects a host blacklist site with www", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("www.ft.com");
+
+    await expect(
+      page.getByRole("textbox", { name: "Host blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a host blacklist site without a dot", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("localhost");
+
+    await expect(
+      page.getByRole("textbox", { name: "Host blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a host blacklist site given as a url", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("https://ft.com/world");
+
+    await expect(
+      page.getByRole("textbox", { name: "Host blacklist" }).and(page.locator(":invalid")),
+    ).toHaveCount(1);
+  });
+
+  test("rejects a site already on the host blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("nytimes.com");
+    await page.getByRole("button", { name: "Add site", exact: true }).click();
+
+    await expect(page.getByText("Could not add the site", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Host blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.hostBlacklist,
+    );
+  });
+
+  test("shows the error when adding a host blacklist site fails", async ({ page }) => {
+    await page.route("**/api/articles/host-blacklist/add", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("ft.com");
+    await page.getByRole("button", { name: "Add site", exact: true }).click();
+
+    await expect(page.getByText("Could not add the site", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("list", { name: "Host blacklist" }).getByRole("listitem")).toHaveText(
+      fixtures.reader.hostBlacklist,
+    );
+  });
+
+  test("hides the host blacklist add error when typing again", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("nytimes.com");
+    await page.getByRole("button", { name: "Add site", exact: true }).click();
+
+    await expect(page.getByText("Could not add the site", { exact: true })).toBeVisible();
+
+    await page.getByRole("textbox", { name: "Host blacklist" }).fill("ft.com");
+
+    await expect(page.getByText("Could not add the site", { exact: true })).toBeHidden();
+  });
+
+  test("shows the error when removing a host blacklist site fails", async ({ page }) => {
+    await page.route("**/api/articles/host-blacklist/remove", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("button", { name: "Remove nytimes.com" }).click();
+
+    await expect(page.getByText("Could not remove the site", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Remove nytimes.com" })).toBeVisible();
+  });
+
   test("blocks deleting the account until delete is typed", async ({ page }) => {
     await page.goto("/profile");
 
@@ -287,6 +394,13 @@ test.describe("Profile - empty", () => {
 
     await expect(page.getByText("No words yet", { exact: true })).toBeVisible();
     await expect(page.getByRole("list", { name: "Title blacklist" })).toBeHidden();
+  });
+
+  test("shows the empty host blacklist", async ({ page }) => {
+    await page.goto("/profile");
+
+    await expect(page.getByText("No sites yet", { exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Host blacklist" })).toBeHidden();
   });
 });
 

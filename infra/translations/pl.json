@@ -114,7 +114,7 @@
   "profile.delete_account.info": "Usunięcie konta usuwa wszystkie Twoje dane.",
   "profile.delete_account.input.placeholder": "delete",
   "profile.header": "Profil",
-  "profile.host_blacklist.add.cta": "Dodaj",
+  "profile.host_blacklist.add.cta": "Dodaj stronę",
   "profile.host_blacklist.add.error": "Nie udało się dodać strony",
   "profile.host_blacklist.empty": "Brak stron",
   "profile.host_blacklist.header": "Zablokowane strony",
