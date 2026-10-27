@@ -51,13 +51,13 @@ export function ArticleUndo(props: ArticleUndoEntry) {
     <div
       data-bottom="0"
       data-left="0"
-      data-maxw="md"
       data-mx="auto"
       data-position="fixed"
       data-right="0"
       data-safe-area="bottom"
       data-z="3"
       {...ui.Spacing.gutter}
+      {...bg.Rhythm(560).times(1).style.maxWidth}
     >
       <section
         aria-label={t("article.undo.cta")}
@@ -67,6 +67,8 @@ export function ArticleUndo(props: ArticleUndoEntry) {
         data-bs="solid"
         data-bw="hairline"
         data-mb="8"
+        data-overflow="hidden"
+        data-position="relative"
         data-shadow="lg"
         data-stack="y"
         onBlur={paused.disable}
@@ -83,7 +85,14 @@ export function ArticleUndo(props: ArticleUndoEntry) {
               {t(labels[props.kind])}
             </span>
 
-            <span data-fs="sm" data-transform="truncate" title={props.title ?? props.url.full}>
+            <span
+              data-color="neutral-100"
+              data-fs="sm"
+              data-fw="medium"
+              data-transform="line-clamp"
+              style={{ overflowWrap: "anywhere" }}
+              title={props.title ?? props.url.full}
+            >
               {props.title ?? props.url.full}
             </span>
           </output>
@@ -92,15 +101,23 @@ export function ArticleUndo(props: ArticleUndoEntry) {
             aria-busy={mutation.isLoading}
             className="c-button"
             data-md-px="2"
+            data-shrink="0"
             data-variant="ghost"
             disabled={mutation.isLoading}
             onClick={() => mutation.mutate()}
             type="button"
+            {...ui.Gap.cluster}
           >
             {t("article.undo.cta")}
+            <kbd data-md-disp="none">{ShortcutDefinitions.UndoArticle.keys}</kbd>
           </button>
 
-          <ui.IconButton aria-label={t("app.close")} onClick={undo.clear} title={t("app.close")}>
+          <ui.IconButton
+            aria-label={t("app.close")}
+            data-md-disp="none"
+            onClick={undo.clear}
+            title={t("app.close")}
+          >
             <X data-size="sm" />
           </ui.IconButton>
         </div>
@@ -109,6 +126,18 @@ export function ArticleUndo(props: ArticleUndoEntry) {
           <output aria-live="assertive" data-fs="xs" data-tone="danger">
             {t("article.restore.error")}
           </output>
+        )}
+
+        {paused.off && (
+          <div
+            aria-hidden
+            data-bg="brand-400"
+            data-bottom="0"
+            data-countdown
+            data-left="0"
+            data-position="absolute"
+            style={{ animationDuration: `${ArticleUndoTimeoutMs}ms` }}
+          />
         )}
       </section>
     </div>
