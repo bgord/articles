@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { ArticleArchiveSearchMax, ArticleArchiveSearchMin } from "./article-archive-search.validation";
+import { ArticleUrlMax } from "./article-url.validation";
 
 export const ArticleArchiveSearchError = {
   Type: "article.archive.search.type",
@@ -9,8 +9,8 @@ export const ArticleArchiveSearchError = {
 export const ArticleArchiveSearch = v.pipe(
   v.string(ArticleArchiveSearchError.Type),
   v.trim(),
-  v.minLength(ArticleArchiveSearchMin, ArticleArchiveSearchError.Invalid),
-  v.maxLength(ArticleArchiveSearchMax, ArticleArchiveSearchError.Invalid),
+  v.minLength(3, ArticleArchiveSearchError.Invalid),
+  v.maxLength(ArticleUrlMax, ArticleArchiveSearchError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("ArticleArchiveSearch"),
 );

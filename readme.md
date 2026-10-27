@@ -120,7 +120,6 @@ modules/
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-page-limit.ts
 │       ├── article-archive-search.ts
-│       ├── article-archive-search.validation.ts
 │       ├── article-archive-status.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
