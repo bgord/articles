@@ -11,6 +11,7 @@ export * from "./icon-button";
 export * from "./inline-edit-actions";
 export * from "./interest-rail";
 export * from "./language-selector";
+export * from "./load-more";
 export * from "./logo";
 export * from "./logo-mark";
 export * from "./logout";

@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import { ChevronsDown } from "lucide-react";
 import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import * as ui from "../components";
@@ -9,7 +8,6 @@ import { ArchiveFilters } from "./archive-filters";
 import { ArchiveNoMatches } from "./archive-no-matches";
 
 export function ArchiveArticles() {
-  const t = bg.useTranslations();
   const { articles, filters } = archiveRoute.useLoaderData();
   const search = archiveRoute.useSearch();
 
@@ -31,8 +29,6 @@ export function ArchiveArticles() {
     },
   });
 
-  const loading = list.state === bg.LoadMoreState.loading;
-
   if (list.entries.length === 0 && ArticleArchiveFiltersForm.Form.isDefault(search)) return null;
 
   return (
@@ -49,26 +45,7 @@ export function ArchiveArticles() {
         </ui.HairlineList>
       )}
 
-      {list.next && (
-        <button
-          aria-busy={loading}
-          className="c-button"
-          data-self="center"
-          data-variant="ghost"
-          disabled={loading}
-          onClick={list.more}
-          type="button"
-        >
-          <ChevronsDown data-size="sm" />
-          {t("archive.more.cta")}
-        </button>
-      )}
-
-      {list.state === bg.LoadMoreState.error && (
-        <output aria-live="assertive" data-fs="xs" data-self="center" data-tone="danger">
-          {t("archive.more.error")}
-        </output>
-      )}
+      <ui.LoadMore list={list} />
     </div>
   );
 }
