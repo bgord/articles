@@ -1,3 +1,4 @@
+export * from "./article-kind";
 export * from "./article-list-archive-actions";
 export * from "./article-list-unread-actions";
 export * from "./article-title-tokenizer";

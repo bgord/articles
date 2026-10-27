@@ -50,6 +50,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
     const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => ({
       ...article,
       url: Articles.Services.ArticleUrlParts.from(article.url),
+      kind: Articles.Services.ArticleKind.from(article.url),
       source: rssSource
         ? {
             type: Articles.VO.ArticleSourceTypeEnum.rss,

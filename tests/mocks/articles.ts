@@ -146,6 +146,7 @@ export const GenericArticleRestoredEvent = {
 const articleListItem = {
   id: articleId,
   url: Articles.Services.ArticleUrlParts.from(articleUrl.get()),
+  kind: Articles.VO.ArticleKindEnum.article,
   commentsUrl: null,
   title: articleTitle,
   description: articleDescription,
@@ -252,6 +253,21 @@ export const articleYoutubeVideoUrl = Articles.VO.ArticleUrl.fromString(
 
 export const articleYoutubeVideoUrlWithoutWww = Articles.VO.ArticleUrl.fromString(
   "https://youtube.com/watch?v=dQw4w9WgXcQ",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeShortsUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeLiveUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/live/dQw4w9WgXcQ",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeShortUrl = Articles.VO.ArticleUrl.fromString(
+  "https://youtu.be/dQw4w9WgXcQ",
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
 

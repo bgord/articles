@@ -18,6 +18,7 @@ export type ArticleListSource =
 export type ArticleListItem = {
   id: VO.ArticleIdType;
   url: ArticleUrlPartsType;
+  kind: VO.ArticleKindEnum;
   commentsUrl: VO.ArticleUrlValueType | null;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
