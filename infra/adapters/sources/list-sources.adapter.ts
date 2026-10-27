@@ -82,6 +82,11 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           },
           failure: new Sources.Services.SourceFailure(now, source.failure).view(),
           lastAddedAt: source.lastAddedAt,
+          counts: {
+            kept: quality.kept(),
+            considered: quality.considered(),
+            window: tools.Int.positive(Sources.Services.SourceQuality.WINDOW.days),
+          },
         };
       }),
     };

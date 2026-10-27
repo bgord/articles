@@ -21,14 +21,16 @@ type Dependencies = {
 };
 
 export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
+  const ListSourcesQuery = createListSourcesQuery(deps);
+
   return {
     FeedLinkDiscoverer: createFeedLinkDiscoverer(Env, deps),
     FeedReader: createFeedReader(Env, deps),
     GetActiveSourceQuery,
-    GetSourceQuery: createGetSourceQuery(deps),
+    GetSourceQuery: createGetSourceQuery({ ListSourcesQuery }),
     GetSourceUrlForOwnerCountQuery,
     ListActiveSourceIdsQuery,
-    ListSourcesQuery: createListSourcesQuery(deps),
+    ListSourcesQuery,
     SourceCrawlFailures: createSourceCrawlFailures(deps),
     SourceCrawlRejections: createSourceCrawlRejections(Env),
     SourceFeedProbes: createSourceFeedProbes(deps),

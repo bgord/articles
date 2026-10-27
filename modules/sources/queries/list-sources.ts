@@ -11,6 +11,12 @@ export type SourceCadenceView = {
   window: tools.IntegerPositiveType;
 };
 
+export type SourceCounts = {
+  kept: tools.IntegerNonNegativeType;
+  considered: tools.IntegerNonNegativeType;
+  window: tools.IntegerPositiveType;
+};
+
 export type SourceListItem = {
   id: VO.SourceIdType;
   url: SourceUrlPartsType;
@@ -20,6 +26,7 @@ export type SourceListItem = {
   cadence: SourceCadenceView;
   failure: SourceFailureView | null;
   lastAddedAt: tools.TimestampValueType | null;
+  counts: SourceCounts;
 };
 
 export type SourceListResponse = { data: ReadonlyArray<SourceListItem> };

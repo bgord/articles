@@ -12,16 +12,8 @@ export type SourceArticle = {
   createdAt: tools.TimestampValueType;
 };
 
-export type SourceCounts = {
-  kept: tools.IntegerNonNegativeType;
-  considered: tools.IntegerNonNegativeType;
-  window: tools.IntegerPositiveType;
-};
-
-export type SourceGetItem = SourceListItem & { counts: SourceCounts };
-
 export type SourceGetResponse = {
-  data: SourceGetItem;
+  data: SourceListItem;
   articles: ReadonlyArray<SourceArticle>;
 };
 

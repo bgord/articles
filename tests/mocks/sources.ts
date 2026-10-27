@@ -335,6 +335,11 @@ export const sourceListItem = {
   },
   failure: null,
   lastAddedAt: T0.ms,
+  counts: {
+    kept: tools.Int.nonNegative(4),
+    considered: tools.Int.nonNegative(8),
+    window: tools.Int.positive(90),
+  },
 } satisfies Sources.Queries.SourceListItem;
 
 export const sourceCrawlWindowItem = {
