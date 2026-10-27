@@ -1,15 +1,25 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
+import { useRef } from "react";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function SourceAdd() {
   const t = bg.useTranslations();
   const router = useRouter();
 
+  const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.FocusSourceAdd.trigger]: (event) => {
+      event.preventDefault();
+      input.current?.focus();
+    },
+  });
 
   const mutation = bg.useMutation({
     perform: () =>
@@ -35,6 +45,7 @@ export function SourceAdd() {
           data-minw="0"
           maxLength={Form.url.pattern.max}
           placeholder={t("source.add.url.placeholder")}
+          ref={input}
           required
           size={48}
           type="url"

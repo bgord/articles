@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { CircleHelp, Keyboard } from "lucide-react";
 import * as ui from "../components";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -11,6 +11,7 @@ export function Shortcuts() {
   const navigate = useNavigate();
 
   const shortcuts = bg.useToggle({ name: "shortcuts" });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   bg.useShortcuts({
     [ShortcutDefinitions.GoToInbox.trigger]: () => navigate({ to: "/" }),
@@ -22,6 +23,15 @@ export function Shortcuts() {
   });
 
   if (!width || width <= 768) return null;
+
+  const groups: Record<string, { header: string; shortcuts: Array<ShortcutDefinitions.ShortcutType> }> = {
+    "/": { header: t("app.inbox"), shortcuts: ShortcutDefinitions.InboxGroup },
+    "/archive": { header: t("app.archive"), shortcuts: ShortcutDefinitions.ArchiveGroup },
+    "/sources": { header: t("app.sources"), shortcuts: ShortcutDefinitions.SourcesGroup },
+    "/profile": { header: t("app.profile"), shortcuts: ShortcutDefinitions.ProfileGroup },
+  };
+
+  const group = groups[pathname];
 
   return (
     <>
@@ -48,6 +58,8 @@ export function Shortcuts() {
             {t("app.shortcuts.header")}
           </span>
         </ui.DialogHeader>
+
+        {group && <ShortcutGroup {...group} />}
 
         <ShortcutGroup header={t("app.shortcuts.global")} shortcuts={ShortcutDefinitions.GlobalGroup} />
 

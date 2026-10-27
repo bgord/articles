@@ -1,9 +1,11 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Ban, Plus } from "lucide-react";
+import { useRef } from "react";
 import { Form } from "../../app/services/article-title-blacklist-token-add-form";
 import * as ui from "../components";
 import { profileRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 import { ProfileTitleBlacklistTokenRemove } from "./profile-title-blacklist-token-remove";
 
 export function ProfileTitleBlacklist() {
@@ -13,6 +15,14 @@ export function ProfileTitleBlacklist() {
 
   const failure = bg.useToggle({ name: "title-blacklist-token-remove-failure" });
   const field = bg.useTextField(Form.token.field);
+  const input = useRef<HTMLInputElement>(null);
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.FocusTitleBlacklist.trigger]: (event) => {
+      event.preventDefault();
+      input.current?.focus();
+    },
+  });
 
   const mutation = bg.useMutation({
     perform: () =>
@@ -61,6 +71,7 @@ export function ProfileTitleBlacklist() {
           minLength={Form.token.pattern.min}
           pattern={Form.token.pattern.regex}
           placeholder={t("profile.title_blacklist.placeholder")}
+          ref={input}
           required
           {...bg.Autocomplete.off}
           {...field.input.props}

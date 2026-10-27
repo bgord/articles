@@ -4,7 +4,7 @@ test.describe("Shortcuts - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
   test("toggles the shortcuts help", async ({ page }) => {
-    await page.goto("/archive");
+    await page.goto("/");
 
     await page.keyboard.press("Shift+?");
 
@@ -12,6 +12,9 @@ test.describe("Shortcuts - reader", () => {
 
     await expect(help).toBeVisible();
     await expect(help.getByText("Global")).toBeVisible();
+    await expect(help.getByRole("heading", { name: "Inbox", exact: true })).toBeVisible();
+    await expect(help.getByText("Shift+A", { exact: true })).toBeVisible();
+    await expect(help.getByText("n", { exact: true })).toBeVisible();
     await expect(help.getByText("g i", { exact: true })).toBeVisible();
     await expect(help.getByText("g a", { exact: true })).toBeVisible();
     await expect(help.getByText("g s", { exact: true })).toBeVisible();
@@ -71,5 +74,58 @@ test.describe("Shortcuts - reader", () => {
     await page.keyboard.press("p");
 
     await expect(page).toHaveURL("/profile");
+  });
+
+  test("focuses the add article input", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+A");
+
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeFocused();
+  });
+
+  test("focuses the archive search", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.keyboard.press("/");
+
+    await expect(page.getByRole("searchbox", { name: "Search archive" })).toBeFocused();
+  });
+
+  test("focuses the add source input", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.keyboard.press("Shift+A");
+
+    await expect(page.getByRole("textbox", { name: "Feed URL" })).toBeFocused();
+  });
+
+  test("focuses the sources search", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.keyboard.press("/");
+
+    await expect(page.getByRole("searchbox", { name: "Search sources" })).toBeFocused();
+  });
+
+  test("focuses the title blacklist add input", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.keyboard.press("Shift+A");
+
+    await expect(page.getByRole("textbox", { name: "Title blacklist" })).toBeFocused();
+  });
+});
+
+test.describe("Shortcuts - procrastinator", () => {
+  test.use({ storageState: ".auth/procrastinator.json" });
+
+  test("starts the newspaper", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("n");
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
   });
 });

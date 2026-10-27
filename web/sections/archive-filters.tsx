@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useLocation } from "@tanstack/react-router";
+import { useRef } from "react";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import {
   ArticleArchiveStatusOptions,
@@ -7,6 +8,7 @@ import {
 } from "../../modules/articles/value-objects/article-archive-status";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function ArchiveFilters() {
   const t = bg.useTranslations();
@@ -16,6 +18,15 @@ export function ArchiveFilters() {
   const pristine = ArticleArchiveFiltersForm.Form.isDefault(search);
 
   const query = useLocation({ select: (location) => location.search.query });
+
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.FocusArchiveSearch.trigger]: (event) => {
+      event.preventDefault();
+      searchInput.current?.focus();
+    },
+  });
 
   return (
     <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
@@ -31,6 +42,7 @@ export function ArchiveFilters() {
           })
         }
         placeholder={t("archive.search.placeholder")}
+        ref={searchInput}
         value={query ?? ""}
       />
 

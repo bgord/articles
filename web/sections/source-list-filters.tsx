@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
+import { useRef } from "react";
 import * as SourceListFiltersForm from "../../app/services/source-list-filters-form";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function SourceListFilters() {
   const t = bg.useTranslations();
@@ -9,6 +11,15 @@ export function SourceListFilters() {
   const search = sourcesRoute.useSearch();
 
   const pristine = SourceListFiltersForm.Form.isDefault(search);
+
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.FocusSourceSearch.trigger]: (event) => {
+      event.preventDefault();
+      searchInput.current?.focus();
+    },
+  });
 
   return (
     <search data-cross="center" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
@@ -24,6 +35,7 @@ export function SourceListFilters() {
           })
         }
         placeholder={t("source.list.search.placeholder")}
+        ref={searchInput}
         value={search.query ?? ""}
       />
 
