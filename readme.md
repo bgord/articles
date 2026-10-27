@@ -480,6 +480,7 @@ infra/
 │   ├── playwright.config.ts
 │   ├── profile.mutation.spec.ts
 │   ├── profile.spec.ts
+│   ├── shortcuts.spec.ts
 │   ├── source.mutation.spec.ts
 │   ├── source.spec.ts
 │   ├── sources.mutation.spec.ts
