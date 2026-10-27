@@ -20,7 +20,7 @@ export class NewspaperFile extends bg.FileDraft {
 
     super(
       v.parse(tools.Basename, `articles-${datetime.replace(/[/ ]/g, "-").replace(":", "")}`),
-      v.parse(tools.Extension, "html"),
+      tools.Mimes.html.extension,
       tools.Mimes.html.mime,
     );
 
