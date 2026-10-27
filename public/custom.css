@@ -135,3 +135,12 @@ a {
     display: none;
   }
 }
+
+[data-fade="canvas"] {
+  padding-top: 48px;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-canvas) 70%, transparent) 48px);
+  pointer-events: none;
+}
+[data-fade="canvas"] > * {
+  pointer-events: auto;
+}
