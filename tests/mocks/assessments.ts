@@ -134,7 +134,6 @@ export const GenericArticleClickbaitAssessJob = {
 } satisfies Assessments.Jobs.ArticleClickbaitAssessJobType;
 
 export const interestTrainingArticleRead = {
-  articleId,
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
@@ -143,7 +142,6 @@ export const interestTrainingArticleRead = {
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleDismissed = {
-  articleId,
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
@@ -152,7 +150,6 @@ export const interestTrainingArticleDismissed = {
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleUnread = {
-  articleId,
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
@@ -161,7 +158,6 @@ export const interestTrainingArticleUnread = {
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleWithoutTitle = {
-  articleId,
   url: articleUrl.get(),
   title: null,
   description: articleDescription,
