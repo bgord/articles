@@ -2,6 +2,7 @@ export * from "./ARTICLE_ADD_COMMAND";
 export * from "./ARTICLE_DELIVER_COMMAND";
 export * from "./ARTICLE_DISMISS_COMMAND";
 export * from "./ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND";
+export * from "./ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND";
 export * from "./ARTICLE_OPEN_COMMAND";
 export * from "./ARTICLE_READ_COMMAND";
 export * from "./ARTICLE_RESTORE_COMMAND";
