@@ -125,6 +125,7 @@ describe("PATCH /api/articles/:articleId/read", async () => {
     );
 
     expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ revision: 2 });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleReadEvent]);
   });
 
@@ -146,6 +147,7 @@ describe("PATCH /api/articles/:articleId/read", async () => {
     );
 
     expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ revision: 4 });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleReadEvent]);
   });
 });

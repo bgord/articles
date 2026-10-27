@@ -1,6 +1,9 @@
 import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
+
+export type ArticleDismissResponse = { revision: tools.RevisionValueType };
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -16,13 +19,15 @@ export const ArticleDismiss =
     const requesterId = context.identity.authenticatedUserId();
     const articleId = v.parse(Articles.VO.ArticleId, params["articleId"]);
 
+    const revision = context.middleware.revision.fromWeakETag();
+
     const command = bg.command(
       Articles.Commands.ArticleDismissCommand,
-      { revision: context.middleware.revision.fromWeakETag(), payload: { articleId, requesterId } },
+      { revision, payload: { articleId, requesterId } },
       deps,
     );
 
     await deps.CommandBus.emit(command);
 
-    return new Response();
+    return Response.json({ revision: revision.next().value });
   };

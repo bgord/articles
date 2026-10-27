@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import * as ui from "../components";
+import { ArticleUndoContext, useArticleUndoState } from "../hooks/use-article-undo";
 import { NewspaperContext, useNewspaperState } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import { ArticleAdd } from "../sections/article-add";
@@ -12,22 +13,25 @@ import { NewspaperFooter } from "../sections/newspaper-footer";
 export function Inbox() {
   const router = useRouter();
   const newspaper = useNewspaperState();
+  const undo = useArticleUndoState();
 
   bg.useOnVisible(() => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id }));
 
   return (
     <NewspaperContext.Provider value={newspaper}>
-      <ui.Main>
-        <InboxHeader />
+      <ArticleUndoContext.Provider value={undo}>
+        <ui.Main>
+          <InboxHeader />
 
-        {!newspaper.active && <ArticleAdd />}
+          {!newspaper.active && <ArticleAdd />}
 
-        <InboxEmpty />
+          <InboxEmpty />
 
-        <InboxArticles />
+          <InboxArticles />
 
-        <NewspaperFooter />
-      </ui.Main>
+          <NewspaperFooter />
+        </ui.Main>
+      </ArticleUndoContext.Provider>
     </NewspaperContext.Provider>
   );
 }

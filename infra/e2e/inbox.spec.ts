@@ -341,6 +341,105 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(page.getByText("Could not send the newspaper")).toBeHidden();
   });
+
+  test("hides the undo after a timeout", async ({ page }) => {
+    await page.clock.install();
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+
+    await page.clock.fastForward(6000);
+
+    await expect(undo).toBeHidden();
+  });
+
+  test("shows the url in the undo for an article without a title", async ({ page }) => {
+    await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "danluu.com" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Dismiss" }).click();
+
+    await expect(undo.getByText("https://danluu.com/slow-websites-2026/")).toBeVisible();
+  });
+
+  test("keeps the undo while hovered", async ({ page }) => {
+    await page.clock.install();
+    await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Dismiss" }).click();
+    await undo.hover();
+    await page.clock.fastForward(6000);
+
+    await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
+
+    await page.mouse.move(0, 0);
+    await page.clock.fastForward(6000);
+
+    await expect(undo).toBeHidden();
+  });
+
+  test("closes the undo", async ({ page }) => {
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+    await undo.getByRole("button", { name: "Close" }).click();
+
+    await expect(undo).toBeHidden();
+  });
+
+  test("hides the undo when entering the newspaper selection", async ({ page }) => {
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(undo).toBeVisible();
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page.getByRole("button", { name: "Cancel" }).click();
+
+    await expect(undo).toBeHidden();
+  });
+
+  test("shows an error when the article cannot be restored", async ({ page }) => {
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+    await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 500 }));
+
+    const row = page.getByRole("listitem", { name: "Vector search" });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+    await undo.getByRole("button", { name: "Undo" }).click();
+
+    await expect(undo.getByText("Could not restore the article")).toBeVisible();
+  });
 });
 
 test.describe("Inbox - reader", () => {

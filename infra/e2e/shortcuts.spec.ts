@@ -31,6 +31,7 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("c", { exact: true })).toBeVisible();
     await expect(help.getByText("r", { exact: true })).toBeVisible();
     await expect(help.getByText("d", { exact: true })).toBeVisible();
+    await expect(help.getByText("u", { exact: true })).toBeVisible();
     await expect(help.getByText("f", { exact: true })).toBeVisible();
     await expect(help.getByText("F", { exact: true })).toBeVisible();
 
@@ -186,6 +187,15 @@ test.describe("Shortcuts - reader", () => {
     await page.keyboard.press("f");
 
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
+  });
+
+  test("ignores the newspaper shortcut without a delivery email", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("n");
+
+    await expect(page.getByText("Select up to 5 articles for your Kindle")).toBeHidden();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
   });
 });
 

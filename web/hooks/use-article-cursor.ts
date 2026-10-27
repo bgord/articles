@@ -28,6 +28,7 @@ export function useArticleCursorState(ids: ReadonlyArray<ArticleId>) {
     first: () => moveTo(0),
     last: () => moveTo(ids.length - 1),
     clear: () => setSelection(null),
+    select: (id: ArticleId) => setSelection({ id, index }),
   };
 }
 

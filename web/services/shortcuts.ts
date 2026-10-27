@@ -38,6 +38,7 @@ export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "art
 export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
 export const ReadArticle: ShortcutType = { keys: "r", trigger: "r", label: "article.read.cta" };
 export const DismissArticle: ShortcutType = { keys: "d", trigger: "d", label: "article.dismiss.cta" };
+export const UndoArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.undo.cta" };
 export const OpenSource: ShortcutType = { keys: "f", trigger: "f", label: "article.shortcuts.source" };
 export const AddSource: ShortcutType = {
   keys: "F",
@@ -82,6 +83,7 @@ export const InboxGroup: Array<ShortcutType> = [
   OpenComments,
   ReadArticle,
   DismissArticle,
+  UndoArticle,
   OpenSource,
   AddSource,
 ];
