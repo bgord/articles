@@ -51,6 +51,8 @@
   "article.reading_time.unknown": "– min",
   "article.restore.cta": "Przywróć do skrzynki",
   "article.restore.error": "Nie udało się przywrócić artykułu",
+  "article.shortcuts.next": "Następny artykuł",
+  "article.shortcuts.previous": "Poprzedni artykuł",
   "article.source.web": "Ręcznie",
   "article.source_add.cta": "Dodaj {{host}} do źródeł",
   "article.source_add.error": "Nie udało się dodać {{host}} do źródeł",
