@@ -36,6 +36,12 @@ export function InboxArticles() {
     {
       [ShortcutDefinitions.NextArticle.trigger]: cursor.next,
       [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
+      [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
+      [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
+      [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
+        if (event.target instanceof Element && event.target.closest("dialog")) return;
+        cursor.clear();
+      },
     },
     { enabled: !newspaper.active },
   );

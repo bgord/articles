@@ -26,6 +26,13 @@ export const PreviousArticle: ShortcutType = {
   trigger: "k",
   label: "article.shortcuts.previous",
 };
+export const FirstArticle: ShortcutType = { keys: "g g", trigger: "g g", label: "article.shortcuts.first" };
+export const LastArticle: ShortcutType = { keys: "G", trigger: "Shift+g", label: "article.shortcuts.last" };
+export const DeselectArticle: ShortcutType = {
+  keys: "Esc",
+  trigger: "Escape",
+  label: "article.shortcuts.deselect",
+};
 export const OpenArticle: ShortcutType = { keys: "o", trigger: "o", label: "article.shortcuts.open" };
 export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "article.homepage.cta" };
 export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
@@ -63,6 +70,9 @@ export const InboxGroup: Array<ShortcutType> = [
   StartNewspaper,
   NextArticle,
   PreviousArticle,
+  FirstArticle,
+  LastArticle,
+  DeselectArticle,
   OpenArticle,
   OpenHomepage,
   OpenComments,
@@ -76,6 +86,9 @@ export const ArchiveGroup: Array<ShortcutType> = [
   FocusArchiveSearch,
   NextArticle,
   PreviousArticle,
+  FirstArticle,
+  LastArticle,
+  DeselectArticle,
   OpenArticle,
   OpenComments,
   OpenSource,

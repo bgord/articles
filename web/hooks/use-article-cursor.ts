@@ -26,6 +26,9 @@ export function useArticleCursorState(ids: ReadonlyArray<ArticleId>) {
     active,
     next: () => moveTo(active === null ? 0 : Math.min(index + 1, ids.length - 1)),
     previous: () => moveTo(active === null ? 0 : Math.max(index - 1, 0)),
+    first: () => moveTo(0),
+    last: () => moveTo(ids.length - 1),
+    clear: () => setState(initial),
   };
 }
 

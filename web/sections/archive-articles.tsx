@@ -21,6 +21,12 @@ export function ArchiveArticles(props: {
   bg.useShortcuts({
     [ShortcutDefinitions.NextArticle.trigger]: cursor.next,
     [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
+    [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
+    [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
+    [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
+      if (event.target instanceof Element && event.target.closest("dialog")) return;
+      cursor.clear();
+    },
   });
 
   if (list.entries.length === 0 && ArticleArchiveFiltersForm.Form.isDefault(search)) return null;

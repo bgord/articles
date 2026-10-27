@@ -23,6 +23,9 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("g p", { exact: true })).toBeVisible();
     await expect(help.getByText("j", { exact: true })).toBeVisible();
     await expect(help.getByText("k", { exact: true })).toBeVisible();
+    await expect(help.getByText("g g", { exact: true })).toBeVisible();
+    await expect(help.getByText("G", { exact: true })).toBeVisible();
+    await expect(help.getByText("Esc", { exact: true })).toBeVisible();
     await expect(help.getByText("o", { exact: true })).toBeVisible();
     await expect(help.getByText("h", { exact: true })).toBeVisible();
     await expect(help.getByText("c", { exact: true })).toBeVisible();
@@ -145,6 +148,22 @@ test.describe("Shortcuts - reader", () => {
     await expect(second).not.toHaveAttribute("aria-current");
   });
 
+  test("jumps to the first and last archived articles", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/archive");
+
+    await page.keyboard.press("Shift+G");
+
+    await expect(rows.last()).toHaveAttribute("aria-current", "true");
+
+    await page.keyboard.press("g");
+    await page.keyboard.press("g");
+
+    await expect(rows.first()).toHaveAttribute("aria-current", "true");
+    await expect(rows.last()).not.toHaveAttribute("aria-current");
+  });
+
   test("opens the source of an archived article", async ({ page }) => {
     await page.goto("/archive");
 
@@ -183,6 +202,50 @@ test.describe("Shortcuts - procrastinator", () => {
 
     await expect(first).toHaveAttribute("aria-current", "true");
     await expect(second).not.toHaveAttribute("aria-current");
+  });
+
+  test("jumps to the first and last inbox articles", async ({ page }) => {
+    const first = page.getByRole("listitem", { name: "Vector search" });
+    const last = page.getByRole("listitem", { name: "Notes on a very long URL" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+G");
+
+    await expect(last).toHaveAttribute("aria-current", "true");
+
+    await page.keyboard.press("g");
+    await page.keyboard.press("g");
+
+    await expect(first).toHaveAttribute("aria-current", "true");
+    await expect(last).not.toHaveAttribute("aria-current");
+  });
+
+  test("deselects the inbox article", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Vector search" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+
+    await expect(row).toHaveAttribute("aria-current", "true");
+
+    await page.keyboard.press("Escape");
+
+    await expect(row).not.toHaveAttribute("aria-current");
+  });
+
+  test("keeps the inbox article selected when closing the shortcuts help", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Vector search" });
+
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("Shift+?");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeHidden();
+    await expect(row).toHaveAttribute("aria-current", "true");
   });
 
   test("opens an article", async ({ context, page }) => {
