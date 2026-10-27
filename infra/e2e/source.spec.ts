@@ -16,7 +16,7 @@ test.describe("Source - reader", () => {
     await page.getByRole("link", { name: "Back" }).click();
 
     await expect(page).toHaveURL("/sources");
-    await expect(page.getByText("7 feeds", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("7", { exact: true })).toBeVisible();
   });
 
   test("shows the source address", async ({ page }) => {

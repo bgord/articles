@@ -17,12 +17,12 @@ test.describe("Source - reader-source-mutation", () => {
 
     await expect(page).toHaveURL("/sources");
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
   });
 
   test("hides the removed source", async ({ page }) => {

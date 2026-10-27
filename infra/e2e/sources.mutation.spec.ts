@@ -14,14 +14,14 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
     await expect(page.getByText("No sources yet")).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Feed URL" })).toHaveValue("");
 
     await page.reload();
 
     await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
   });
 
   test("rejects adding the same source again", async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe("Sources - empty-mutation", () => {
 
     await page.reload();
 
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
   });
 });
 
@@ -53,12 +53,12 @@ test.describe("Sources - reader-mutation", () => {
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
 
     await page.reload();
 
     await expect(page.getByRole("button", { name: "Remove jvns.ca" })).toBeHidden();
-    await expect(page.getByText("1 feed", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
   });
 
   test("shows the removed source of an archived article without a link", async ({ page }) => {
