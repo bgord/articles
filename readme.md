@@ -58,6 +58,7 @@ modules/
 │   │   ├── handleArticleAddCommand.ts
 │   │   ├── handleArticleDeliverCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleHostBlacklistHostAddCommand.ts
 │   │   ├── handleArticleOpenCommand.ts
 │   │   ├── handleArticleReadCommand.ts
 │   │   ├── handleArticleRestoreCommand.ts
@@ -67,6 +68,7 @@ modules/
 │   │   ├── ARTICLE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_DELIVER_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND.ts
 │   │   ├── ARTICLE_OPEN_COMMAND.ts
 │   │   ├── ARTICLE_READ_COMMAND.ts
 │   │   ├── ARTICLE_RESTORE_COMMAND.ts
@@ -86,6 +88,7 @@ modules/
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
+│   │   ├── article-host-blacklist-host-is-unique.ts
 │   │   ├── article-host-not-blacklisted.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
@@ -355,6 +358,7 @@ app/
 │   ├── articles
 │   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
+│   │   ├── article-host-blacklist-host-add.ts
 │   │   ├── article-list-archive.ts
 │   │   ├── article-list-unread.ts
 │   │   ├── article-open.ts
