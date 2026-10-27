@@ -5,31 +5,29 @@ import type { ShortcutType } from "../services/shortcuts";
 
 type ArticleId = ArticleListItem["id"];
 
-type ArticleCursorState = { id: ArticleId | null; index: number };
-
-const initial: ArticleCursorState = { id: null, index: 0 };
+type Selection = { id: ArticleId; index: number };
 
 export function useArticleCursorState(ids: ReadonlyArray<ArticleId>) {
-  const [state, setState] = useState<ArticleCursorState>(initial);
+  const [selection, setSelection] = useState<Selection | null>(null);
 
-  const found = state.id === null ? -1 : ids.indexOf(state.id);
-  const index = found >= 0 ? found : Math.min(state.index, ids.length - 1);
-  const active = state.id === null ? null : (ids[index] ?? null);
+  const found = selection ? ids.indexOf(selection.id) : -1;
+  const index = !selection ? -1 : found >= 0 ? found : Math.min(selection.index, ids.length - 1);
 
   const moveTo = (target: number) => {
-    const id = ids[target];
+    const clamped = Math.min(Math.max(target, 0), ids.length - 1);
+    const id = ids[clamped];
 
-    if (id) setState({ id, index: target });
+    if (id) setSelection({ id, index: clamped });
   };
 
   return {
-    active,
+    active: ids[index] ?? null,
     index,
-    next: () => moveTo(active === null ? 0 : Math.min(index + 1, ids.length - 1)),
-    previous: () => moveTo(active === null ? 0 : Math.max(index - 1, 0)),
+    next: () => moveTo(index + 1),
+    previous: () => moveTo(index - 1),
     first: () => moveTo(0),
     last: () => moveTo(ids.length - 1),
-    clear: () => setState(initial),
+    clear: () => setSelection(null),
   };
 }
 
