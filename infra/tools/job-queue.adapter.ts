@@ -161,7 +161,7 @@ export async function createJobQueue(
   const EnvironmentJobQueue = {
     [bg.NodeEnvironmentEnum.local]: JobQueue,
     [bg.NodeEnvironmentEnum.test]: new bg.JobQueueAdapterNoop<AcceptedJob>({ registry }),
-    [bg.NodeEnvironmentEnum.staging]: JobQueue,
+    [bg.NodeEnvironmentEnum.staging]: new bg.JobQueueAdapterNoop<AcceptedJob>({ registry }),
     [bg.NodeEnvironmentEnum.production]: JobQueue,
   }[Env.type];
 

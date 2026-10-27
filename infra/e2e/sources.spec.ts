@@ -1,4 +1,4 @@
-// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł działa
+// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł działa Źródła
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
