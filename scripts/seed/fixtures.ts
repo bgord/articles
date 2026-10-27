@@ -88,6 +88,12 @@ export const reader = {
     fresh: { id: "e2c5ed13-f233-4767-8407-0cf1223f3486", ...feeds.fresh },
   },
   titleBlacklist: ["crypto", "webinar", "slop"],
+  archive: [
+    {
+      url: "https://simonwillison.net/posts/2",
+      description: "Running a personal search engine on a Raspberry Pi for a year.",
+    },
+  ],
 };
 
 export const readerMutation = {

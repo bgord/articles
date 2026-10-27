@@ -6,6 +6,10 @@ import * as fixtures from "./fixtures";
 
 export const Metatags: Articles.Ports.MetatagsScraperPort = {
   async scrape(url) {
+    const archived = fixtures.reader.archive.find((article) => article.url === url.get());
+
+    if (archived) return { description: v.parse(Articles.VO.ArticleDescription, archived.description) };
+
     const article = fixtures.procrastinator.inbox.find((article) => article.url === url.get());
 
     if (!article) return {};

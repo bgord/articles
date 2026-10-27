@@ -110,6 +110,16 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("listitem", { name: "theverge.com" })).toHaveCount(10);
   });
 
+  test("searches the archive by description", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("searchbox", { name: "Search archive" }).fill("raspberry");
+
+    await expect(page).toHaveURL("/archive?query=raspberry");
+    await expect(page.getByRole("heading", { level: 1 }).getByText("1", { exact: true })).toBeVisible();
+    await expect(page.getByRole("listitem", { name: "simonwillison.net/posts/2" })).toHaveCount(1);
+  });
+
   test("ignores a search shorter than three characters", async ({ page }) => {
     await page.goto("/archive");
 
