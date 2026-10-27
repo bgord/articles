@@ -1,10 +1,12 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import * as ui from "../components";
+import { ArticleCursorContext } from "../hooks/use-article-cursor";
 import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
 import { inboxRoute } from "../router";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 const ArticleUndoTimeoutMs = 6000;
 
@@ -17,6 +19,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
   const t = bg.useTranslations();
   const router = useRouter();
   const undo = useArticleUndo();
+  const cursor = useContext(ArticleCursorContext);
   const paused = bg.useToggle({ name: "article-undo-paused" });
   const swipe = bg.useSwipeDismiss({ onDismiss: undo.clear });
 
@@ -28,10 +31,13 @@ export function ArticleUndo(props: ArticleUndoEntry) {
         headers: bg.WeakETag.fromRevision(props.revision),
       }),
     onSuccess: async () => {
+      if (cursor?.active) cursor.select(props.id);
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
       undo.clear();
     },
   });
+
+  bg.useShortcuts({ [ShortcutDefinitions.UndoArticle.trigger]: () => mutation.mutate() });
 
   useEffect(() => {
     if (paused.on) return;

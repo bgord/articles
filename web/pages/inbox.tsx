@@ -5,7 +5,6 @@ import { ArticleUndoContext, useArticleUndoState } from "../hooks/use-article-un
 import { NewspaperContext, useNewspaperState } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import { ArticleAdd } from "../sections/article-add";
-import { ArticleUndo } from "../sections/article-undo";
 import { InboxArticles } from "../sections/inbox-articles";
 import { InboxEmpty } from "../sections/inbox-empty";
 import { InboxHeader } from "../sections/inbox-header";
@@ -31,8 +30,6 @@ export function Inbox() {
           <InboxArticles />
 
           <NewspaperFooter />
-
-          {undo.entry && <ArticleUndo key={undo.entry.id} {...undo.entry} />}
         </ui.Main>
       </ArticleUndoContext.Provider>
     </NewspaperContext.Provider>
