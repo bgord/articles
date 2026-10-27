@@ -101,6 +101,18 @@ export async function addTitleBlacklistToken(di: BootstrapType, userId: Auth.VO.
   await di.Tools.CommandBus.emit(command);
 }
 
+export async function addHostBlacklistHost(di: BootstrapType, userId: Auth.VO.UserIdType, host: string) {
+  const deps = { ...di.Adapters.System, ...di.Tools };
+
+  const command = bg.command(
+    Articles.Commands.ArticleHostBlacklistHostAddCommand,
+    { payload: { host: v.parse(Articles.VO.ArticleHost, host), userId } },
+    deps,
+  );
+
+  await di.Tools.CommandBus.emit(command);
+}
+
 export async function addArticle(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,
