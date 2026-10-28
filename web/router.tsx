@@ -31,6 +31,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
     ],
     links: [
       { rel: "apple-touch-icon", href: "/public/apple-touch-icon.png" },
+      { rel: "manifest", href: "/public/manifest.webmanifest" },
       ...bg.CSS(bg.AssetVersion.url("/public/main.min.css", match.context.assetVersion)),
       ...bg.CSS(bg.AssetVersion.url("/public/custom.css", match.context.assetVersion)),
     ],
