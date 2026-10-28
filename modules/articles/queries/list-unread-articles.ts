@@ -17,7 +17,7 @@ export type ArticleListItem<Source> = {
 };
 
 export type ArticleUnreadListItem<Source> = ArticleListItem<Source> & {
-  homepage: { url: string; host: string };
+  homepage: { url: string };
   actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 

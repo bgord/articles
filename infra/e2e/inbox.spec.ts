@@ -291,7 +291,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(row.getByText("Manual", { exact: true })).toBeVisible();
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeHidden();
-    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeVisible();
   });
 
   test("shows an error when the site of an article cannot be added to sources", async ({ page }) => {
@@ -303,16 +303,16 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
     await page.route("**/api/sources/add", (route) => route.fulfill({ status: 500 }));
 
-    await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
+    await row.getByRole("button", { name: "Add theverge.com to sources" }).click();
 
-    await expect(row.getByText("Could not add www.theverge.com to sources", { exact: true })).toBeVisible();
-    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
+    await expect(row.getByText("Could not add theverge.com to sources", { exact: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeVisible();
 
     await page.route("**/api/sources/add", (route) => route.fulfill({ status: 200 }));
-    await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
+    await row.getByRole("button", { name: "Add theverge.com to sources" }).click();
 
-    await expect(row.getByText("Could not add www.theverge.com to sources", { exact: true })).toBeHidden();
-    await expect(row.getByText("www.theverge.com added to sources", { exact: true })).toBeVisible();
+    await expect(row.getByText("Could not add theverge.com to sources", { exact: true })).toBeHidden();
+    await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeVisible();
   });
 
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
@@ -330,7 +330,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await expect(row).toBeVisible();
-    await expect(row.getByRole("button", { name: "Add www.economist.com to sources" })).toBeHidden();
+    await expect(row.getByRole("button", { name: "Add economist.com to sources" })).toBeHidden();
   });
 
   test("opens the source of an article", async ({ page }) => {

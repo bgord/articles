@@ -39,7 +39,7 @@ describe("SourceAddAvailability", () => {
       sourceUrls: [],
       hostsWithoutFeed: [
         mocks.articleListSourceRssAnotherHost.url.host,
-        mocks.articleUnreadListItem.homepage.host,
+        mocks.articleUnreadListItem.url.host,
       ],
     });
 

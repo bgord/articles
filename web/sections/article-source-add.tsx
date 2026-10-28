@@ -14,7 +14,7 @@ export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: bg.UseMu
   return (
     <button
       aria-busy={mutation.isLoading}
-      aria-label={t("article.source_add.cta", { host: article.homepage.host })}
+      aria-label={t("article.source_add.cta", { host: article.url.host })}
       data-br="sm"
       data-color="neutral-600"
       data-cursor="pointer"
@@ -28,7 +28,7 @@ export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: bg.UseMu
       disabled={mutation.isLoading}
       onClick={() => mutation.mutate()}
       ref={shortcut.ref}
-      title={t("article.source_add.cta", { host: article.homepage.host })}
+      title={t("article.source_add.cta", { host: article.url.host })}
       type="button"
     >
       <Plus {...bg.Rhythm(10).times(1).style.square} />

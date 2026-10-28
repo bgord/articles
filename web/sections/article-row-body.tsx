@@ -84,13 +84,13 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
 
       {sourceAdded.on && sourceAdd.isDone && (
         <output aria-live="polite" data-fs="xs" data-tone="positive">
-          {t("article.source_add.success", { host: article.homepage.host })}
+          {t("article.source_add.success", { host: article.url.host })}
         </output>
       )}
 
       {sourceAddFailure.on && (
         <output aria-live="assertive" data-fs="xs" data-tone="danger">
-          {t("article.source_add.error", { host: article.homepage.host })}
+          {t("article.source_add.error", { host: article.url.host })}
         </output>
       )}
     </ArticleRail>

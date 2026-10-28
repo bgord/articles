@@ -35,7 +35,7 @@ describe("SourceFeedProber", async () => {
 
     await policy.onArticleAddedEvent(mocks.GenericArticleAddedEvent);
 
-    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.homepage.host, mocks.sourceUrl);
+    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.url.host, mocks.sourceUrl);
   });
 
   test("onArticleAddedEvent - no feed", async () => {
@@ -48,6 +48,6 @@ describe("SourceFeedProber", async () => {
 
     await policy.onArticleAddedEvent(mocks.GenericArticleAddedEvent);
 
-    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.homepage.host, null);
+    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.url.host, null);
   });
 });
