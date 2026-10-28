@@ -149,6 +149,7 @@ modules/
 │       ├── article-archive-page-limit.ts
 │       ├── article-archive-search.ts
 │       ├── article-archive-status.ts
+│       ├── article-archive-status.validation.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
 │       ├── article-host-blacklist-stream.ts
@@ -301,8 +302,10 @@ modules/
 │       ├── preference-definitions.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
+│       ├── unread-reminder.validation.ts
 │       ├── weekly-summary-options.ts
-│       └── weekly-summary.ts
+│       ├── weekly-summary.ts
+│       └── weekly-summary.validation.ts
 ├── sources
 │   ├── aggregates
 │   │   └── source.ts

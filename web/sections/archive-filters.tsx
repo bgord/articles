@@ -2,10 +2,8 @@ import * as bg from "@bgord/ui";
 import { useLocation } from "@tanstack/react-router";
 import { useRef } from "react";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
-import {
-  ArticleArchiveStatusOptions,
-  type ArticleArchiveStatusType,
-} from "../../modules/articles/value-objects/article-archive-status";
+import type { ArticleArchiveStatusType } from "../../modules/articles/value-objects/article-archive-status";
+import { ArticleArchiveStatusOptions } from "../../modules/articles/value-objects/article-archive-status.validation";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";

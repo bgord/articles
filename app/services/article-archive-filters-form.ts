@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import type { ArticleArchiveSearchType } from "../../modules/articles/value-objects/article-archive-search";
-import { ArticleArchiveStatusOptions } from "../../modules/articles/value-objects/article-archive-status";
+import { ArticleArchiveStatusOptions } from "../../modules/articles/value-objects/article-archive-status.validation";
 import { ArticleUrlMax } from "../../modules/articles/value-objects/article-url.validation";
 
 export const Form = {
