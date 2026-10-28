@@ -6,7 +6,7 @@
       "name": "koar",
       "dependencies": {
         "@bgord/bun": "1.24.15",
-        "@bgord/design": "2.1.6",
+        "@bgord/design": "2.1.8",
         "@bgord/ui": "0.10.20",
         "@mozilla/readability": "0.6.0",
         "@tanstack/react-router": "1.170.46",
@@ -139,7 +139,7 @@
 
     "@bgord/bun": ["@bgord/bun@1.24.15", "", { "dependencies": { "@bgord/tools": "1.6.17", "emittery": "2.2.0", "hono": "4.13.14", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.7.12", "nodemailer": "10.2.1" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-XSoPTjT4wIHC4cGGvrnsH329dyJpXxvgoiOBTJ8oB09XX8AVkuXxGYk2T+tq9fankBzp9jvFTH33KWHLxbsBtg=="],
 
-    "@bgord/design": ["@bgord/design@2.1.6", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-S7XRA9OVrM3bGa9umHS3nLjVfi+oTffDviZGJxe7HUHyRm4OklELGfT7IsoOL9jt/hepS3X5lhIqIDOJNTaZ7g=="],
+    "@bgord/design": ["@bgord/design@2.1.8", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-kyx7RrJdPmNBFIBhv0PJ27leMvn5qeNQuWOGaX8I+LlayhATcJF8BWoeFy2NmpRwcNKXaeAKM+v8S00DnVHRBA=="],
 
     "@bgord/tools": ["@bgord/tools@1.6.17", "", { "dependencies": { "valibot": "1.5.0" } }, "sha512-ADiQhzAgBQni9vlVJ1HKJ7+/37gCsDr+L6846cnWB/5fPco9PhzQB1OPnXVk/mhKChG2iwAn+Fnpp3tBJUewOQ=="],
 
