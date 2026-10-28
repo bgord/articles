@@ -77,6 +77,7 @@ modules/
 │   │   ├── handleArticleAddCommand.ts
 │   │   ├── handleArticleDeliverCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleFavoriteAddCommand.ts
 │   │   ├── handleArticleHostBlacklistHostAddCommand.ts
 │   │   ├── handleArticleHostBlacklistHostRemoveCommand.ts
 │   │   ├── handleArticleOpenCommand.ts
@@ -88,6 +89,7 @@ modules/
 │   │   ├── ARTICLE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_DELIVER_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_FAVORITE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND.ts
 │   │   ├── ARTICLE_OPEN_COMMAND.ts
@@ -390,6 +392,7 @@ app/
 │   ├── articles
 │   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
+│   │   ├── article-favorite-add.ts
 │   │   ├── article-host-blacklist-host-add.ts
 │   │   ├── article-host-blacklist-host-remove.ts
 │   │   ├── article-host-blacklist-list.ts
