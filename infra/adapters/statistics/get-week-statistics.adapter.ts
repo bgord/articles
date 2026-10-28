@@ -6,7 +6,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class GetWeekStatisticsQueryDrizzle implements Statistics.Queries.GetWeekStatistics {
-  async execute(userId: Auth.VO.UserIdType, week: tools.Week): Promise<Statistics.Queries.WeekStatistics> {
+  async execute(userId: Auth.VO.UserIdType, week: tools.Week): Promise<Statistics.VO.ArticleCounters> {
     const start = tools.Day.fromTimestamp(week.getStart()).toIsoId();
     const end = tools.Day.fromTimestamp(week.getEnd()).toIsoId();
 

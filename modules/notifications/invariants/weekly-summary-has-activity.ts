@@ -3,7 +3,7 @@ import type * as Statistics from "+statistics";
 
 class WeeklySummaryHasActivityError extends Error {}
 
-type WeeklySummaryHasActivityConfigType = { statistics: Statistics.Queries.WeekStatistics };
+type WeeklySummaryHasActivityConfigType = { statistics: Statistics.VO.ArticleCounters };
 
 class WeeklySummaryHasActivityFactory extends bg.Invariant<WeeklySummaryHasActivityConfigType> {
   passes(config: WeeklySummaryHasActivityConfigType) {

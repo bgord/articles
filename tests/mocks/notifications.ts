@@ -115,7 +115,7 @@ export const weekStatistics = {
   read: tools.Int.nonNegative(6),
   dismissed: tools.Int.nonNegative(50),
   delivered: tools.Int.nonNegative(0),
-} satisfies Statistics.Queries.WeekStatistics;
+} satisfies Statistics.VO.ArticleCounters;
 
 export const weekStatisticsEmpty = {
   added: tools.Int.nonNegative(0),
@@ -123,7 +123,7 @@ export const weekStatisticsEmpty = {
   read: tools.Int.nonNegative(0),
   dismissed: tools.Int.nonNegative(0),
   delivered: tools.Int.nonNegative(0),
-} satisfies Statistics.Queries.WeekStatistics;
+} satisfies Statistics.VO.ArticleCounters;
 
 export const weeklySummaryNotificationContent: Notifications.Services.WeeklySummaryNotificationContent = {
   title: "30 Dec – 5 Jan",

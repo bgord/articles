@@ -16,7 +16,7 @@ type Dependencies = {
 class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
   constructor(private readonly deps: Dependencies) {}
 
-  async execute(userId: Auth.VO.UserIdType): Promise<Statistics.Queries.StatisticsGetResponse> {
+  async execute(userId: Auth.VO.UserIdType): Promise<Statistics.Queries.Statistics> {
     const [[totals], unread, favorites] = await Promise.all([
       db
         .select({

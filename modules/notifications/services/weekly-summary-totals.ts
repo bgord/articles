@@ -5,17 +5,17 @@ import { locales } from "./weekly-summary-locales";
 
 type LanguagesType = (typeof SupportedLanguages)[number];
 type Translate = ReturnType<typeof bg.TranslatorService.use>;
-type Counter = keyof Statistics.Queries.WeekStatistics;
+type ArticleCounter = keyof Statistics.VO.ArticleCounters;
 
 export type WeeklySummaryTile = { value: string; label: string };
 
-const counters: ReadonlyArray<Counter> = ["added", "opened", "read", "dismissed", "delivered"];
+const counters: ReadonlyArray<ArticleCounter> = ["added", "opened", "read", "dismissed", "delivered"];
 
 export class WeeklySummaryTotals {
   private readonly number: Intl.NumberFormat;
 
   constructor(
-    private readonly week: Statistics.Queries.WeekStatistics,
+    private readonly week: Statistics.VO.ArticleCounters,
     private readonly t: Translate,
     language: LanguagesType,
   ) {

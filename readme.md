@@ -383,8 +383,10 @@ modules/
 │   ├── queries
 │   │   ├── get-statistics.ts
 │   │   ├── get-week-statistics.ts
-│   └── services
-│       └── statistics-added-per-day-calculator.ts
+│   ├── services
+│   │   └── statistics-added-per-day-calculator.ts
+│   └── value-objects
+│       ├── article-counters.ts
 └── supported-languages.ts
 ```
 
