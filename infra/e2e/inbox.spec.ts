@@ -78,6 +78,51 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
   });
 
+  test("sets the app badge to the unread count", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(Notification, "permission", { get: () => "granted" });
+      navigator.setAppBadge = async (count) => {
+        document.documentElement.dataset["badge"] = String(count);
+      };
+    });
+
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveAttribute("data-badge", "10");
+  });
+
+  test("updates the app badge when the unread count changes", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(Notification, "permission", { get: () => "granted" });
+      navigator.setAppBadge = async (count) => {
+        document.documentElement.dataset["badge"] = String(count);
+      };
+    });
+    await page.goto("/");
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+
+    await expect(page.locator("html")).toHaveAttribute("data-badge", "11");
+  });
+
+  test("skips the app badge without the notification permission", async ({ page }) => {
+    await page.addInitScript(() => {
+      navigator.setAppBadge = async (count) => {
+        document.documentElement.dataset["badge"] = String(count);
+      };
+    });
+
+    await page.goto("/");
+
+    await expect(page).toHaveTitle("[10] Inbox - Articles");
+    await expect(page.locator("html")).not.toHaveAttribute("data-badge");
+  });
+
   test("lists the unread articles by the newest first", async ({ page }) => {
     await page.goto("/");
 
