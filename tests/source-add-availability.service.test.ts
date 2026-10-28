@@ -1,40 +1,40 @@
 import { describe, expect, test } from "bun:test";
-import * as Articles from "+articles";
+import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
-describe("ArticleListUnreadActions", () => {
+describe("SourceAddAvailability", () => {
   test("no sources", () => {
-    const actions = new Articles.Services.ArticleListUnreadActions({
+    const availability = new Sources.Services.SourceAddAvailability({
       url: mocks.articleUrl.get(),
       sourceUrls: [],
       hostsWithoutFeed: [],
     });
 
-    expect(actions.calculate()).toEqual({ sourceAdd: mocks.actionAvailable });
+    expect(availability.calculate()).toEqual(mocks.actionAvailable);
   });
 
   test("source - same host", () => {
-    const actions = new Articles.Services.ArticleListUnreadActions({
+    const availability = new Sources.Services.SourceAddAvailability({
       url: mocks.articleUrl.get(),
       sourceUrls: [mocks.articleListSourceRssAnotherHost.url.full, mocks.sourceUrl],
       hostsWithoutFeed: [],
     });
 
-    expect(actions.calculate()).toEqual({ sourceAdd: mocks.actionUnavailable });
+    expect(availability.calculate()).toEqual(mocks.actionUnavailable);
   });
 
   test("source - another host", () => {
-    const actions = new Articles.Services.ArticleListUnreadActions({
+    const availability = new Sources.Services.SourceAddAvailability({
       url: mocks.articleUrl.get(),
       sourceUrls: [mocks.articleListSourceRssAnotherHost.url.full],
       hostsWithoutFeed: [],
     });
 
-    expect(actions.calculate()).toEqual({ sourceAdd: mocks.actionAvailable });
+    expect(availability.calculate()).toEqual(mocks.actionAvailable);
   });
 
   test("without feed - same host", () => {
-    const actions = new Articles.Services.ArticleListUnreadActions({
+    const availability = new Sources.Services.SourceAddAvailability({
       url: mocks.articleUrl.get(),
       sourceUrls: [],
       hostsWithoutFeed: [
@@ -43,16 +43,16 @@ describe("ArticleListUnreadActions", () => {
       ],
     });
 
-    expect(actions.calculate()).toEqual({ sourceAdd: mocks.actionUnavailable });
+    expect(availability.calculate()).toEqual(mocks.actionUnavailable);
   });
 
   test("without feed - another host", () => {
-    const actions = new Articles.Services.ArticleListUnreadActions({
+    const availability = new Sources.Services.SourceAddAvailability({
       url: mocks.articleUrl.get(),
       sourceUrls: [],
       hostsWithoutFeed: [mocks.articleListSourceRssAnotherHost.url.host],
     });
 
-    expect(actions.calculate()).toEqual({ sourceAdd: mocks.actionAvailable });
+    expect(availability.calculate()).toEqual(mocks.actionAvailable);
   });
 });
