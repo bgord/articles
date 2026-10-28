@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { SourceGetResponse } from "../../modules/sources/queries/get-source";
+import { Sources } from "../api";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceArticleRow } from "./source-article-row";
@@ -11,19 +11,7 @@ export function SourceArticles() {
   const list = bg.useLoadMore({
     key: source.data.id,
     first: source.articles,
-    load: async (cursor) => {
-      const response = await fetch(`/api/sources/${source.data.id}`, {
-        method: "QUERY",
-        credentials: "include",
-        body: JSON.stringify({ cursor }),
-      });
-
-      if (!response.ok) return null;
-
-      const page: SourceGetResponse = await response.json();
-
-      return page.articles;
-    },
+    load: (cursor) => Sources.articlesPage(source.data.id, cursor),
   });
 
   if (list.entries.length === 0) return null;

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 import { ArchiveArticles } from "../sections/archive-articles";
@@ -13,19 +13,7 @@ export function Archive() {
   const list = bg.useLoadMore({
     key: filters,
     first: articles.data,
-    load: async (cursor) => {
-      const response = await fetch("/api/articles/archive", {
-        method: "QUERY",
-        credentials: "include",
-        body: JSON.stringify({ ...filters, cursor }),
-      });
-
-      if (!response.ok) return null;
-
-      const page: ArticleArchiveListResponse = await response.json();
-
-      return page.data;
-    },
+    load: (cursor) => Articles.archivePage({ ...filters, cursor }),
   });
 
   return (

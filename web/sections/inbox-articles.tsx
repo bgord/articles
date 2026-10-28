@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { ArticleUnreadResponse } from "../../app/http/articles/article-list-unread";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { ArticleCursorContext, useArticleCursorState } from "../hooks/use-article-cursor";
 import { useArticleUndo } from "../hooks/use-article-undo";
@@ -18,19 +18,7 @@ export function InboxArticles() {
   const list = bg.useLoadMore({
     key: null,
     first: articles.data,
-    load: async (cursor) => {
-      const response = await fetch("/api/articles/unread", {
-        method: "QUERY",
-        credentials: "include",
-        body: JSON.stringify({ cursor }),
-      });
-
-      if (!response.ok) return null;
-
-      const page: ArticleUnreadResponse = await response.json();
-
-      return page.data;
-    },
+    load: (cursor) => Articles.unreadPage(cursor),
   });
 
   const cursor = useArticleCursorState(list.entries.map((article) => article.id));
