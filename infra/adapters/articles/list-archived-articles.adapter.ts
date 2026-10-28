@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, exists, inArray, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
@@ -26,10 +26,21 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         createdAt: true,
         updatedAt: true,
       },
-      with: { rssSource: { columns: { id: true, url: true, status: true } } },
+      with: {
+        rssSource: { columns: { id: true, url: true, status: true } },
+        favorite: { columns: { articleId: true } },
+      },
       where: and(
         eq(Schema.articles.userId, userId),
         inArray(Schema.articles.status, statuses),
+        config.favorite
+          ? exists(
+              db
+                .select({ articleId: Schema.articleFavorites.articleId })
+                .from(Schema.articleFavorites)
+                .where(eq(Schema.articleFavorites.articleId, Schema.articles.id)),
+            )
+          : undefined,
         config.search
           ? sql`instr(
               lower(concat_ws(' ', ${Schema.articles.title}, ${Schema.articles.url}, ${Schema.articles.description})),
@@ -46,15 +57,17 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
     });
 
     const entries = articles.map(
-      ({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
+      ({ rssSource, favorite, ...article }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
+        const facts = { status: article.status, favorite: favorite !== null };
 
         return {
           ...article,
           url: url.parts(),
           kind: Articles.Services.ArticleKind.from(url),
           source: ArticleListSourceMapper.from(rssSource),
-          actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
+          favorite: facts.favorite,
+          actions: new Articles.Services.ArticleListArchiveActions(facts).calculate(),
         };
       },
     );

@@ -24,11 +24,13 @@ export const ArticleListArchive =
 
     const userId = context.identity.authenticatedUserId();
     const status = v.parse(v.optional(Articles.VO.ArticleArchiveStatus), body["status"]);
+    const favorite = v.parse(v.optional(Articles.VO.ArticleArchiveFavorite), body["favorite"]);
     const search = v.parse(v.optional(Articles.VO.ArticleArchiveSearch), body["search"]);
     const cursor = v.parse(v.optional(Articles.VO.ArticleArchiveCursor), body["cursor"]);
 
     const articles = await deps.ListArchivedArticlesQuery.execute(userId, {
       status,
+      favorite,
       search,
       cursor,
       limit: Articles.VO.ArticleArchivePageLimit,

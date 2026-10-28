@@ -192,6 +192,7 @@ export const articles = sqliteTable(
 
 export const articlesRelations = relations(articles, ({ one }) => ({
   rssSource: one(sources, { fields: [articles.sourceId], references: [sources.id] }),
+  favorite: one(articleFavorites, { fields: [articles.id], references: [articleFavorites.articleId] }),
 }));
 
 export const sources = sqliteTable(
