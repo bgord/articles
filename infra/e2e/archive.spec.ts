@@ -97,6 +97,39 @@ test.describe("Archive - reader", () => {
     await expect(read.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
   });
 
+  test("shows an error when the article cannot be restored", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+
+    await page.goto("/archive");
+    await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 500 }));
+
+    await row.getByRole("button", { name: "Restore to inbox" }).click();
+
+    await expect(row.getByText("Could not restore the article", { exact: true })).toBeVisible();
+
+    await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 200 }));
+    await row.getByRole("button", { name: "Restore to inbox" }).click();
+
+    await expect(row.getByText("Could not restore the article", { exact: true })).toBeHidden();
+  });
+
+  test("shows an error when the favorite cannot be updated", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+
+    await page.goto("/archive");
+    await page.route("**/api/articles/*/favorite/*", (route) => route.fulfill({ status: 500 }));
+
+    await row.getByRole("button", { name: "Favorite", pressed: false }).click();
+
+    await expect(row.getByText("Could not update the favorite", { exact: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Favorite", pressed: false })).toBeVisible();
+
+    await page.route("**/api/articles/*/favorite/*", (route) => route.fulfill({ status: 200 }));
+    await row.getByRole("button", { name: "Favorite", pressed: false }).click();
+
+    await expect(row.getByText("Could not update the favorite", { exact: true })).toBeHidden();
+  });
+
   test("filters the archive by status", async ({ page }) => {
     await page.goto("/archive");
 
