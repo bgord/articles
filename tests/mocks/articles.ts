@@ -423,18 +423,21 @@ export const articleOwnership = {
   status: Articles.VO.ArticleStatusEnum.unread,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
+  favorite: false,
 } satisfies Articles.Queries.ArticleOwnership;
 
 export const articleOwnershipRead = {
   status: Articles.VO.ArticleStatusEnum.read,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
+  favorite: false,
 } satisfies Articles.Queries.ArticleOwnership;
 
 export const articleOwnershipDismissed = {
   status: Articles.VO.ArticleStatusEnum.dismissed,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
+  favorite: false,
 } satisfies Articles.Queries.ArticleOwnership;
 
 export const articleOwnershipVideo = {

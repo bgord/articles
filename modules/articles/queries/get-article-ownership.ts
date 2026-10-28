@@ -5,6 +5,7 @@ export type ArticleOwnership = {
   status: VO.ArticleStatusEnum;
   kind: VO.ArticleKindEnum;
   userId: Auth.VO.UserIdType;
+  favorite: boolean;
 };
 
 export interface GetArticleOwnership {
