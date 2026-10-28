@@ -211,7 +211,7 @@ modules/
 │   ├── queries
 │   │   ├── list-article-clickbaits.ts
 │   │   ├── list-article-interests.ts
-│   │   └── list-interest-training-samples.ts
+│   │   └── list-interest-training-articles.ts
 │   ├── services
 │   │   ├── article-assessment-text.ts
 │   │   ├── article-assessments-reader.ts
@@ -465,7 +465,7 @@ infra/
 │   │   ├── interest-model.adapter.ts
 │   │   ├── list-article-clickbaits.adapter.ts
 │   │   ├── list-article-interests.adapter.ts
-│   │   └── list-interest-training-samples.adapter.ts
+│   │   └── list-interest-training-articles.adapter.ts
 │   ├── auth
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts

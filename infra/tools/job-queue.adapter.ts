@@ -44,7 +44,7 @@ type Dependencies = {
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
   InterestModel: Assessments.Ports.InterestModelPort;
   ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
-  ListInterestTrainingSamplesQuery: Assessments.Queries.ListInterestTrainingSamples;
+  ListInterestTrainingArticlesQuery: Assessments.Queries.ListInterestTrainingArticles;
   ClickbaitAssessor: Assessments.Ports.ClickbaitAssessorPort;
   ArticleClickbaitRepository: Assessments.Ports.ArticleClickbaitRepositoryPort;
 };

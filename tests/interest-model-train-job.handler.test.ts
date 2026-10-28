@@ -8,14 +8,14 @@ describe("InterestModelTrainJobHandler", async () => {
 
   const handler = Assessments.JobHandlers.InterestModelTrainJobHandler({
     ...di.Adapters.System,
-    ListInterestTrainingSamplesQuery: di.Adapters.Assessments.ListInterestTrainingSamplesQuery,
+    ListInterestTrainingArticlesQuery: di.Adapters.Assessments.ListInterestTrainingArticlesQuery,
     InterestModel: di.Adapters.Assessments.InterestModel,
   });
 
   test("not enough samples", async () => {
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingSamplesQuery, "execute"))
+      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticlesNotEnough);
     const train = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "train"));
     const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
@@ -36,7 +36,7 @@ describe("InterestModelTrainJobHandler", async () => {
   test("model unavailable", async () => {
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingSamplesQuery, "execute"))
+      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticles);
     spies.use(spyOn(di.Adapters.Assessments.InterestModel, "train")).mockResolvedValue(null);
     const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
@@ -56,7 +56,7 @@ describe("InterestModelTrainJobHandler", async () => {
   test("happy path", async () => {
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingSamplesQuery, "execute"))
+      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticles);
     const train = spies
       .use(spyOn(di.Adapters.Assessments.InterestModel, "train"))

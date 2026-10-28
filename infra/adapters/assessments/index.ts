@@ -7,7 +7,7 @@ import { createClickbaitAssessor } from "./clickbait-assessor.adapter";
 import { createInterestModel } from "./interest-model.adapter";
 import { ListArticleClickbaitsQuery } from "./list-article-clickbaits.adapter";
 import { ListArticleInterestsQuery } from "./list-article-interests.adapter";
-import { ListInterestTrainingSamplesQuery } from "./list-interest-training-samples.adapter";
+import { ListInterestTrainingArticlesQuery } from "./list-interest-training-articles.adapter";
 
 type Dependencies = { Clock: bg.ClockPort; TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort };
 
@@ -19,6 +19,6 @@ export function createAssessmentsAdapters(Env: EnvironmentResultType, deps: Depe
     ArticleClickbaitRepository: createArticleClickbaitRepository(deps),
     ListArticleInterestsQuery,
     ListArticleClickbaitsQuery,
-    ListInterestTrainingSamplesQuery,
+    ListInterestTrainingArticlesQuery,
   };
 }

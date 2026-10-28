@@ -52,7 +52,7 @@ export async function bootstrap() {
     GetArticleContentOHQ: Articles.GetArticleContentQuery,
     InterestModel: Assessments.InterestModel,
     ArticleInterestRepository: Assessments.ArticleInterestRepository,
-    ListInterestTrainingSamplesQuery: Assessments.ListInterestTrainingSamplesQuery,
+    ListInterestTrainingArticlesQuery: Assessments.ListInterestTrainingArticlesQuery,
     ClickbaitAssessor: Assessments.ClickbaitAssessor,
     ArticleClickbaitRepository: Assessments.ArticleClickbaitRepository,
   });

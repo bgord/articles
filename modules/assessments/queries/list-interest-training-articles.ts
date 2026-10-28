@@ -9,6 +9,6 @@ export type InterestTrainingArticle = {
   opened: boolean;
 };
 
-export interface ListInterestTrainingSamples {
+export interface ListInterestTrainingArticles {
   execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<InterestTrainingArticle>>;
 }

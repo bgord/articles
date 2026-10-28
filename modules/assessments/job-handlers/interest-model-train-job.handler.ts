@@ -5,7 +5,7 @@ import { InterestTrainingSet } from "../services/interest-training-set";
 
 type Dependencies = {
   Logger: bg.LoggerPort;
-  ListInterestTrainingSamplesQuery: Assessments.Queries.ListInterestTrainingSamples;
+  ListInterestTrainingArticlesQuery: Assessments.Queries.ListInterestTrainingArticles;
   InterestModel: Assessments.Ports.InterestModelPort;
 };
 
@@ -13,7 +13,7 @@ export const InterestModelTrainJobHandler =
   (deps: Dependencies) =>
   async (job: Assessments.Jobs.InterestModelTrainJobType): Promise<void> => {
     const userId = job.payload.userId;
-    const set = new InterestTrainingSet(await deps.ListInterestTrainingSamplesQuery.execute(userId));
+    const set = new InterestTrainingSet(await deps.ListInterestTrainingArticlesQuery.execute(userId));
     const counts = set.counts();
 
     if (!InterestModelHasEnoughSamples.passes(counts)) {

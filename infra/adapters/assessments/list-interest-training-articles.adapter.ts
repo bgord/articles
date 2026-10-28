@@ -5,7 +5,7 @@ import type * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListInterestTrainingSamplesQueryDrizzle implements Assessments.Queries.ListInterestTrainingSamples {
+class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.ListInterestTrainingArticles {
   async execute(
     userId: Auth.VO.UserIdType,
   ): Promise<ReadonlyArray<Assessments.Queries.InterestTrainingArticle>> {
@@ -30,4 +30,4 @@ class ListInterestTrainingSamplesQueryDrizzle implements Assessments.Queries.Lis
   }
 }
 
-export const ListInterestTrainingSamplesQuery = new ListInterestTrainingSamplesQueryDrizzle();
+export const ListInterestTrainingArticlesQuery = new ListInterestTrainingArticlesQueryDrizzle();
