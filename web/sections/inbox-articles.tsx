@@ -1,11 +1,14 @@
 import * as bg from "@bgord/ui";
 import { Articles } from "../api";
 import * as ui from "../components";
-import { ArticleCursorContext, useArticleCursorState } from "../hooks/use-article-cursor";
+import {
+  ArticleCursorContext,
+  useArticleCursorState,
+  useArticleListShortcuts,
+} from "../hooks/use-article-cursor";
 import { useArticleUndo } from "../hooks/use-article-undo";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
-import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleRow } from "./article-row";
 import { ArticleRowSelect } from "./article-row-select";
 import { ArticleUndo } from "./article-undo";
@@ -23,25 +26,7 @@ export function InboxArticles() {
 
   const cursor = useArticleCursorState(list.entries.map((article) => article.id));
 
-  bg.useShortcuts(
-    {
-      [ShortcutDefinitions.NextArticle.trigger]: () => {
-        cursor.next();
-
-        const nearEnd = cursor.index >= list.entries.length - 3;
-
-        if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) list.more();
-      },
-      [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
-      [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
-      [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
-      [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
-        if (event.target instanceof Element && event.target.closest("dialog")) return;
-        cursor.clear();
-      },
-    },
-    { enabled: !newspaper.active },
-  );
+  useArticleListShortcuts(cursor, list, { enabled: !newspaper.active });
 
   return (
     <ArticleCursorContext.Provider value={newspaper.active ? undefined : cursor}>

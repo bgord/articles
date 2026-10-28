@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { createContext, useContext, useRef, useState } from "react";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
-import type { ShortcutType } from "../services/shortcuts";
+import * as ShortcutDefinitions from "../services/shortcuts";
 
 type ArticleId = ArticleListItem["id"];
 
@@ -40,11 +40,40 @@ export function useArticleCursorActive(id: ArticleId) {
   return useContext(ArticleCursorContext)?.active === id;
 }
 
-export function useArticleShortcut<T extends HTMLElement>(shortcut: ShortcutType, id: ArticleId) {
+export function useArticleShortcut<T extends HTMLElement>(
+  shortcut: ShortcutDefinitions.ShortcutType,
+  id: ArticleId,
+) {
   const ref = useRef<T>(null);
   const active = useArticleCursorActive(id);
 
   bg.useShortcuts({ [shortcut.trigger]: () => ref.current?.click() }, { enabled: active });
 
   return { ref };
+}
+
+export function useArticleListShortcuts<Entry, Cursor>(
+  cursor: ReturnType<typeof useArticleCursorState>,
+  list: bg.UseLoadMoreReturnType<Entry, Cursor>,
+  options?: { enabled?: boolean },
+) {
+  bg.useShortcuts(
+    {
+      [ShortcutDefinitions.NextArticle.trigger]: () => {
+        cursor.next();
+
+        const nearEnd = cursor.index >= list.entries.length - 3;
+
+        if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) list.more();
+      },
+      [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
+      [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
+      [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
+      [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
+        if (event.target instanceof Element && event.target.closest("dialog")) return;
+        cursor.clear();
+      },
+    },
+    options,
+  );
 }
