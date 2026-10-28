@@ -82,7 +82,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
           source: ArticleListSourceMapper.from(rssSource),
           actions: {
             sourceAdd: new Sources.Services.SourceAddAvailability({
-              url: article.url,
+              host: url.host(),
               sourceUrls,
               hostsWithoutFeed,
             }).calculate(),

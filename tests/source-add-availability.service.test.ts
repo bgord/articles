@@ -5,7 +5,7 @@ import * as mocks from "./mocks";
 describe("SourceAddAvailability", () => {
   test("no sources", () => {
     const availability = new Sources.Services.SourceAddAvailability({
-      url: mocks.articleUrl.get(),
+      host: mocks.articleUrl.host(),
       sourceUrls: [],
       hostsWithoutFeed: [],
     });
@@ -15,7 +15,7 @@ describe("SourceAddAvailability", () => {
 
   test("source - same host", () => {
     const availability = new Sources.Services.SourceAddAvailability({
-      url: mocks.articleUrl.get(),
+      host: mocks.articleUrl.host(),
       sourceUrls: [mocks.articleListSourceRssAnotherHost.url.full, mocks.sourceUrl],
       hostsWithoutFeed: [],
     });
@@ -25,7 +25,7 @@ describe("SourceAddAvailability", () => {
 
   test("source - another host", () => {
     const availability = new Sources.Services.SourceAddAvailability({
-      url: mocks.articleUrl.get(),
+      host: mocks.articleUrl.host(),
       sourceUrls: [mocks.articleListSourceRssAnotherHost.url.full],
       hostsWithoutFeed: [],
     });
@@ -35,7 +35,7 @@ describe("SourceAddAvailability", () => {
 
   test("without feed - same host", () => {
     const availability = new Sources.Services.SourceAddAvailability({
-      url: mocks.articleUrl.get(),
+      host: mocks.articleUrl.host(),
       sourceUrls: [],
       hostsWithoutFeed: [
         mocks.articleListSourceRssAnotherHost.url.host,
@@ -48,7 +48,7 @@ describe("SourceAddAvailability", () => {
 
   test("without feed - another host", () => {
     const availability = new Sources.Services.SourceAddAvailability({
-      url: mocks.articleUrl.get(),
+      host: mocks.articleUrl.host(),
       sourceUrls: [],
       hostsWithoutFeed: [mocks.articleListSourceRssAnotherHost.url.host],
     });
