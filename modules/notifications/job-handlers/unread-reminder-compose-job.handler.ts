@@ -5,12 +5,10 @@ import type * as Articles from "+articles";
 import type * as Auth from "+auth";
 import type * as Notifications from "+notifications";
 import * as Preferences from "+preferences";
-import type { SupportedLanguages } from "+supported-languages";
+import type { SupportedLanguage } from "+supported-languages";
 import { UnreadReminderSentEvent } from "../events/UNREAD_REMINDER_SENT_EVENT";
 import { UnreadReminderThreshold } from "../invariants/unread-reminder-threshold";
 import { UnreadReminderStream } from "../value-objects/unread-reminder-stream";
-
-type LanguagesType = (typeof SupportedLanguages)[number];
 
 type Config = { EMAIL_FROM: tools.EmailType; BETTER_AUTH_URL: tools.UrlWithoutSlashType };
 
@@ -23,7 +21,7 @@ type Dependencies = {
   TranslationsProvider: bg.TranslationsProviderPort;
   UnreadReminderOHQ: Preferences.OHQ.UnreadReminderOHQ;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
-  UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<LanguagesType>;
+  UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<SupportedLanguage>;
   GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
   UnreadReminderEmailRenderer: Notifications.Services.UnreadReminderEmailRenderer;
 };

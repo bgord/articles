@@ -8,11 +8,9 @@ import * as Notifications from "+notifications";
 import type * as Preferences from "+preferences";
 import * as Sources from "+sources";
 import type * as Statistics from "+statistics";
-import type { SupportedLanguages } from "+supported-languages";
+import type { SupportedLanguage } from "+supported-languages";
 import * as Emails from "+infra/emails";
 import type { EnvironmentResultType } from "+infra/env";
-
-type LanguagesType = (typeof SupportedLanguages)[number];
 
 type Dependencies = {
   Clock: bg.ClockPort;
@@ -31,7 +29,7 @@ type Dependencies = {
   WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
   UnreadReminderOHQ: Preferences.OHQ.UnreadReminderOHQ;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
-  UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<LanguagesType>;
+  UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<SupportedLanguage>;
   GetWeekStatisticsOHQ: Statistics.OHQ.GetWeekStatisticsOHQ;
   GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;

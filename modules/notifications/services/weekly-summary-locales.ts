@@ -1,5 +1,3 @@
-import type { SupportedLanguages } from "+supported-languages";
+import type { SupportedLanguage } from "+supported-languages";
 
-type LanguagesType = (typeof SupportedLanguages)[number];
-
-export const locales: Record<LanguagesType, string> = { en: "en-GB", pl: "pl-PL" };
+export const locales: Record<SupportedLanguage, string> = { en: "en-GB", pl: "pl-PL" };
