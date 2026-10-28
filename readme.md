@@ -247,7 +247,7 @@ modules/
 │   │   └── NEWSPAPER_SENT_EVENT.ts
 │   ├── invariants
 │   │   ├── newspaper-article-count.ts
-│   │   ├── newspaper-article-is-legible.ts
+│   │   ├── newspaper-article-kind-is-supported.ts
 │   │   ├── newspaper-articles-are-distinct.ts
 │   │   ├── newspaper-articles-are-not-reserved.ts
 │   │   ├── newspaper-delivery-email-is-set.ts

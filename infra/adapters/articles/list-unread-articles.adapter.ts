@@ -86,7 +86,9 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
               sourceUrls,
               hostsWithoutFeed,
             }).calculate(),
-            newspaperAdd: bg.ActionState.of(Newspapers.Invariants.NewspaperArticleIsLegible.passes({ kind })),
+            newspaperAdd: bg.ActionState.of(
+              Newspapers.Invariants.NewspaperArticleKindIsSupported.passes({ kind }),
+            ),
           },
         };
       },

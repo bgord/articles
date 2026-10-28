@@ -181,7 +181,7 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("NewspaperArticleIsLegible", async () => {
+  test("NewspaperArticleKindIsSupported", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
@@ -199,7 +199,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "newspaper.article.is.legible");
+    await testcases.assertErrorResponse(response, 403, "newspaper.article.kind.is.supported");
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
