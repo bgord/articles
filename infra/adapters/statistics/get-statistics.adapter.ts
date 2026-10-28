@@ -7,13 +7,17 @@ import * as Statistics from "+statistics";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-type Dependencies = { Clock: bg.ClockPort; GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ };
+type Dependencies = {
+  Clock: bg.ClockPort;
+  GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
+  GetFavoriteArticleCountOHQ: Articles.OHQ.GetFavoriteArticleCountOHQ;
+};
 
 class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
   constructor(private readonly deps: Dependencies) {}
 
   async execute(userId: Auth.VO.UserIdType): Promise<Statistics.Queries.StatisticsGetResponse> {
-    const [[totals], unread] = await Promise.all([
+    const [[totals], unread, favorites] = await Promise.all([
       db
         .select({
           added: sql<number>`coalesce(sum(${Schema.statisticsDaily.added}), 0)`,
@@ -26,6 +30,7 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
         .from(Schema.statisticsDaily)
         .where(eq(Schema.statisticsDaily.userId, userId)),
       this.deps.GetUnreadArticleCountOHQ.execute(userId),
+      this.deps.GetFavoriteArticleCountOHQ.execute(userId),
     ]);
 
     const added = tools.Int.nonNegative(totals?.added ?? 0);
@@ -37,6 +42,7 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
       dismissed: tools.Int.nonNegative(totals?.dismissed ?? 0),
       delivered: tools.Int.nonNegative(totals?.delivered ?? 0),
       unread,
+      favorites,
       addedPerDay: new Statistics.Services.StatisticsAddedPerDayCalculator(
         added,
         totals?.firstDay ?? null,
