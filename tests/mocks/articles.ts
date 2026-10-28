@@ -16,6 +16,7 @@ export const anotherArticleId = v.parse(Articles.VO.ArticleId, "4c1a7b9f-3d82-4e
 export const articleStream = v.parse(bg.EventStream, `article_${articleId}`);
 
 const articleSignalsStream = v.parse(bg.EventStream, `article_signals_${articleId}`);
+const articleFavoriteStream = v.parse(bg.EventStream, `article_favorite_${articleId}`);
 
 export const articleUrl = Articles.VO.ArticleUrl.fromString(
   "https://example.com/autumn-comfort-cat-photos",
@@ -384,6 +385,17 @@ export const GenericArticleHostBlacklistHostRemovedEvent = {
   payload: { host: articleHostBlacklistHost, userId },
 } satisfies Articles.Events.ArticleHostBlacklistHostRemovedEventType;
 
+export const GenericArticleFavoriteAddedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleFavoriteStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_FAVORITE_ADDED_EVENT",
+  payload: { articleId, requesterId: userId },
+} satisfies Articles.Events.ArticleFavoriteAddedEventType;
+
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 
 export const GenericArticleOpenedEvent = {
@@ -438,6 +450,11 @@ export const articleOwnershipDismissed = {
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
   favorite: false,
+} satisfies Articles.Queries.ArticleOwnership;
+
+export const articleOwnershipFavorite = {
+  ...articleOwnershipRead,
+  favorite: true,
 } satisfies Articles.Queries.ArticleOwnership;
 
 export const articleOwnershipVideo = {
