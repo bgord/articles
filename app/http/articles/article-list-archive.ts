@@ -1,12 +1,10 @@
-// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import * as Assessments from "+assessments";
-import type { ArticleAssessments } from "./article-list-unread";
+import type * as Assessments from "+assessments";
 
 export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem & {
-  assessments: ArticleAssessments;
+  assessments: Assessments.Services.ArticleAssessmentsType;
 };
 
 export type ArticleArchiveListResponse = {
@@ -15,8 +13,7 @@ export type ArticleArchiveListResponse = {
 
 type Dependencies = {
   ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles;
-  ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
-  ListArticleClickbaitsOHQ: Assessments.OHQ.ListArticleClickbaitsOHQ;
+  ArticleAssessmentsReaderOHQ: Assessments.OHQ.ArticleAssessmentsReaderOHQ;
 };
 
 export const ArticleListArchive =
@@ -36,21 +33,12 @@ export const ArticleListArchive =
       limit: Articles.VO.ArticleArchivePageLimit,
     });
     const articleIds = articles.data.entries.map((article) => article.id);
-    const interests = await deps.ListArticleInterestsOHQ.execute(userId, articleIds);
-    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, articleIds);
+    const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, articleIds);
 
-    const entries = articles.data.entries.map((article) => {
-      const interest = interests.get(article.id) ?? null;
-
-      return {
-        ...article,
-        assessments: {
-          interest,
-          band: Assessments.Services.InterestBand.from(interest),
-          clickbait: clickbaits.get(article.id) ?? null,
-        },
-      };
-    });
+    const entries = articles.data.entries.map((article) => ({
+      ...article,
+      assessments: assessments.for(article.id),
+    }));
 
     return Response.json({ data: { ...articles.data, entries } });
   };

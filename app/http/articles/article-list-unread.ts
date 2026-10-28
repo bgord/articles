@@ -1,20 +1,13 @@
-// cSpell:ignore clickbaits
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
-import * as Assessments from "+assessments";
+import type * as Assessments from "+assessments";
 import * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
 
-export type ArticleAssessments = {
-  interest: Assessments.VO.ProbabilityType | null;
-  band: Assessments.VO.InterestBandEnum;
-  clickbait: boolean | null;
-};
-
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
-  assessments: ArticleAssessments;
+  assessments: Assessments.Services.ArticleAssessmentsType;
 };
 
 export type ArticleUnreadResponse = {
@@ -25,8 +18,7 @@ export type ArticleUnreadResponse = {
 
 type Dependencies = {
   ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
-  ListArticleInterestsOHQ: Assessments.OHQ.ListArticleInterestsOHQ;
-  ListArticleClickbaitsOHQ: Assessments.OHQ.ListArticleClickbaitsOHQ;
+  ArticleAssessmentsReaderOHQ: Assessments.OHQ.ArticleAssessmentsReaderOHQ;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
@@ -43,21 +35,12 @@ export const ArticleListUnread =
       limit: Articles.VO.ArticleUnreadPageLimit,
     });
     const ids = articles.data.entries.map((article) => article.id);
-    const interests = await deps.ListArticleInterestsOHQ.execute(userId, ids);
-    const clickbaits = await deps.ListArticleClickbaitsOHQ.execute(userId, ids);
+    const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, ids);
 
-    const entries = articles.data.entries.map((article) => {
-      const interest = interests.get(article.id) ?? null;
-
-      return {
-        ...article,
-        assessments: {
-          interest,
-          band: Assessments.Services.InterestBand.from(interest),
-          clickbait: clickbaits.get(article.id) ?? null,
-        },
-      };
-    });
+    const entries = articles.data.entries.map((article) => ({
+      ...article,
+      assessments: assessments.for(article.id),
+    }));
 
     const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 

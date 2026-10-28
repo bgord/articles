@@ -1,8 +1,8 @@
-import type { ArticleAssessments } from "../../app/http/articles/article-list-unread";
+import type { ArticleAssessmentsType } from "../../modules/assessments/services/article-assessments";
 import * as ui from "../components";
 import { ArticleClickbait } from "./article-clickbait";
 
-export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assessments: ArticleAssessments }) {
+export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assessments: ArticleAssessmentsType }) {
   const { assessments, children, ...rest } = props;
 
   return (

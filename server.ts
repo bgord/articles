@@ -1,7 +1,8 @@
-// cSpell:ignore epley clickbaits
+// cSpell:ignore epley
 import * as bg from "@bgord/bun";
 import { Hono } from "hono";
 import { HTTP } from "+app";
+import * as Assessments from "+assessments";
 import type * as infra from "+infra";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
@@ -132,6 +133,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   // Articles ====================
   const articles = new Hono<infra.Config>();
+  const ArticleAssessmentsReader = new Assessments.Services.ArticleAssessmentsReader(Adapters.Assessments);
 
   articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   articles.query(
@@ -139,8 +141,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(
       HTTP.Articles.ArticleListUnread({
         ...Adapters.Articles,
-        ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
-        ListArticleClickbaitsOHQ: Adapters.Assessments.ListArticleClickbaitsQuery,
+        ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
         NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
       }),
     ),
@@ -150,8 +151,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(
       HTTP.Articles.ArticleListArchive({
         ...Adapters.Articles,
-        ListArticleInterestsOHQ: Adapters.Assessments.ListArticleInterestsQuery,
-        ListArticleClickbaitsOHQ: Adapters.Assessments.ListArticleClickbaitsQuery,
+        ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
       }),
     ),
   );

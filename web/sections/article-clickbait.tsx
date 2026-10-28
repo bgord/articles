@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { FishingHook } from "lucide-react";
-import type { ArticleAssessments } from "../../app/http/articles/article-list-unread";
+import type { ArticleAssessmentsType } from "../../modules/assessments/services/article-assessments";
 
-export function ArticleClickbait(props: { assessments: ArticleAssessments }) {
+export function ArticleClickbait(props: { assessments: ArticleAssessmentsType }) {
   const t = bg.useTranslations();
 
   if (!props.assessments.clickbait) return null;
