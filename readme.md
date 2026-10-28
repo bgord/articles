@@ -354,6 +354,27 @@ modules/
 └── supported-languages.ts
 ```
 
+## Bounded contexts:
+
+```mermaid
+graph LR
+  languages
+  articles --> auth
+  assessments --> articles
+  assessments --> auth
+  newspapers --> articles
+  newspapers --> auth
+  newspapers --> preferences
+  notifications --> articles
+  notifications --> auth
+  notifications --> preferences
+  notifications --> statistics
+  notifications --> supported-languages
+  sources --> articles
+  sources --> auth
+  statistics --> auth
+```
+
 ## App:
 
 ```
