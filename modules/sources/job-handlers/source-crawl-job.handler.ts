@@ -6,14 +6,6 @@ import type * as Sources from "+sources";
 import { SourceCrawlSummary } from "../services/source-crawl-summary";
 import { SourceCrawlWindow } from "../services/source-crawl-window";
 
-const EXPECTED_REJECTIONS: ReadonlyArray<string> = [
-  Articles.Invariants.ArticleUrlIsUnique.message,
-  Articles.Invariants.ArticleHostNotBlacklisted.message,
-  Articles.Invariants.ArticleTitleNotBlacklisted.message,
-  Articles.Ports.MetatagsScraperError.NotFound,
-  Articles.Ports.MetatagsScraperError.NotHtml,
-];
-
 type Dependencies = {
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;
   IdProvider: bg.IdProviderPort;
@@ -96,7 +88,7 @@ export const SourceCrawlJobHandler =
         await deps.CommandBus.emit(command);
         summary.recordAdded();
       } catch (error) {
-        if (error instanceof Error && EXPECTED_REJECTIONS.includes(error.message)) {
+        if (error instanceof Error && Articles.Services.ArticleAddRejections.includes(error.message)) {
           await deps.SourceCrawlRejections.add(job.payload.sourceId, item.url);
           summary.recordRejected();
           deps.Logger.debug({
