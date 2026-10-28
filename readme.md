@@ -527,6 +527,7 @@ infra/
 ├── config.ts
 ├── db.ts
 ├── e2e
+│   ├── archive-favorite.mutation.spec.ts
 │   ├── archive.mobile.spec.ts
 │   ├── archive.mutation.spec.ts
 │   ├── archive.spec.ts

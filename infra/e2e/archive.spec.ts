@@ -29,6 +29,7 @@ test.describe("Archive - empty", () => {
       "0",
       "0",
       "0",
+      "0",
     ]);
   });
 });
@@ -198,6 +199,7 @@ test.describe("Archive - reader", () => {
       "Opened",
       "Read",
       "Dismissed",
+      "Favorites",
     ]);
     await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("definition")).toHaveText([
       "~2 per day141",
@@ -206,6 +208,7 @@ test.describe("Archive - reader", () => {
       "0",
       "79",
       "42",
+      "0",
     ]);
   });
 
