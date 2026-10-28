@@ -155,6 +155,7 @@ modules/
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
+│       ├── article-archive-favorite.ts
 │       ├── article-archive-page-limit.ts
 │       ├── article-archive-search.ts
 │       ├── article-archive-status.ts
