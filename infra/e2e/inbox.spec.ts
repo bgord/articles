@@ -316,6 +316,35 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
   });
 
+  test("shows the newspaper reading time", async ({ page }) => {
+    const dns = page.getByRole("checkbox", {
+      name: "Add to newspaper: How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      })
+      .check();
+    await dns.check();
+    await page
+      .getByRole("checkbox", { name: "Add to newspaper: The euro zone's quiet recovery", exact: true })
+      .check();
+
+    await expect(page.getByText("3 of 5", { exact: true })).toBeVisible();
+    await expect(page.getByText("17 min", { exact: true })).toBeVisible();
+
+    await dns.uncheck();
+
+    await expect(page.getByText("17 min", { exact: true })).toBeHidden();
+    await expect(page.getByText("6 min", { exact: true })).toHaveCount(2);
+  });
+
   test("hides the newspaper selection for a video", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Making Architecture Matter", exact: true });
 

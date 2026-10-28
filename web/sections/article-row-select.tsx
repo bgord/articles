@@ -45,7 +45,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
             data-shrink="0"
             disabled={locked}
             id={id}
-            onChange={() => newspaper.toggle(props.id)}
+            onChange={() => newspaper.toggle(props)}
             type="checkbox"
           />
         )}

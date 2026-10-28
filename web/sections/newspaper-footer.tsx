@@ -78,18 +78,26 @@ export function NewspaperFooter() {
 
         {newspaper.active && (
           <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-            <div data-cross="center" data-md-pl="2" data-mr="auto" data-stack="y" {...ui.Gap.cluster}>
-              <span
-                data-color="neutral-200"
-                data-fs="sm"
-                data-fw="medium"
-                data-transform="font-variant-numeric"
-              >
-                {t("inbox.newspaper.count", {
-                  count: newspaper.articleIds.length,
-                  max: NewspaperArticleCountMax,
-                })}
-              </span>
+            <div data-cross="start" data-md-pl="2" data-mr="auto" data-stack="y" {...ui.Gap.cluster}>
+              <div data-cross="baseline" data-stack="x" {...ui.Gap.block}>
+                <span
+                  data-color="neutral-200"
+                  data-fs="sm"
+                  data-fw="medium"
+                  data-transform="font-variant-numeric"
+                >
+                  {t("inbox.newspaper.count", {
+                    count: newspaper.articleIds.length,
+                    max: NewspaperArticleCountMax,
+                  })}
+                </span>
+
+                {newspaper.readingTime > 0 && (
+                  <span data-color="neutral-500" data-fs="xs" data-transform="font-variant-numeric">
+                    {t("article.reading_time", { minutes: newspaper.readingTime })}
+                  </span>
+                )}
+              </div>
 
               <div aria-hidden="true" data-stack="x" {...ui.Gap.inline}>
                 {slots.map((slot) => (

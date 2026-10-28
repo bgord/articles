@@ -2,31 +2,32 @@ import { createContext, useContext, useReducer } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects/newspaper-article-count";
 
-type ArticleId = ArticleUnreadItem["id"];
-
 enum NewspaperMode {
   idle = "idle",
   selecting = "selecting",
   scheduled = "scheduled",
 }
 
-type NewspaperState = { mode: NewspaperMode; articleIds: ReadonlyArray<ArticleId> };
+type NewspaperState = { mode: NewspaperMode; articles: ReadonlyArray<ArticleUnreadItem> };
 
 type NewspaperAction =
-  { type: "open" } | { type: "close" } | { type: "schedule" } | { type: "toggle"; id: ArticleId };
+  | { type: "open" }
+  | { type: "close" }
+  | { type: "schedule" }
+  | { type: "toggle"; article: ArticleUnreadItem };
 
-const initial: NewspaperState = { mode: NewspaperMode.idle, articleIds: [] };
+const initial: NewspaperState = { mode: NewspaperMode.idle, articles: [] };
 
 function reducer(state: NewspaperState, action: NewspaperAction): NewspaperState {
-  if (action.type === "open") return { mode: NewspaperMode.selecting, articleIds: [] };
+  if (action.type === "open") return { mode: NewspaperMode.selecting, articles: [] };
   if (action.type === "close") return initial;
-  if (action.type === "schedule") return { mode: NewspaperMode.scheduled, articleIds: [] };
+  if (action.type === "schedule") return { mode: NewspaperMode.scheduled, articles: [] };
 
   return {
     mode: NewspaperMode.selecting,
-    articleIds: state.articleIds.includes(action.id)
-      ? state.articleIds.filter((id) => id !== action.id)
-      : [...state.articleIds, action.id],
+    articles: state.articles.some((article) => article.id === action.article.id)
+      ? state.articles.filter((article) => article.id !== action.article.id)
+      : [...state.articles, action.article],
   };
 }
 
@@ -34,14 +35,18 @@ export function useNewspaperState() {
   const [state, dispatch] = useReducer(reducer, initial);
 
   return {
-    articleIds: state.articleIds,
+    articleIds: state.articles.map((article) => article.id),
+    readingTime: state.articles.reduce(
+      (total, article) => (article.readingTime === null ? total : total + article.readingTime),
+      0,
+    ),
     active: state.mode === NewspaperMode.selecting,
     scheduled: state.mode === NewspaperMode.scheduled,
-    full: state.articleIds.length >= NewspaperArticleCountMax,
+    full: state.articles.length >= NewspaperArticleCountMax,
     open: () => dispatch({ type: "open" }),
     close: () => dispatch({ type: "close" }),
     schedule: () => dispatch({ type: "schedule" }),
-    toggle: (id: ArticleId) => dispatch({ type: "toggle", id }),
+    toggle: (article: ArticleUnreadItem) => dispatch({ type: "toggle", article }),
   };
 }
 
