@@ -3,6 +3,8 @@ import type { ArticleUrlNormalizerStrategy } from "+articles/services/article-ur
 import { ArticleHost, type ArticleHostType } from "./article-host";
 import { ArticleUrlValue, type ArticleUrlValueType } from "./article-url-value";
 
+export type ArticleUrlPartsType = { full: ArticleUrlValueType; host: ArticleHostType; path: string };
+
 export class ArticleUrl {
   private constructor(private readonly value: ArticleUrlValueType) {}
 
@@ -29,5 +31,9 @@ export class ArticleUrl {
     const { pathname, search } = new URL(this.value);
 
     return pathname + search;
+  }
+
+  parts(): ArticleUrlPartsType {
+    return { full: this.get(), host: this.host(), path: this.path() };
   }
 }

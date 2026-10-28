@@ -5,8 +5,6 @@ import type * as VO from "+articles/value-objects";
 import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as SourcesVO from "+sources/value-objects";
 
-export type ArticleUrlPartsType = { full: VO.ArticleUrlValueType; host: VO.ArticleHostType; path: string };
-
 export type ArticleListSource =
   | { type: VO.ArticleSourceTypeEnum.web }
   | {
@@ -18,7 +16,7 @@ export type ArticleListSource =
 
 export type ArticleListItem = {
   id: VO.ArticleIdType;
-  url: ArticleUrlPartsType;
+  url: VO.ArticleUrlPartsType;
   kind: VO.ArticleKindEnum;
   commentsUrl: VO.ArticleUrlValueType | null;
   title: VO.ArticleTitleType | null;

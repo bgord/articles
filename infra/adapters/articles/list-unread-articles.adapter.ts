@@ -7,6 +7,7 @@ import * as Newspapers from "+newspapers";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { ArticleListSourceMapper } from "./article-list-source.mapper";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -68,23 +69,15 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     const hostsWithoutFeed = probes.map((probe) => probe.host);
 
     const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleUnreadListItem => {
-      const source: Articles.Queries.ArticleListSource = rssSource
-        ? {
-            type: Articles.VO.ArticleSourceTypeEnum.rss,
-            sourceId: rssSource.id,
-            url: Sources.Services.SourceUrlParts.from(rssSource.url),
-            status: rssSource.status,
-          }
-        : { type: Articles.VO.ArticleSourceTypeEnum.web };
       const { origin, host } = new URL(article.url);
       const url = Articles.VO.ArticleUrl.fromValue(article.url);
 
       return {
         ...article,
-        url: { full: url.get(), host: url.host(), path: url.path() },
+        url: url.parts(),
         kind: Articles.Services.ArticleKind.from(url),
         homepage: { url: origin, host },
-        source,
+        source: ArticleListSourceMapper.from(rssSource),
         actions: {
           sourceAdd: new Sources.Services.SourceAddAvailability({
             url: article.url,

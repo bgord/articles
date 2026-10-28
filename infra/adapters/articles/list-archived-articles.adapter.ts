@@ -2,9 +2,9 @@ import * as bg from "@bgord/bun";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
-import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { ArticleListSourceMapper } from "./article-list-source.mapper";
 
 class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles {
   async execute(
@@ -50,16 +50,9 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
 
       return {
         ...article,
-        url: { full: url.get(), host: url.host(), path: url.path() },
+        url: url.parts(),
         kind: Articles.Services.ArticleKind.from(url),
-        source: rssSource
-          ? {
-              type: Articles.VO.ArticleSourceTypeEnum.rss,
-              sourceId: rssSource.id,
-              url: Sources.Services.SourceUrlParts.from(rssSource.url),
-              status: rssSource.status,
-            }
-          : { type: Articles.VO.ArticleSourceTypeEnum.web },
+        source: ArticleListSourceMapper.from(rssSource),
         actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
       };
     });

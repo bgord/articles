@@ -65,6 +65,18 @@ describe("ArticleUrl", () => {
     ).toEqual("/article?id=1");
   });
 
+  test("parts", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article?id=1"),
+      ).parts(),
+    ).toEqual({
+      full: v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article?id=1"),
+      host: v.parse(Articles.VO.ArticleHost, "example.com"),
+      path: "/article?id=1",
+    });
+  });
+
   test("rejects invalid", () => {
     expect(() =>
       Articles.VO.ArticleUrl.fromString(

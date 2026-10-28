@@ -398,6 +398,7 @@ app/
 infra/
 ├── adapters
 │   ├── articles
+│   │   ├── article-list-source.mapper.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
 │   │   ├── get-article-ownership.adapter.ts
