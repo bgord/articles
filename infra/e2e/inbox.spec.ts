@@ -294,6 +294,27 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
   });
 
+  test("shows an error when the site of an article cannot be added to sources", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+
+    await page.goto("/");
+    await page.route("**/api/sources/add", (route) => route.fulfill({ status: 500 }));
+
+    await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
+
+    await expect(row.getByText("Could not add www.theverge.com to sources", { exact: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Add www.theverge.com to sources" })).toBeVisible();
+
+    await page.route("**/api/sources/add", (route) => route.fulfill({ status: 200 }));
+    await row.getByRole("button", { name: "Add www.theverge.com to sources" }).click();
+
+    await expect(row.getByText("Could not add www.theverge.com to sources", { exact: true })).toBeHidden();
+    await expect(row.getByText("www.theverge.com added to sources", { exact: true })).toBeVisible();
+  });
+
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
 

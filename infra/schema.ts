@@ -192,6 +192,7 @@ export const articles = sqliteTable(
 
 export const articlesRelations = relations(articles, ({ one }) => ({
   rssSource: one(sources, { fields: [articles.sourceId], references: [sources.id] }),
+  favorite: one(articleFavorites, { fields: [articles.id], references: [articleFavorites.articleId] }),
 }));
 
 export const sources = sqliteTable(
@@ -327,4 +328,14 @@ export const articleOpens = sqliteTable(
     firstOpenedAt: timestamp("firstOpenedAt").notNull(),
   },
   (table) => [index("article_opens_userId_idx").on(table.userId)],
+);
+
+export const articleFavorites = sqliteTable(
+  "article_favorites",
+  {
+    articleId: text("articleId", { length: 36 }).primaryKey().$type<ArticleIdType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    addedAt: timestamp("addedAt").notNull(),
+  },
+  (table) => [index("article_favorites_userId_idx").on(table.userId)],
 );

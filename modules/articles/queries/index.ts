@@ -3,6 +3,7 @@ export * from "./get-article-host-blacklist-host-count";
 export * from "./get-article-ownership";
 export * from "./get-article-title-blacklist-token-count";
 export * from "./get-article-url-for-owner-count";
+export * from "./get-favorite-article-count";
 export * from "./get-unread-article-count";
 export * from "./list-archived-articles";
 export * from "./list-article-host-blacklist";

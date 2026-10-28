@@ -6,4 +6,6 @@ export type GetArticleContentOHQ = Queries.GetArticleContent;
 
 export type GetArticleOwnershipOHQ = Queries.GetArticleOwnership;
 
+export type GetFavoriteArticleCountOHQ = Queries.GetFavoriteArticleCount;
+
 export type GetUnreadArticleCountOHQ = Queries.GetUnreadArticleCount;

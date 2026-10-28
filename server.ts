@@ -180,6 +180,16 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleRestore(deps)),
   );
+  articles.post(
+    "/:articleId/favorite/add",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteAdd(deps)),
+  );
+  articles.post(
+    "/:articleId/favorite/remove",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteRemove(deps)),
+  );
   articles.get(
     "/title-blacklist",
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistList(Adapters.Articles)),

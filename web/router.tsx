@@ -1,10 +1,9 @@
 // fallow-ignore-file circular-dependencies
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
-import * as v from "valibot";
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
-import { ArticleArchiveSearch } from "../modules/articles/value-objects/article-archive-search";
+import type { ArticleArchivePageConfig } from "../modules/articles/queries/list-archived-articles";
 import { Articles, I18N, Preferences, Session, Sources, Statistics } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
@@ -75,11 +74,11 @@ export const archiveRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ArchivePage,
   validateSearch: ArticleArchiveFiltersForm.Form.validate,
-  loaderDeps: ({ search }) => {
-    const query = v.safeParse(ArticleArchiveSearch, search.query);
-
-    return { status: search.status, search: query.success ? query.output : undefined };
-  },
+  loaderDeps: ({ search }): Pick<ArticleArchivePageConfig, "status" | "favorite" | "search"> => ({
+    status: search.status,
+    favorite: search.favorite,
+    search: ArticleArchiveFiltersForm.Form.query.search(search.query?.trim()),
+  }),
   loader: async ({ context, deps }) => {
     const [articles, statistics] = await Promise.all([
       Articles.listArchive(context.request, deps),

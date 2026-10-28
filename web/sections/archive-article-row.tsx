@@ -3,6 +3,7 @@ import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-a
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
+import { ArticleFavorite } from "./article-favorite";
 import { ArticleMeta } from "./article-meta";
 import { ArticleRail } from "./article-rail";
 import { ArticleRestore } from "./article-restore";
@@ -31,6 +32,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const { filters } = archiveRoute.useLoaderData();
 
   const restoreFailure = bg.useToggle({ name: `article-restore-failure-${props.id}` });
+  const favoriteFailure = bg.useToggle({ name: `article-favorite-failure-${props.id}` });
 
   const descriptionMatches =
     filters.search && props.description?.toLowerCase().includes(filters.search.toLowerCase());
@@ -64,8 +66,17 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
             {t("article.restore.error")}
           </output>
         )}
+
+        {favoriteFailure.on && (
+          <output aria-live="assertive" data-fs="xs" data-tone="danger">
+            {t("article.favorite.error")}
+          </output>
+        )}
       </ArticleRail>
 
+      {(props.actions.favoriteAdd.available || props.actions.favoriteRemove.available) && (
+        <ArticleFavorite {...props} {...favoriteFailure} />
+      )}
       {props.actions.restore.available && <ArticleRestore {...props} {...restoreFailure} />}
     </ArticleRowItem>
   );

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { ChartNoAxesColumn, Check, ExternalLink, Inbox, Mail, Plus, X } from "lucide-react";
+import { ChartNoAxesColumn, Check, ExternalLink, Inbox, Mail, Plus, Star, X } from "lucide-react";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 
@@ -51,6 +51,12 @@ export function ArchiveStatistics() {
       label: t("archive.statistics.dismissed"),
       value: statistics.dismissed,
       color: "danger-400" as const,
+    },
+    {
+      icon: Star,
+      label: t("archive.statistics.favorites"),
+      value: statistics.favorites,
+      color: "brand-400" as const,
     },
   ];
 

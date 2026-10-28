@@ -25,6 +25,7 @@ export async function bootstrap() {
   const Statistics = createStatisticsAdapters({
     ...System,
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
+    GetFavoriteArticleCountOHQ: Articles.GetFavoriteArticleCountQuery,
   });
   const Notifications = createNotificationsAdapters();
   const Sources = createSourcesAdapters(Env, { ...System, ...Tools });

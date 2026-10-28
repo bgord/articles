@@ -1,13 +1,7 @@
 import * as v from "valibot";
-import { ArticleStatusEnum } from "./article-status";
+import { ArticleArchiveStatusOptions } from "./article-archive-status.validation";
 
 export const ArticleArchiveStatusError = { invalid: "article.archive.status.invalid" };
-
-export const ArticleArchiveStatusOptions = [
-  ArticleStatusEnum.read,
-  ArticleStatusEnum.dismissed,
-  ArticleStatusEnum.delivered,
-] as const;
 
 export const ArticleArchiveStatus = v.picklist(
   ArticleArchiveStatusOptions,

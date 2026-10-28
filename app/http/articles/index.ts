@@ -1,5 +1,7 @@
 export * from "./article-add";
 export * from "./article-dismiss";
+export * from "./article-favorite-add";
+export * from "./article-favorite-remove";
 export * from "./article-host-blacklist-host-add";
 export * from "./article-host-blacklist-host-remove";
 export * from "./article-host-blacklist-list";

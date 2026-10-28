@@ -1,18 +1,19 @@
-import {
-  ArticleArchiveStatusOptions,
-  type ArticleArchiveStatusType,
-} from "../../modules/articles/value-objects/article-archive-status";
+import * as bg from "@bgord/ui";
+import type { ArticleArchiveFavoriteType } from "../../modules/articles/value-objects/article-archive-favorite";
+import type { ArticleArchiveSearchType } from "../../modules/articles/value-objects/article-archive-search";
+import { ArticleArchiveStatusOptions } from "../../modules/articles/value-objects/article-archive-status.validation";
+import { ArticleUrlMax } from "../../modules/articles/value-objects/article-url.validation";
 
 export const Form = {
   status: { field: { name: "status" } },
-  query: { field: { name: "query" } },
-  default: { status: undefined, query: undefined },
-  isDefault: (search: { status?: ArticleArchiveStatusType; query?: string }): boolean =>
-    search.status === Form.default.status && search.query === Form.default.query,
-  validate: (value: Record<string, unknown>): { status?: ArticleArchiveStatusType; query?: string } => ({
-    status: ArticleArchiveStatusOptions.includes(value["status"] as ArticleArchiveStatusType)
-      ? (value["status"] as ArticleArchiveStatusType)
-      : Form.default.status,
-    query: typeof value["query"] === "string" && value["query"] !== "" ? value["query"] : Form.default.query,
+  favorite: { field: { name: "favorite" } },
+  query: {
+    field: { name: "query" },
+    search: bg.SearchParam.matches<ArticleArchiveSearchType>(new RegExp(`^.{3,${ArticleUrlMax}}$`, "s")),
+  },
+  ...bg.SearchParam.form({
+    status: bg.SearchParam.oneOf(ArticleArchiveStatusOptions),
+    favorite: (value: unknown): ArticleArchiveFavoriteType | undefined => (value === true ? true : undefined),
+    query: bg.SearchParam.text(),
   }),
 };

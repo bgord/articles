@@ -77,6 +77,8 @@ modules/
 │   │   ├── handleArticleAddCommand.ts
 │   │   ├── handleArticleDeliverCommand.ts
 │   │   ├── handleArticleDismissCommand.ts
+│   │   ├── handleArticleFavoriteAddCommand.ts
+│   │   ├── handleArticleFavoriteRemoveCommand.ts
 │   │   ├── handleArticleHostBlacklistHostAddCommand.ts
 │   │   ├── handleArticleHostBlacklistHostRemoveCommand.ts
 │   │   ├── handleArticleOpenCommand.ts
@@ -88,6 +90,8 @@ modules/
 │   │   ├── ARTICLE_ADD_COMMAND.ts
 │   │   ├── ARTICLE_DELIVER_COMMAND.ts
 │   │   ├── ARTICLE_DISMISS_COMMAND.ts
+│   │   ├── ARTICLE_FAVORITE_ADD_COMMAND.ts
+│   │   ├── ARTICLE_FAVORITE_REMOVE_COMMAND.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND.ts
 │   │   ├── ARTICLE_OPEN_COMMAND.ts
@@ -99,6 +103,8 @@ modules/
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DELIVERED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_FAVORITE_ADDED_EVENT.ts
+│   │   ├── ARTICLE_FAVORITE_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_OPENED_EVENT.ts
@@ -112,6 +118,9 @@ modules/
 │   │   ├── article-host-blacklist-host-exists.ts
 │   │   ├── article-host-blacklist-host-is-unique.ts
 │   │   ├── article-host-not-blacklisted.ts
+│   │   ├── article-is-archived.ts
+│   │   ├── article-is-favorite.ts
+│   │   ├── article-is-not-favorite.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
 │   │   ├── article-ownership-exists.ts
@@ -130,6 +139,7 @@ modules/
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
+│   │   ├── get-favorite-article-count.ts
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
 │   │   ├── list-article-host-blacklist.ts
@@ -146,11 +156,14 @@ modules/
 │   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
+│       ├── article-archive-favorite.ts
 │       ├── article-archive-page-limit.ts
 │       ├── article-archive-search.ts
 │       ├── article-archive-status.ts
+│       ├── article-archive-status.validation.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
+│       ├── article-favorite-stream.ts
 │       ├── article-host-blacklist-stream.ts
 │       ├── article-host.ts
 │       ├── article-host.validation.ts
@@ -301,8 +314,10 @@ modules/
 │       ├── preference-definitions.ts
 │       ├── unread-reminder-options.ts
 │       ├── unread-reminder.ts
+│       ├── unread-reminder.validation.ts
 │       ├── weekly-summary-options.ts
-│       └── weekly-summary.ts
+│       ├── weekly-summary.ts
+│       └── weekly-summary.validation.ts
 ├── sources
 │   ├── aggregates
 │   │   └── source.ts
@@ -381,6 +396,8 @@ app/
 │   ├── articles
 │   │   ├── article-add.ts
 │   │   ├── article-dismiss.ts
+│   │   ├── article-favorite-add.ts
+│   │   ├── article-favorite-remove.ts
 │   │   ├── article-host-blacklist-host-add.ts
 │   │   ├── article-host-blacklist-host-remove.ts
 │   │   ├── article-host-blacklist-list.ts
@@ -424,6 +441,7 @@ infra/
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── get-favorite-article-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-host-blacklist.adapter.ts
@@ -509,6 +527,7 @@ infra/
 ├── config.ts
 ├── db.ts
 ├── e2e
+│   ├── archive-favorite.mutation.spec.ts
 │   ├── archive.mobile.spec.ts
 │   ├── archive.mutation.spec.ts
 │   ├── archive.spec.ts

@@ -7,6 +7,7 @@ import { GetArticleHostBlacklistHostCountQuery } from "./get-article-host-blackl
 import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleTitleBlacklistTokenCountQuery } from "./get-article-title-blacklist-token-count.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
+import { GetFavoriteArticleCountQuery } from "./get-favorite-article-count.adapter";
 import { GetUnreadArticleCountQuery } from "./get-unread-article-count.adapter";
 import { ListArchivedArticlesQuery } from "./list-archived-articles.adapter";
 import { ListArticleHostBlacklistQuery } from "./list-article-host-blacklist.adapter";
@@ -29,6 +30,7 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     GetArticleOwnershipQuery,
     GetArticleTitleBlacklistTokenCountQuery,
     GetArticleUrlForOwnerCountQuery,
+    GetFavoriteArticleCountQuery,
     GetUnreadArticleCountQuery,
     ListArchivedArticlesQuery,
     ListArticleHostBlacklistQuery,

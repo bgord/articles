@@ -11,6 +11,7 @@ export const statistics = {
   dismissed: tools.Int.nonNegative(250),
   delivered: tools.Int.nonNegative(5),
   unread: tools.Int.nonNegative(20),
+  favorites: tools.Int.nonNegative(3),
   addedPerDay: tools.Int.nonNegative(10),
 } satisfies Statistics.Queries.StatisticsGetResponse;
 
@@ -21,5 +22,6 @@ export const statisticsEmpty = {
   dismissed: tools.Int.nonNegative(0),
   delivered: tools.Int.nonNegative(0),
   unread: tools.Int.nonNegative(0),
+  favorites: tools.Int.nonNegative(0),
   addedPerDay: null,
 } satisfies Statistics.Queries.StatisticsGetResponse;

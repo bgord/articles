@@ -1,3 +1,5 @@
+import * as bg from "@bgord/ui";
+
 export enum SourceListSortEnum {
   quality_lowest = "quality_lowest",
   quality_highest = "quality_highest",
@@ -10,13 +12,8 @@ export enum SourceListSortEnum {
 export const Form = {
   sort: { field: { name: "sort" } },
   query: { field: { name: "query" } },
-  default: { sort: undefined, query: undefined },
-  isDefault: (search: { sort?: SourceListSortEnum; query?: string }): boolean =>
-    search.sort === Form.default.sort && search.query === Form.default.query,
-  validate: (value: Record<string, unknown>): { sort?: SourceListSortEnum; query?: string } => ({
-    sort: Object.values<unknown>(SourceListSortEnum).includes(value["sort"])
-      ? (value["sort"] as SourceListSortEnum)
-      : Form.default.sort,
-    query: typeof value["query"] === "string" && value["query"] !== "" ? value["query"] : Form.default.query,
+  ...bg.SearchParam.form({
+    sort: bg.SearchParam.oneOf(Object.values(SourceListSortEnum)),
+    query: bg.SearchParam.text(),
   }),
 };

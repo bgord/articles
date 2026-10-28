@@ -30,6 +30,18 @@ describe(`QUERY ${url}`, async () => {
     await testcases.assertErrorResponse(response, 400, "article.archive.status.invalid");
   });
 
+  test("validation - incorrect favorite", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ favorite: false }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "article.archive.favorite.invalid");
+  });
+
   test("validation - incorrect search", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
@@ -103,6 +115,7 @@ describe(`QUERY ${url}`, async () => {
     expect(await response.json()).toEqual(mocks.articleArchiveInterestResponse);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
+      favorite: undefined,
       search: undefined,
       cursor: undefined,
       limit: tools.Int.positive(20),
@@ -181,6 +194,38 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: "dismissed",
+      favorite: undefined,
+      search: undefined,
+      cursor: undefined,
+      limit: tools.Int.positive(20),
+    });
+  });
+
+  test("happy path - favorite", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    const listArchivedArticles = spies.use(
+      spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue(
+        mocks.articleArchiveResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ favorite: true }) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      favorite: true,
       search: undefined,
       cursor: undefined,
       limit: tools.Int.positive(20),
@@ -241,6 +286,7 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(listArchivedArticles).toHaveBeenCalledWith(mocks.userId, {
       status: undefined,
+      favorite: undefined,
       search: undefined,
       cursor: mocks.articleArchiveCursor,
       limit: tools.Int.positive(20),

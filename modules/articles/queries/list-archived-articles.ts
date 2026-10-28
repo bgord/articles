@@ -6,14 +6,16 @@ import type { ArticleListItem } from "./list-unread-articles";
 
 export type ArticleArchiveItem<Source> = ArticleListItem<Source> & {
   status: VO.ArticleStatusEnum;
+  favorite: boolean;
   updatedAt: tools.TimestampValueType;
-  actions: { restore: bg.ActionState };
+  actions: { restore: bg.ActionState; favoriteAdd: bg.ActionState; favoriteRemove: bg.ActionState };
 };
 
 export type ArticleArchivePage<Source> = bg.Page<ArticleArchiveItem<Source>, VO.ArticleArchiveCursorType>;
 
 export type ArticleArchivePageConfig = {
   status?: VO.ArticleArchiveStatusType;
+  favorite?: VO.ArticleArchiveFavoriteType;
   search?: VO.ArticleArchiveSearchType;
   cursor?: VO.ArticleArchiveCursorType;
   limit: tools.IntegerPositiveType;

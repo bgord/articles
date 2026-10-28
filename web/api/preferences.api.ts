@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import type { NewspaperDeliveryEmailType } from "../../modules/preferences/value-objects/newspaper-delivery-email";
 import type { UnreadReminderType } from "../../modules/preferences/value-objects/unread-reminder";
-import { UnreadReminderDefault } from "../../modules/preferences/value-objects/unread-reminder";
+import { UnreadReminderDefault } from "../../modules/preferences/value-objects/unread-reminder.validation";
 import type { WeeklySummaryType } from "../../modules/preferences/value-objects/weekly-summary";
-import { WeeklySummaryDefault } from "../../modules/preferences/value-objects/weekly-summary";
+import { WeeklySummaryDefault } from "../../modules/preferences/value-objects/weekly-summary.validation";
 
 type WeeklySummaryResponse = { weeklySummary: WeeklySummaryType };
 type UnreadReminderResponse = { unreadReminder: UnreadReminderType };

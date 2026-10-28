@@ -8,6 +8,7 @@ export type StatisticsGetResponse = {
   dismissed: tools.IntegerNonNegativeType;
   delivered: tools.IntegerNonNegativeType;
   unread: tools.IntegerNonNegativeType;
+  favorites: tools.IntegerNonNegativeType;
   addedPerDay: tools.IntegerNonNegativeType | null;
 };
 

@@ -1,11 +1,10 @@
 import * as bg from "@bgord/ui";
 import { useLocation } from "@tanstack/react-router";
+import { Star } from "lucide-react";
 import { useRef } from "react";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
-import {
-  ArticleArchiveStatusOptions,
-  type ArticleArchiveStatusType,
-} from "../../modules/articles/value-objects/article-archive-status";
+import type { ArticleArchiveStatusType } from "../../modules/articles/value-objects/article-archive-status";
+import { ArticleArchiveStatusOptions } from "../../modules/articles/value-objects/article-archive-status.validation";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -73,6 +72,24 @@ export function ArchiveFilters() {
             </option>
           ))}
         </ui.Select>
+
+        <ui.IconButton
+          aria-label={t("archive.favorite.label")}
+          aria-pressed={search.favorite === true}
+          name={ArticleArchiveFiltersForm.Form.favorite.field.name}
+          onClick={() =>
+            navigate({
+              replace: true,
+              resetScroll: false,
+              search: { ...search, favorite: search.favorite ? undefined : true },
+              to: "/archive",
+            })
+          }
+          title={t("archive.favorite.label")}
+          tone={search.favorite ? "brand" : "neutral"}
+        >
+          <Star data-size="sm" fill={search.favorite ? "currentColor" : "none"} />
+        </ui.IconButton>
 
         <ui.ClearButton
           disabled={pristine}

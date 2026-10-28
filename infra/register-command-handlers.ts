@@ -55,6 +55,22 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_FAVORITE_ADD_COMMAND,
+    ArticlesCommandHandlers.handleArticleFavoriteAddCommand({
+      ...deps,
+      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+    }),
+  );
+
+  Tools.CommandBus.on(
+    ArticlesCommands.ARTICLE_FAVORITE_REMOVE_COMMAND,
+    ArticlesCommandHandlers.handleArticleFavoriteRemoveCommand({
+      ...deps,
+      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+    }),
+  );
+
+  Tools.CommandBus.on(
     ArticlesCommands.ARTICLE_READ_COMMAND,
     ArticlesCommandHandlers.handleArticleReadCommand({ ...deps, repo: Adapters.Articles.ArticleRepository }),
   );

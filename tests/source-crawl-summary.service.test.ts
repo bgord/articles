@@ -5,13 +5,20 @@ describe("SourceCrawlSummary", () => {
   test("view - happy path", () => {
     const summary = new Sources.Services.SourceCrawlSummary(5, 4);
     summary.recordAdded();
-    summary.recordRejected();
-    summary.recordRejected();
+    summary.recordRejected("article.url.is.unique");
+    summary.recordRejected("article.url.is.unique");
+    summary.recordRejected("article.host.not.blacklisted");
     summary.recordFailed();
 
     const view = summary.view();
 
-    expect(view).toEqual({ fetched: 5, inWindow: 4, added: 1, rejected: 2, failed: 1 });
+    expect(view).toEqual({
+      fetched: 5,
+      inWindow: 4,
+      added: 1,
+      rejected: { "article.url.is.unique": 2, "article.host.not.blacklisted": 1 },
+      failed: 1,
+    });
   });
 
   test("view - nothing recorded", () => {
@@ -19,6 +26,6 @@ describe("SourceCrawlSummary", () => {
 
     const view = summary.view();
 
-    expect(view).toEqual({ fetched: 0, inWindow: 0, added: 0, rejected: 0, failed: 0 });
+    expect(view).toEqual({ fetched: 0, inWindow: 0, added: 0, rejected: {}, failed: 0 });
   });
 });
