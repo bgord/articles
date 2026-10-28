@@ -7,7 +7,12 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 type Dependencies = {
-  EventBus: bg.EventBusPort<Articles.Aggregates.ArticleEventType | Auth.Events.AccountDeletedEventType>;
+  EventBus: bg.EventBusPort<
+    | Articles.Aggregates.ArticleEventType
+    | Articles.Events.ArticleFavoriteAddedEventType
+    | Articles.Events.ArticleFavoriteRemovedEventType
+    | Auth.Events.AccountDeletedEventType
+  >;
   EventHandler: bg.EventHandlerStrategy;
 };
 
@@ -32,6 +37,14 @@ export class ArticlesProjector {
     deps.EventBus.on(
       Articles.Events.ARTICLE_DELIVERED_EVENT,
       deps.EventHandler.handle(this.onArticleDeliveredEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Articles.Events.ARTICLE_FAVORITE_ADDED_EVENT,
+      deps.EventHandler.handle(this.onArticleFavoriteAddedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Articles.Events.ARTICLE_FAVORITE_REMOVED_EVENT,
+      deps.EventHandler.handle(this.onArticleFavoriteRemovedEvent.bind(this)),
     );
     deps.EventBus.on(
       Auth.Events.ACCOUNT_DELETED_EVENT,
@@ -124,7 +137,30 @@ export class ArticlesProjector {
       );
   }
 
+  async onArticleFavoriteAddedEvent(event: Articles.Events.ArticleFavoriteAddedEventType) {
+    await db
+      .insert(Schema.articleFavorites)
+      .values({
+        articleId: event.payload.articleId,
+        userId: event.payload.requesterId,
+        addedAt: event.createdAt,
+      })
+      .onConflictDoNothing();
+  }
+
+  async onArticleFavoriteRemovedEvent(event: Articles.Events.ArticleFavoriteRemovedEventType) {
+    await db
+      .delete(Schema.articleFavorites)
+      .where(
+        and(
+          eq(Schema.articleFavorites.articleId, event.payload.articleId),
+          eq(Schema.articleFavorites.userId, event.payload.requesterId),
+        ),
+      );
+  }
+
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     await db.delete(Schema.articles).where(eq(Schema.articles.userId, event.payload.userId));
+    await db.delete(Schema.articleFavorites).where(eq(Schema.articleFavorites.userId, event.payload.userId));
   }
 }

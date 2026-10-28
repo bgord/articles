@@ -3,6 +3,8 @@ import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { ArticleEventType } from "+articles/aggregates";
 import type {
+  ArticleFavoriteAddedEventType,
+  ArticleFavoriteRemovedEventType,
   ArticleHostBlacklistHostAddedEventType,
   ArticleHostBlacklistHostRemovedEventType,
   ArticleOpenedEventType,
@@ -40,6 +42,8 @@ export type AcceptedEventType =
   | bg.Preferences.Events.PreferenceSetEventType
   | ArticleEventType
   | ArticleOpenedEventType
+  | ArticleFavoriteAddedEventType
+  | ArticleFavoriteRemovedEventType
   | ArticleTitleBlacklistTokenAddedEventType
   | ArticleTitleBlacklistTokenRemovedEventType
   | ArticleHostBlacklistHostAddedEventType
