@@ -2,19 +2,8 @@ import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import type * as VO from "+articles/value-objects";
-import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
-import type * as SourcesVO from "+sources/value-objects";
 
-export type ArticleListSource =
-  | { type: VO.ArticleSourceTypeEnum.web }
-  | {
-      type: VO.ArticleSourceTypeEnum.rss;
-      sourceId: SourcesVO.SourceIdType;
-      url: SourceUrlPartsType;
-      status: SourcesVO.SourceStatusEnum;
-    };
-
-export type ArticleListItem = {
+export type ArticleListItem<Source> = {
   id: VO.ArticleIdType;
   url: VO.ArticleUrlPartsType;
   kind: VO.ArticleKindEnum;
@@ -22,25 +11,28 @@ export type ArticleListItem = {
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
   readingTime: tools.IntegerPositiveType | null;
-  source: ArticleListSource;
+  source: Source;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
 };
 
-export type ArticleUnreadListItem = ArticleListItem & {
+export type ArticleUnreadListItem<Source> = ArticleListItem<Source> & {
   homepage: { url: string; host: string };
   actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 
-export type ArticleUnreadPage = bg.Page<ArticleUnreadListItem, VO.ArticleUnreadCursorType>;
+export type ArticleUnreadPage<Source> = bg.Page<ArticleUnreadListItem<Source>, VO.ArticleUnreadCursorType>;
 
 export type ArticleUnreadPageConfig = {
   cursor?: VO.ArticleUnreadCursorType;
   limit: tools.IntegerPositiveType;
 };
 
-export type ArticleListResponse = { data: ArticleUnreadPage; count: tools.IntegerNonNegativeType };
+export type ArticleListResponse<Source> = {
+  data: ArticleUnreadPage<Source>;
+  count: tools.IntegerNonNegativeType;
+};
 
-export interface ListUnreadArticles {
-  execute(userId: Auth.VO.UserIdType, config: ArticleUnreadPageConfig): Promise<ArticleListResponse>;
+export interface ListUnreadArticles<Source> {
+  execute(userId: Auth.VO.UserIdType, config: ArticleUnreadPageConfig): Promise<ArticleListResponse<Source>>;
 }

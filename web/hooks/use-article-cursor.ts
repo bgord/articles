@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { createContext, useContext, useRef, useState } from "react";
-import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
+import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-type ArticleId = ArticleListItem["id"];
+type ArticleId = ArticleIdType;
 
 type Selection = { id: ArticleId; index: number };
 

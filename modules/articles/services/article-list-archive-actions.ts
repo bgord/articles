@@ -8,7 +8,7 @@ type ArticleListArchiveActionsFacts = { status: VO.ArticleStatusEnum };
 export class ArticleListArchiveActions {
   constructor(private readonly facts: ArticleListArchiveActionsFacts) {}
 
-  calculate(): Queries.ArticleArchiveItem["actions"] {
+  calculate(): Queries.ArticleArchiveItem<unknown>["actions"] {
     return { restore: bg.ActionState.of(ArticleIsRestorable.passes({ status: this.facts.status })) };
   }
 }

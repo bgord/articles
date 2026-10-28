@@ -4,13 +4,13 @@ import type * as Auth from "+auth";
 import type * as VO from "+articles/value-objects";
 import type { ArticleListItem } from "./list-unread-articles";
 
-export type ArticleArchiveItem = ArticleListItem & {
+export type ArticleArchiveItem<Source> = ArticleListItem<Source> & {
   status: VO.ArticleStatusEnum;
   updatedAt: tools.TimestampValueType;
   actions: { restore: bg.ActionState };
 };
 
-export type ArticleArchivePage = bg.Page<ArticleArchiveItem, VO.ArticleArchiveCursorType>;
+export type ArticleArchivePage<Source> = bg.Page<ArticleArchiveItem<Source>, VO.ArticleArchiveCursorType>;
 
 export type ArticleArchivePageConfig = {
   status?: VO.ArticleArchiveStatusType;
@@ -19,8 +19,11 @@ export type ArticleArchivePageConfig = {
   limit: tools.IntegerPositiveType;
 };
 
-export type ArticleArchiveResponse = { data: ArticleArchivePage };
+export type ArticleArchiveResponse<Source> = { data: ArticleArchivePage<Source> };
 
-export interface ListArchivedArticles {
-  execute(userId: Auth.VO.UserIdType, config: ArticleArchivePageConfig): Promise<ArticleArchiveResponse>;
+export interface ListArchivedArticles<Source> {
+  execute(
+    userId: Auth.VO.UserIdType,
+    config: ArticleArchivePageConfig,
+  ): Promise<ArticleArchiveResponse<Source>>;
 }

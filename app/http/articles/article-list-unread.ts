@@ -5,8 +5,9 @@ import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
 import * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
+import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
-export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem & {
+export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleListSource> & {
   assessments: Assessments.Services.ArticleAssessmentsType;
 };
 
@@ -17,7 +18,7 @@ export type ArticleUnreadResponse = {
 };
 
 type Dependencies = {
-  ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles;
+  ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles<ArticleListSource>;
   ArticleAssessmentsReaderOHQ: Assessments.OHQ.ArticleAssessmentsReaderOHQ;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };

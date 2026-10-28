@@ -7,17 +7,17 @@ import * as Newspapers from "+newspapers";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { ArticleListSourceMapper } from "./article-list-source.mapper";
+import { type ArticleListSource, ArticleListSourceMapper } from "./article-list-source.mapper";
 
 type Dependencies = { Clock: bg.ClockPort };
 
-class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArticles {
+class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArticles<ArticleListSource> {
   constructor(private readonly deps: Dependencies) {}
 
   async execute(
     userId: Auth.VO.UserIdType,
     config: Articles.Queries.ArticleUnreadPageConfig,
-  ): Promise<Articles.Queries.ArticleListResponse> {
+  ): Promise<Articles.Queries.ArticleListResponse<ArticleListSource>> {
     const since = new Newspapers.Services.NewspaperReservationWindow(this.deps.Clock.now()).start();
 
     const where = and(
@@ -68,27 +68,29 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       .where(isNull(Schema.sourceFeedProbes.feedUrl));
     const hostsWithoutFeed = probes.map((probe) => probe.host);
 
-    const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleUnreadListItem => {
-      const { origin, host } = new URL(article.url);
-      const url = Articles.VO.ArticleUrl.fromValue(article.url);
-      const kind = Articles.Services.ArticleKind.from(url);
+    const entries = articles.map(
+      ({ rssSource, ...article }): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
+        const { origin, host } = new URL(article.url);
+        const url = Articles.VO.ArticleUrl.fromValue(article.url);
+        const kind = Articles.Services.ArticleKind.from(url);
 
-      return {
-        ...article,
-        url: url.parts(),
-        kind,
-        homepage: { url: origin, host },
-        source: ArticleListSourceMapper.from(rssSource),
-        actions: {
-          sourceAdd: new Sources.Services.SourceAddAvailability({
-            url: article.url,
-            sourceUrls,
-            hostsWithoutFeed,
-          }).calculate(),
-          newspaperAdd: bg.ActionState.of(Newspapers.Invariants.NewspaperArticleIsLegible.passes({ kind })),
-        },
-      };
-    });
+        return {
+          ...article,
+          url: url.parts(),
+          kind,
+          homepage: { url: origin, host },
+          source: ArticleListSourceMapper.from(rssSource),
+          actions: {
+            sourceAdd: new Sources.Services.SourceAddAvailability({
+              url: article.url,
+              sourceUrls,
+              hostsWithoutFeed,
+            }).calculate(),
+            newspaperAdd: bg.ActionState.of(Newspapers.Invariants.NewspaperArticleIsLegible.passes({ kind })),
+          },
+        };
+      },
+    );
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id })),
@@ -97,6 +99,8 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
   }
 }
 
-export function createListUnreadArticlesQuery(deps: Dependencies): Articles.Queries.ListUnreadArticles {
+export function createListUnreadArticlesQuery(
+  deps: Dependencies,
+): Articles.Queries.ListUnreadArticles<ArticleListSource> {
   return new ListUnreadArticlesQueryDrizzle(deps);
 }

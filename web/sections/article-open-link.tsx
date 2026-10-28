@@ -1,10 +1,10 @@
-import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
+import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import * as ui from "../components";
 
 export function ArticleOpenLink(
   props: React.JSX.IntrinsicElements["a"] & {
-    articleId: ArticleListItem["id"];
+    articleId: ArticleIdType;
     open: ArticleOpenTargetOptions;
   },
 ) {

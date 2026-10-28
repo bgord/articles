@@ -4,6 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Sources from "+sources";
+import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { userId } from "./auth";
 import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
 import { sourceId, sourceListItem, sourceUrlParts } from "./sources";
@@ -154,20 +155,20 @@ const articleListItem = {
   source: { type: Articles.VO.ArticleSourceTypeEnum.web },
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
-} satisfies Articles.Queries.ArticleListItem;
+} satisfies Articles.Queries.ArticleListItem<ArticleListSource>;
 
 export const articleUnreadListItem = {
   ...articleListItem,
   homepage: { url: "https://example.com", host: "example.com" },
   actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
-} satisfies Articles.Queries.ArticleUnreadListItem;
+} satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
 
 const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
   url: sourceUrlParts,
   status: Sources.VO.SourceStatusEnum.active,
-} satisfies Articles.Queries.ArticleListSource;
+} satisfies ArticleListSource;
 
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,
@@ -177,7 +178,7 @@ export const articleListSourceRssAnotherHost = {
     path: "/rss.xml",
     initial: "F",
   },
-} satisfies Articles.Queries.ArticleListSource;
+} satisfies ArticleListSource;
 
 export const articleContent = {
   userId,
@@ -196,7 +197,7 @@ export const articleArchiveItem = {
   status: Articles.VO.ArticleStatusEnum.read,
   updatedAt: T0.ms,
   actions: { restore: actionUnavailable },
-} satisfies Articles.Queries.ArticleArchiveItem;
+} satisfies Articles.Queries.ArticleArchiveItem<ArticleListSource>;
 
 const sourceArticle = {
   id: articleId,
@@ -231,7 +232,7 @@ export const articleArchiveSearch = v.parse(Articles.VO.ArticleArchiveSearch, "c
 
 export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },
-} satisfies Articles.Queries.ArticleArchiveResponse;
+} satisfies Articles.Queries.ArticleArchiveResponse<ArticleListSource>;
 
 export const articleHtml = `<html><head><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
 

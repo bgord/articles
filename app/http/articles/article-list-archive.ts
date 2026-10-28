@@ -2,8 +2,9 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
+import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
-export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem & {
+export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem<ArticleListSource> & {
   assessments: Assessments.Services.ArticleAssessmentsType;
 };
 
@@ -12,7 +13,7 @@ export type ArticleArchiveListResponse = {
 };
 
 type Dependencies = {
-  ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles;
+  ListArchivedArticlesQuery: Articles.Queries.ListArchivedArticles<ArticleListSource>;
   ArticleAssessmentsReaderOHQ: Assessments.OHQ.ArticleAssessmentsReaderOHQ;
 };
 

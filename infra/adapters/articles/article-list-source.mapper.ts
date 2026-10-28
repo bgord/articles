@@ -1,6 +1,15 @@
 import * as Articles from "+articles";
 import * as Sources from "+sources";
 
+export type ArticleListSource =
+  | { type: Articles.VO.ArticleSourceTypeEnum.web }
+  | {
+      type: Articles.VO.ArticleSourceTypeEnum.rss;
+      sourceId: Sources.VO.SourceIdType;
+      url: Sources.Services.SourceUrlPartsType;
+      status: Sources.VO.SourceStatusEnum;
+    };
+
 type RssSource = {
   id: Sources.VO.SourceIdType;
   url: Sources.VO.SourceUrlType;
@@ -8,7 +17,7 @@ type RssSource = {
 };
 
 export class ArticleListSourceMapper {
-  static from(rssSource: RssSource | null): Articles.Queries.ArticleListSource {
+  static from(rssSource: RssSource | null): ArticleListSource {
     if (!rssSource) return { type: Articles.VO.ArticleSourceTypeEnum.web };
 
     return {

@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { Clock, Globe, Rss, Video } from "lucide-react";
+import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
@@ -10,7 +11,7 @@ import { useArticleShortcut } from "../hooks/use-article-cursor";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleComments } from "./article-comments";
 
-export function ArticleMeta(props: ArticleListItem) {
+export function ArticleMeta(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();
   const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenSource, props.id);
 

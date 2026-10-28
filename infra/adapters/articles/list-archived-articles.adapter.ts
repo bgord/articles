@@ -4,13 +4,13 @@ import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { ArticleListSourceMapper } from "./article-list-source.mapper";
+import { type ArticleListSource, ArticleListSourceMapper } from "./article-list-source.mapper";
 
-class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles {
+class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles<ArticleListSource> {
   async execute(
     userId: Auth.VO.UserIdType,
     config: Articles.Queries.ArticleArchivePageConfig,
-  ): Promise<Articles.Queries.ArticleArchiveResponse> {
+  ): Promise<Articles.Queries.ArticleArchiveResponse<ArticleListSource>> {
     const statuses = config.status ? [config.status] : Articles.VO.ArticleArchiveStatusOptions;
 
     const articles = await db.query.articles.findMany({
@@ -45,17 +45,19 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       limit: bg.Page.take(config.limit),
     });
 
-    const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem => {
-      const url = Articles.VO.ArticleUrl.fromValue(article.url);
+    const entries = articles.map(
+      ({ rssSource, ...article }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
+        const url = Articles.VO.ArticleUrl.fromValue(article.url);
 
-      return {
-        ...article,
-        url: url.parts(),
-        kind: Articles.Services.ArticleKind.from(url),
-        source: ArticleListSourceMapper.from(rssSource),
-        actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
-      };
-    });
+        return {
+          ...article,
+          url: url.parts(),
+          kind: Articles.Services.ArticleKind.from(url),
+          source: ArticleListSourceMapper.from(rssSource),
+          actions: new Articles.Services.ArticleListArchiveActions({ status: article.status }).calculate(),
+        };
+      },
+    );
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),
