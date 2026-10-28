@@ -396,6 +396,17 @@ export const GenericArticleFavoriteAddedEvent = {
   payload: { articleId, requesterId: userId },
 } satisfies Articles.Events.ArticleFavoriteAddedEventType;
 
+export const GenericArticleFavoriteRemovedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleFavoriteStream,
+  version: 1,
+  commit,
+  name: "ARTICLE_FAVORITE_REMOVED_EVENT",
+  payload: { articleId, requesterId: userId },
+} satisfies Articles.Events.ArticleFavoriteRemovedEventType;
+
 export const articleUrlWithMarketingParams = `${articleUrl.get()}?utm_source=newsletter&ref=homepage`;
 
 export const GenericArticleOpenedEvent = {

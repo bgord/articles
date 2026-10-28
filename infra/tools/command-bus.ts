@@ -15,6 +15,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleRestoreCommandType
   | ArticlesCommands.ArticleDeliverCommandType
   | ArticlesCommands.ArticleFavoriteAddCommandType
+  | ArticlesCommands.ArticleFavoriteRemoveCommandType
   | ArticlesCommands.ArticleTitleBlacklistTokenAddCommandType
   | ArticlesCommands.ArticleTitleBlacklistTokenRemoveCommandType
   | ArticlesCommands.ArticleHostBlacklistHostAddCommandType
