@@ -139,7 +139,7 @@ export const procrastinator = {
   email: "procrastinator@example.com",
   newspaperDeliveryEmail: "procrastinator@kindle.example.com",
   source: { id: "b8d4e1f2-7a3c-4e95-8b06-1c2d3e4f5a6b", url: feeds.mixed.url, addedAgo: 30 * DAY },
-  hostWithoutFeed: "www.economist.com",
+  hostWithoutFeed: "economist.com",
   inbox: [
     {
       url: "https://simonwillison.net/2026/Oct/22/sqlite-vectors/",

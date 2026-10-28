@@ -2,9 +2,9 @@ import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { ArticleFavoriteRemovedEvent } from "../events/ARTICLE_FAVORITE_REMOVED_EVENT";
 import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
+import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleIsArchived } from "../invariants/article-is-archived";
 import { ArticleIsFavorite } from "../invariants/article-is-favorite";
-import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleFavoriteStream } from "../value-objects/article-favorite-stream";
 
 type Dependencies = {
