@@ -10,7 +10,7 @@ export type WeeklySummaryTile = { value: string; label: string };
 
 const counters: ReadonlyArray<ArticleCounter> = ["added", "opened", "read", "dismissed", "delivered"];
 
-export class WeeklySummaryTotals {
+export class WeeklySummaryTiles {
   private readonly number: Intl.NumberFormat;
 
   constructor(

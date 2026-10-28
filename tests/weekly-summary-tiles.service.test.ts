@@ -5,16 +5,16 @@ import * as Notifications from "+notifications";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("WeeklySummaryTotals", async () => {
+describe("WeeklySummaryTiles", async () => {
   const di = await bootstrap();
 
   const en = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("en"));
   const pl = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("pl"));
 
   test("tiles - en", () => {
-    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatistics, en, "en");
+    const tiles = new Notifications.Services.WeeklySummaryTiles(mocks.weekStatistics, en, "en");
 
-    expect(totals.tiles()).toEqual([
+    expect(tiles.tiles()).toEqual([
       { value: "1,200", label: "added" },
       { value: "7", label: "opened" },
       { value: "6", label: "read" },
@@ -24,9 +24,9 @@ describe("WeeklySummaryTotals", async () => {
   });
 
   test("tiles - pl", () => {
-    const totals = new Notifications.Services.WeeklySummaryTotals(mocks.weekStatistics, pl, "pl");
+    const tiles = new Notifications.Services.WeeklySummaryTiles(mocks.weekStatistics, pl, "pl");
 
-    expect(totals.tiles()).toEqual([
+    expect(tiles.tiles()).toEqual([
       { value: "1 200", label: "dodane" },
       { value: "7", label: "otwarte" },
       { value: "6", label: "przeczytane" },

@@ -298,7 +298,7 @@ modules/
 │   │   ├── weekly-summary-locales.ts
 │   │   ├── weekly-summary-notification.ts
 │   │   ├── weekly-summary-range.ts
-│   │   └── weekly-summary-totals.ts
+│   │   └── weekly-summary-tiles.ts
 │   └── value-objects
 │       ├── unread-reminder-stream.ts
 │       ├── weekly-summary-status.ts

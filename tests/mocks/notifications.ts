@@ -127,7 +127,7 @@ export const weekStatisticsEmpty = {
 
 export const weeklySummaryNotificationContent: Notifications.Services.WeeklySummaryNotificationContent = {
   title: "30 Dec – 5 Jan",
-  totals: [
+  tiles: [
     { value: "1,200", label: "added" },
     { value: "7", label: "opened" },
     { value: "6", label: "read" },

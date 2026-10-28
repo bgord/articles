@@ -4,7 +4,7 @@ import { theme } from "../theme";
 
 const styles = {
   title: { marginTop: "24px" },
-  totals: {
+  tiles: {
     marginTop: "24px",
     border: `1px solid ${theme.color.border}`,
     borderRadius: theme.radius.control,
@@ -34,17 +34,15 @@ export function WeeklySummaryEmail(props: Notifications.Services.WeeklySummaryNo
         cellPadding="0"
         cellSpacing="0"
         role="presentation"
-        style={styles.totals}
+        style={styles.tiles}
         width="100%"
       >
         <tbody>
           <tr>
-            {props.totals.map((tile, index) => (
+            {props.tiles.map((tile, index) => (
               <td
                 key={tile.label}
-                style={
-                  index === props.totals.length - 1 ? styles.cell : { ...styles.cell, ...styles.divider }
-                }
+                style={index === props.tiles.length - 1 ? styles.cell : { ...styles.cell, ...styles.divider }}
                 width="20%"
               >
                 <div style={styles.value}>{tile.value}</div>

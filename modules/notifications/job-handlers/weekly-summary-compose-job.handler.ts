@@ -10,7 +10,7 @@ import { WeeklySummarySentEvent } from "../events/WEEKLY_SUMMARY_SENT_EVENT";
 import { WeeklySummarySkippedEvent } from "../events/WEEKLY_SUMMARY_SKIPPED_EVENT";
 import { WeeklySummaryHasActivity } from "../invariants/weekly-summary-has-activity";
 import { WeeklySummaryRange } from "../services/weekly-summary-range";
-import { WeeklySummaryTotals } from "../services/weekly-summary-totals";
+import { WeeklySummaryTiles } from "../services/weekly-summary-tiles";
 import { WeeklySummaryStream } from "../value-objects/weekly-summary-stream";
 
 type AcceptedEvent =
@@ -55,7 +55,7 @@ export const WeeklySummaryComposeJobHandler =
     const translations = await deps.TranslationsProvider.getTranslationsFor(language);
     const t = bg.TranslatorService.use(translations);
 
-    const totals = new WeeklySummaryTotals(statistics, t, language);
+    const tiles = new WeeklySummaryTiles(statistics, t, language);
 
     if (!WeeklySummaryHasActivity.passes({ statistics })) {
       await deps.EventStore.save([bg.event(WeeklySummarySkippedEvent, stream, job.payload, deps)]);
@@ -66,7 +66,7 @@ export const WeeklySummaryComposeJobHandler =
 
     const html = await deps.WeeklySummaryEmailRenderer.render({
       title: range,
-      totals: totals.tiles(),
+      tiles: tiles.tiles(),
       footer: {
         before: t("notifications.weekly_summary.footer.before"),
         link: t("notifications.weekly_summary.footer.link"),
