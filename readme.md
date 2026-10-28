@@ -102,8 +102,6 @@ modules/
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
 │   ├── open-host-queries
-│   ├── policies
-│   │   ├── article-deliverer.ts
 │   ├── ports
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
@@ -226,6 +224,8 @@ modules/
 │   │   └── newspaper-send-job.handler.ts
 │   ├── jobs
 │   │   └── NEWSPAPER_SEND_JOB.ts
+│   ├── policies
+│   │   └── newspaper-article-deliverer.ts
 │   ├── ports
 │   │   ├── article-content-reader.ts
 │   ├── queries

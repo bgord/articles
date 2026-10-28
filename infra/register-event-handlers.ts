@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { languages } from "+languages";
+import * as Newspapers from "+newspapers";
 import * as Notifications from "+notifications";
 import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
@@ -34,7 +34,7 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     SourceFeedProbes: Adapters.Sources.SourceFeedProbes,
     SourceUrlResolver: new SourcesServices.SourceUrlResolver(Adapters.Sources),
   });
-  new Articles.Policies.ArticleDeliverer(deps);
+  new Newspapers.Policies.NewspaperArticleDeliverer(deps);
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
   new Assessments.Policies.ArticleClickbaitAssessmentScheduler(deps);
   new Assessments.Policies.InterestModelTrainingScheduler({

@@ -1,14 +1,14 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as Articles from "+articles";
+import * as Newspapers from "+newspapers";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import * as mocks from "./mocks";
 
-describe("ArticleDeliverer", async () => {
+describe("NewspaperArticleDeliverer", async () => {
   const di = await bootstrap();
   registerCommandHandlers(di);
-  const policy = new Articles.Policies.ArticleDeliverer({ ...di.Adapters.System, ...di.Tools });
+  const policy = new Newspapers.Policies.NewspaperArticleDeliverer({ ...di.Adapters.System, ...di.Tools });
 
   test("onNewspaperSentEvent - one delivery per article", async () => {
     using spies = new DisposableStack();
