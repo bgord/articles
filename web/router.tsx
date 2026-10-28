@@ -3,6 +3,7 @@ import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
+import type { ArticleArchivePageConfig } from "../modules/articles/queries/list-archived-articles";
 import { Articles, I18N, Preferences, Session, Sources, Statistics } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
@@ -73,8 +74,9 @@ export const archiveRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ArchivePage,
   validateSearch: ArticleArchiveFiltersForm.Form.validate,
-  loaderDeps: ({ search }) => ({
+  loaderDeps: ({ search }): Pick<ArticleArchivePageConfig, "status" | "favorite" | "search"> => ({
     status: search.status,
+    favorite: search.favorite,
     search: ArticleArchiveFiltersForm.Form.query.search(search.query?.trim()),
   }),
   loader: async ({ context, deps }) => {

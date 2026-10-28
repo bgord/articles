@@ -51,6 +51,7 @@ export const AddSource: ShortcutType = {
   label: "article.shortcuts.source_add",
 };
 export const RestoreArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.restore.cta" };
+export const FavoriteArticle: ShortcutType = { keys: "l", trigger: "l", label: "article.favorite.cta" };
 
 export const FocusArchiveSearch: ShortcutType = {
   keys: "/",
@@ -110,6 +111,7 @@ export const ArchiveGroup: Array<ShortcutType> = [
   OpenComments,
   OpenSource,
   RestoreArticle,
+  FavoriteArticle,
 ];
 
 export const SourcesGroup: Array<ShortcutType> = [FocusSourceAdd, FocusSourceSearch];
