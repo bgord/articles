@@ -8,13 +8,15 @@ export type SourceCadenceView = {
 };
 
 export class SourceCadence {
+  static readonly WINDOW = tools.Duration.Days(30);
+
   static from(
     recent: tools.IntegerNonNegativeType,
     lastAddedAt: tools.TimestampValueType | null,
   ): VO.SourceCadenceEnum {
     if (recent === 0) return lastAddedAt === null ? VO.SourceCadenceEnum.empty : VO.SourceCadenceEnum.silent;
 
-    const perDay = recent / VO.SourceRecentWindow.days;
+    const perDay = recent / SourceCadence.WINDOW.days;
     const perWeek = perDay * 7;
 
     if (perDay >= 3) return VO.SourceCadenceEnum.several_daily;
@@ -35,7 +37,7 @@ export class SourceCadence {
     return {
       value: SourceCadence.from(recent, lastAddedAt),
       recent,
-      window: tools.Int.positive(VO.SourceRecentWindow.days),
+      window: tools.Int.positive(SourceCadence.WINDOW.days),
     };
   }
 }

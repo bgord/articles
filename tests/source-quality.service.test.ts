@@ -85,21 +85,23 @@ describe("SourceQuality", () => {
   test("view - happy path", () => {
     const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
 
-    expect(quality.view()).toEqual({ value: tools.Int.nonNegative(50), alarming: false });
+    expect(quality.view()).toEqual({
+      value: tools.Int.nonNegative(50),
+      alarming: false,
+      kept: tools.Int.nonNegative(4),
+      considered: tools.Int.nonNegative(8),
+      window: tools.Int.positive(90),
+    });
   });
 
   test("view - happy path - alarming", () => {
     const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed);
 
-    expect(quality.view()).toEqual({ value: tools.Int.nonNegative(0), alarming: true });
-  });
-
-  test("counts - happy path", () => {
-    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
-
-    expect(quality.counts()).toEqual({
-      kept: tools.Int.nonNegative(4),
-      considered: tools.Int.nonNegative(8),
+    expect(quality.view()).toEqual({
+      value: tools.Int.nonNegative(0),
+      alarming: true,
+      kept: tools.Int.nonNegative(0),
+      considered: tools.Int.nonNegative(12),
       window: tools.Int.positive(90),
     });
   });

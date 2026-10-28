@@ -10,19 +10,19 @@ export function SourceScore() {
   const daysNoun = useDaysNoun();
   const { source } = sourceRoute.useLoaderData();
 
-  const { quality, counts } = source.data;
+  const { quality } = source.data;
 
   const params = {
-    kept: counts.kept,
-    considered: counts.considered,
+    kept: quality.kept,
+    considered: quality.considered,
     noun: pluralize({
-      value: counts.considered,
+      value: quality.considered,
       singular: t("source.score.noun.singular"),
       plural: t("source.score.noun.plural"),
       genitive: t("source.score.noun.genitive"),
     }),
-    days: counts.window,
-    daysNoun: daysNoun(counts.window),
+    days: quality.window,
+    daysNoun: daysNoun(quality.window),
   };
 
   return (

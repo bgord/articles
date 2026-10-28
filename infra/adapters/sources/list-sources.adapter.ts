@@ -15,7 +15,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
   async execute(userId: Auth.VO.UserIdType): Promise<Sources.Queries.SourceListResponse> {
     const now = this.deps.Clock.now();
     const qualitySince = now.subtract(Sources.Services.SourceQuality.WINDOW).ms;
-    const recentSince = now.subtract(Sources.VO.SourceRecentWindow).ms;
+    const recentSince = now.subtract(Sources.Services.SourceCadence.WINDOW).ms;
 
     const sources = await db
       .select({
@@ -79,7 +79,6 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           ),
           failure: new Sources.Services.SourceCrawlFailure(now, source.failure).view(),
           lastAddedAt: source.lastAddedAt,
-          counts: quality.counts(),
         };
       }),
     };

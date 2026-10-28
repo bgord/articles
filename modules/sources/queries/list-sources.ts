@@ -2,7 +2,7 @@ import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import type { SourceCadenceView } from "+sources/services/source-cadence";
 import type { SourceCrawlFailureView } from "+sources/services/source-crawl-failure";
-import type { SourceCounts, SourceQualityView } from "+sources/services/source-quality";
+import type { SourceQualityView } from "+sources/services/source-quality";
 import type { SourceUrlPartsType } from "+sources/services/source-url-parts";
 import type * as VO from "+sources/value-objects";
 
@@ -15,7 +15,6 @@ export type SourceListItem = {
   cadence: SourceCadenceView;
   failure: SourceCrawlFailureView | null;
   lastAddedAt: tools.TimestampValueType | null;
-  counts: SourceCounts;
 };
 
 export type SourceListResponse = { data: ReadonlyArray<SourceListItem> };

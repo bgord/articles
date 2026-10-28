@@ -327,7 +327,13 @@ export const sourceListItem = {
   url: sourceUrlParts,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
-  quality: { value: tools.Int.nonNegative(50), alarming: false },
+  quality: {
+    value: tools.Int.nonNegative(50),
+    alarming: false,
+    kept: tools.Int.nonNegative(4),
+    considered: tools.Int.nonNegative(8),
+    window: tools.Int.positive(90),
+  },
   cadence: {
     value: Sources.VO.SourceCadenceEnum.weekly,
     recent: tools.Int.nonNegative(8),
@@ -335,11 +341,6 @@ export const sourceListItem = {
   },
   failure: null,
   lastAddedAt: T0.ms,
-  counts: {
-    kept: tools.Int.nonNegative(4),
-    considered: tools.Int.nonNegative(8),
-    window: tools.Int.positive(90),
-  },
 } satisfies Sources.Queries.SourceListItem;
 
 export const sourceCrawlWindowItem = {

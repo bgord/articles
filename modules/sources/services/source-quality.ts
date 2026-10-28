@@ -7,9 +7,9 @@ export type SourceArticleCounts = {
   delivered: tools.IntegerNonNegativeType;
 };
 
-export type SourceQualityView = { value: tools.IntegerNonNegativeType | null; alarming: boolean };
-
-export type SourceCounts = {
+export type SourceQualityView = {
+  value: tools.IntegerNonNegativeType | null;
+  alarming: boolean;
   kept: tools.IntegerNonNegativeType;
   considered: tools.IntegerNonNegativeType;
   window: tools.IntegerPositiveType;
@@ -41,11 +41,9 @@ export class SourceQuality {
   }
 
   view(): SourceQualityView {
-    return { value: this.value(), alarming: this.isAlarming() };
-  }
-
-  counts(): SourceCounts {
     return {
+      value: this.value(),
+      alarming: this.isAlarming(),
       kept: this.kept(),
       considered: this.considered(),
       window: tools.Int.positive(SourceQuality.WINDOW.days),
