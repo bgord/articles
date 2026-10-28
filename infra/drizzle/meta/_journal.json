@@ -43,6 +43,13 @@
       "when": 1793130141094,
       "tag": "0005_elite_psylocke",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1793185462694,
+      "tag": "0006_steep_veda",
+      "breakpoints": true
     }
   ]
 }

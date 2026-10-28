@@ -172,6 +172,8 @@ export const articles = sqliteTable(
     status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    reservedBy: text("reservedBy", { length: 36 }).$type<NewspaperIdType>(),
+    reservedAt: timestamp("reservedAt"),
     createdAt: timestamp("createdAt").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
   },

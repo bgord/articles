@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { and, desc, eq, gt, isNull, ne, notExists, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, lte, ne, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
@@ -22,19 +22,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     const where = and(
       eq(Schema.articles.userId, userId),
       eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
-      notExists(
-        db
-          .select({ articleId: Schema.newspaperArticles.articleId })
-          .from(Schema.newspaperArticles)
-          .innerJoin(Schema.newspapers, eq(Schema.newspapers.id, Schema.newspaperArticles.newspaperId))
-          .where(
-            and(
-              eq(Schema.newspaperArticles.articleId, Schema.articles.id),
-              eq(Schema.newspapers.status, Newspapers.VO.NewspaperStatusEnum.scheduled),
-              gt(Schema.newspapers.createdAt, since.ms),
-            ),
-          ),
-      ),
+      or(isNull(Schema.articles.reservedAt), lte(Schema.articles.reservedAt, since.ms)),
     );
 
     const articles = await db.query.articles.findMany({

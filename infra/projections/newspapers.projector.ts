@@ -49,6 +49,11 @@ export class NewspapersProjector {
       .values(
         event.payload.articleIds.map((articleId) => ({ newspaperId: event.payload.newspaperId, articleId })),
       );
+
+    await db
+      .update(Schema.articles)
+      .set({ reservedBy: event.payload.newspaperId, reservedAt: event.createdAt })
+      .where(inArray(Schema.articles.id, event.payload.articleIds));
   }
 
   async onNewspaperSentEvent(event: Newspapers.Events.NewspaperSentEventType) {
@@ -61,6 +66,11 @@ export class NewspapersProjector {
           eq(Schema.newspapers.userId, event.payload.userId),
         ),
       );
+
+    await db
+      .update(Schema.articles)
+      .set({ reservedBy: null, reservedAt: null })
+      .where(eq(Schema.articles.reservedBy, event.payload.newspaperId));
   }
 
   async onNewspaperFailedEvent(event: Newspapers.Events.NewspaperFailedEventType) {
@@ -73,6 +83,11 @@ export class NewspapersProjector {
           eq(Schema.newspapers.userId, event.payload.userId),
         ),
       );
+
+    await db
+      .update(Schema.articles)
+      .set({ reservedBy: null, reservedAt: null })
+      .where(eq(Schema.articles.reservedBy, event.payload.newspaperId));
   }
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
