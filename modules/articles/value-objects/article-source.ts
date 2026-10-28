@@ -1,5 +1,5 @@
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
-import { SourceId } from "+sources/value-objects";
 import { ArticleSourceTypeEnum } from "./article-source-type";
 
 export const ArticleSourceError = { invalid: "article.source.invalid" };
@@ -7,7 +7,7 @@ export const ArticleSourceError = { invalid: "article.source.invalid" };
 const ArticleSourceWeb = v.object({ type: v.literal(ArticleSourceTypeEnum.web) }, ArticleSourceError.invalid);
 
 const ArticleSourceRss = v.object(
-  { type: v.literal(ArticleSourceTypeEnum.rss), sourceId: SourceId },
+  { type: v.literal(ArticleSourceTypeEnum.rss), sourceId: bg.UUID },
   ArticleSourceError.invalid,
 );
 
