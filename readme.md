@@ -47,6 +47,25 @@ Master key fils hould include 64 hex characters
 bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --input /project/path/.env.production --output /project/path/infra/secrets.enc
 ```
 
+## Bounded contexts:
+
+```mermaid
+graph LR
+  articles --> auth
+  assessments --> articles
+  assessments --> auth
+  newspapers --> articles
+  newspapers --> auth
+  newspapers --> preferences
+  notifications --> articles
+  notifications --> auth
+  notifications --> preferences
+  notifications --> statistics
+  sources --> articles
+  sources --> auth
+  statistics --> auth
+```
+
 ## Domain:
 
 ```
@@ -352,27 +371,6 @@ modules/
 │   └── services
 │       └── statistics-added-per-day-calculator.ts
 └── supported-languages.ts
-```
-
-## Bounded contexts:
-
-```mermaid
-graph LR
-  languages
-  articles --> auth
-  assessments --> articles
-  assessments --> auth
-  newspapers --> articles
-  newspapers --> auth
-  newspapers --> preferences
-  notifications --> articles
-  notifications --> auth
-  notifications --> preferences
-  notifications --> statistics
-  notifications --> supported-languages
-  sources --> articles
-  sources --> auth
-  statistics --> auth
 ```
 
 ## App:
