@@ -99,6 +99,8 @@ modules/
 │   │   ├── ARTICLE_ADDED_EVENT.ts
 │   │   ├── ARTICLE_DELIVERED_EVENT.ts
 │   │   ├── ARTICLE_DISMISSED_EVENT.ts
+│   │   ├── ARTICLE_FAVORITE_ADDED_EVENT.ts
+│   │   ├── ARTICLE_FAVORITE_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_ADDED_EVENT.ts
 │   │   ├── ARTICLE_HOST_BLACKLIST_HOST_REMOVED_EVENT.ts
 │   │   ├── ARTICLE_OPENED_EVENT.ts
@@ -112,6 +114,9 @@ modules/
 │   │   ├── article-host-blacklist-host-exists.ts
 │   │   ├── article-host-blacklist-host-is-unique.ts
 │   │   ├── article-host-not-blacklisted.ts
+│   │   ├── article-is-archived.ts
+│   │   ├── article-is-favorite.ts
+│   │   ├── article-is-not-favorite.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
 │   │   ├── article-ownership-exists.ts
@@ -152,6 +157,7 @@ modules/
 │       ├── article-archive-status.validation.ts
 │       ├── article-description.ts
 │       ├── article-description.validation.ts
+│       ├── article-favorite-stream.ts
 │       ├── article-host-blacklist-stream.ts
 │       ├── article-host.ts
 │       ├── article-host.validation.ts

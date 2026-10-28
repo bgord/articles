@@ -4,6 +4,7 @@ export * from "./article-archive-search";
 export * from "./article-archive-status";
 export * from "./article-archive-status.validation";
 export * from "./article-description";
+export * from "./article-favorite-stream";
 export * from "./article-host";
 export * from "./article-host-blacklist-stream";
 export * from "./article-id";
