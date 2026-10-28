@@ -206,20 +206,20 @@ export const sourcePageCandidatesWithoutDiscovered = [
   v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
 ];
 
-export const sourceFailure = {
+export const sourceCrawlFailure = {
   since: T0.subtract(tools.Duration.Days(2)).ms,
   error: "timeout.cancellable.exceeded",
-} satisfies Sources.Services.SourceFailureRecord;
+} satisfies Sources.Services.SourceCrawlFailureRecord;
 
-export const sourceFailureAtThreshold = {
+export const sourceCrawlFailureAtThreshold = {
   since: T0.subtract(tools.Duration.Days(1)).ms,
   error: "timeout.cancellable.exceeded",
-} satisfies Sources.Services.SourceFailureRecord;
+} satisfies Sources.Services.SourceCrawlFailureRecord;
 
-export const sourceFailureBelowThreshold = {
+export const sourceCrawlFailureBelowThreshold = {
   since: T0.subtract(tools.Duration.Hours(1)).ms,
   error: "timeout.cancellable.exceeded",
-} satisfies Sources.Services.SourceFailureRecord;
+} satisfies Sources.Services.SourceCrawlFailureRecord;
 
 export const sourceArticleCounts = {
   total: tools.Int.nonNegative(10),

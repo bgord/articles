@@ -361,9 +361,9 @@ modules/
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-add-availability.ts
 │   │   ├── source-cadence.ts
+│   │   ├── source-crawl-failure.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
-│   │   ├── source-failure.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
