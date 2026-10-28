@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { SourceCadenceView } from "../../modules/sources/queries/list-sources";
+import type { SourceCadenceView } from "../../modules/sources/services/source-cadence";
 
 export function useDaysNoun() {
   const t = bg.useTranslations();

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import * as tools from "@bgord/tools";
 import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
@@ -67,5 +68,15 @@ describe("SourceCadence", () => {
     const result = Sources.Services.SourceCadence.from(mocks.sourceRecent.single, mocks.T0.ms);
 
     expect(result).toEqual(Sources.VO.SourceCadenceEnum.occasional);
+  });
+
+  test("view - happy path", () => {
+    const result = Sources.Services.SourceCadence.view(mocks.sourceRecent.single, mocks.T0.ms);
+
+    expect(result).toEqual({
+      value: Sources.VO.SourceCadenceEnum.occasional,
+      recent: mocks.sourceRecent.single,
+      window: tools.Int.positive(30),
+    });
   });
 });

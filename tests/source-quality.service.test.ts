@@ -93,4 +93,14 @@ describe("SourceQuality", () => {
 
     expect(quality.view()).toEqual({ value: tools.Int.nonNegative(0), alarming: true });
   });
+
+  test("counts - happy path", () => {
+    const quality = new Sources.Services.SourceQuality(mocks.sourceArticleCounts);
+
+    expect(quality.counts()).toEqual({
+      kept: tools.Int.nonNegative(4),
+      considered: tools.Int.nonNegative(8),
+      window: tools.Int.positive(90),
+    });
+  });
 });

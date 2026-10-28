@@ -1,5 +1,11 @@
-import type * as tools from "@bgord/tools";
+import * as tools from "@bgord/tools";
 import * as VO from "+sources/value-objects";
+
+export type SourceCadenceView = {
+  value: VO.SourceCadenceEnum;
+  recent: tools.IntegerNonNegativeType;
+  window: tools.IntegerPositiveType;
+};
 
 export class SourceCadence {
   static from(
@@ -20,5 +26,16 @@ export class SourceCadence {
     if (perWeek >= 1) return VO.SourceCadenceEnum.weekly;
 
     return VO.SourceCadenceEnum.occasional;
+  }
+
+  static view(
+    recent: tools.IntegerNonNegativeType,
+    lastAddedAt: tools.TimestampValueType | null,
+  ): SourceCadenceView {
+    return {
+      value: SourceCadence.from(recent, lastAddedAt),
+      recent,
+      window: tools.Int.positive(VO.SourceRecentWindow.days),
+    };
   }
 }

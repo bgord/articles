@@ -9,19 +9,25 @@ export type SourceArticleCounts = {
 
 export type SourceQualityView = { value: tools.IntegerNonNegativeType | null; alarming: boolean };
 
+export type SourceCounts = {
+  kept: tools.IntegerNonNegativeType;
+  considered: tools.IntegerNonNegativeType;
+  window: tools.IntegerPositiveType;
+};
+
 export class SourceQuality {
   static readonly WINDOW = tools.Duration.Days(90);
 
   static readonly ALARM_CONSIDERED_THRESHOLD = 10;
 
-  constructor(private readonly counts: SourceArticleCounts) {}
+  constructor(private readonly articles: SourceArticleCounts) {}
 
   kept(): tools.IntegerNonNegativeType {
-    return tools.Int.nonNegative(this.counts.read + this.counts.delivered);
+    return tools.Int.nonNegative(this.articles.read + this.articles.delivered);
   }
 
   considered(): tools.IntegerNonNegativeType {
-    return tools.Int.nonNegative(this.counts.total - this.counts.unread);
+    return tools.Int.nonNegative(this.articles.total - this.articles.unread);
   }
 
   value(): tools.IntegerNonNegativeType | null {
@@ -36,5 +42,13 @@ export class SourceQuality {
 
   view(): SourceQualityView {
     return { value: this.value(), alarming: this.isAlarming() };
+  }
+
+  counts(): SourceCounts {
+    return {
+      kept: this.kept(),
+      considered: this.considered(),
+      window: tools.Int.positive(SourceQuality.WINDOW.days),
+    };
   }
 }
