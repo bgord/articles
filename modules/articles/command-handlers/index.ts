@@ -2,6 +2,7 @@ export * from "./handleArticleAddCommand";
 export * from "./handleArticleDeliverCommand";
 export * from "./handleArticleDismissCommand";
 export * from "./handleArticleFavoriteAddCommand";
+export * from "./handleArticleFavoriteRemoveCommand";
 export * from "./handleArticleHostBlacklistHostAddCommand";
 export * from "./handleArticleHostBlacklistHostRemoveCommand";
 export * from "./handleArticleOpenCommand";
