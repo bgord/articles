@@ -166,8 +166,7 @@ modules/
 │   │   ├── ARTICLE_INTEREST_PREDICT_JOB.ts
 │   │   └── INTEREST_MODEL_TRAIN_JOB.ts
 │   ├── open-host-queries
-│   │   ├── list-article-clickbaits.ts
-│   │   └── list-article-interests.ts
+│   │   ├── article-assessments-reader.ts
 │   ├── policies
 │   │   ├── article-clickbait-assessment-scheduler.ts
 │   │   ├── article-interest-prediction-scheduler.ts
@@ -183,6 +182,8 @@ modules/
 │   │   └── list-interest-training-samples.ts
 │   ├── services
 │   │   ├── article-assessment-text.ts
+│   │   ├── article-assessments-reader.ts
+│   │   ├── article-assessments.ts
 │   │   ├── interest-band.ts
 │   │   ├── interest-labeler.ts
 │   │   └── interest-training-set.ts
