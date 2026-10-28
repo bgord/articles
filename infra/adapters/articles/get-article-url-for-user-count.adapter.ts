@@ -5,7 +5,7 @@ import type * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class GetArticleUrlForOwnerCountQueryDrizzle implements Articles.Queries.GetArticleUrlForOwnerCount {
+class GetArticleUrlForUserCountQueryDrizzle implements Articles.Queries.GetArticleUrlForUserCount {
   async execute(
     userId: Auth.VO.UserIdType,
     url: Articles.VO.ArticleUrlValueType,
@@ -24,4 +24,4 @@ class GetArticleUrlForOwnerCountQueryDrizzle implements Articles.Queries.GetArti
   }
 }
 
-export const GetArticleUrlForOwnerCountQuery = new GetArticleUrlForOwnerCountQueryDrizzle();
+export const GetArticleUrlForUserCountQuery = new GetArticleUrlForUserCountQueryDrizzle();

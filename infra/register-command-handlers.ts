@@ -40,7 +40,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       repo: Adapters.Articles.ArticleRepository,
       MetatagsScraper: Adapters.Articles.MetatagsScraper,
       ArticleUrlNormalizer: new ArticlesServices.ArticleUrlNormalizerMarketingParamsStrategy(),
-      GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
+      GetArticleUrlForUserCountQuery: Adapters.Articles.GetArticleUrlForUserCountQuery,
       ListArticleHostBlacklistQuery: Adapters.Articles.ListArticleHostBlacklistQuery,
       ListArticleTitleBlacklistQuery: Adapters.Articles.ListArticleTitleBlacklistQuery,
     }),
@@ -88,7 +88,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommandHandlers.handleArticleRestoreCommand({
       ...deps,
       repo: Adapters.Articles.ArticleRepository,
-      GetArticleUrlForOwnerCountQuery: Adapters.Articles.GetArticleUrlForOwnerCountQuery,
+      GetArticleUrlForUserCountQuery: Adapters.Articles.GetArticleUrlForUserCountQuery,
     }),
   );
 
@@ -139,7 +139,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       ...deps,
       repo: Adapters.Sources.SourceRepository,
       SourceUrlResolver: new SourcesServices.SourceUrlResolver(Adapters.Sources),
-      GetSourceUrlForOwnerCountQuery: Adapters.Sources.GetSourceUrlForOwnerCountQuery,
+      GetSourceUrlForUserCountQuery: Adapters.Sources.GetSourceUrlForUserCountQuery,
     }),
   );
 

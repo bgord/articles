@@ -19,7 +19,7 @@ type Dependencies = {
   repo: Articles.Ports.ArticleRepositoryPort;
   MetatagsScraper: Articles.Ports.MetatagsScraperPort;
   ArticleUrlNormalizer: ArticleUrlNormalizerStrategy;
-  GetArticleUrlForOwnerCountQuery: Articles.Queries.GetArticleUrlForOwnerCount;
+  GetArticleUrlForUserCountQuery: Articles.Queries.GetArticleUrlForUserCount;
   ListArticleHostBlacklistQuery: Articles.Queries.ListArticleHostBlacklist;
   ListArticleTitleBlacklistQuery: Articles.Queries.ListArticleTitleBlacklist;
 };
@@ -40,7 +40,7 @@ export const handleArticleAddCommand =
     const url = ArticleUrl.fromString(command.payload.url, deps.ArticleUrlNormalizer);
     const { status, invariant } = uniqueness[command.payload.source.type];
 
-    const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
+    const count = await deps.GetArticleUrlForUserCountQuery.execute(
       command.payload.userId,
       url.get(),
       status,

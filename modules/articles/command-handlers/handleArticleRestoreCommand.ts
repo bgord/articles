@@ -7,7 +7,7 @@ type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   repo: Articles.Ports.ArticleRepositoryPort;
-  GetArticleUrlForOwnerCountQuery: Articles.Queries.GetArticleUrlForOwnerCount;
+  GetArticleUrlForUserCountQuery: Articles.Queries.GetArticleUrlForUserCount;
 };
 
 export const handleArticleRestoreCommand =
@@ -16,7 +16,7 @@ export const handleArticleRestoreCommand =
     command.revision.validate(article.revision.value);
     article.restore(command.payload.requesterId);
 
-    const count = await deps.GetArticleUrlForOwnerCountQuery.execute(
+    const count = await deps.GetArticleUrlForUserCountQuery.execute(
       command.payload.requesterId,
       article.url,
       ArticleStatusEnum.unread,

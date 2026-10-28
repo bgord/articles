@@ -208,7 +208,7 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     const count = spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(1),
       ),
     );
@@ -264,7 +264,7 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
       ),
     );
@@ -306,7 +306,7 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
       ),
     );
@@ -362,7 +362,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
       ),
     );
@@ -424,7 +424,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     const clear = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear").mockResolvedValue());
     spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
       ),
     );
@@ -483,7 +483,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue([mocks.sourceCrawlWindowItemInvalidCommentsUrl]);
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
-      spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(0),
       ),
     );

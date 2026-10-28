@@ -68,7 +68,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Sources.GetSourceUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Sources.GetSourceUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(1));
 
     const response = await server.request(
@@ -91,7 +91,7 @@ describe(`POST ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.sourceId);
     spies
-      .use(spyOn(di.Adapters.Sources.GetSourceUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Sources.GetSourceUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
 
     const response = await server.request(
@@ -122,7 +122,7 @@ describe(`POST ${url}`, async () => {
       return [];
     });
     const count = spies
-      .use(spyOn(di.Adapters.Sources.GetSourceUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Sources.GetSourceUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
 
     const response = await server.request(

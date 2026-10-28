@@ -46,7 +46,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(1));
 
     const response = await server.request(
@@ -68,7 +68,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
@@ -95,7 +95,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
@@ -123,7 +123,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
@@ -151,7 +151,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
@@ -183,18 +183,16 @@ describe(`POST ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleHostBlacklistResponse);
-    spies
-      .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
-      .mockResolvedValue({
-        title: mocks.articleTitle,
-        description: mocks.articleDescription,
-        readingTime: mocks.articleReadingTime,
-      });
+    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      readingTime: mocks.articleReadingTime,
+    });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistResponse);
@@ -220,7 +218,7 @@ describe(`POST ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
@@ -251,18 +249,16 @@ describe(`POST ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleHostBlacklistResponse);
-    spies
-      .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
-      .mockResolvedValue({
-        title: mocks.articleTitle,
-        description: mocks.articleDescription,
-        readingTime: mocks.articleReadingTime,
-      });
+    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      readingTime: mocks.articleReadingTime,
+    });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistResponse);

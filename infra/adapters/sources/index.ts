@@ -5,7 +5,7 @@ import { createFeedLinkDiscoverer } from "./feed-link-discoverer.adapter";
 import { createFeedReader } from "./feed-reader.adapter";
 import { GetActiveSourceQuery } from "./get-active-source.adapter";
 import { createGetSourceQuery } from "./get-source.adapter";
-import { GetSourceUrlForOwnerCountQuery } from "./get-source-url-for-owner-count.adapter";
+import { GetSourceUrlForUserCountQuery } from "./get-source-url-for-user-count.adapter";
 import { ListActiveSourceIdsQuery } from "./list-active-source-ids.adapter";
 import { createListSourcesQuery } from "./list-sources.adapter";
 import { createSourceCrawlFailures } from "./source-crawl-failures.adapter";
@@ -28,7 +28,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     FeedReader: createFeedReader(Env, deps),
     GetActiveSourceQuery,
     GetSourceQuery: createGetSourceQuery({ ListSourcesQuery }),
-    GetSourceUrlForOwnerCountQuery,
+    GetSourceUrlForUserCountQuery,
     ListActiveSourceIdsQuery,
     ListSourcesQuery,
     SourceCrawlFailures: createSourceCrawlFailures(deps),

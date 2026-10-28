@@ -138,7 +138,7 @@ modules/
 │   │   ├── get-article-facts.ts
 │   │   ├── get-article-host-blacklist-host-count.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
-│   │   ├── get-article-url-for-owner-count.ts
+│   │   ├── get-article-url-for-user-count.ts
 │   │   ├── get-favorite-article-count.ts
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
@@ -351,7 +351,7 @@ modules/
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
-│   │   ├── get-source-url-for-owner-count.ts
+│   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
 │   │   └── list-sources.ts
@@ -441,7 +441,7 @@ infra/
 │   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
-│   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── get-article-url-for-user-count.adapter.ts
 │   │   ├── get-favorite-article-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
@@ -491,7 +491,7 @@ infra/
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── get-active-source.adapter.ts
-│   │   ├── get-source-url-for-owner-count.adapter.ts
+│   │   ├── get-source-url-for-user-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
 │   │   ├── list-sources.adapter.ts

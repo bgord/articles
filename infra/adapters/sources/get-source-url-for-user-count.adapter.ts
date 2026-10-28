@@ -5,7 +5,7 @@ import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class GetSourceUrlForOwnerCountQueryDrizzle implements Sources.Queries.GetSourceUrlForOwnerCount {
+class GetSourceUrlForUserCountQueryDrizzle implements Sources.Queries.GetSourceUrlForUserCount {
   async execute(
     userId: Auth.VO.UserIdType,
     url: Sources.VO.SourceUrlType,
@@ -23,4 +23,4 @@ class GetSourceUrlForOwnerCountQueryDrizzle implements Sources.Queries.GetSource
   }
 }
 
-export const GetSourceUrlForOwnerCountQuery = new GetSourceUrlForOwnerCountQueryDrizzle();
+export const GetSourceUrlForUserCountQuery = new GetSourceUrlForUserCountQueryDrizzle();

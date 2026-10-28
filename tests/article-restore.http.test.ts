@@ -104,7 +104,7 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(1));
 
     const response = await server.request(
@@ -139,7 +139,7 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
 
     const response = await server.request(
@@ -159,7 +159,7 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleUrlForOwnerCountQuery, "execute"))
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
 
     const response = await server.request(

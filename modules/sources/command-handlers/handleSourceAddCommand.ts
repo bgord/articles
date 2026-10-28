@@ -10,14 +10,14 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   repo: Sources.Ports.SourceRepositoryPort;
   SourceUrlResolver: SourceUrlResolver;
-  GetSourceUrlForOwnerCountQuery: Sources.Queries.GetSourceUrlForOwnerCount;
+  GetSourceUrlForUserCountQuery: Sources.Queries.GetSourceUrlForUserCount;
 };
 
 export const handleSourceAddCommand =
   (deps: Dependencies) => async (command: Sources.Commands.SourceAddCommandType) => {
     const url = await deps.SourceUrlResolver.resolve(command.payload.url);
 
-    const count = await deps.GetSourceUrlForOwnerCountQuery.execute(command.payload.userId, url);
+    const count = await deps.GetSourceUrlForUserCountQuery.execute(command.payload.userId, url);
 
     SourceUrlIsUnique.enforce({ count });
 
