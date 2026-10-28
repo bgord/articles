@@ -29,7 +29,7 @@ export type ArticleListItem = {
 
 export type ArticleUnreadListItem = ArticleListItem & {
   homepage: { url: string; host: string };
-  actions: { sourceAdd: bg.ActionState };
+  actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 
 export type ArticleUnreadPage = bg.Page<ArticleUnreadListItem, VO.ArticleUnreadCursorType>;

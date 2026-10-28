@@ -159,7 +159,7 @@ const articleListItem = {
 export const articleUnreadListItem = {
   ...articleListItem,
   homepage: { url: "https://example.com", host: "example.com" },
-  actions: { sourceAdd: actionAvailable },
+  actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem;
 
 const articleListSourceRss = {

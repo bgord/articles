@@ -71,11 +71,12 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     const entries = articles.map(({ rssSource, ...article }): Articles.Queries.ArticleUnreadListItem => {
       const { origin, host } = new URL(article.url);
       const url = Articles.VO.ArticleUrl.fromValue(article.url);
+      const kind = Articles.Services.ArticleKind.from(url);
 
       return {
         ...article,
         url: url.parts(),
-        kind: Articles.Services.ArticleKind.from(url),
+        kind,
         homepage: { url: origin, host },
         source: ArticleListSourceMapper.from(rssSource),
         actions: {
@@ -84,6 +85,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
             sourceUrls,
             hostsWithoutFeed,
           }).calculate(),
+          newspaperAdd: bg.ActionState.of(Newspapers.Invariants.NewspaperArticleIsLegible.passes({ kind })),
         },
       };
     });
