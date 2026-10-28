@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
 import * as ui from "../components";
 import { ArticleUndoContext, useArticleUndoState } from "../hooks/use-article-undo";
 import { NewspaperContext, useNewspaperState } from "../hooks/use-newspaper";
@@ -14,8 +15,15 @@ export function Inbox() {
   const router = useRouter();
   const newspaper = useNewspaperState();
   const undo = useArticleUndoState();
+  const { articles } = inboxRoute.useLoaderData();
 
   bg.useOnVisible(() => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id }));
+
+  useEffect(() => {
+    if ("setAppBadge" in navigator && "Notification" in window && Notification.permission === "granted") {
+      navigator.setAppBadge(articles.count);
+    }
+  }, [articles.count]);
 
   return (
     <NewspaperContext.Provider value={newspaper}>
