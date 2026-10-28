@@ -196,8 +196,9 @@ export const articleContentWithoutTitle = {
 export const articleArchiveItem = {
   ...articleListItem,
   status: Articles.VO.ArticleStatusEnum.read,
+  favorite: false,
   updatedAt: T0.ms,
-  actions: { restore: actionUnavailable },
+  actions: { restore: actionUnavailable, favoriteAdd: actionAvailable, favoriteRemove: actionUnavailable },
 } satisfies Articles.Queries.ArticleArchiveItem<ArticleListSource>;
 
 const sourceArticle = {
