@@ -4,7 +4,7 @@ import { ArticleFavoriteRemovedEvent } from "../events/ARTICLE_FAVORITE_REMOVED_
 import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
 import { ArticleIsArchived } from "../invariants/article-is-archived";
 import { ArticleIsFavorite } from "../invariants/article-is-favorite";
-import { ArticleOwnershipExists } from "../invariants/article-ownership-exists";
+import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleFavoriteStream } from "../value-objects/article-favorite-stream";
 
 type Dependencies = {
@@ -12,13 +12,13 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Events.ArticleFavoriteRemovedEventType>;
-  GetArticleOwnershipQuery: Articles.Queries.GetArticleOwnership;
+  GetArticleFactsQuery: Articles.Queries.GetArticleFacts;
 };
 
 export const handleArticleFavoriteRemoveCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleFavoriteRemoveCommandType) => {
-    const { article } = ArticleOwnershipExists.enforce({
-      article: await deps.GetArticleOwnershipQuery.execute(command.payload.articleId),
+    const { article } = ArticleFactsExist.enforce({
+      article: await deps.GetArticleFactsQuery.execute(command.payload.articleId),
     });
     ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: command.payload.requesterId });
     ArticleIsArchived.enforce({ status: article.status });

@@ -49,11 +49,11 @@ describe("POST /api/articles/:articleId/open", async () => {
     await testcases.assertErrorResponse(response, 400, "article.open.target.invalid");
   });
 
-  test("ArticleOwnershipExists", async () => {
+  test("ArticleFactsExist", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
-    spies.use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute")).mockResolvedValue(null);
+    spies.use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute")).mockResolvedValue(null);
 
     const response = await server.request(
       url,
@@ -74,8 +74,8 @@ describe("POST /api/articles/:articleId/open", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
 
     const response = await server.request(
       url,
@@ -96,8 +96,8 @@ describe("POST /api/articles/:articleId/open", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
 
     const response = await server.request(
       url,
@@ -118,8 +118,8 @@ describe("POST /api/articles/:articleId/open", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
 
     const response = await server.request(
       url,
@@ -140,8 +140,8 @@ describe("POST /api/articles/:articleId/open", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
 
     const response = await server.request(
       url,

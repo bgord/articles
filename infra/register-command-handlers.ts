@@ -50,7 +50,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_OPEN_COMMAND,
     ArticlesCommandHandlers.handleArticleOpenCommand({
       ...deps,
-      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
     }),
   );
 
@@ -58,7 +58,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_FAVORITE_ADD_COMMAND,
     ArticlesCommandHandlers.handleArticleFavoriteAddCommand({
       ...deps,
-      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
     }),
   );
 
@@ -66,7 +66,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_FAVORITE_REMOVE_COMMAND,
     ArticlesCommandHandlers.handleArticleFavoriteRemoveCommand({
       ...deps,
-      GetArticleOwnershipQuery: Adapters.Articles.GetArticleOwnershipQuery,
+      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
     }),
   );
 
@@ -153,7 +153,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     NewspapersCommands.NEWSPAPER_SEND_COMMAND,
     NewspapersCommandHandlers.handleNewspaperSendCommand({
       ...deps,
-      GetArticleOwnershipOHQ: Adapters.Articles.GetArticleOwnershipQuery,
+      GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
       GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
       NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
     }),

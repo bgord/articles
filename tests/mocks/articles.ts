@@ -443,36 +443,36 @@ export const GenericArticleCommentsOpenedEvent = {
   payload: { articleId, target: Articles.VO.ArticleOpenTargetOptions.comments, requesterId: userId },
 } satisfies Articles.Events.ArticleOpenedEventType;
 
-export const articleOwnership = {
+export const articleFacts = {
   status: Articles.VO.ArticleStatusEnum.unread,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
   favorite: false,
-} satisfies Articles.Queries.ArticleOwnership;
+} satisfies Articles.Queries.ArticleFacts;
 
-export const articleOwnershipRead = {
+export const articleFactsRead = {
   status: Articles.VO.ArticleStatusEnum.read,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
   favorite: false,
-} satisfies Articles.Queries.ArticleOwnership;
+} satisfies Articles.Queries.ArticleFacts;
 
-export const articleOwnershipDismissed = {
+export const articleFactsDismissed = {
   status: Articles.VO.ArticleStatusEnum.dismissed,
   kind: Articles.VO.ArticleKindEnum.article,
   userId,
   favorite: false,
-} satisfies Articles.Queries.ArticleOwnership;
+} satisfies Articles.Queries.ArticleFacts;
 
-export const articleOwnershipFavorite = {
-  ...articleOwnershipRead,
+export const articleFactsFavorite = {
+  ...articleFactsRead,
   favorite: true,
-} satisfies Articles.Queries.ArticleOwnership;
+} satisfies Articles.Queries.ArticleFacts;
 
-export const articleOwnershipVideo = {
-  ...articleOwnership,
+export const articleFactsVideo = {
+  ...articleFacts,
   kind: Articles.VO.ArticleKindEnum.video,
-} satisfies Articles.Queries.ArticleOwnership;
+} satisfies Articles.Queries.ArticleFacts;
 
 export const articleHtmlEncodedMetatags =
   '<html><head><meta property="og:title" content="Cats &amp; dogs"><meta property="og:description" content="It&#39;s &quot;fine&quot;"></head></html>';

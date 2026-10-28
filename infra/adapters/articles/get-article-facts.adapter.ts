@@ -3,8 +3,8 @@ import * as Articles from "+articles";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class GetArticleOwnershipQueryDrizzle implements Articles.Queries.GetArticleOwnership {
-  async execute(articleId: Articles.VO.ArticleIdType): Promise<Articles.Queries.ArticleOwnership | null> {
+class GetArticleFactsQueryDrizzle implements Articles.Queries.GetArticleFacts {
+  async execute(articleId: Articles.VO.ArticleIdType): Promise<Articles.Queries.ArticleFacts | null> {
     const [article] = await db
       .select({
         status: Schema.articles.status,
@@ -28,4 +28,4 @@ class GetArticleOwnershipQueryDrizzle implements Articles.Queries.GetArticleOwne
   }
 }
 
-export const GetArticleOwnershipQuery = new GetArticleOwnershipQueryDrizzle();
+export const GetArticleFactsQuery = new GetArticleFactsQueryDrizzle();

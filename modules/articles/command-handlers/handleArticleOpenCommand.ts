@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { ArticleOpenedEvent } from "../events/ARTICLE_OPENED_EVENT";
 import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
-import { ArticleOwnershipExists } from "../invariants/article-ownership-exists";
+import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleSignalsStream } from "../value-objects/article-signals-stream";
 
 type Dependencies = {
@@ -10,13 +10,13 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Events.ArticleOpenedEventType>;
-  GetArticleOwnershipQuery: Articles.Queries.GetArticleOwnership;
+  GetArticleFactsQuery: Articles.Queries.GetArticleFacts;
 };
 
 export const handleArticleOpenCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleOpenCommandType) => {
-    const { article } = ArticleOwnershipExists.enforce({
-      article: await deps.GetArticleOwnershipQuery.execute(command.payload.articleId),
+    const { article } = ArticleFactsExist.enforce({
+      article: await deps.GetArticleFactsQuery.execute(command.payload.articleId),
     });
     ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: command.payload.requesterId });
 

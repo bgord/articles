@@ -95,11 +95,11 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("ArticleOwnershipExists", async () => {
+  test("ArticleFactsExist", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
-    spies.use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute")).mockResolvedValue(null);
+    spies.use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute")).mockResolvedValue(null);
 
     const response = await server.request(
       url,
@@ -120,8 +120,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
 
     const response = await server.request(
       url,
@@ -142,8 +142,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnershipRead);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFactsRead);
 
     const response = await server.request(
       url,
@@ -164,8 +164,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnershipDismissed);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFactsDismissed);
 
     const response = await server.request(
       url,
@@ -186,8 +186,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnershipVideo);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFactsVideo);
 
     const response = await server.request(
       url,
@@ -208,8 +208,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(1));
@@ -233,8 +233,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));
@@ -261,8 +261,8 @@ describe(`POST ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.newspaperId);
     spies
-      .use(spyOn(di.Adapters.Articles.GetArticleOwnershipQuery, "execute"))
-      .mockResolvedValue(mocks.articleOwnership);
+      .use(spyOn(di.Adapters.Articles.GetArticleFactsQuery, "execute"))
+      .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetReservedArticleCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(0));

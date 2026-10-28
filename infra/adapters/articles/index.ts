@@ -3,8 +3,8 @@ import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
 import { GetArticleContentQuery } from "./get-article-content.adapter";
+import { GetArticleFactsQuery } from "./get-article-facts.adapter";
 import { GetArticleHostBlacklistHostCountQuery } from "./get-article-host-blacklist-host-count.adapter";
-import { GetArticleOwnershipQuery } from "./get-article-ownership.adapter";
 import { GetArticleTitleBlacklistTokenCountQuery } from "./get-article-title-blacklist-token-count.adapter";
 import { GetArticleUrlForOwnerCountQuery } from "./get-article-url-for-owner-count.adapter";
 import { GetFavoriteArticleCountQuery } from "./get-favorite-article-count.adapter";
@@ -26,8 +26,8 @@ type Dependencies = {
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
     GetArticleContentQuery,
+    GetArticleFactsQuery,
     GetArticleHostBlacklistHostCountQuery,
-    GetArticleOwnershipQuery,
     GetArticleTitleBlacklistTokenCountQuery,
     GetArticleUrlForOwnerCountQuery,
     GetFavoriteArticleCountQuery,

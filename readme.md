@@ -115,6 +115,7 @@ modules/
 │   ├── invariants
 │   │   ├── article-belongs-to-user.ts
 │   │   ├── article-exists.ts
+│   │   ├── article-facts-exist.ts
 │   │   ├── article-host-blacklist-host-exists.ts
 │   │   ├── article-host-blacklist-host-is-unique.ts
 │   │   ├── article-host-not-blacklisted.ts
@@ -123,7 +124,6 @@ modules/
 │   │   ├── article-is-not-favorite.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
-│   │   ├── article-ownership-exists.ts
 │   │   ├── article-title-blacklist-token-exists.ts
 │   │   ├── article-title-blacklist-token-is-unique.ts
 │   │   ├── article-title-not-blacklisted.ts
@@ -135,8 +135,8 @@ modules/
 │   │   └── metatags-scraper.ts
 │   ├── queries
 │   │   ├── get-article-content.ts
+│   │   ├── get-article-facts.ts
 │   │   ├── get-article-host-blacklist-host-count.ts
-│   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
 │   │   ├── get-favorite-article-count.ts
@@ -438,8 +438,8 @@ infra/
 │   ├── articles
 │   │   ├── article-list-source.mapper.ts
 │   │   ├── get-article-content.adapter.ts
+│   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
-│   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
 │   │   ├── get-favorite-article-count.adapter.ts

@@ -4,7 +4,7 @@ import { ArticleFavoriteAddedEvent } from "../events/ARTICLE_FAVORITE_ADDED_EVEN
 import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
 import { ArticleIsArchived } from "../invariants/article-is-archived";
 import { ArticleIsNotFavorite } from "../invariants/article-is-not-favorite";
-import { ArticleOwnershipExists } from "../invariants/article-ownership-exists";
+import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleFavoriteStream } from "../value-objects/article-favorite-stream";
 
 type Dependencies = {
@@ -12,13 +12,13 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Events.ArticleFavoriteAddedEventType>;
-  GetArticleOwnershipQuery: Articles.Queries.GetArticleOwnership;
+  GetArticleFactsQuery: Articles.Queries.GetArticleFacts;
 };
 
 export const handleArticleFavoriteAddCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleFavoriteAddCommandType) => {
-    const { article } = ArticleOwnershipExists.enforce({
-      article: await deps.GetArticleOwnershipQuery.execute(command.payload.articleId),
+    const { article } = ArticleFactsExist.enforce({
+      article: await deps.GetArticleFactsQuery.execute(command.payload.articleId),
     });
     ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: command.payload.requesterId });
     ArticleIsArchived.enforce({ status: article.status });

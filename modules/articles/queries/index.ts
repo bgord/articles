@@ -1,6 +1,6 @@
 export * from "./get-article-content";
+export * from "./get-article-facts";
 export * from "./get-article-host-blacklist-host-count";
-export * from "./get-article-ownership";
 export * from "./get-article-title-blacklist-token-count";
 export * from "./get-article-url-for-owner-count";
 export * from "./get-favorite-article-count";

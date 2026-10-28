@@ -1,5 +1,6 @@
 export * from "./article-belongs-to-user";
 export * from "./article-exists";
+export * from "./article-facts-exist";
 export * from "./article-host-blacklist-host-exists";
 export * from "./article-host-blacklist-host-is-unique";
 export * from "./article-host-not-blacklisted";
@@ -8,7 +9,6 @@ export * from "./article-is-favorite";
 export * from "./article-is-not-favorite";
 export * from "./article-is-restorable";
 export * from "./article-is-unread";
-export * from "./article-ownership-exists";
 export * from "./article-title-blacklist-token-exists";
 export * from "./article-title-blacklist-token-is-unique";
 export * from "./article-title-not-blacklisted";
