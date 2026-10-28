@@ -139,6 +139,7 @@ modules/
 │   │   ├── get-article-ownership.ts
 │   │   ├── get-article-title-blacklist-token-count.ts
 │   │   ├── get-article-url-for-owner-count.ts
+│   │   ├── get-favorite-article-count.ts
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
 │   │   ├── list-article-host-blacklist.ts
@@ -440,6 +441,7 @@ infra/
 │   │   ├── get-article-ownership.adapter.ts
 │   │   ├── get-article-title-blacklist-token-count.adapter.ts
 │   │   ├── get-article-url-for-owner-count.adapter.ts
+│   │   ├── get-favorite-article-count.adapter.ts
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-host-blacklist.adapter.ts
