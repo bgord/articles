@@ -8,7 +8,8 @@ import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
-import { NewspaperFile, type ReadableArticle } from "../services/newspaper-file";
+import type { ReadableArticle } from "../ports/article-content-reader";
+import { NewspaperFile } from "../services/newspaper-file";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 

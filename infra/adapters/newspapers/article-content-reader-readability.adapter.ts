@@ -10,7 +10,7 @@ type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 export class ArticleContentReaderReadabilityAdapter implements Newspapers.Ports.ArticleContentReaderPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async read(url: ArticlesVO.ArticleUrlValueType): Promise<Newspapers.Services.ReadableArticle | null> {
+  async read(url: ArticlesVO.ArticleUrlValueType): Promise<Newspapers.Ports.ReadableArticle | null> {
     const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
 
     if (!response?.ok) return null;
