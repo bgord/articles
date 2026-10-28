@@ -328,3 +328,13 @@ export const articleOpens = sqliteTable(
   },
   (table) => [index("article_opens_userId_idx").on(table.userId)],
 );
+
+export const articleFavorites = sqliteTable(
+  "article_favorites",
+  {
+    articleId: text("articleId", { length: 36 }).primaryKey().$type<ArticleIdType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    addedAt: timestamp("addedAt").notNull(),
+  },
+  (table) => [index("article_favorites_userId_idx").on(table.userId)],
+);
