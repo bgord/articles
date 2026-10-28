@@ -15,8 +15,8 @@ export const FocusArticleAdd: ShortcutType = {
   label: "inbox.shortcuts.add",
 };
 export const StartNewspaper: ShortcutType = {
-  keys: "n",
-  trigger: "n",
+  keys: "N",
+  trigger: "Shift+n",
   label: "inbox.shortcuts.newspaper",
 };
 export const CloseNewspaper: ShortcutType = {
@@ -42,7 +42,7 @@ export const OpenArticle: ShortcutType = { keys: "o", trigger: "o", label: "arti
 export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "article.homepage.cta" };
 export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
 export const ReadArticle: ShortcutType = { keys: "y", trigger: "y", label: "article.read.cta" };
-export const DismissArticle: ShortcutType = { keys: "x", trigger: "x", label: "article.dismiss.cta" };
+export const DismissArticle: ShortcutType = { keys: "n", trigger: "n", label: "article.dismiss.cta" };
 export const UndoArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.undo.cta" };
 export const OpenSource: ShortcutType = { keys: "f", trigger: "f", label: "article.shortcuts.source" };
 export const AddSource: ShortcutType = {
