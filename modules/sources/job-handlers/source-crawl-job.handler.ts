@@ -51,15 +51,17 @@ export const SourceCrawlJobHandler =
     const summary = new SourceCrawlSummary(feed.length, items.length);
 
     for (const item of items) {
-      if (await deps.SourceCrawlRejections.has(job.payload.sourceId, item.url)) {
-        summary.recordRejected();
+      const rejection = await deps.SourceCrawlRejections.get(job.payload.sourceId, item.url);
+
+      if (rejection !== null) {
+        summary.recordRejected(rejection);
         continue;
       }
 
       const articleUrl = v.safeParse(Articles.VO.ArticleUrlValue, item.url);
 
       if (!articleUrl.success) {
-        summary.recordRejected();
+        summary.recordRejected(articleUrl.issues[0].message);
         deps.Logger.debug({
           ...base,
           message: "Source crawl item skipped: invalid url",
@@ -89,8 +91,8 @@ export const SourceCrawlJobHandler =
         summary.recordAdded();
       } catch (error) {
         if (error instanceof Error && Articles.Services.ArticleAddRejections.includes(error.message)) {
-          await deps.SourceCrawlRejections.add(job.payload.sourceId, item.url);
-          summary.recordRejected();
+          await deps.SourceCrawlRejections.add(job.payload.sourceId, item.url, error.message);
+          summary.recordRejected(error.message);
           deps.Logger.debug({
             ...base,
             message: `Source crawl item skipped: ${error.message}`,

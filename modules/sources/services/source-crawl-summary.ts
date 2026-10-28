@@ -2,13 +2,13 @@ export type SourceCrawlSummaryView = {
   fetched: number;
   inWindow: number;
   added: number;
-  rejected: number;
+  rejected: Record<string, number>;
   failed: number;
 };
 
 export class SourceCrawlSummary {
   private added = 0;
-  private rejected = 0;
+  private readonly rejected: Record<string, number> = {};
   private failed = 0;
 
   constructor(
@@ -20,8 +20,8 @@ export class SourceCrawlSummary {
     this.added++;
   }
 
-  recordRejected(): void {
-    this.rejected++;
+  recordRejected(reason: string): void {
+    this.rejected[reason] = (this.rejected[reason] ?? 0) + 1;
   }
 
   recordFailed(): void {

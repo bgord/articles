@@ -113,7 +113,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 3,
           inWindow: 0,
           added: 0,
-          rejected: 0,
+          rejected: {},
           failed: 0,
         },
       }),
@@ -157,7 +157,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 1,
           inWindow: 1,
           added: 0,
-          rejected: 1,
+          rejected: { "article.url.invalid": 1 },
           failed: 0,
         },
       }),
@@ -171,13 +171,15 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([mocks.sourceCrawlWindowItem]));
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
-    using has = spyOn(di.Adapters.Sources.SourceCrawlRejections, "has").mockResolvedValue(true);
+    using get = spyOn(di.Adapters.Sources.SourceCrawlRejections, "get").mockResolvedValue(
+      "article.url.is.unique",
+    );
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
-    expect(has).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(get).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -191,7 +193,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 1,
           inWindow: 1,
           added: 0,
-          rejected: 1,
+          rejected: { "article.url.is.unique": 1 },
           failed: 0,
         },
       }),
@@ -221,7 +223,11 @@ describe("SourceCrawlJobHandler", async () => {
     expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
-    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(add).toHaveBeenCalledWith(
+      mocks.sourceId,
+      mocks.sourceCrawlWindowItem.url,
+      "article.url.is.unique",
+    );
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
@@ -243,7 +249,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 1,
           inWindow: 1,
           added: 0,
-          rejected: 1,
+          rejected: { "article.url.is.unique": 1 },
           failed: 0,
         },
       }),
@@ -276,7 +282,11 @@ describe("SourceCrawlJobHandler", async () => {
 
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
-    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(add).toHaveBeenCalledWith(
+      mocks.sourceId,
+      mocks.sourceCrawlWindowItem.url,
+      "article.host.not.blacklisted",
+    );
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.host.not.blacklisted",
@@ -323,7 +333,11 @@ describe("SourceCrawlJobHandler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
     expect(eventStoreSave).not.toHaveBeenCalled();
-    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(add).toHaveBeenCalledWith(
+      mocks.sourceId,
+      mocks.sourceCrawlWindowItem.url,
+      "article.title.not.blacklisted",
+    );
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.title.not.blacklisted",
@@ -389,7 +403,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 2,
           inWindow: 2,
           added: 0,
-          rejected: 0,
+          rejected: {},
           failed: 2,
         },
       }),
@@ -451,7 +465,7 @@ describe("SourceCrawlJobHandler", async () => {
           fetched: 2,
           inWindow: 1,
           added: 1,
-          rejected: 0,
+          rejected: {},
           failed: 0,
         },
       }),
