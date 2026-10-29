@@ -75,6 +75,7 @@
   "article.status.delivered": "Dostarczony",
   "article.status.dismissed": "Odrzucony",
   "article.status.read": "Przeczytany",
+  "article.status.unread": "Nieprzeczytany",
   "article.undo.cta": "Cofnij",
   "article.undo.dismissed": "Odrzucono",
   "article.undo.read": "Oznaczono jako przeczytany",

@@ -75,6 +75,7 @@
   "article.status.delivered": "Delivered",
   "article.status.dismissed": "Dismissed",
   "article.status.read": "Read",
+  "article.status.unread": "Unread",
   "article.undo.cta": "Undo",
   "article.undo.dismissed": "Dismissed",
   "article.undo.read": "Marked as read",

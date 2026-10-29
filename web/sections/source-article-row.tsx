@@ -1,39 +1,43 @@
 import * as bg from "@bgord/ui";
-import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
-import type { SourceArticle } from "../../modules/sources/queries/get-source";
+import type { SourceGetEntry } from "../../app/http/sources/source-get";
 import * as ui from "../components";
+import { ArticleComments } from "./article-comments";
+import { ArticleMarkers } from "./article-markers";
+import { ArticleRail } from "./article-rail";
+import { ArticleReadingTime } from "./article-reading-time";
+import { ArticleRowItem } from "./article-row-item";
+import { ArticleStatusBadge } from "./article-status-badge";
+import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
-export function SourceArticleRow(props: SourceArticle<ArticleListSource>) {
+export function SourceArticleRow(props: SourceGetEntry) {
   return (
-    <li
-      data-bcb="alpha-subtle"
-      data-bsb="solid"
-      data-bwb="hairline"
-      data-cross="baseline"
-      data-fs="sm"
-      data-py="3"
-      data-stack="x"
-      {...ui.Gap.related}
-    >
-      <ui.ExternalLink
-        data-color="neutral-300"
-        data-grow="1"
-        data-hover-color="neutral-0"
-        data-minw="0"
-        data-transform="truncate"
-        href={props.url.full}
+    <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
+      <ArticleRail
+        band={props.cues.band}
+        markers={props.cues.markers.map((marker) => ArticleMarkers[marker])}
       >
-        {props.title ?? props.url.full}
-      </ui.ExternalLink>
+        <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
-      <bg.DateTime
-        data-color="neutral-600"
-        data-fs="xs"
-        data-shrink="0"
-        data-transform="font-variant-numeric"
-        format="ago"
-        value={props.createdAt}
-      />
-    </li>
+        <div
+          data-color="neutral-600"
+          data-cross="center"
+          data-fs="xs"
+          data-mt="1"
+          data-stack="x"
+          data-wrap="wrap"
+          {...ui.Gap.block}
+        >
+          <ArticleStatusBadge {...props} />
+          <ArticleReadingTime {...props} />
+          <ArticleComments {...props} />
+          <bg.DateTime
+            data-shrink="0"
+            data-transform="font-variant-numeric"
+            format="ago"
+            value={props.createdAt}
+          />
+        </div>
+      </ArticleRail>
+    </ArticleRowItem>
   );
 }

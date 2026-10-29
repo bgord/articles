@@ -1,4 +1,4 @@
-// cSpell:ignore lobste jvns danluu theverge overreacted Zachowano Częstotliwość artykułu artykuły artykułów ostatnich Brak ciągu
+// cSpell:ignore lobste jvns danluu theverge overreacted simonwillison Zachowano Częstotliwość artykułu artykuły artykułów ostatnich Brak ciągu
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -164,9 +164,9 @@ test.describe("Source - reader", () => {
 
     await expect(page.getByRole("heading", { level: 2, name: "Articles 3", exact: true })).toBeVisible();
     await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveText([
-      "https://danluu.com/posts/1",
-      "https://danluu.com/posts/2",
-      "https://danluu.com/posts/3",
+      "danluu.com/posts/1",
+      "danluu.com/posts/2",
+      "danluu.com/posts/3",
     ]);
     await expect(page.getByText("No articles yet", { exact: true })).toBeHidden();
   });
@@ -174,10 +174,43 @@ test.describe("Source - reader", () => {
   test("opens an article in a new tab", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
-    const article = page.getByRole("link", { name: "https://jvns.ca/posts/1", exact: true });
+    const article = page.getByRole("link", { name: "jvns.ca/posts/1", exact: true });
 
     await expect(article).toHaveAttribute("href", "https://jvns.ca/posts/1");
     await expect(article).toHaveAttribute("target", "_blank");
+  });
+
+  test("shows a source article", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+
+    await expect(row.getByRole("link", { name: "lobste.rs/posts/1" })).toHaveAttribute(
+      "href",
+      "https://lobste.rs/posts/1",
+    );
+    await expect(row.getByText("Read", { exact: true })).toBeVisible();
+    await expect(row.getByText("– min", { exact: true })).toBeVisible();
+    await expect(row.getByRole("time")).toBeVisible();
+    await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeHidden();
+  });
+
+  test("shows the status of a source article", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
+
+    await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
+
+    await expect(row.getByText("Dismissed", { exact: true })).toBeVisible();
+  });
+
+  test("shows the clickbait marker of a source article", async ({ page }) => {
+    const clickbait = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+    const unassessed = page.getByRole("listitem", { name: "https://lobste.rs/posts/2", exact: true });
+
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+
+    await expect(clickbait.getByRole("img", { name: "Clickbait" })).toBeVisible();
+    await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
   });
 
   test("shows the first page of articles", async ({ page }) => {
@@ -196,7 +229,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveCount(40);
     await expect(
       page.getByRole("list", { name: "Articles", exact: true }).getByRole("link").nth(20),
-    ).toHaveText("https://lobste.rs/posts/21");
+    ).toHaveText("lobste.rs/posts/21");
     await expect(page.getByRole("heading", { level: 2, name: "Articles 90", exact: true })).toBeVisible();
   });
 
@@ -277,5 +310,31 @@ test.describe("Source - reader", () => {
       page.getByText("Zachowano 1 z 1 artykułu w ciągu ostatnich 90 dni", { exact: true }),
     ).toBeVisible();
     await expect(cadence.getByText("1 w 30 dni", { exact: true })).toBeVisible();
+  });
+});
+
+test.describe("Source - procrastinator", () => {
+  test.use({ storageState: ".auth/procrastinator.json" });
+
+  test("shows an unread source article", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+
+    await page.goto(`/sources/${fixtures.procrastinator.source.id}`);
+
+    await expect(
+      row.getByRole("link", {
+        name: "Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      }),
+    ).toHaveAttribute("href", "https://simonwillison.net/2026/Oct/22/sqlite-vectors/");
+    await expect(row.getByText("Unread", { exact: true })).toBeVisible();
+    await expect(row.getByText("6 min", { exact: true })).toBeVisible();
+    await expect(row.getByRole("link", { name: "Open comments", exact: true })).toHaveAttribute(
+      "href",
+      "https://lobste.rs/s/x1y2z3/vector_search_in_sqlite",
+    );
   });
 });
