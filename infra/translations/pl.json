@@ -223,6 +223,9 @@
   "source.tile.cadence": "Częstotliwość",
   "source.tile.cadence.silent": "Brak artykułów w ciągu ostatnich {{days}} {{daysNoun}}",
   "source.tile.cadence.waiting": "Czekamy na pierwszy artykuł",
+  "source.tile.clickbait": "Clickbait",
+  "source.tile.clickbait.none": "Brak ocenionych artykułów w ciągu ostatnich {{days}} {{daysNoun}}",
+  "source.tile.clickbait.share": "{{clickbait}} z {{assessed}} {{noun}} w ciągu ostatnich {{days}} {{daysNoun}}",
   "source.tile.last_article": "Ostatni artykuł",
   "source.tile.last_article.none": "Nic jeszcze nie pobrano"
 }

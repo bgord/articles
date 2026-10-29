@@ -101,7 +101,7 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("—", { exact: true })).toHaveCount(2);
+    await expect(page.getByText("—", { exact: true })).toHaveCount(3);
     await expect(
       page.getByText("Not enough articles in the last 90 days to rate this source", { exact: true }),
     ).toBeVisible();
@@ -133,6 +133,26 @@ test.describe("Source - reader", () => {
 
     await expect(cadence.getByText("No articles yet", { exact: true })).toBeVisible();
     await expect(cadence.getByText("Waiting for the first article", { exact: true })).toBeVisible();
+  });
+
+  test("shows the source clickbait share", async ({ page }) => {
+    const clickbait = page.getByRole("listitem", { name: "Clickbait" });
+
+    await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
+
+    await expect(clickbait.getByText("60%", { exact: true })).toBeVisible();
+    await expect(clickbait.getByText("6 of 10 articles in the last 90 days", { exact: true })).toBeVisible();
+  });
+
+  test("shows no clickbait share for a source with no assessed articles", async ({ page }) => {
+    const clickbait = page.getByRole("listitem", { name: "Clickbait" });
+
+    await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
+
+    await expect(clickbait.getByText("—", { exact: true })).toBeVisible();
+    await expect(
+      clickbait.getByText("No articles assessed in the last 90 days", { exact: true }),
+    ).toBeVisible();
   });
 
   test("shows when the last article was added", async ({ page }) => {

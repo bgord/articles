@@ -14,6 +14,10 @@ const card = {
 
 const TileHeaderId = createContext<string | undefined>(undefined);
 
+export function Tiles(props: React.JSX.IntrinsicElements["ul"]) {
+  return <ul data-tiles="" {...props} />;
+}
+
 export function Tile(props: React.JSX.IntrinsicElements["li"]) {
   const header = useId();
 
