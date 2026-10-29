@@ -214,7 +214,6 @@
   "source.remove.header": "Usuń źródło",
   "source.remove.info": "Usunięcie {{host}} zatrzymuje pobieranie nowych artykułów. Dodane już artykuły zostają.",
   "source.remove.title": "Usuń {{host}}",
-  "source.row.failing": "Kanał nie działa",
   "source.score.kept": "Zachowano {{kept}} z {{considered}} {{noun}} w ciągu ostatnich {{days}} {{daysNoun}}",
   "source.score.none": "Za mało artykułów w ciągu ostatnich {{days}} {{daysNoun}}, aby ocenić to źródło",
   "source.score.noun.genitive": "artykułów",

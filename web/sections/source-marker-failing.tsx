@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import { Unplug } from "lucide-react";
 import * as ui from "../components";
 
 export function SourceMarkerFailing() {
@@ -7,7 +6,9 @@ export function SourceMarkerFailing() {
 
   return (
     <ui.SourceAvatarBadge label={t("source.marker.failing")} slot="bottom-right">
-      <Unplug {...bg.Rhythm(8).times(1).style.square} />
+      <span aria-hidden data-fw="bold">
+        !
+      </span>
     </ui.SourceAvatarBadge>
   );
 }

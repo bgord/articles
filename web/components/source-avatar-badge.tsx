@@ -28,7 +28,11 @@ export function SourceAvatarBadge(props: {
       role="img"
       title={props.label}
       {...position}
-      style={{ ...bg.Rhythm().times(1).style.square.style, transform }}
+      style={{
+        ...bg.Rhythm().times(1).style.square.style,
+        boxShadow: "0 0 0 2px var(--color-canvas)",
+        transform,
+      }}
     >
       {props.children}
     </span>

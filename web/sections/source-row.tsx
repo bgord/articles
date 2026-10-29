@@ -1,8 +1,7 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock, TriangleAlert } from "lucide-react";
+import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
-import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
 import { SourceAvatarMarkers } from "./source-avatar-markers";
@@ -11,9 +10,7 @@ import { SourceRemove } from "./source-remove";
 import { SourceRingQuality } from "./source-ring-quality";
 
 export function SourceRow(props: SourceListItem & { first: boolean }) {
-  const t = bg.useTranslations();
   const cadenceTitle = useSourceCadenceTitle(props.cadence);
-  const failing = props.alarms.find((alarm) => alarm.kind === SourceAlarmKindEnum.failing);
 
   return (
     <ui.HairlineRow
@@ -66,21 +63,6 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
                 <Clock data-size="xs" />
 
                 <bg.DateTime format="ago" value={props.lastAddedAt} />
-              </span>
-            )}
-
-            {failing && (
-              <span
-                data-color="danger-400"
-                data-cross="center"
-                data-shrink="0"
-                data-stack="x"
-                title={failing.error}
-                {...ui.Gap.inline}
-              >
-                <TriangleAlert data-size="xs" />
-
-                {t("source.row.failing")}
               </span>
             )}
           </div>

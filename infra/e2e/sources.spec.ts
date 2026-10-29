@@ -143,18 +143,6 @@ test.describe("Sources - reader", () => {
     await expect(fresh.getByRole("time")).toBeHidden();
   });
 
-  test("shows the failing sources", async ({ page }) => {
-    const failing = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
-    const recent = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
-    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
-
-    await page.goto("/sources");
-
-    await expect(failing.getByTitle("timeout.cancellable.exceeded")).toHaveText("Feed failing");
-    await expect(recent.getByText("Feed failing", { exact: true })).toBeHidden();
-    await expect(healthy.getByText("Feed failing", { exact: true })).toBeHidden();
-  });
-
   test("marks the avatar of the failing sources", async ({ page }) => {
     const failing = page.getByRole("listitem", { name: fixtures.reader.sources.silent.url, exact: true });
     const recent = page.getByRole("listitem", { name: fixtures.reader.sources.sparse.url, exact: true });
@@ -368,6 +356,6 @@ test.describe("Sources - reader", () => {
     await expect(healthy.getByText("32 artykuły w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(mixed.getByText("90 artykułów w ostatnich 30 dniach", { exact: true })).toBeVisible();
     await expect(silent.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
-    await expect(silent.getByText("Kanał nie działa", { exact: true })).toBeVisible();
+    await expect(silent.getByRole("img", { name: "Kanał nie działa", exact: true })).toBeVisible();
   });
 });
