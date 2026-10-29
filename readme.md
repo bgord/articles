@@ -374,6 +374,7 @@ modules/
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
+│   │   ├── source-stats-window.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts

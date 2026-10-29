@@ -1,7 +1,8 @@
 import * as tools from "@bgord/tools";
 import * as VO from "+sources/value-objects";
 import type { SourceAlarmRule } from "./source-alarms";
-import { SourceQuality } from "./source-quality";
+import type { SourceQuality } from "./source-quality";
+import { SourceStatsWindow } from "./source-stats-window";
 
 export type SourceAlarmUnkept = {
   kind: VO.SourceAlarmKindEnum.unkept;
@@ -22,7 +23,7 @@ export class SourceAlarmUnkeptRule implements SourceAlarmRule<SourceAlarmUnkept>
     return {
       kind: VO.SourceAlarmKindEnum.unkept,
       considered,
-      window: tools.Int.positive(SourceQuality.WINDOW.days),
+      window: tools.Int.positive(SourceStatsWindow.DURATION.days),
     };
   }
 }

@@ -1,4 +1,5 @@
 import * as tools from "@bgord/tools";
+import { SourceStatsWindow } from "./source-stats-window";
 
 export type SourceArticleCounts = {
   total: tools.IntegerNonNegativeType;
@@ -15,8 +16,6 @@ export type SourceQualityView = {
 };
 
 export class SourceQuality {
-  static readonly WINDOW = tools.Duration.Days(90);
-
   constructor(private readonly articles: SourceArticleCounts) {}
 
   kept(): tools.IntegerNonNegativeType {
@@ -38,7 +37,7 @@ export class SourceQuality {
       value: this.value(),
       kept: this.kept(),
       considered: this.considered(),
-      window: tools.Int.positive(SourceQuality.WINDOW.days),
+      window: tools.Int.positive(SourceStatsWindow.DURATION.days),
     };
   }
 }

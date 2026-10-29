@@ -1,6 +1,7 @@
 import * as tools from "@bgord/tools";
 import * as VO from "+sources/value-objects";
 import type { SourceAlarmRule } from "./source-alarms";
+import { SourceStatsWindow } from "./source-stats-window";
 
 export type SourceClickbaitCounts = {
   assessed: tools.IntegerNonNegativeType;
@@ -15,7 +16,6 @@ export type SourceAlarmClickbaitHeavy = {
 };
 
 export class SourceAlarmClickbaitHeavyRule implements SourceAlarmRule<SourceAlarmClickbaitHeavy> {
-  static readonly WINDOW = tools.Duration.Days(90);
   static readonly ASSESSED_THRESHOLD = 10;
   static readonly SHARE_THRESHOLD = 50;
 
@@ -31,7 +31,7 @@ export class SourceAlarmClickbaitHeavyRule implements SourceAlarmRule<SourceAlar
       kind: VO.SourceAlarmKindEnum.clickbait_heavy,
       clickbait,
       assessed,
-      window: tools.Int.positive(SourceAlarmClickbaitHeavyRule.WINDOW.days),
+      window: tools.Int.positive(SourceStatsWindow.DURATION.days),
     };
   }
 }

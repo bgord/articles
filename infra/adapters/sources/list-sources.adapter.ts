@@ -15,9 +15,8 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
 
   async execute(userId: Auth.VO.UserIdType): Promise<Sources.Queries.SourceListResponse> {
     const now = this.deps.Clock.now();
-    const qualitySince = now.subtract(Sources.Services.SourceQuality.WINDOW).ms;
+    const statsSince = now.subtract(Sources.Services.SourceStatsWindow.DURATION).ms;
     const recentSince = now.subtract(Sources.Services.SourceCadence.WINDOW).ms;
-    const clickbaitSince = now.subtract(Sources.Services.SourceAlarmClickbaitHeavyRule.WINDOW).ms;
 
     const sources = await db
       .select({
@@ -25,23 +24,26 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         url: Schema.sources.url,
         revision: Schema.sources.revision,
         createdAt: Schema.sources.createdAt,
-        total: sql<number>`count(case when ${Schema.articles.createdAt} >= ${qualitySince} then 1 end)`,
+        total: sql<number>`count(case when ${Schema.articles.createdAt} >= ${statsSince} then 1 end)`,
         unread: sql<number>`
-          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+          count(case when ${Schema.articles.createdAt} >= ${statsSince}
             and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.unread} then 1 end)
         `,
         read: sql<number>`
-          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+          count(case when ${Schema.articles.createdAt} >= ${statsSince}
             and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.read} then 1 end)
         `,
         delivered: sql<number>`
-          count(case when ${Schema.articles.createdAt} >= ${qualitySince}
+          count(case when ${Schema.articles.createdAt} >= ${statsSince}
             and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.delivered} then 1 end)
         `,
         recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
-        assessed: sql<number>`count(case when ${Schema.articleClickbaits.assessedAt} >= ${clickbaitSince} then 1 end)`,
+        assessed: sql<number>`
+          count(case when ${Schema.articles.createdAt} >= ${statsSince}
+            and ${Schema.articleClickbaits.articleId} is not null then 1 end)
+        `,
         clickbait: sql<number>`
-          count(case when ${Schema.articleClickbaits.assessedAt} >= ${clickbaitSince}
+          count(case when ${Schema.articles.createdAt} >= ${statsSince}
             and ${Schema.articleClickbaits.clickbait} = 1 then 1 end)
         `,
         lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
