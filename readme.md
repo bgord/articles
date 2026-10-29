@@ -365,11 +365,11 @@ modules/
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
 │   │   ├── source-add-availability.ts
+│   │   ├── source-alarm-clickbait-heavy.ts
 │   │   ├── source-alarm-failing.ts
 │   │   ├── source-alarm-unkept.ts
 │   │   ├── source-alarms.ts
 │   │   ├── source-cadence.ts
-│   │   ├── source-clickbait.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts

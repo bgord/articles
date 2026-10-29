@@ -1,7 +1,8 @@
+import type { SourceAlarmClickbaitHeavy } from "./source-alarm-clickbait-heavy";
 import type { SourceAlarmFailing } from "./source-alarm-failing";
 import type { SourceAlarmUnkept } from "./source-alarm-unkept";
 
-export type SourceAlarm = SourceAlarmFailing | SourceAlarmUnkept;
+export type SourceAlarm = SourceAlarmFailing | SourceAlarmUnkept | SourceAlarmClickbaitHeavy;
 
 export interface SourceAlarmRule<T extends SourceAlarm = SourceAlarm> {
   alarm(): T | null;

@@ -296,19 +296,31 @@ export const sourceAlarmUnkept = {
 } satisfies Sources.Services.SourceAlarmUnkept;
 
 export const sourceClickbaitCounts = {
-  assessed: tools.Int.nonNegative(8),
-  clickbait: tools.Int.nonNegative(4),
+  assessed: tools.Int.nonNegative(12),
+  clickbait: tools.Int.nonNegative(8),
 } satisfies Sources.Services.SourceClickbaitCounts;
 
-export const sourceClickbaitCountsRounded = {
-  assessed: tools.Int.nonNegative(3),
-  clickbait: tools.Int.nonNegative(1),
+export const sourceClickbaitCountsAtThreshold = {
+  assessed: tools.Int.nonNegative(10),
+  clickbait: tools.Int.nonNegative(5),
 } satisfies Sources.Services.SourceClickbaitCounts;
 
-export const sourceClickbaitCountsEmpty = {
-  assessed: tools.Int.nonNegative(0),
-  clickbait: tools.Int.nonNegative(0),
+export const sourceClickbaitCountsAssessedBelowThreshold = {
+  assessed: tools.Int.nonNegative(9),
+  clickbait: tools.Int.nonNegative(9),
 } satisfies Sources.Services.SourceClickbaitCounts;
+
+export const sourceClickbaitCountsShareBelowThreshold = {
+  assessed: tools.Int.nonNegative(200),
+  clickbait: tools.Int.nonNegative(99),
+} satisfies Sources.Services.SourceClickbaitCounts;
+
+export const sourceAlarmClickbaitHeavy = {
+  kind: Sources.VO.SourceAlarmKindEnum.clickbait_heavy,
+  clickbait: tools.Int.nonNegative(8),
+  assessed: tools.Int.nonNegative(12),
+  window: tools.Int.positive(90),
+} satisfies Sources.Services.SourceAlarmClickbaitHeavy;
 
 export const sourceUrlParts = {
   full: sourceUrl,

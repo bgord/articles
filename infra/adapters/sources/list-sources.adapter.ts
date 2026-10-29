@@ -16,6 +16,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
     const now = this.deps.Clock.now();
     const qualitySince = now.subtract(Sources.Services.SourceQuality.WINDOW).ms;
     const recentSince = now.subtract(Sources.Services.SourceCadence.WINDOW).ms;
+    const clickbaitSince = now.subtract(Sources.Services.SourceAlarmClickbaitHeavyRule.WINDOW).ms;
 
     const sources = await db
       .select({
@@ -37,6 +38,11 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
             and ${Schema.articles.status} = ${Articles.VO.ArticleStatusEnum.delivered} then 1 end)
         `,
         recent: sql<number>`count(case when ${Schema.articles.createdAt} >= ${recentSince} then 1 end)`,
+        assessed: sql<number>`count(case when ${Schema.articleClickbaits.assessedAt} >= ${clickbaitSince} then 1 end)`,
+        clickbait: sql<number>`
+          count(case when ${Schema.articleClickbaits.assessedAt} >= ${clickbaitSince}
+            and ${Schema.articleClickbaits.clickbait} = 1 then 1 end)
+        `,
         lastAddedAt: sql<tools.TimestampValueType | null>`max(${Schema.articles.createdAt})`,
         failure: {
           since: Schema.sourceCrawlFailures.failingSince,
@@ -50,6 +56,13 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         and(
           eq(Schema.articles.sourceId, Schema.sources.id),
           eq(Schema.articles.userId, Schema.sources.userId),
+        ),
+      )
+      .leftJoin(
+        Schema.articleClickbaits,
+        and(
+          eq(Schema.articleClickbaits.articleId, Schema.articles.id),
+          eq(Schema.articleClickbaits.userId, Schema.articles.userId),
         ),
       )
       .where(
@@ -80,6 +93,10 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           alarms: Sources.Services.SourceAlarms.from([
             new Sources.Services.SourceAlarmFailingRule(now, source.failure),
             new Sources.Services.SourceAlarmUnkeptRule(quality),
+            new Sources.Services.SourceAlarmClickbaitHeavyRule({
+              assessed: tools.Int.nonNegative(source.assessed),
+              clickbait: tools.Int.nonNegative(source.clickbait),
+            }),
           ]),
           lastAddedAt: source.lastAddedAt,
         };
