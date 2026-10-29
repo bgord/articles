@@ -30,8 +30,8 @@ export function ArticleRowItem(
       ref={item}
       style={{ scrollMarginTop: "-100px" }}
       title={t(
-        ui.InterestRailTitle[article.assessments.band],
-        ui.InterestRailVariables(article.assessments.interest),
+        ui.InterestRailTitle[article.rail.band],
+        ui.InterestRailVariables(article.rail.interest),
       )}
       {...rest}
     />

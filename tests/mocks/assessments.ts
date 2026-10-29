@@ -4,7 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
-import { ArticleMarkerEnum } from "+app/services/article-markers";
+import { ArticleMarkerEnum } from "+app/services/article-rail";
 import {
   articleArchiveCursor,
   articleArchiveItem,
@@ -33,75 +33,68 @@ export const articleInterests = new Map([[articleId, articleInterest]]);
 
 export const articleClickbaits = new Map([[articleId, true]]);
 
-export const articleUnreadItem = {
-  ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
+export const articleAssessments = {
+  interest: articleInterest,
+  band: Assessments.VO.InterestBandEnum.likely,
+  clickbait: true,
+} satisfies Assessments.Services.ArticleAssessmentsType;
+
+export const articleAssessmentsWithoutClickbait = {
+  ...articleAssessments,
+  clickbait: null,
+} satisfies Assessments.Services.ArticleAssessmentsType;
+
+export const articleRail = {
+  band: Assessments.VO.InterestBandEnum.likely,
+  interest: articleInterest,
   markers: [ArticleMarkerEnum.clickbait],
 };
 
+export const articleRailWithoutInterest = {
+  band: Assessments.VO.InterestBandEnum.unscored,
+  interest: null,
+  markers: [ArticleMarkerEnum.clickbait],
+};
+
+export const articleRailWithoutMarkers = { ...articleRail, markers: [] };
+
+export const articleRailRareSource = { ...articleRail, markers: [ArticleMarkerEnum.rare_source] };
+
+export const articleRailClickbaitRareSource = {
+  ...articleRail,
+  markers: [ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
+};
+
+export const articleUnreadItem = { ...articleUnreadListItem, rail: articleRail };
+
 export const articleUnreadItemWithoutInterest = {
   ...articleUnreadListItem,
-  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
-  markers: [ArticleMarkerEnum.clickbait],
+  rail: articleRailWithoutInterest,
 };
 
 export const articleUnreadItemWithoutClickbait = {
   ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: null },
-  markers: [],
+  rail: articleRailWithoutMarkers,
 };
 
 export const articleUnreadItemRareSource = {
   ...articleUnreadListItemRss,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
-  markers: [ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
+  rail: articleRailClickbaitRareSource,
 };
 
 export const articleArchiveInterestResponse = {
-  data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: {
-          interest: articleInterest,
-          band: Assessments.VO.InterestBandEnum.likely,
-          clickbait: true,
-        },
-        markers: [ArticleMarkerEnum.clickbait],
-      },
-    ],
-    next: articleArchiveCursor,
-  },
+  data: { entries: [{ ...articleArchiveItem, rail: articleRail }], next: articleArchiveCursor },
 };
 
 export const articleArchiveWithoutInterestResponse = {
   data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
-        markers: [ArticleMarkerEnum.clickbait],
-      },
-    ],
+    entries: [{ ...articleArchiveItem, rail: articleRailWithoutInterest }],
     next: articleArchiveCursor,
   },
 };
 
 export const articleArchiveWithoutClickbaitResponse = {
-  data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: {
-          interest: articleInterest,
-          band: Assessments.VO.InterestBandEnum.likely,
-          clickbait: null,
-        },
-        markers: [],
-      },
-    ],
-    next: articleArchiveCursor,
-  },
+  data: { entries: [{ ...articleArchiveItem, rail: articleRailWithoutMarkers }], next: articleArchiveCursor },
 };
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);

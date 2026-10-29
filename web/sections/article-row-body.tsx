@@ -43,8 +43,8 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
 
   return (
     <ArticleRail
-      assessments={article.assessments}
-      markers={article.markers.map((marker) => ArticleMarkers[marker])}
+      band={article.rail.band}
+      markers={article.rail.markers.map((marker) => ArticleMarkers[marker])}
       {...variants[variant]}
     >
       <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>

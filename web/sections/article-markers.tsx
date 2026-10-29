@@ -1,4 +1,4 @@
-import { ArticleMarkerEnum } from "../../app/services/article-markers";
+import { ArticleMarkerEnum } from "../../app/services/article-rail";
 import { ArticleClickbaitMarker } from "./article-clickbait-marker";
 import { ArticleRareSourceMarker } from "./article-rare-source-marker";
 

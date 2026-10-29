@@ -6,12 +6,11 @@ import type * as Assessments from "+assessments";
 import * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
 import type * as Sources from "+sources";
-import { type ArticleMarkerEnum, ArticleMarkers } from "+app/services/article-markers";
+import { ArticleRail, type ArticleRailType } from "+app/services/article-rail";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleListSource> & {
-  assessments: Assessments.Services.ArticleAssessmentsType;
-  markers: Array<ArticleMarkerEnum>;
+  rail: ArticleRailType;
 };
 
 export type ArticleUnreadResponse = {
@@ -48,8 +47,7 @@ export const ArticleListUnread =
 
     const entries = articles.data.entries.map((article) => ({
       ...article,
-      assessments: assessments.for(article.id),
-      markers: ArticleMarkers.for({
+      rail: ArticleRail.for({
         source: article.source,
         assessments: assessments.for(article.id),
         rareSources,
