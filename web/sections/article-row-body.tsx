@@ -1,9 +1,11 @@
 import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
+import { ArticleComments } from "./article-comments";
 import { ArticleHomepage } from "./article-homepage";
-import { ArticleMeta } from "./article-meta";
 import { ArticleRail } from "./article-rail";
+import { ArticleReadingTime } from "./article-reading-time";
+import { ArticleSource } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle } from "./article-title";
 
@@ -80,7 +82,20 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
         </div>
       )}
 
-      <ArticleMeta {...article} />
+      <div
+        data-color="neutral-600"
+        data-cross="center"
+        data-fs="xs"
+        data-mt="1"
+        data-stack="x"
+        data-wrap="wrap"
+        {...ui.Gap.block}
+      >
+        <ArticleReadingTime {...article} />
+        <ArticleSource {...article} />
+        <ArticleComments {...article} />
+        <bg.DateTime data-transform="font-variant-numeric" format="ago" value={article.createdAt} />
+      </div>
 
       {sourceAdded.on && sourceAdd.isDone && (
         <output aria-live="polite" data-fs="xs" data-tone="positive">

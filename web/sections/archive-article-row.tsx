@@ -3,11 +3,13 @@ import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-a
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
+import { ArticleComments } from "./article-comments";
 import { ArticleFavorite } from "./article-favorite";
-import { ArticleMeta } from "./article-meta";
 import { ArticleRail } from "./article-rail";
+import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleRestore } from "./article-restore";
 import { ArticleRowItem } from "./article-row-item";
+import { ArticleSource } from "./article-source";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
 const badge = {
@@ -53,12 +55,35 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
           </p>
         )}
 
-        <div data-cross="center" data-stack="x" {...ui.Gap.block}>
-          <span className="c-badge" data-mt="1" data-shrink="0" {...badge[props.status]}>
-            {t(`article.status.${props.status}`)}
-          </span>
+        <div
+          data-color="neutral-600"
+          data-cross="center"
+          data-fs="xs"
+          data-md-cross="stretch"
+          data-md-gap="1"
+          data-md-stack="y"
+          data-mt="1"
+          data-stack="x"
+          {...ui.Gap.block}
+        >
+          <div data-cross="center" data-shrink="0" data-stack="x" {...ui.Gap.block}>
+            <span className="c-badge" data-shrink="0" {...badge[props.status]}>
+              {t(`article.status.${props.status}`)}
+            </span>
 
-          <ArticleMeta {...props} />
+            <ArticleReadingTime {...props} />
+          </div>
+
+          <div data-cross="center" data-minw="0" data-stack="x" {...ui.Gap.block}>
+            <ArticleSource {...props} />
+            <ArticleComments {...props} />
+            <bg.DateTime
+              data-shrink="0"
+              data-transform="font-variant-numeric"
+              format="ago"
+              value={props.createdAt}
+            />
+          </div>
         </div>
 
         {restoreFailure.on && (
@@ -74,10 +99,12 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         )}
       </ArticleRail>
 
-      {(props.actions.favoriteAdd.available || props.actions.favoriteRemove.available) && (
-        <ArticleFavorite {...props} {...favoriteFailure} />
-      )}
-      {props.actions.restore.available && <ArticleRestore {...props} {...restoreFailure} />}
+      <div data-md-stack="y" data-shrink="0" data-stack="x">
+        {(props.actions.favoriteAdd.available || props.actions.favoriteRemove.available) && (
+          <ArticleFavorite {...props} {...favoriteFailure} />
+        )}
+        {props.actions.restore.available && <ArticleRestore {...props} {...restoreFailure} />}
+      </div>
     </ArticleRowItem>
   );
 }

@@ -14,12 +14,26 @@ test.describe("Archive - reader", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test("keeps the restore button within the viewport", async ({ page }) => {
+  test("keeps the article actions within the viewport", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
 
     await page.goto("/archive");
 
+    await expect(row.getByRole("button", { name: "Favorite" })).toBeInViewport({ ratio: 1 });
     await expect(row.getByRole("button", { name: "Restore to inbox" })).toBeInViewport({ ratio: 1 });
+  });
+
+  test("lays out every archived article at the same height", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/archive");
+
+    await expect(rows).toHaveCount(20);
+    expect(
+      await rows.evaluateAll(
+        (items) => new Set(items.map((item) => item.getBoundingClientRect().height)).size,
+      ),
+    ).toBe(1);
   });
 
   test("keeps the statistics within the viewport", async ({ page }) => {
