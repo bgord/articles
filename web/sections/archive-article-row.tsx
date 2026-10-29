@@ -1,7 +1,6 @@
 import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import { ArticleArchiveSearchRevealEnum } from "../../modules/articles/value-objects/article-archive-search-reveal";
-import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleFavorite } from "./article-favorite";
@@ -11,23 +10,8 @@ import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleRestore } from "./article-restore";
 import { ArticleRowItem } from "./article-row-item";
 import { ArticleSource } from "./article-source";
+import { ArticleStatusBadge } from "./article-status-badge";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
-
-const badge = {
-  [ArticleStatusEnum.initial]: {},
-  [ArticleStatusEnum.unread]: {},
-  [ArticleStatusEnum.read]: {
-    "data-bc": "neutral-900",
-    "data-bg": "neutral-900",
-    "data-color": "neutral-400",
-  },
-  [ArticleStatusEnum.delivered]: { "data-bc": "neutral-700", "data-color": "neutral-500" },
-  [ArticleStatusEnum.dismissed]: {
-    "data-bc": "neutral-800",
-    "data-bs": "dashed",
-    "data-color": "neutral-600",
-  },
-} as const;
 
 export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const t = bg.useTranslations();
@@ -80,9 +64,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
           {...ui.Gap.block}
         >
           <div data-cross="center" data-shrink="0" data-stack="x" {...ui.Gap.block}>
-            <span className="c-badge" data-shrink="0" {...badge[props.status]}>
-              {t(`article.status.${props.status}`)}
-            </span>
+            <ArticleStatusBadge {...props} />
 
             <ArticleReadingTime {...props} />
 
