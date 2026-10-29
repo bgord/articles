@@ -6,6 +6,7 @@ export * from "./source-alarm-failing";
 export * from "./source-alarm-unkept";
 export * from "./source-alarms";
 export * from "./source-cadence";
+export * from "./source-clickbait";
 export * from "./source-crawl-summary";
 export * from "./source-crawl-window";
 export * from "./source-quality";

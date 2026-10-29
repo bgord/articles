@@ -342,7 +342,7 @@ modules/
 │   ├── jobs
 │   │   └── SOURCE_CRAWL_JOB.ts
 │   ├── open-host-queries
-│   │   └── rare-sources-reader.ts
+│   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
 │   │   └── source-feed-prober.ts
@@ -364,15 +364,16 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
-│   │   ├── rare-sources-reader.ts
 │   │   ├── source-add-availability.ts
+│   │   ├── source-alarm-failing.ts
+│   │   ├── source-alarm-unkept.ts
 │   │   ├── source-alarms.ts
 │   │   ├── source-cadence.ts
+│   │   ├── source-clickbait.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
-│   │   ├── source-failing-alarm.ts
 │   │   ├── source-quality.ts
-│   │   ├── source-unkept-alarm.ts
+│   │   ├── source-rare-reader.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts

@@ -295,6 +295,21 @@ export const sourceAlarmUnkept = {
   window: tools.Int.positive(90),
 } satisfies Sources.Services.SourceAlarmUnkept;
 
+export const sourceClickbaitCounts = {
+  assessed: tools.Int.nonNegative(8),
+  clickbait: tools.Int.nonNegative(4),
+} satisfies Sources.Services.SourceClickbaitCounts;
+
+export const sourceClickbaitCountsRounded = {
+  assessed: tools.Int.nonNegative(3),
+  clickbait: tools.Int.nonNegative(1),
+} satisfies Sources.Services.SourceClickbaitCounts;
+
+export const sourceClickbaitCountsEmpty = {
+  assessed: tools.Int.nonNegative(0),
+  clickbait: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceClickbaitCounts;
+
 export const sourceUrlParts = {
   full: sourceUrl,
   host: "example.com",
