@@ -15,7 +15,7 @@ type ArticleMarkersInput = {
 };
 
 export class ArticleMarkers {
-  static for(input: ArticleMarkersInput): ArticleMarkerEnum[] {
+  static for(input: ArticleMarkersInput): Array<ArticleMarkerEnum> {
     const clickbait = input.assessments.clickbait ? [ArticleMarkerEnum.clickbait] : [];
     const rareSource =
       input.source.type === ArticleSourceTypeEnum.rss && input.rareSources.has(input.source.sourceId)

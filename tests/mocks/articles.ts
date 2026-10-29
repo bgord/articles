@@ -171,6 +171,11 @@ export const articleListSourceRss = {
   status: Sources.VO.SourceStatusEnum.active,
 } satisfies ArticleListSource;
 
+export const articleUnreadListItemRss = {
+  ...articleUnreadListItem,
+  source: articleListSourceRss,
+} satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
+
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,
   url: {

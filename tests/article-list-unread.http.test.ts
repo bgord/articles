@@ -73,6 +73,9 @@ describe(`QUERY ${url}`, async () => {
         mocks.articleClickbaits,
       ),
     );
+    const sourceCadences = spies.use(
+      spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()),
+    );
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
@@ -94,6 +97,7 @@ describe(`QUERY ${url}`, async () => {
     });
     expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
     expect(clickbaits).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+    expect(sourceCadences).toHaveBeenCalledWith(mocks.userId, []);
   });
 
   test("happy path - without interest", async () => {
@@ -113,6 +117,7 @@ describe(`QUERY ${url}`, async () => {
         mocks.articleClickbaits,
       ),
     );
+    spies.use(spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()));
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
@@ -147,6 +152,7 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()));
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
@@ -162,6 +168,46 @@ describe(`QUERY ${url}`, async () => {
       count: 1,
       actions: { newspaperSend: mocks.actionAvailable },
     });
+  });
+
+  test("happy path - rare source", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
+        data: { entries: [mocks.articleUnreadListItemRss], next: null },
+        count: tools.Int.nonNegative(1),
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
+    const sourceCadences = spies.use(
+      spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(mocks.sourceCadences),
+    );
+    spies.use(
+      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
+        mocks.newspaperDeliveryEmail,
+      ),
+    );
+
+    const response = await server.request(url, { method: "QUERY" }, mocks.ip);
+    const json = await response.json();
+
+    expect(response.status).toEqual(200);
+    expect(json).toEqual({
+      data: { entries: [mocks.articleUnreadItemRareSource], next: null },
+      count: 1,
+      actions: { newspaperSend: mocks.actionAvailable },
+    });
+    expect(sourceCadences).toHaveBeenCalledWith(mocks.userId, [mocks.sourceId]);
   });
 
   test("happy path - without newspaper delivery email", async () => {
@@ -183,6 +229,7 @@ describe(`QUERY ${url}`, async () => {
         mocks.articleClickbaits,
       ),
     );
+    spies.use(spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()));
     const email = spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null),
     );
@@ -218,6 +265,7 @@ describe(`QUERY ${url}`, async () => {
         mocks.articleClickbaits,
       ),
     );
+    spies.use(spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()));
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,
@@ -258,6 +306,7 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
     );
+    spies.use(spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(new Map()));
     spies.use(
       spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(
         mocks.newspaperDeliveryEmail,

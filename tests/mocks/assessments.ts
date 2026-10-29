@@ -4,6 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
+import { ArticleMarkerEnum } from "+app/services/article-markers";
 import {
   articleArchiveCursor,
   articleArchiveItem,
@@ -11,6 +12,7 @@ import {
   articleId,
   articleTitle,
   articleUnreadListItem,
+  articleUnreadListItemRss,
   articleUrl,
 } from "./articles";
 import { userId } from "./auth";
@@ -34,16 +36,25 @@ export const articleClickbaits = new Map([[articleId, true]]);
 export const articleUnreadItem = {
   ...articleUnreadListItem,
   assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
+  markers: [ArticleMarkerEnum.clickbait],
 };
 
 export const articleUnreadItemWithoutInterest = {
   ...articleUnreadListItem,
   assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+  markers: [ArticleMarkerEnum.clickbait],
 };
 
 export const articleUnreadItemWithoutClickbait = {
   ...articleUnreadListItem,
   assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: null },
+  markers: [],
+};
+
+export const articleUnreadItemRareSource = {
+  ...articleUnreadListItemRss,
+  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
+  markers: [ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
 };
 
 export const articleArchiveInterestResponse = {
@@ -56,6 +67,7 @@ export const articleArchiveInterestResponse = {
           band: Assessments.VO.InterestBandEnum.likely,
           clickbait: true,
         },
+        markers: [ArticleMarkerEnum.clickbait],
       },
     ],
     next: articleArchiveCursor,
@@ -68,6 +80,7 @@ export const articleArchiveWithoutInterestResponse = {
       {
         ...articleArchiveItem,
         assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+        markers: [ArticleMarkerEnum.clickbait],
       },
     ],
     next: articleArchiveCursor,
@@ -84,6 +97,7 @@ export const articleArchiveWithoutClickbaitResponse = {
           band: Assessments.VO.InterestBandEnum.likely,
           clickbait: null,
         },
+        markers: [],
       },
     ],
     next: articleArchiveCursor,
