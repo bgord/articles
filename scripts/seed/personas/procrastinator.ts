@@ -23,11 +23,23 @@ export async function seedProcrastinator(
     addSource(di, userId, persona.source),
   );
 
+  await withClock(
+    new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(persona.rareSource.addedAgo))),
+    () => addSource(di, userId, persona.rareSource),
+  );
+
   await addSourceFeedProbeWithoutFeed(di, persona.hostWithoutFeed);
+
+  const sources = { main: persona.source, rare: persona.rareSource };
 
   for (const article of persona.inbox) {
     await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(article.addedAgo))), async () => {
-      const articleId = await addArticle(di, userId, article, article.rss ? persona.source.id : null);
+      const articleId = await addArticle(
+        di,
+        userId,
+        article,
+        article.source ? sources[article.source].id : null,
+      );
 
       if (article.interest !== null) await setArticleInterest(di, userId, articleId, article.interest);
       if (article.clickbait !== null) await setArticleClickbait(di, userId, articleId, article.clickbait);

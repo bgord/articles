@@ -10,7 +10,7 @@ export const ArticleMarkers = {
   },
   [ArticleMarkerEnum.rare_source]: {
     icon: Gem,
-    color: "positive-400",
+    color: "brand-400",
     label: "article.marker.rare_source",
     slot: "bottom",
   },

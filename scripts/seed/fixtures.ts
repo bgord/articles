@@ -145,6 +145,11 @@ export const procrastinator = {
   email: "procrastinator@example.com",
   newspaperDeliveryEmail: "procrastinator@kindle.example.com",
   source: { id: "b8d4e1f2-7a3c-4e95-8b06-1c2d3e4f5a6b", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  rareSource: {
+    id: "3e9a7c1d-5f2b-4d84-9a6e-0b1c2d3e4f5a",
+    url: "https://notes.kasia-nowak.dev/feed.xml",
+    addedAgo: 30 * DAY,
+  },
   hostWithoutFeed: "economist.com",
   inbox: [
     {
@@ -156,7 +161,7 @@ export const procrastinator = {
       readingTime: 6,
       interest: 0.91,
       clickbait: false,
-      rss: true,
+      source: "main",
       addedAgo: 12 * MINUTE,
     },
     {
@@ -166,7 +171,7 @@ export const procrastinator = {
       readingTime: 11,
       interest: 0.25,
       clickbait: true,
-      rss: true,
+      source: "main",
       addedAgo: 2 * HOUR,
     },
     {
@@ -176,7 +181,7 @@ export const procrastinator = {
       readingTime: 3,
       interest: 0.04,
       clickbait: null,
-      rss: false,
+      source: null,
       addedAgo: 3 * HOUR,
     },
     {
@@ -188,7 +193,7 @@ export const procrastinator = {
       readingTime: 24,
       interest: 0.18,
       clickbait: null,
-      rss: false,
+      source: null,
       addedAgo: 5 * HOUR,
     },
     {
@@ -198,7 +203,7 @@ export const procrastinator = {
       readingTime: null,
       interest: null,
       clickbait: null,
-      rss: true,
+      source: "main",
       addedAgo: 8 * HOUR,
     },
     {
@@ -208,7 +213,7 @@ export const procrastinator = {
       readingTime: 7,
       interest: 0.1,
       clickbait: null,
-      rss: true,
+      source: "main",
       addedAgo: 1 * DAY,
     },
     {
@@ -218,7 +223,7 @@ export const procrastinator = {
       readingTime: null,
       interest: 0.09,
       clickbait: null,
-      rss: false,
+      source: null,
       addedAgo: 2 * DAY,
     },
     {
@@ -228,7 +233,7 @@ export const procrastinator = {
       readingTime: 1,
       interest: 0.3,
       clickbait: null,
-      rss: false,
+      source: null,
       addedAgo: 3 * DAY,
     },
     {
@@ -238,7 +243,7 @@ export const procrastinator = {
       readingTime: 14,
       interest: 0.83,
       clickbait: null,
-      rss: true,
+      source: "main",
       addedAgo: 4 * DAY,
     },
     {
@@ -248,16 +253,21 @@ export const procrastinator = {
       readingTime: 2,
       interest: null,
       clickbait: null,
-      rss: false,
+      source: "rare",
       addedAgo: 9 * DAY,
     },
-  ],
+  ] as const,
 };
 
 export const procrastinatorMutation = {
   email: "procrastinator-mutation@example.com",
   newspaperDeliveryEmail: "procrastinator-mutation@kindle.example.com",
   source: { id: "d1e2f3a4-5b6c-4d7e-8f90-a1b2c3d4e5f6", url: feeds.mixed.url, addedAgo: 30 * DAY },
+  rareSource: {
+    id: "6b4d2f8e-1a3c-4e57-b9d0-c2e4f6a8b0d1",
+    url: procrastinator.rareSource.url,
+    addedAgo: 30 * DAY,
+  },
   hostWithoutFeed: procrastinator.hostWithoutFeed,
   inbox: procrastinator.inbox,
 };
