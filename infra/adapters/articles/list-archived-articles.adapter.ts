@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import { and, desc, eq, exists, inArray, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
@@ -56,10 +57,28 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       limit: bg.Page.take(config.limit),
     });
 
+    const unread = await db
+      .select({ url: Schema.articles.url })
+      .from(Schema.articles)
+      .where(
+        and(
+          eq(Schema.articles.userId, userId),
+          eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
+          inArray(
+            Schema.articles.url,
+            articles.map((article) => article.url),
+          ),
+        ),
+      );
+
     const entries = articles.map(
       ({ rssSource, favorite, ...article }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
-        const facts = { status: article.status, favorite: favorite !== null };
+        const facts = {
+          status: article.status,
+          favorite: favorite !== null,
+          unreadUrlCount: tools.Int.nonNegative(unread.filter((entry) => entry.url === article.url).length),
+        };
 
         return {
           ...article,
