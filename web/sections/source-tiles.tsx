@@ -38,12 +38,8 @@ export function SourceTiles() {
       <ui.Tile>
         <ui.TileHeader>{t("source.tile.last_article")}</ui.TileHeader>
 
-        <ui.TileValue>
-          {lastAddedAt === null ? (
-            "—"
-          ) : (
-            <bg.DateTime data-transform="capitalize" format="ago" value={lastAddedAt} />
-          )}
+        <ui.TileValue data-transform="upper-first">
+          {lastAddedAt === null ? "—" : <bg.DateTime format="ago" value={lastAddedAt} />}
         </ui.TileValue>
 
         <ui.TileContext suppressHydrationWarning>
@@ -56,8 +52,8 @@ export function SourceTiles() {
 
         <ui.TileValue>{format.full(addedOn)}</ui.TileValue>
 
-        <ui.TileContext>
-          <bg.DateTime data-transform="capitalize" format="freshness" value={addedOn} />
+        <ui.TileContext data-transform="upper-first">
+          <bg.DateTime format="freshness" value={addedOn} />
         </ui.TileContext>
       </ui.Tile>
     </ul>
