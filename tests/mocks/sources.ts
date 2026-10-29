@@ -420,3 +420,5 @@ export const sourceCadences = new Map([
   [sourceId, Sources.VO.SourceCadenceEnum.occasional],
   [anotherSourceId, Sources.VO.SourceCadenceEnum.daily],
 ]);
+
+export const rareSources = new Set([sourceId]);
