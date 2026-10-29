@@ -72,12 +72,22 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
             </span>
 
             <ArticleReadingTime {...props} />
+
+            <bg.DateTime
+              data-disp="none"
+              data-md-disp="flex"
+              data-shrink="0"
+              data-transform="font-variant-numeric"
+              format="ago"
+              value={props.createdAt}
+            />
           </div>
 
           <div data-cross="center" data-minw="0" data-stack="x" {...ui.Gap.block}>
             <ArticleSource {...props} />
             <ArticleComments {...props} />
             <bg.DateTime
+              data-md-disp="none"
               data-shrink="0"
               data-transform="font-variant-numeric"
               format="ago"
@@ -99,7 +109,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         )}
       </ArticleRail>
 
-      <div data-md-stack="y" data-shrink="0" data-stack="x">
+      <div data-md-dir="column-reverse" data-md-stack="y" data-shrink="0" data-stack="x" >
         {(props.actions.favoriteAdd.available || props.actions.favoriteRemove.available) && (
           <ArticleFavorite {...props} {...favoriteFailure} />
         )}
