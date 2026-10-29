@@ -8,7 +8,7 @@ export type ArticleArchiveItem<Source> = ArticleListItem<Source> & {
   status: VO.ArticleStatusEnum;
   favorite: boolean;
   updatedAt: tools.TimestampValueType;
-  actions: { restore: bg.ActionState; favoriteAdd: bg.ActionState; favoriteRemove: bg.ActionState };
+  actions: { restore: bg.ActionState };
 };
 
 export type ArticleArchivePage<Source> = bg.Page<ArticleArchiveItem<Source>, VO.ArticleArchiveCursorType>;

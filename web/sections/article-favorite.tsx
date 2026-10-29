@@ -26,8 +26,6 @@ export function ArticleFavorite(props: ArticleArchiveEntry & bg.UseToggleReturnT
     onError: failure.enable,
   });
 
-  if (!(article.actions.favoriteAdd.available || article.actions.favoriteRemove.available)) return null;
-
   return (
     <ui.IconButton
       aria-busy={mutation.isLoading}

@@ -76,7 +76,6 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
         const facts = {
           status: article.status,
-          favorite: favorite !== null,
           unreadUrlCount: tools.Int.nonNegative(unread.filter((entry) => entry.url === article.url).length),
         };
 
@@ -85,7 +84,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
           url: url.parts(),
           kind: Articles.Services.ArticleKind.from(url),
           source: ArticleListSourceMapper.from(rssSource),
-          favorite: facts.favorite,
+          favorite: favorite !== null,
           actions: new Articles.Services.ArticleListArchiveActions(facts).calculate(),
         };
       },
