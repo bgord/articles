@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { Gem } from "lucide-react";
 
-export function ArticleRareSourceMarker() {
+export function ArticleMarkerRareSource() {
   const t = bg.useTranslations();
 
   return (

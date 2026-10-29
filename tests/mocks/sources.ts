@@ -221,10 +221,10 @@ export const sourceCrawlFailureBelowThreshold = {
   error: "timeout.cancellable.exceeded",
 } satisfies Sources.Services.SourceCrawlFailureRecord;
 
-export const sourceFailingAlarm = {
+export const sourceAlarmFailing = {
   kind: Sources.VO.SourceAlarmKindEnum.failing,
   ...sourceCrawlFailure,
-} satisfies Sources.Services.SourceFailingAlarm;
+} satisfies Sources.Services.SourceAlarmFailing;
 
 export const sourceArticleCounts = {
   total: tools.Int.nonNegative(10),
@@ -289,11 +289,11 @@ export const sourceArticleCountsDelivered = {
   delivered: tools.Int.nonNegative(1),
 } satisfies Sources.Services.SourceArticleCounts;
 
-export const sourceUnkeptAlarm = {
+export const sourceAlarmUnkept = {
   kind: Sources.VO.SourceAlarmKindEnum.unkept,
   considered: tools.Int.nonNegative(12),
   window: tools.Int.positive(90),
-} satisfies Sources.Services.SourceUnkeptAlarm;
+} satisfies Sources.Services.SourceAlarmUnkept;
 
 export const sourceUrlParts = {
   full: sourceUrl,

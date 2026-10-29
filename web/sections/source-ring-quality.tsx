@@ -2,7 +2,7 @@ import * as bg from "@bgord/ui";
 import type { SourceQualityView } from "../../modules/sources/services/source-quality";
 import * as ui from "../components";
 
-export function SourceQualityRing(props: SourceQualityView) {
+export function SourceRingQuality(props: SourceQualityView) {
   const t = bg.useTranslations();
 
   const label =

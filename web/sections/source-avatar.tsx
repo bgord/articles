@@ -9,7 +9,7 @@ export function SourceAvatar(props: {
   initial: string;
   size?: keyof typeof sizes;
   ring: React.ReactNode;
-  marks: React.ReactNode;
+  markers: React.ReactNode;
 }) {
   const size = sizes[props.size ?? "md"];
 
@@ -19,7 +19,7 @@ export function SourceAvatar(props: {
 
       <ui.SourceInitial fs={size.fs} initial={props.initial} size={size.initial} />
 
-      {props.marks}
+      {props.markers}
     </ui.SourceAvatar>
   );
 }

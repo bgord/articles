@@ -2,9 +2,9 @@ import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceAvatar } from "./source-avatar";
-import { SourceAvatarMarks } from "./source-avatar-marks";
+import { SourceAvatarMarkers } from "./source-avatar-markers";
 import { useDaysNoun } from "./source-cadence";
-import { SourceQualityRing } from "./source-quality-ring";
+import { SourceRingQuality } from "./source-ring-quality";
 
 export function SourceScore() {
   const t = bg.useTranslations();
@@ -31,8 +31,8 @@ export function SourceScore() {
     <div data-cross="center" data-stack="x" {...ui.Gap.block}>
       <SourceAvatar
         initial={source.data.url.initial}
-        marks={source.data.alarms.map((alarm) => SourceAvatarMarks[alarm.kind])}
-        ring={<SourceQualityRing {...quality} />}
+        markers={source.data.alarms.map((alarm) => SourceAvatarMarkers[alarm.kind])}
+        ring={<SourceRingQuality {...quality} />}
         size="lg"
       />
 

@@ -78,8 +78,8 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
             source.lastAddedAt,
           ),
           alarms: Sources.Services.SourceAlarms.from([
-            new Sources.Services.SourceFailingAlarmRule(now, source.failure),
-            new Sources.Services.SourceUnkeptAlarmRule(quality),
+            new Sources.Services.SourceAlarmFailingRule(now, source.failure),
+            new Sources.Services.SourceAlarmUnkeptRule(quality),
           ]),
           lastAddedAt: source.lastAddedAt,
         };

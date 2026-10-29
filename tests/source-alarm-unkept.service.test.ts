@@ -3,17 +3,17 @@ import * as tools from "@bgord/tools";
 import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
-describe("SourceUnkeptAlarmRule", () => {
+describe("SourceAlarmUnkeptRule", () => {
   test("alarm - happy path", () => {
-    const rule = new Sources.Services.SourceUnkeptAlarmRule(
+    const rule = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed),
     );
 
-    expect(rule.alarm()).toEqual(mocks.sourceUnkeptAlarm);
+    expect(rule.alarm()).toEqual(mocks.sourceAlarmUnkept);
   });
 
   test("alarm - happy path - considered at threshold", () => {
-    const rule = new Sources.Services.SourceUnkeptAlarmRule(
+    const rule = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissedAtThreshold),
     );
 
@@ -25,7 +25,7 @@ describe("SourceUnkeptAlarmRule", () => {
   });
 
   test("alarm - considered below threshold", () => {
-    const rule = new Sources.Services.SourceUnkeptAlarmRule(
+    const rule = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissedBelowThreshold),
     );
 
@@ -33,7 +33,7 @@ describe("SourceUnkeptAlarmRule", () => {
   });
 
   test("alarm - read rounded to zero", () => {
-    const rule = new Sources.Services.SourceUnkeptAlarmRule(
+    const rule = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsReadRoundedToZero),
     );
 
@@ -41,7 +41,7 @@ describe("SourceUnkeptAlarmRule", () => {
   });
 
   test("alarm - delivered", () => {
-    const rule = new Sources.Services.SourceUnkeptAlarmRule(
+    const rule = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsDelivered),
     );
 

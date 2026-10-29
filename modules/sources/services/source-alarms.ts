@@ -1,7 +1,7 @@
-import type { SourceFailingAlarm } from "./source-failing-alarm";
-import type { SourceUnkeptAlarm } from "./source-unkept-alarm";
+import type { SourceAlarmFailing } from "./source-alarm-failing";
+import type { SourceAlarmUnkept } from "./source-alarm-unkept";
 
-export type SourceAlarm = SourceFailingAlarm | SourceUnkeptAlarm;
+export type SourceAlarm = SourceAlarmFailing | SourceAlarmUnkept;
 
 export interface SourceAlarmRule<T extends SourceAlarm = SourceAlarm> {
   alarm(): T | null;

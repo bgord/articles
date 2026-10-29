@@ -1,1 +1,1 @@
-export * from "./rare-sources-reader";
+export * from "./source-rare-reader";

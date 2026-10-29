@@ -4,9 +4,9 @@ import type { SourceAlarmRule } from "./source-alarms";
 
 export type SourceCrawlFailureRecord = { since: tools.TimestampValueType; error: string };
 
-export type SourceFailingAlarm = SourceCrawlFailureRecord & { kind: VO.SourceAlarmKindEnum.failing };
+export type SourceAlarmFailing = SourceCrawlFailureRecord & { kind: VO.SourceAlarmKindEnum.failing };
 
-export class SourceFailingAlarmRule implements SourceAlarmRule<SourceFailingAlarm> {
+export class SourceAlarmFailingRule implements SourceAlarmRule<SourceAlarmFailing> {
   static readonly THRESHOLD = tools.Duration.Days(1);
 
   constructor(
@@ -14,11 +14,11 @@ export class SourceFailingAlarmRule implements SourceAlarmRule<SourceFailingAlar
     private readonly failure: SourceCrawlFailureRecord | null,
   ) {}
 
-  alarm(): SourceFailingAlarm | null {
+  alarm(): SourceAlarmFailing | null {
     if (this.failure === null) return null;
 
     const alarming = tools.Timestamp.fromValueSafe(this.failure.since).isBeforeOrEqual(
-      this.now.subtract(SourceFailingAlarmRule.THRESHOLD),
+      this.now.subtract(SourceAlarmFailingRule.THRESHOLD),
     );
     if (!alarming) return null;
 

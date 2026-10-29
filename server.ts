@@ -135,7 +135,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // Articles ====================
   const articles = new Hono<infra.Config>();
   const ArticleAssessmentsReader = new Assessments.Services.ArticleAssessmentsReader(Adapters.Assessments);
-  const RareSourcesReader = new Sources.Services.RareSourcesReader(Adapters.Sources);
+  const SourceRareReader = new Sources.Services.SourceRareReader(Adapters.Sources);
 
   articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   articles.query(
@@ -144,7 +144,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       HTTP.Articles.ArticleListUnread({
         ...Adapters.Articles,
         ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
-        RareSourcesReaderOHQ: RareSourcesReader,
+        SourceRareReaderOHQ: SourceRareReader,
         NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
       }),
     ),

@@ -2,15 +2,15 @@ import { describe, expect, test } from "bun:test";
 import * as Sources from "+sources";
 import * as mocks from "./mocks";
 
-describe("SourceFailingAlarmRule", () => {
+describe("SourceAlarmFailingRule", () => {
   test("alarm - happy path", () => {
-    const rule = new Sources.Services.SourceFailingAlarmRule(mocks.T0, mocks.sourceCrawlFailure);
+    const rule = new Sources.Services.SourceAlarmFailingRule(mocks.T0, mocks.sourceCrawlFailure);
 
-    expect(rule.alarm()).toEqual(mocks.sourceFailingAlarm);
+    expect(rule.alarm()).toEqual(mocks.sourceAlarmFailing);
   });
 
   test("alarm - happy path - at threshold", () => {
-    const rule = new Sources.Services.SourceFailingAlarmRule(mocks.T0, mocks.sourceCrawlFailureAtThreshold);
+    const rule = new Sources.Services.SourceAlarmFailingRule(mocks.T0, mocks.sourceCrawlFailureAtThreshold);
 
     expect(rule.alarm()).toEqual({
       kind: Sources.VO.SourceAlarmKindEnum.failing,
@@ -19,7 +19,7 @@ describe("SourceFailingAlarmRule", () => {
   });
 
   test("alarm - below threshold", () => {
-    const rule = new Sources.Services.SourceFailingAlarmRule(
+    const rule = new Sources.Services.SourceAlarmFailingRule(
       mocks.T0,
       mocks.sourceCrawlFailureBelowThreshold,
     );
@@ -28,7 +28,7 @@ describe("SourceFailingAlarmRule", () => {
   });
 
   test("alarm - not failing", () => {
-    const rule = new Sources.Services.SourceFailingAlarmRule(mocks.T0, null);
+    const rule = new Sources.Services.SourceAlarmFailingRule(mocks.T0, null);
 
     expect(rule.alarm()).toEqual(null);
   });
