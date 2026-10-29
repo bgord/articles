@@ -38,8 +38,8 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
       <ArticleRail
-        band={props.rail.band}
-        markers={props.rail.markers.map((marker) => ArticleMarkers[marker])}
+        band={props.cues.band}
+        markers={props.cues.markers.map((marker) => ArticleMarkers[marker])}
       >
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 

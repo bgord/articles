@@ -1,55 +1,55 @@
 import { describe, expect, test } from "bun:test";
-import { ArticleRail } from "+app/services/article-rail";
+import { ArticleCues } from "+app/services/article-cues";
 import * as mocks from "./mocks";
 
-describe("ArticleRail", () => {
+describe("ArticleCues", () => {
   test("happy path - none", () => {
-    const result = ArticleRail.for({
+    const result = ArticleCues.for({
       source: mocks.articleUnreadListItem.source,
       assessments: mocks.articleAssessmentsWithoutClickbait,
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleRailWithoutMarkers);
+    expect(result).toEqual(mocks.articleCuesWithoutMarkers);
   });
 
   test("happy path - clickbait", () => {
-    const result = ArticleRail.for({
+    const result = ArticleCues.for({
       source: mocks.articleUnreadListItem.source,
       assessments: mocks.articleAssessments,
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleRail);
+    expect(result).toEqual(mocks.articleCues);
   });
 
   test("happy path - rare_source", () => {
-    const result = ArticleRail.for({
+    const result = ArticleCues.for({
       source: mocks.articleListSourceRss,
       assessments: mocks.articleAssessmentsWithoutClickbait,
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleRailRareSource);
+    expect(result).toEqual(mocks.articleCuesRareSource);
   });
 
   test("happy path - rare_source - not rare", () => {
-    const result = ArticleRail.for({
+    const result = ArticleCues.for({
       source: mocks.articleListSourceRss,
       assessments: mocks.articleAssessmentsWithoutClickbait,
       rareSources: new Set(),
     });
 
-    expect(result).toEqual(mocks.articleRailWithoutMarkers);
+    expect(result).toEqual(mocks.articleCuesWithoutMarkers);
   });
 
   test("happy path - both", () => {
-    const result = ArticleRail.for({
+    const result = ArticleCues.for({
       source: mocks.articleListSourceRss,
       assessments: mocks.articleAssessments,
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleRailClickbaitRareSource);
+    expect(result).toEqual(mocks.articleCuesClickbaitRareSource);
   });
 });

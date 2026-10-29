@@ -2,11 +2,11 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
-import { ArticleRail, type ArticleRailType } from "+app/services/article-rail";
+import { ArticleCues, type ArticleCuesType } from "+app/services/article-cues";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
 export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem<ArticleListSource> & {
-  rail: ArticleRailType;
+  cues: ArticleCuesType;
 };
 
 export type ArticleArchiveListResponse = {
@@ -41,7 +41,7 @@ export const ArticleListArchive =
 
     const entries = articles.data.entries.map((article) => ({
       ...article,
-      rail: ArticleRail.for({
+      cues: ArticleCues.for({
         source: article.source,
         assessments: assessments.for(article.id),
         rareSources: new Set(),

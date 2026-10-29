@@ -10,20 +10,20 @@ export enum ArticleMarkerEnum {
   rare_source = "rare_source",
 }
 
-export type ArticleRailType = {
+export type ArticleCuesType = {
   band: InterestBandEnum;
   interest: ProbabilityType | null;
   markers: Array<ArticleMarkerEnum>;
 };
 
-type ArticleRailInput = {
+type ArticleCuesInput = {
   source: ArticleListSource;
   assessments: ArticleAssessmentsType;
   rareSources: ReadonlySet<SourceIdType>;
 };
 
-export class ArticleRail {
-  static for(input: ArticleRailInput): ArticleRailType {
+export class ArticleCues {
+  static for(input: ArticleCuesInput): ArticleCuesType {
     const clickbait = input.assessments.clickbait ? [ArticleMarkerEnum.clickbait] : [];
     const rareSource =
       input.source.type === ArticleSourceTypeEnum.rss && input.rareSources.has(input.source.sourceId)

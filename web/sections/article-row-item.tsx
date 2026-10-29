@@ -29,10 +29,7 @@ export function ArticleRowItem(
       data-stack="x"
       ref={item}
       style={{ scrollMarginTop: "-100px" }}
-      title={t(
-        ui.InterestRailTitle[article.rail.band],
-        ui.InterestRailVariables(article.rail.interest),
-      )}
+      title={t(ui.InterestRailTitle[article.cues.band], ui.InterestRailVariables(article.cues.interest))}
       {...rest}
     />
   );
