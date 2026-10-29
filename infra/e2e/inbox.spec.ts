@@ -1,4 +1,4 @@
-// cSpell:ignore simonwillison jvns theverge martinfowler danluu lobste overreacted kasia nowak unscored pgvector
+// cSpell:ignore simonwillison jvns theverge martinfowler danluu lobste overreacted kasia nowak unscored pgvector nytimes
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -51,6 +51,54 @@ test.describe("Inbox - empty", () => {
     await page.reload();
 
     await expect(page.getByText("Inbox zero", { exact: true })).toBeVisible();
+  });
+
+  test("rejects adding an article that cannot be found", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/add", (route) =>
+      route.fulfill({ status: 400, json: { message: "article.not.found" } }),
+    );
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("This article could not be found", { exact: true })).toBeVisible();
+  });
+
+  test("rejects adding a link that is not an article", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/add", (route) =>
+      route.fulfill({ status: 400, json: { message: "article.not.html" } }),
+    );
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article.pdf");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("This link does not lead to an article", { exact: true })).toBeVisible();
+  });
+
+  test("rejects adding an article with a blacklisted title", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/add", (route) =>
+      route.fulfill({ status: 403, json: { message: "article.title.not.blacklisted" } }),
+    );
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(
+      page.getByText("This article title contains a word from the title blacklist", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("shows an error when the article cannot be added", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/add", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the article", { exact: true })).toBeVisible();
   });
 });
 
@@ -651,6 +699,17 @@ test.describe("Inbox - reader", () => {
 
     await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+  });
+
+  test("rejects adding an article from a blacklisted site", async ({ page }) => {
+    await page.goto("/");
+
+    await page
+      .getByRole("textbox", { name: "Article URL" })
+      .fill("https://www.nytimes.com/2026/10/20/article.html");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("This site is on the host blacklist", { exact: true })).toBeVisible();
   });
 });
 

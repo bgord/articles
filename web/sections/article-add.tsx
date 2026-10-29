@@ -7,6 +7,14 @@ import * as ui from "../components";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
+const ArticleAddRejections: Record<string, string> = {
+  "article.url.is.unique.among.unread": "article.add.error.duplicate",
+  "article.host.not.blacklisted": "article.add.error.host_blacklisted",
+  "article.not.found": "article.add.error.not_found",
+  "article.not.html": "article.add.error.not_html",
+  "article.title.not.blacklisted": "article.add.error.title_blacklisted",
+};
+
 export function ArticleAdd() {
   const t = bg.useTranslations();
   const router = useRouter();
@@ -22,12 +30,17 @@ export function ArticleAdd() {
   });
 
   const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/articles/add", {
+    perform: async () => {
+      const response = await fetch("/api/articles/add", {
         method: "POST",
         credentials: "include",
         body: JSON.stringify({ url: url.value }),
-      }),
+      });
+      if (response.ok) return response;
+
+      const { message } = await response.json();
+      throw new Error(message);
+    },
     onSuccess: async (_, context) => {
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
       bg.Fields.clearAll([url]);
@@ -68,7 +81,10 @@ export function ArticleAdd() {
 
       {mutation.isError && (
         <output aria-live="assertive" data-tone="danger">
-          {t("article.add.error")}
+          {t(
+            (mutation.error instanceof Error && ArticleAddRejections[mutation.error.message]) ||
+              "article.add.error",
+          )}
         </output>
       )}
     </form>

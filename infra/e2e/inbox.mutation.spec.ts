@@ -72,11 +72,11 @@ test.describe("Inbox - procrastinator-mutation", () => {
       .fill("https://www.economist.com/finance-and-economics/2026/10/20/the-euro-zones-quiet-recovery");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the article", { exact: true })).toBeVisible();
+    await expect(page.getByText("This article is already in the inbox", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear" }).click();
 
-    await expect(page.getByText("Could not add the article", { exact: true })).toBeHidden();
+    await expect(page.getByText("This article is already in the inbox", { exact: true })).toBeHidden();
 
     await page.reload();
 
