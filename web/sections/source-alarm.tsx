@@ -38,6 +38,8 @@ function SourceAlarmMessage(props: SourceAlarmType) {
       );
     case SourceAlarmKindEnum.unkept:
       return t("source.alarm.unkept");
+    case SourceAlarmKindEnum.clickbait_heavy:
+      return t("source.alarm.clickbait_heavy");
   }
 }
 

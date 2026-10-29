@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 
 const slots = {
   "bottom-right": { "data-bottom": "0", "data-right": "0", transform: "translate(25%, 25%)" },
+  "top-left": { "data-top": "0", "data-left": "0", transform: "translate(-25%, -25%)" },
 } as const;
 
 export function SourceAvatarBadge(props: {
