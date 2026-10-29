@@ -1,12 +1,15 @@
 import * as bg from "@bgord/ui";
 import { useEffect, useRef } from "react";
-import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
-import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
+import type { ArticleCuesType } from "../../app/services/article-cues";
+import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
+import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import * as ui from "../components";
 import { useArticleCursorActive } from "../hooks/use-article-cursor";
 
 export function ArticleRowItem(
-  props: React.JSX.IntrinsicElements["li"] & { article: ArticleUnreadItem | ArticleArchiveEntry },
+  props: React.JSX.IntrinsicElements["li"] & {
+    article: ArticleListItem<ArticleListSource> & { cues: ArticleCuesType };
+  },
 ) {
   const t = bg.useTranslations();
   const { article, ...rest } = props;
