@@ -139,7 +139,13 @@ export async function createJobQueue(
     },
     [Assessments.Jobs.ARTICLE_CLICKBAIT_ASSESS_JOB]: {
       schema: Assessments.Jobs.ArticleClickbaitAssessJobSchema,
-      retry,
+      retry: new bg.JobRetryPolicyCompositeStrategy([
+        new bg.JobRetryPolicyErrorFilterStrategy({
+          retry: (error) => error.message !== Assessments.Ports.ClickbaitAssessorError.ResponseInvalid,
+        }),
+        new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+        new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
+      ]),
       handler: JobHandler.handle(Assessments.JobHandlers.ArticleClickbaitAssessJobHandler(deps)),
     },
   });

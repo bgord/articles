@@ -48,10 +48,11 @@ Answer only with JSON: {"clickbait": true|false}`;
       tools.Duration.Seconds(30),
     );
 
+    if (response.status === 429) throw new Error(Assessments.Ports.ClickbaitAssessorError.RateLimited);
     if (!response.ok) throw new Error(Assessments.Ports.ClickbaitAssessorError.Unavailable);
 
     const completion = v.safeParse(Completion, await response.json().catch(() => null));
-    if (!completion.success) throw new Error(Assessments.Ports.ClickbaitAssessorError.Unavailable);
+    if (!completion.success) throw new Error(Assessments.Ports.ClickbaitAssessorError.ResponseInvalid);
 
     return completion.output.choices[0].message.content.clickbait;
   }

@@ -33,8 +33,16 @@ describe("ClickbaitAssessorGroqAdapter", () => {
     });
   });
 
-  test("response not ok", async () => {
+  test("response rate limited", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 429 }));
+
+    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow(
+      "clickbait.assessor.rate.limited",
+    );
+  });
+
+  test("response not ok", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 503 }));
 
     expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow("clickbait.assessor.unavailable");
   });
@@ -42,18 +50,24 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("response not json", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response("<html></html>"));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow("clickbait.assessor.unavailable");
+    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow(
+      "clickbait.assessor.response.invalid",
+    );
   });
 
   test("answer not json", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.clickbaitCompletionNotJson));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow("clickbait.assessor.unavailable");
+    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow(
+      "clickbait.assessor.response.invalid",
+    );
   });
 
   test("answer invalid", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.clickbaitCompletionInvalidAnswer));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow("clickbait.assessor.unavailable");
+    expect(async () => adapter.assess(mocks.articleAssessmentText)).toThrow(
+      "clickbait.assessor.response.invalid",
+    );
   });
 });
