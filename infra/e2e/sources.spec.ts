@@ -41,6 +41,28 @@ test.describe("Sources - empty", () => {
 
     await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
   });
+
+  test("rejects adding a url without a feed", async ({ page }) => {
+    await page.goto("/sources");
+    await page.route("**/api/sources/add", (route) =>
+      route.fulfill({ status: 400, json: { message: "source.url.unresolvable" } }),
+    );
+
+    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("No feed found at this URL", { exact: true })).toBeVisible();
+  });
+
+  test("shows an error when the source cannot be added", async ({ page }) => {
+    await page.goto("/sources");
+    await page.route("**/api/sources/add", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Could not add the source", { exact: true })).toBeVisible();
+  });
 });
 
 test.describe("Sources - reader", () => {
@@ -290,7 +312,7 @@ test.describe("Sources - reader", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("Could not add the source", { exact: true })).toBeVisible();
+    await expect(page.getByText("This source is already added", { exact: true })).toBeVisible();
 
     await page.reload();
 

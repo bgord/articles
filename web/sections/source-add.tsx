@@ -7,6 +7,11 @@ import * as ui from "../components";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
+const SourceAddRejections: Record<string, string> = {
+  "source.url.is.unique": "source.add.error.duplicate",
+  "source.url.unresolvable": "source.add.error.unresolvable",
+};
+
 export function SourceAdd() {
   const t = bg.useTranslations();
   const router = useRouter();
@@ -22,12 +27,17 @@ export function SourceAdd() {
   });
 
   const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/sources/add", {
+    perform: async () => {
+      const response = await fetch("/api/sources/add", {
         method: "POST",
         credentials: "include",
         body: JSON.stringify({ url: url.value }),
-      }),
+      });
+      if (response.ok) return response;
+
+      const { message } = await response.json();
+      throw new Error(message);
+    },
     onSuccess: async (_, context) => {
       await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
       bg.Fields.clearAll([url]);
@@ -68,7 +78,10 @@ export function SourceAdd() {
 
       {mutation.isError && (
         <output aria-live="assertive" data-tone="danger">
-          {t("source.add.error")}
+          {t(
+            (mutation.error instanceof Error && SourceAddRejections[mutation.error.message]) ||
+              "source.add.error",
+          )}
         </output>
       )}
     </form>
