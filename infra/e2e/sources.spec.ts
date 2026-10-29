@@ -145,6 +145,16 @@ test.describe("Sources - reader", () => {
     await expect(alarm.getByRole("img", { name: "Feed failing", exact: true })).toBeHidden();
   });
 
+  test("marks the avatar of the clickbait-heavy sources", async ({ page }) => {
+    const alarm = page.getByRole("listitem", { name: fixtures.reader.sources.alarm.url, exact: true });
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+
+    await page.goto("/sources");
+
+    await expect(alarm.getByRole("img", { name: "Mostly clickbait", exact: true })).toBeVisible();
+    await expect(mixed.getByRole("img", { name: "Mostly clickbait", exact: true })).toBeHidden();
+  });
+
   test("sorts the sources by the highest quality first", async ({ page }) => {
     await page.goto("/sources");
 

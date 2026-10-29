@@ -11,7 +11,7 @@ export const feeds = {
     addedAgo: 2 * DAY,
     newestAgo: 2 * DAY,
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
   },
   silent: {
@@ -19,7 +19,7 @@ export const feeds = {
     addedAgo: 96 * DAY,
     newestAgo: 60 * DAY,
     articles: { read: 3, delivered: 0, dismissed: 0, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: { failingAgo: 3 * DAY, error: "timeout.cancellable.exceeded" },
   },
   sparse: {
@@ -27,7 +27,7 @@ export const feeds = {
     addedAgo: 95 * DAY,
     newestAgo: 4 * DAY,
     articles: { read: 1, delivered: 0, dismissed: 0, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: { failingAgo: 1 * HOUR, error: "timeout.cancellable.exceeded" },
   },
   longUrl: {
@@ -35,7 +35,7 @@ export const feeds = {
     addedAgo: 97 * DAY,
     newestAgo: 9 * DAY,
     articles: { read: 1, delivered: 0, dismissed: 4, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
   },
   alarm: {
@@ -43,7 +43,7 @@ export const feeds = {
     addedAgo: 98 * DAY,
     newestAgo: 1 * HOUR,
     articles: { read: 0, delivered: 0, dismissed: 10, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 10, clickbait: 6 },
     failure: null,
   },
   mixed: {
@@ -51,7 +51,7 @@ export const feeds = {
     addedAgo: 99 * DAY,
     newestAgo: 20 * MINUTE,
     articles: { read: 50, delivered: 10, dismissed: 20, unread: 10 },
-    clickbait: 1,
+    clickbait: { assessed: 1, clickbait: 1 },
     failure: null,
   },
   healthy: {
@@ -59,7 +59,7 @@ export const feeds = {
     addedAgo: 100 * DAY,
     newestAgo: 3 * HOUR,
     articles: { read: 24, delivered: 0, dismissed: 8, unread: 0 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
   },
   backlog: {
@@ -67,7 +67,7 @@ export const feeds = {
     addedAgo: 30 * DAY,
     newestAgo: 1 * HOUR,
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 25 },
-    clickbait: 0,
+    clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
   },
 };

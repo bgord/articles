@@ -47,6 +47,9 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("75%", { exact: true })).toBeVisible();
     await expect(page.getByText("60 of 80 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
+    await expect(
+      page.getByText("Most articles from this source are clickbait", { exact: true }),
+    ).toBeHidden();
   });
 
   test("pluralizes the source quality for a single article", async ({ page }) => {
@@ -66,6 +69,15 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeVisible();
     await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
+  });
+
+  test("shows the alarm for a clickbait-heavy source", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
+
+    await expect(page.getByRole("img", { name: "Mostly clickbait", exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Most articles from this source are clickbait", { exact: true }),
+    ).toBeVisible();
   });
 
   test("shows the alarm for a failing source", async ({ page }) => {
