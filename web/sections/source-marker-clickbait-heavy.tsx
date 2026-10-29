@@ -6,8 +6,8 @@ export function SourceMarkerClickbaitHeavy() {
   const t = bg.useTranslations();
 
   return (
-    <ui.SourceAvatarBadge label={t("source.marker.clickbait_heavy")} slot="top-left">
-      <FishingHook {...bg.Rhythm(8).times(1).style.square} />
+    <ui.SourceAvatarBadge label={t("source.marker.clickbait_heavy")} slot="top-left" tone="subtle">
+      <FishingHook strokeWidth={3} {...bg.Rhythm(11).times(1).style.square} />
     </ui.SourceAvatarBadge>
   );
 }
