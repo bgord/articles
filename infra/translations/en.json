@@ -162,7 +162,7 @@
   "source.add.url.label": "Feed URL",
   "source.add.url.placeholder": "https://example.com/feed.xml",
   "source.alarm.failing": "The feed has been failing to load since {{date}}",
-  "source.alarm.quality": "You never keep articles from this source",
+  "source.alarm.unkept": "You never keep articles from this source",
   "source.articles.empty": "No articles yet",
   "source.articles.empty.hint": "New articles from this feed will show up here and in your unread list",
   "source.articles.header": "Articles",

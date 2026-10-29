@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { Clock, TriangleAlert } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
+import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
 import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";
@@ -10,6 +11,7 @@ import { SourceRemove } from "./source-remove";
 export function SourceRow(props: SourceListItem & { first: boolean }) {
   const t = bg.useTranslations();
   const cadenceTitle = useSourceCadenceTitle(props.cadence);
+  const failing = props.alarms.find((alarm) => alarm.kind === SourceAlarmKindEnum.failing);
 
   return (
     <ui.HairlineRow
@@ -31,9 +33,7 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
         to="/sources/$sourceId"
         {...ui.Gap.cluster}
       >
-        <SourceAvatar {...props}>
-          {props.failure?.alarming && <ui.SourceAvatarBadge>!</ui.SourceAvatarBadge>}
-        </SourceAvatar>
+        <SourceAvatar {...props} />
 
         <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
           <div data-transform="truncate" title={props.url.full}>
@@ -63,13 +63,13 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
               </span>
             )}
 
-            {props.failure?.alarming && (
+            {failing && (
               <span
                 data-color="danger-400"
                 data-cross="center"
                 data-shrink="0"
                 data-stack="x"
-                title={props.failure?.error}
+                title={failing.error}
                 {...ui.Gap.inline}
               >
                 <TriangleAlert data-size="xs" />

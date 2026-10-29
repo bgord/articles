@@ -162,7 +162,7 @@
   "source.add.url.label": "Adres kanału",
   "source.add.url.placeholder": "https://example.com/feed.xml",
   "source.alarm.failing": "Kanału nie udaje się pobrać od {{date}}",
-  "source.alarm.quality": "Nigdy nie zachowujesz artykułów z tego źródła",
+  "source.alarm.unkept": "Nigdy nie zachowujesz artykułów z tego źródła",
   "source.articles.empty": "Brak artykułów",
   "source.articles.empty.hint": "Nowe artykuły z tego kanału pojawią się tutaj i na liście nieprzeczytanych",
   "source.articles.header": "Artykuły",

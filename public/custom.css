@@ -115,6 +115,16 @@ a {
   bottom: 0;
 }
 
+[data-avatar-badge] {
+  position: absolute;
+}
+
+[data-avatar-badge="bottom-right"] {
+  right: 0;
+  bottom: 0;
+  transform: translate(25%, 25%);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: var(--motion-fast);
