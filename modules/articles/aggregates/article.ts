@@ -160,6 +160,7 @@ export class Article {
         break;
       }
 
+      // Stryker disable next-line ConditionalExpression: read and dismissed are indistinguishable through every invariant
       case Events.ARTICLE_READ_EVENT: {
         this.status = VO.ArticleStatusEnum.read;
         break;

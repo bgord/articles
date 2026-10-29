@@ -39,6 +39,15 @@ describe("ArticleArchiveSearchReveal", () => {
     expect(result).toEqual(null);
   });
 
+  test("no match", () => {
+    const result = Articles.Services.ArticleArchiveSearchReveal.from(
+      { title: mocks.articleTitle, description: mocks.articleDescription, url: mocks.articleUrl },
+      mocks.articleArchiveSearchUnmatched,
+    );
+
+    expect(result).toEqual(null);
+  });
+
   test("url without title", () => {
     const result = Articles.Services.ArticleArchiveSearchReveal.from(
       { title: null, description: mocks.articleDescription, url: mocks.articleUrl },

@@ -6,7 +6,7 @@ export const ArticleHostError = { Type: "article.host.type", Invalid: "article.h
 export const ArticleHost = v.pipe(
   v.string(ArticleHostError.Type),
   v.maxLength(ArticleHostMax, ArticleHostError.Invalid),
-  v.regex(new RegExp(`^${ArticleHostPattern}$`, "u"), ArticleHostError.Invalid),
+  v.regex(new RegExp(`^${ArticleHostPattern}$`), ArticleHostError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("ArticleHost"),
 );

@@ -242,6 +242,8 @@ export const articleArchiveSearchDescription = v.parse(Articles.VO.ArticleArchiv
 
 export const articleArchiveSearchUrl = v.parse(Articles.VO.ArticleArchiveSearch, "example.com");
 
+export const articleArchiveSearchUnmatched = v.parse(Articles.VO.ArticleArchiveSearch, "zebra");
+
 export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },
 } satisfies Articles.Queries.ArticleArchiveResponse<ArticleListSource>;
@@ -286,6 +288,21 @@ export const articleYoutubeShortUrl = Articles.VO.ArticleUrl.fromString(
 
 export const articleYoutubeHandleUrl = Articles.VO.ArticleUrl.fromString(
   "https://www.youtube.com/@veritasium",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeNestedWatchUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/channel/watch",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleYoutubeWatchingUrl = Articles.VO.ArticleUrl.fromString(
+  "https://www.youtube.com/watching",
+  new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
+);
+
+export const articleNonYoutubeWatchUrl = Articles.VO.ArticleUrl.fromString(
+  "https://example.com/watch?v=dQw4w9WgXcQ",
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
 

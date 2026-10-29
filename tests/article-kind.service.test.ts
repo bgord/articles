@@ -40,6 +40,24 @@ describe("ArticleKind", () => {
     expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
   });
 
+  test("happy path - youtube nested watch", () => {
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeNestedWatchUrl);
+
+    expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
+  });
+
+  test("happy path - youtube watching", () => {
+    const result = Articles.Services.ArticleKind.from(mocks.articleYoutubeWatchingUrl);
+
+    expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
+  });
+
+  test("happy path - non-youtube watch", () => {
+    const result = Articles.Services.ArticleKind.from(mocks.articleNonYoutubeWatchUrl);
+
+    expect(result).toEqual(Articles.VO.ArticleKindEnum.article);
+  });
+
   test("happy path - article", () => {
     const result = Articles.Services.ArticleKind.from(mocks.articleUrl);
 
