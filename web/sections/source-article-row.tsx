@@ -1,8 +1,9 @@
 import * as bg from "@bgord/ui";
+import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { SourceArticle } from "../../modules/sources/queries/get-source";
 import * as ui from "../components";
 
-export function SourceArticleRow(props: SourceArticle) {
+export function SourceArticleRow(props: SourceArticle<ArticleListSource>) {
   return (
     <li
       data-bcb="alpha-subtle"
@@ -20,9 +21,9 @@ export function SourceArticleRow(props: SourceArticle) {
         data-hover-color="neutral-0"
         data-minw="0"
         data-transform="truncate"
-        href={props.url}
+        href={props.url.full}
       >
-        {props.title ?? props.url}
+        {props.title ?? props.url.full}
       </ui.ExternalLink>
 
       <bg.DateTime

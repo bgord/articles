@@ -77,16 +77,27 @@ describe("QUERY /api/sources/:sourceId", async () => {
     const query = spies.use(
       spyOn(di.Adapters.Sources.GetSourceQuery, "execute").mockResolvedValue(mocks.sourceGetResponse),
     );
+    const interests = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    const clickbaits = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
-    const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual(mocks.sourceGetResponse);
+    expect(await response.json()).toEqual(mocks.sourceGetInterestResponse);
     expect(query).toHaveBeenCalledWith(mocks.userId, mocks.sourceId, {
       cursor: undefined,
       limit: tools.Int.positive(20),
     });
+    expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+    expect(clickbaits).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
   });
 
   test("happy path - cursor", async () => {
@@ -95,19 +106,30 @@ describe("QUERY /api/sources/:sourceId", async () => {
     const query = spies.use(
       spyOn(di.Adapters.Sources.GetSourceQuery, "execute").mockResolvedValue(mocks.sourceGetResponse),
     );
+    const interests = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(
+        mocks.articleInterests,
+      ),
+    );
+    const clickbaits = spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(
+        mocks.articleClickbaits,
+      ),
+    );
 
     const response = await server.request(
       url,
       { method: "QUERY", body: JSON.stringify({ cursor: mocks.sourceArticleCursor }) },
       mocks.ip,
     );
-    const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual(mocks.sourceGetResponse);
+    expect(await response.json()).toEqual(mocks.sourceGetInterestResponse);
     expect(query).toHaveBeenCalledWith(mocks.userId, mocks.sourceId, {
       cursor: mocks.sourceArticleCursor,
       limit: tools.Int.positive(20),
     });
+    expect(interests).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
+    expect(clickbaits).toHaveBeenCalledWith(mocks.userId, [mocks.articleId]);
   });
 });

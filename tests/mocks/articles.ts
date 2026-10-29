@@ -207,19 +207,17 @@ export const articleArchiveItem = {
   actions: { restore: actionUnavailable },
 } satisfies Articles.Queries.ArticleArchiveItem<ArticleListSource>;
 
-const sourceArticle = {
-  id: articleId,
-  url: articleUrl.get(),
-  title: articleTitle,
+export const sourceArticle = {
+  ...articleListItem,
+  source: articleListSourceRss,
   status: Articles.VO.ArticleStatusEnum.dismissed,
-  createdAt: T0.ms,
-} satisfies Sources.Queries.SourceArticle;
+} satisfies Sources.Queries.SourceArticle<ArticleListSource>;
 
 export const sourceGetResponse = {
   data: sourceListItem,
   articles: { entries: [sourceArticle], next: null },
   count: tools.Int.nonNegative(1),
-} satisfies Sources.Queries.SourceGetResponse;
+} satisfies Sources.Queries.SourceGetResponse<ArticleListSource>;
 
 export const sourceArticleCursor = v.parse(Sources.VO.SourceArticleCursor, {
   createdAt: T0.ms,

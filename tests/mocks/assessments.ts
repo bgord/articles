@@ -14,6 +14,8 @@ import {
   articleUnreadListItem,
   articleUnreadListItemRss,
   articleUrl,
+  sourceArticle,
+  sourceGetResponse,
 } from "./articles";
 import { userId } from "./auth";
 import { GenericHourHasPassedEvent } from "./notifications";
@@ -98,6 +100,11 @@ export const articleArchiveWithoutClickbaitResponse = {
     entries: [{ ...articleArchiveItem, cues: articleCuesWithoutMarkers }],
     next: articleArchiveCursor,
   },
+};
+
+export const sourceGetInterestResponse = {
+  ...sourceGetResponse,
+  articles: { entries: [{ ...sourceArticle, cues: articleCues }], next: null },
 };
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);
