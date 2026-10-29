@@ -8,7 +8,13 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
   async scrape(url) {
     const archived = fixtures.reader.archive.find((article) => article.url === url.get());
 
-    if (archived) return { description: v.parse(Articles.VO.ArticleDescription, archived.description) };
+    if (archived)
+      return {
+        title: archived.title ? v.parse(Articles.VO.ArticleTitle, archived.title) : undefined,
+        description: archived.description
+          ? v.parse(Articles.VO.ArticleDescription, archived.description)
+          : undefined,
+      };
 
     const article = fixtures.procrastinator.inbox.find((article) => article.url === url.get());
 

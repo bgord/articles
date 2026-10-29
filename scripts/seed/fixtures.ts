@@ -92,7 +92,13 @@ export const reader = {
   archive: [
     {
       url: "https://simonwillison.net/posts/2",
+      title: null,
       description: "Running a personal search engine on a Raspberry Pi for a year.",
+    },
+    {
+      url: "https://simonwillison.net/posts/3",
+      title: "Notes on SQLite query planning",
+      description: null,
     },
   ],
 };

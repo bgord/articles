@@ -8,6 +8,7 @@ export type ArticleArchiveItem<Source> = ArticleListItem<Source> & {
   status: VO.ArticleStatusEnum;
   favorite: boolean;
   updatedAt: tools.TimestampValueType;
+  searchReveal: VO.ArticleArchiveSearchRevealEnum | null;
   actions: { restore: bg.ActionState };
 };
 

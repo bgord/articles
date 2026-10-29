@@ -147,6 +147,7 @@ modules/
 │   │   └── list-unread-articles.ts
 │   ├── services
 │   │   ├── article-add-rejections.ts
+│   │   ├── article-archive-search-reveal.ts
 │   │   ├── article-kind.ts
 │   │   ├── article-list-archive-actions.ts
 │   │   ├── article-title-tokenizer.ts
@@ -158,6 +159,7 @@ modules/
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-favorite.ts
 │       ├── article-archive-page-limit.ts
+│       ├── article-archive-search-reveal.ts
 │       ├── article-archive-search.ts
 │       ├── article-archive-status.ts
 │       ├── article-archive-status.validation.ts

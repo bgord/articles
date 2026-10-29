@@ -2,6 +2,7 @@ export * from "./article-archive-cursor";
 export * from "./article-archive-favorite";
 export * from "./article-archive-page-limit";
 export * from "./article-archive-search";
+export * from "./article-archive-search-reveal";
 export * from "./article-archive-status";
 export * from "./article-archive-status.validation";
 export * from "./article-description";

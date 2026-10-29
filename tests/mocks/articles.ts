@@ -198,6 +198,7 @@ export const articleArchiveItem = {
   status: Articles.VO.ArticleStatusEnum.read,
   favorite: false,
   updatedAt: T0.ms,
+  searchReveal: null,
   actions: { restore: actionUnavailable },
 } satisfies Articles.Queries.ArticleArchiveItem<ArticleListSource>;
 
@@ -231,6 +232,10 @@ export const articleUnreadCursor = v.parse(Articles.VO.ArticleUnreadCursor, {
 });
 
 export const articleArchiveSearch = v.parse(Articles.VO.ArticleArchiveSearch, "comfort");
+
+export const articleArchiveSearchDescription = v.parse(Articles.VO.ArticleArchiveSearch, "ICELAND");
+
+export const articleArchiveSearchUrl = v.parse(Articles.VO.ArticleArchiveSearch, "example.com");
 
 export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },

@@ -171,6 +171,18 @@ test.describe("Archive - reader", () => {
     ).toBeVisible();
   });
 
+  test("searches the archive by url", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "Notes on SQLite query planning", exact: true });
+
+    await page.goto("/archive");
+
+    await page.getByRole("searchbox", { name: "Search archive" }).fill("simonwillison.net/posts/3");
+
+    await expect(
+      row.getByRole("link", { name: "https://simonwillison.net/posts/3", exact: true }),
+    ).toBeVisible();
+  });
+
   test("ignores a search shorter than three characters", async ({ page }) => {
     await page.goto("/archive");
 

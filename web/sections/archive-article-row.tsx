@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
+import { ArticleArchiveSearchRevealEnum } from "../../modules/articles/value-objects/article-archive-search-reveal";
 import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-status";
 import * as ui from "../components";
-import { archiveRoute } from "../router";
 import { ArticleComments } from "./article-comments";
 import { ArticleFavorite } from "./article-favorite";
 import { ArticleRail } from "./article-rail";
@@ -31,28 +31,15 @@ const badge = {
 export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const t = bg.useTranslations();
 
-  const { filters } = archiveRoute.useLoaderData();
-
   const restoreFailure = bg.useToggle({ name: `article-restore-failure-${props.id}` });
   const favoriteFailure = bg.useToggle({ name: `article-favorite-failure-${props.id}` });
-
-  const query = filters.search?.toLowerCase();
-
-  const titleMatches = query && props.title?.toLowerCase().includes(query);
-  const descriptionMatches = query && props.description?.toLowerCase().includes(query);
-  const urlMatchesOnly =
-    query &&
-    props.title &&
-    !titleMatches &&
-    !descriptionMatches &&
-    props.url.full.toLowerCase().includes(query);
 
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
       <ArticleRail assessments={props.assessments}>
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
-        {descriptionMatches && (
+        {props.searchReveal === ArticleArchiveSearchRevealEnum.description && (
           <p
             data-color="neutral-500"
             data-fs="sm"
@@ -63,7 +50,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
           </p>
         )}
 
-        {urlMatchesOnly && (
+        {props.searchReveal === ArticleArchiveSearchRevealEnum.url && (
           <ui.ExternalLink
             data-color="neutral-600"
             data-fs="xs"

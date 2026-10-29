@@ -85,6 +85,10 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
           kind: Articles.Services.ArticleKind.from(url),
           source: ArticleListSourceMapper.from(rssSource),
           favorite: favorite !== null,
+          searchReveal: Articles.Services.ArticleArchiveSearchReveal.from(
+            { title: article.title, description: article.description, url },
+            config.search,
+          ),
           actions: new Articles.Services.ArticleListArchiveActions(facts).calculate(),
         };
       },
