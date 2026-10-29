@@ -140,9 +140,9 @@ test.describe("Sources - reader", () => {
 
     await page.goto("/sources");
 
-    await expect(failing.getByText("!", { exact: true })).toBeVisible();
-    await expect(recent.getByText("!", { exact: true })).toBeHidden();
-    await expect(alarm.getByText("!", { exact: true })).toBeHidden();
+    await expect(failing.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
+    await expect(recent.getByRole("img", { name: "Feed failing", exact: true })).toBeHidden();
+    await expect(alarm.getByRole("img", { name: "Feed failing", exact: true })).toBeHidden();
   });
 
   test("sorts the sources by the highest quality first", async ({ page }) => {

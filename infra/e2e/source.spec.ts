@@ -74,7 +74,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
     await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
-    await expect(page.getByText("!", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
   });
 
   test("hides the alarm for a source failing for less than a day", async ({ page }) => {
