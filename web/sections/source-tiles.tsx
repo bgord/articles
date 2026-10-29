@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceCadence, useDaysNoun, useSourceCadenceTitle } from "./source-cadence";
+import { SourceCadence, useDaysNoun } from "./source-cadence";
 
 export function SourceTiles() {
   const t = bg.useTranslations();
@@ -10,40 +10,51 @@ export function SourceTiles() {
   const timeZone = bg.useTimeZone();
   const { source } = sourceRoute.useLoaderData();
 
-  const { cadence, createdAt, lastAddedAt } = source.data;
-
-  const cadenceTitle = useSourceCadenceTitle(cadence);
+  const { cadence, clickbait, createdAt, lastAddedAt } = source.data;
 
   const addedOn = bg.CalendarDay.fromInstant(createdAt, timeZone).toString();
 
   const cadenceContext =
     cadence.recent > 0
-      ? cadenceTitle
+      ? t("source.tile.cadence.recent", {
+          count: cadence.recent,
+          days: cadence.window,
+          daysNoun: daysNoun(cadence.window),
+        })
       : lastAddedAt === null
         ? t("source.tile.cadence.waiting")
-        : t("source.tile.cadence.silent", { days: cadence.window, daysNoun: daysNoun(cadence.window) });
+        : null;
+
+  const clickbaitParams = {
+    clickbait: clickbait.clickbait,
+    assessed: clickbait.assessed,
+    days: clickbait.window,
+    daysNoun: daysNoun(clickbait.window),
+  };
 
   return (
-    <ul data-cross="stretch" data-stack="x" data-wrap="wrap" {...ui.Gap.cluster}>
-      <ui.Tile>
+    <ui.Tiles {...ui.Gap.cluster}>
+      <ui.Tile data-md-basis="unset" data-md-width="100%">
         <ui.TileHeader>{t("source.tile.cadence")}</ui.TileHeader>
 
         <ui.TileValue>
           <SourceCadence {...cadence} />
         </ui.TileValue>
 
-        <ui.TileContext>{cadenceContext}</ui.TileContext>
+        {cadenceContext !== null && <ui.TileContext>{cadenceContext}</ui.TileContext>}
       </ui.Tile>
 
       <ui.Tile>
-        <ui.TileHeader>{t("source.tile.last_article")}</ui.TileHeader>
+        <ui.TileHeader>{t("source.tile.clickbait")}</ui.TileHeader>
 
-        <ui.TileValue data-transform="upper-first">
-          {lastAddedAt === null ? "—" : <bg.DateTime format="ago" value={lastAddedAt} />}
+        <ui.TileValue data-transform="font-variant-numeric">
+          {clickbait.value === null ? "—" : `${clickbait.value}%`}
         </ui.TileValue>
 
-        <ui.TileContext suppressHydrationWarning>
-          {lastAddedAt === null ? t("source.tile.last_article.none") : format.instantFull(lastAddedAt)}
+        <ui.TileContext>
+          {clickbait.value === null
+            ? t("source.tile.clickbait.none", clickbaitParams)
+            : t("source.tile.clickbait.share", clickbaitParams)}
         </ui.TileContext>
       </ui.Tile>
 
@@ -56,6 +67,6 @@ export function SourceTiles() {
           <bg.DateTime format="freshness" value={addedOn} />
         </ui.TileContext>
       </ui.Tile>
-    </ul>
+    </ui.Tiles>
   );
 }

@@ -370,6 +370,7 @@ modules/
 │   │   ├── source-alarm-unkept.ts
 │   │   ├── source-alarms.ts
 │   │   ├── source-cadence.ts
+│   │   ├── source-clickbait.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
 │   │   ├── source-quality.ts

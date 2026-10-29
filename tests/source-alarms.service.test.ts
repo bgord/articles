@@ -8,7 +8,9 @@ describe("SourceAlarms", () => {
     const unkept = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed),
     );
-    const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(mocks.sourceClickbaitCounts);
+    const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCounts),
+    );
 
     expect(Sources.Services.SourceAlarms.from([failing, unkept, clickbaitHeavy])).toEqual([
       mocks.sourceAlarmFailing,
@@ -22,7 +24,9 @@ describe("SourceAlarms", () => {
     const unkept = new Sources.Services.SourceAlarmUnkeptRule(
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed),
     );
-    const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(mocks.sourceClickbaitCounts);
+    const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCounts),
+    );
 
     expect(Sources.Services.SourceAlarms.from([clickbaitHeavy, unkept, failing])).toEqual([
       mocks.sourceAlarmClickbaitHeavy,
@@ -37,7 +41,7 @@ describe("SourceAlarms", () => {
       new Sources.Services.SourceQuality(mocks.sourceArticleCountsAllDismissed),
     );
     const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(
-      mocks.sourceClickbaitCountsShareBelowThreshold,
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCountsShareBelowThreshold),
     );
 
     expect(Sources.Services.SourceAlarms.from([failing, unkept, clickbaitHeavy])).toEqual([
@@ -51,7 +55,7 @@ describe("SourceAlarms", () => {
       new Sources.Services.SourceQuality(mocks.sourceArticleCounts),
     );
     const clickbaitHeavy = new Sources.Services.SourceAlarmClickbaitHeavyRule(
-      mocks.sourceClickbaitCountsShareBelowThreshold,
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCountsShareBelowThreshold),
     );
 
     expect(Sources.Services.SourceAlarms.from([failing, unkept, clickbaitHeavy])).toEqual([]);

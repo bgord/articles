@@ -315,6 +315,11 @@ export const sourceClickbaitCountsShareBelowThreshold = {
   clickbait: tools.Int.nonNegative(99),
 } satisfies Sources.Services.SourceClickbaitCounts;
 
+export const sourceClickbaitCountsEmpty = {
+  assessed: tools.Int.nonNegative(0),
+  clickbait: tools.Int.nonNegative(0),
+} satisfies Sources.Services.SourceClickbaitCounts;
+
 export const sourceAlarmClickbaitHeavy = {
   kind: Sources.VO.SourceAlarmKindEnum.clickbait_heavy,
   clickbait: tools.Int.nonNegative(8),
@@ -375,6 +380,12 @@ export const sourceListItem = {
     value: Sources.VO.SourceCadenceEnum.weekly,
     recent: tools.Int.nonNegative(8),
     window: tools.Int.positive(30),
+  },
+  clickbait: {
+    value: tools.Int.nonNegative(25),
+    clickbait: tools.Int.nonNegative(2),
+    assessed: tools.Int.nonNegative(8),
+    window: tools.Int.positive(90),
   },
   alarms: [],
   lastAddedAt: T0.ms,

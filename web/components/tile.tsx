@@ -4,6 +4,7 @@ import { Spacing } from "./spacing";
 
 const card = {
   className: "c-card",
+  "data-basis": "0",
   "data-grow": "1",
   "data-minw": "0",
   "data-stack": "y",
@@ -13,6 +14,10 @@ const card = {
 } as const;
 
 const TileHeaderId = createContext<string | undefined>(undefined);
+
+export function Tiles(props: React.JSX.IntrinsicElements["ul"]) {
+  return <ul data-cross="stretch" data-md-wrap="wrap" data-stack="x" {...props} />;
+}
 
 export function Tile(props: React.JSX.IntrinsicElements["li"]) {
   const header = useId();

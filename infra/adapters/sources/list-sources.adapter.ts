@@ -83,6 +83,11 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
           delivered: tools.Int.nonNegative(source.delivered),
         });
 
+        const clickbait = new Sources.Services.SourceClickbait({
+          assessed: tools.Int.nonNegative(source.assessed),
+          clickbait: tools.Int.nonNegative(source.clickbait),
+        });
+
         return {
           id: source.id,
           url: Sources.Services.SourceUrlParts.from(source.url),
@@ -93,13 +98,11 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
             tools.Int.nonNegative(source.recent),
             source.lastAddedAt,
           ),
+          clickbait: clickbait.view(),
           alarms: Sources.Services.SourceAlarms.from([
             new Sources.Services.SourceAlarmFailingRule(now, source.failure),
             new Sources.Services.SourceAlarmUnkeptRule(quality),
-            new Sources.Services.SourceAlarmClickbaitHeavyRule({
-              assessed: tools.Int.nonNegative(source.assessed),
-              clickbait: tools.Int.nonNegative(source.clickbait),
-            }),
+            new Sources.Services.SourceAlarmClickbaitHeavyRule(clickbait),
           ]),
           lastAddedAt: source.lastAddedAt,
         };
