@@ -9,7 +9,6 @@ export type SourceArticleCounts = {
 
 export type SourceQualityView = {
   value: tools.IntegerNonNegativeType | null;
-  alarming: boolean;
   kept: tools.IntegerNonNegativeType;
   considered: tools.IntegerNonNegativeType;
   window: tools.IntegerPositiveType;
@@ -17,8 +16,6 @@ export type SourceQualityView = {
 
 export class SourceQuality {
   static readonly WINDOW = tools.Duration.Days(90);
-
-  static readonly ALARM_CONSIDERED_THRESHOLD = 10;
 
   constructor(private readonly articles: SourceArticleCounts) {}
 
@@ -36,14 +33,9 @@ export class SourceQuality {
     return tools.Int.nonNegative(tools.Percentage.of(this.kept(), this.considered()));
   }
 
-  isAlarming(): boolean {
-    return this.considered() >= SourceQuality.ALARM_CONSIDERED_THRESHOLD && this.kept() === 0;
-  }
-
   view(): SourceQualityView {
     return {
       value: this.value(),
-      alarming: this.isAlarming(),
       kept: this.kept(),
       considered: this.considered(),
       window: tools.Int.positive(SourceQuality.WINDOW.days),

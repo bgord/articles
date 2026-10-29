@@ -366,16 +366,19 @@ modules/
 │   │   ├── feed-format.strategy.ts
 │   │   ├── rare-sources-reader.ts
 │   │   ├── source-add-availability.ts
+│   │   ├── source-alarms.ts
 │   │   ├── source-cadence.ts
-│   │   ├── source-crawl-failure.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-crawl-window.ts
+│   │   ├── source-failing-alarm.ts
 │   │   ├── source-quality.ts
+│   │   ├── source-unkept-alarm.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts
+│       ├── source-alarm-kind.ts
 │       ├── source-article-cursor.ts
 │       ├── source-article-page-limit.ts
 │       ├── source-cadence.ts

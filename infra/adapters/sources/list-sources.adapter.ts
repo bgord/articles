@@ -77,7 +77,10 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
             tools.Int.nonNegative(source.recent),
             source.lastAddedAt,
           ),
-          failure: new Sources.Services.SourceCrawlFailure(now, source.failure).view(),
+          alarms: Sources.Services.SourceAlarms.from([
+            new Sources.Services.SourceFailingAlarmRule(now, source.failure),
+            new Sources.Services.SourceUnkeptAlarmRule(quality),
+          ]),
           lastAddedAt: source.lastAddedAt,
         };
       }),
