@@ -114,7 +114,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
     await expect(cadence.getByText("Several a day", { exact: true })).toBeVisible();
-    await expect(cadence.getByText("90 articles in the last 30 days", { exact: true })).toBeVisible();
+    await expect(cadence.getByText("90 in 30 days", { exact: true })).toBeVisible();
   });
 
   test("shows the cadence of a silent source", async ({ page }) => {
@@ -123,7 +123,6 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
     await expect(cadence.getByText("None in 30 days", { exact: true })).toBeVisible();
-    await expect(cadence.getByText("No articles in the last 30 days", { exact: true })).toBeVisible();
   });
 
   test("shows the cadence of a source with no articles", async ({ page }) => {
@@ -141,7 +140,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
     await expect(clickbait.getByText("60%", { exact: true })).toBeVisible();
-    await expect(clickbait.getByText("6 of 10 articles in the last 90 days", { exact: true })).toBeVisible();
+    await expect(clickbait.getByText("6 of 10 in 90 days", { exact: true })).toBeVisible();
   });
 
   test("shows no clickbait share for a source with no assessed articles", async ({ page }) => {
@@ -150,9 +149,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
     await expect(clickbait.getByText("—", { exact: true })).toBeVisible();
-    await expect(
-      clickbait.getByText("No articles assessed in the last 90 days", { exact: true }),
-    ).toBeVisible();
+    await expect(clickbait.getByText("None assessed in 90 days", { exact: true })).toBeVisible();
   });
 
   test("shows when the last article was added", async ({ page }) => {

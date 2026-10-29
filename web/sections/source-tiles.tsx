@@ -1,11 +1,10 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceCadence, useDaysNoun, useSourceCadenceTitle } from "./source-cadence";
+import { SourceCadence, useDaysNoun } from "./source-cadence";
 
 export function SourceTiles() {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
   const daysNoun = useDaysNoun();
   const format = bg.useDateFormat();
   const timeZone = bg.useTimeZone();
@@ -13,26 +12,22 @@ export function SourceTiles() {
 
   const { cadence, clickbait, createdAt, lastAddedAt } = source.data;
 
-  const cadenceTitle = useSourceCadenceTitle(cadence);
-
   const addedOn = bg.CalendarDay.fromInstant(createdAt, timeZone).toString();
 
   const cadenceContext =
     cadence.recent > 0
-      ? cadenceTitle
+      ? t("source.tile.cadence.recent", {
+          count: cadence.recent,
+          days: cadence.window,
+          daysNoun: daysNoun(cadence.window),
+        })
       : lastAddedAt === null
         ? t("source.tile.cadence.waiting")
-        : t("source.tile.cadence.silent", { days: cadence.window, daysNoun: daysNoun(cadence.window) });
+        : null;
 
   const clickbaitParams = {
     clickbait: clickbait.clickbait,
     assessed: clickbait.assessed,
-    noun: pluralize({
-      value: clickbait.assessed,
-      singular: t("source.score.noun.singular"),
-      plural: t("source.score.noun.plural"),
-      genitive: t("source.score.noun.genitive"),
-    }),
     days: clickbait.window,
     daysNoun: daysNoun(clickbait.window),
   };
@@ -46,7 +41,7 @@ export function SourceTiles() {
           <SourceCadence {...cadence} />
         </ui.TileValue>
 
-        <ui.TileContext>{cadenceContext}</ui.TileContext>
+        {cadenceContext !== null && <ui.TileContext>{cadenceContext}</ui.TileContext>}
       </ui.Tile>
 
       <ui.Tile>
