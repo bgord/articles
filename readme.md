@@ -341,6 +341,8 @@ modules/
 │   │   └── source-crawl-job.handler.ts
 │   ├── jobs
 │   │   └── SOURCE_CRAWL_JOB.ts
+│   ├── open-host-queries
+│   │   └── rare-sources-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
 │   │   └── source-feed-prober.ts
@@ -362,6 +364,7 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── rare-sources-reader.ts
 │   │   ├── source-add-availability.ts
 │   │   ├── source-cadence.ts
 │   │   ├── source-crawl-failure.ts
