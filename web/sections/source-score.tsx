@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceAvatar } from "./source-avatar";
+import { SourceAvatarBadges } from "./source-avatar-badges";
 import { useDaysNoun } from "./source-cadence";
 
 export function SourceScore() {
@@ -27,7 +28,11 @@ export function SourceScore() {
 
   return (
     <div data-cross="center" data-stack="x" {...ui.Gap.block}>
-      <SourceAvatar {...source.data} size="lg" />
+      <SourceAvatar
+        {...source.data}
+        badges={source.data.alarms.map((alarm) => SourceAvatarBadges[alarm.kind])}
+        size="lg"
+      />
 
       <div data-minw="0" data-stack="y" {...ui.Gap.inline}>
         <strong

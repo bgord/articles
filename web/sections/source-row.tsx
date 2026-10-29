@@ -5,6 +5,7 @@ import type { SourceListItem } from "../../modules/sources/queries/list-sources"
 import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
 import { SourceAvatar } from "./source-avatar";
+import { SourceAvatarBadges } from "./source-avatar-badges";
 import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
 
@@ -33,7 +34,7 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
         to="/sources/$sourceId"
         {...ui.Gap.cluster}
       >
-        <SourceAvatar {...props} />
+        <SourceAvatar {...props} badges={props.alarms.map((alarm) => SourceAvatarBadges[alarm.kind])} />
 
         <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
           <div data-transform="truncate" title={props.url.full}>

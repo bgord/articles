@@ -2,14 +2,13 @@ import * as bg from "@bgord/ui";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
-import { SourceAvatarBadges } from "./source-avatar-badges";
 
 const sizes = {
   md: { outline: 2.5, initial: 2, fs: "xs" },
   lg: { outline: 4, initial: 3, fs: "lg" },
 } as const;
 
-export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes }) {
+export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes; badges: React.ReactNode }) {
   const t = bg.useTranslations();
 
   const size = sizes[props.size ?? "md"];
@@ -30,7 +29,7 @@ export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes
 
       <ui.SourceInitial fs={size.fs} initial={props.url.initial} size={size.initial} />
 
-      {props.alarms.map((alarm) => SourceAvatarBadges[alarm.kind])}
+      {props.badges}
     </ui.SourceAvatar>
   );
 }
