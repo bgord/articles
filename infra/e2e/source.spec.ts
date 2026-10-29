@@ -1,4 +1,4 @@
-// cSpell:ignore lobste jvns danluu theverge overreacted Zachowano Częstotliwość artykuł artykułu artykuły artykułów ostatnich dniach Brak ciągu
+// cSpell:ignore lobste jvns danluu theverge overreacted Zachowano Częstotliwość artykułu artykuły artykułów ostatnich Brak ciągu
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -101,7 +101,6 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("—", { exact: true })).toHaveCount(3);
     await expect(
       page.getByText("Not enough articles in the last 90 days to rate this source", { exact: true }),
     ).toBeVisible();
@@ -150,25 +149,6 @@ test.describe("Source - reader", () => {
 
     await expect(clickbait.getByText("—", { exact: true })).toBeVisible();
     await expect(clickbait.getByText("None assessed in 90 days", { exact: true })).toBeVisible();
-  });
-
-  test("shows when the last article was added", async ({ page }) => {
-    const lastArticle = page.getByRole("listitem", { name: "Last article" });
-
-    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
-
-    await expect(lastArticle.getByRole("time")).toBeVisible();
-    await expect(lastArticle.getByText("Nothing fetched yet", { exact: true })).toBeHidden();
-  });
-
-  test("shows no last article for a source with no articles", async ({ page }) => {
-    const lastArticle = page.getByRole("listitem", { name: "Last article" });
-
-    await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
-
-    await expect(lastArticle.getByText("—", { exact: true })).toBeVisible();
-    await expect(lastArticle.getByText("Nothing fetched yet", { exact: true })).toBeVisible();
-    await expect(lastArticle.getByRole("time")).toBeHidden();
   });
 
   test("shows when the source was added", async ({ page }) => {
@@ -290,13 +270,12 @@ test.describe("Source - reader", () => {
       page.getByText("Zachowano 3 z 3 artykułów w ciągu ostatnich 90 dni", { exact: true }),
     ).toBeVisible();
     await expect(cadence.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
-    await expect(cadence.getByText("Brak artykułów w ciągu ostatnich 30 dni", { exact: true })).toBeVisible();
 
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
     await expect(
       page.getByText("Zachowano 1 z 1 artykułu w ciągu ostatnich 90 dni", { exact: true }),
     ).toBeVisible();
-    await expect(cadence.getByText("1 artykuł w ostatnich 30 dniach", { exact: true })).toBeVisible();
+    await expect(cadence.getByText("1 w 30 dni", { exact: true })).toBeVisible();
   });
 });

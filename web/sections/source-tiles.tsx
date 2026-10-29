@@ -34,7 +34,7 @@ export function SourceTiles() {
 
   return (
     <ui.Tiles {...ui.Gap.cluster}>
-      <ui.Tile>
+      <ui.Tile data-md-basis="unset" data-md-width="100%">
         <ui.TileHeader>{t("source.tile.cadence")}</ui.TileHeader>
 
         <ui.TileValue>
@@ -55,18 +55,6 @@ export function SourceTiles() {
           {clickbait.value === null
             ? t("source.tile.clickbait.none", clickbaitParams)
             : t("source.tile.clickbait.share", clickbaitParams)}
-        </ui.TileContext>
-      </ui.Tile>
-
-      <ui.Tile>
-        <ui.TileHeader>{t("source.tile.last_article")}</ui.TileHeader>
-
-        <ui.TileValue data-transform="upper-first">
-          {lastAddedAt === null ? "—" : <bg.DateTime format="ago" value={lastAddedAt} />}
-        </ui.TileValue>
-
-        <ui.TileContext suppressHydrationWarning>
-          {lastAddedAt === null ? t("source.tile.last_article.none") : format.instantFull(lastAddedAt)}
         </ui.TileContext>
       </ui.Tile>
 

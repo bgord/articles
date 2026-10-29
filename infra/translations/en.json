@@ -225,7 +225,5 @@
   "source.tile.cadence.waiting": "Waiting for the first article",
   "source.tile.clickbait": "Clickbait",
   "source.tile.clickbait.none": "None assessed in {{days}} {{daysNoun}}",
-  "source.tile.clickbait.share": "{{clickbait}} of {{assessed}} in {{days}} {{daysNoun}}",
-  "source.tile.last_article": "Last article",
-  "source.tile.last_article.none": "Nothing fetched yet"
+  "source.tile.clickbait.share": "{{clickbait}} of {{assessed}} in {{days}} {{daysNoun}}"
 }
