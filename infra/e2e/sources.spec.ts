@@ -73,7 +73,10 @@ test.describe("Sources - reader", () => {
 
     await page.goto("/sources");
 
-    await expect(alarm.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
+    await expect(alarm.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
+    await expect(
+      alarm.getByRole("img", { name: "You never keep articles from this source", exact: true }),
+    ).toBeVisible();
     await expect(longUrl.getByRole("img", { name: "20% of articles kept", exact: true })).toBeVisible();
     await expect(mixed.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(healthy.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
@@ -137,9 +140,9 @@ test.describe("Sources - reader", () => {
 
     await page.goto("/sources");
 
-    await expect(failing.getByText("!", { exact: true })).toBeVisible();
-    await expect(recent.getByText("!", { exact: true })).toBeHidden();
-    await expect(alarm.getByText("!", { exact: true })).toBeHidden();
+    await expect(failing.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
+    await expect(recent.getByRole("img", { name: "Feed failing", exact: true })).toBeHidden();
+    await expect(alarm.getByRole("img", { name: "Feed failing", exact: true })).toBeHidden();
   });
 
   test("sorts the sources by the highest quality first", async ({ page }) => {

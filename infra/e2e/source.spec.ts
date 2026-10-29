@@ -58,7 +58,10 @@ test.describe("Source - reader", () => {
   test("shows the alarm for a source with no kept articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
-    await expect(page.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: "You never keep articles from this source", exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeVisible();
@@ -71,7 +74,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
     await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
-    await expect(page.getByText("!", { exact: true })).toBeHidden();
+    await expect(page.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
   });
 
   test("hides the alarm for a source failing for less than a day", async ({ page }) => {

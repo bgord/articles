@@ -22,7 +22,7 @@ export type ArticleUnreadResponse = {
 type Dependencies = {
   ListUnreadArticlesQuery: Articles.Queries.ListUnreadArticles<ArticleListSource>;
   ArticleAssessmentsReaderOHQ: Assessments.OHQ.ArticleAssessmentsReaderOHQ;
-  RareSourcesReaderOHQ: Sources.OHQ.RareSourcesReaderOHQ;
+  SourceRareReaderOHQ: Sources.OHQ.SourceRareReaderOHQ;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
@@ -43,7 +43,7 @@ export const ArticleListUnread =
     const sourceIds = articles.data.entries.flatMap((article) =>
       article.source.type === Articles.VO.ArticleSourceTypeEnum.rss ? [article.source.sourceId] : [],
     );
-    const rareSources = await deps.RareSourcesReaderOHQ.read(userId, sourceIds);
+    const rareSources = await deps.SourceRareReaderOHQ.read(userId, sourceIds);
 
     const entries = articles.data.entries.map((article) => ({
       ...article,

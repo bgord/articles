@@ -1,34 +1,44 @@
 import * as bg from "@bgord/ui";
 import { TriangleAlert } from "lucide-react";
+import type { SourceAlarm as SourceAlarmType } from "../../modules/sources/services/source-alarms";
+import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 
 export function SourceAlarm() {
-  const t = bg.useTranslations();
-  const format = bg.useDateFormat();
   const { source } = sourceRoute.useLoaderData();
-
-  const { quality, failure } = source.data;
 
   return (
     <>
-      {failure?.alarming && (
-        <SourceAlarmCard>
-          <div data-stack="y" {...ui.Gap.inline}>
-            <span suppressHydrationWarning>
-              {t("source.alarm.failing", { date: format.instantFull(failure.since) })}
-            </span>
-
-            <span data-color="neutral-400" data-fs="xs">
-              {failure.error}
-            </span>
-          </div>
+      {source.data.alarms.map((alarm) => (
+        <SourceAlarmCard key={alarm.kind}>
+          <SourceAlarmMessage {...alarm} />
         </SourceAlarmCard>
-      )}
-
-      {quality.alarming && <SourceAlarmCard>{t("source.alarm.quality")}</SourceAlarmCard>}
+      ))}
     </>
   );
+}
+
+function SourceAlarmMessage(props: SourceAlarmType) {
+  const t = bg.useTranslations();
+  const format = bg.useDateFormat();
+
+  switch (props.kind) {
+    case SourceAlarmKindEnum.failing:
+      return (
+        <div data-stack="y" {...ui.Gap.inline}>
+          <span suppressHydrationWarning>
+            {t("source.alarm.failing", { date: format.instantFull(props.since) })}
+          </span>
+
+          <span data-color="neutral-400" data-fs="xs">
+            {props.error}
+          </span>
+        </div>
+      );
+    case SourceAlarmKindEnum.unkept:
+      return t("source.alarm.unkept");
+  }
 }
 
 function SourceAlarmCard(props: { children: React.ReactNode }) {

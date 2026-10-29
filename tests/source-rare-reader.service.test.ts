@@ -3,9 +3,9 @@ import * as Sources from "+sources";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("RareSourcesReader", async () => {
+describe("SourceRareReader", async () => {
   const di = await bootstrap();
-  const reader = new Sources.Services.RareSourcesReader(di.Adapters.Sources);
+  const reader = new Sources.Services.SourceRareReader(di.Adapters.Sources);
 
   test("happy path", async () => {
     using _ = spyOn(di.Adapters.Sources.ListSourceCadencesQuery, "execute").mockResolvedValue(

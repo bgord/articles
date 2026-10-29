@@ -5,7 +5,7 @@ import { SourceCadence } from "./source-cadence";
 
 type Dependencies = { ListSourceCadencesQuery: Queries.ListSourceCadences };
 
-export class RareSourcesReader {
+export class SourceRareReader {
   constructor(private readonly deps: Dependencies) {}
 
   async read(
