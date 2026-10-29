@@ -57,7 +57,7 @@ export function SourceTiles() {
         <ui.TileValue>{format.full(addedOn)}</ui.TileValue>
 
         <ui.TileContext>
-          <bg.DateTime format="freshness" value={addedOn} />
+          <bg.DateTime data-transform="capitalize" format="freshness" value={addedOn} />
         </ui.TileContext>
       </ui.Tile>
     </ul>
