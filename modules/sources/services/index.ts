@@ -1,6 +1,7 @@
 export * from "./feed-format.strategy";
 export * from "./feed-format-atom.strategy";
 export * from "./feed-format-rss.strategy";
+export * from "./rare-sources-reader";
 export * from "./source-add-availability";
 export * from "./source-cadence";
 export * from "./source-crawl-failure";
