@@ -10,6 +10,18 @@ export type SourceCadenceView = {
 export class SourceCadence {
   static readonly WINDOW = tools.Duration.Days(30);
 
+  static readonly RARE = VO.SourceCadenceEnum.occasional;
+
+  static readonly FREQUENCY = [
+    VO.SourceCadenceEnum.several_daily,
+    VO.SourceCadenceEnum.daily,
+    VO.SourceCadenceEnum.few_weekly,
+    VO.SourceCadenceEnum.weekly,
+    VO.SourceCadenceEnum.occasional,
+    VO.SourceCadenceEnum.silent,
+    VO.SourceCadenceEnum.empty,
+  ];
+
   static from(
     recent: tools.IntegerNonNegativeType,
     lastAddedAt: tools.TimestampValueType | null,
@@ -28,6 +40,10 @@ export class SourceCadence {
     if (perWeek >= 1) return VO.SourceCadenceEnum.weekly;
 
     return VO.SourceCadenceEnum.occasional;
+  }
+
+  static isRare(value: VO.SourceCadenceEnum): boolean {
+    return SourceCadence.FREQUENCY.indexOf(value) >= SourceCadence.FREQUENCY.indexOf(SourceCadence.RARE);
   }
 
   static view(

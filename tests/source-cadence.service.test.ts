@@ -70,6 +70,24 @@ describe("SourceCadence", () => {
     expect(result).toEqual(Sources.VO.SourceCadenceEnum.occasional);
   });
 
+  test("isRare - weekly", () => {
+    const result = Sources.Services.SourceCadence.isRare(Sources.VO.SourceCadenceEnum.weekly);
+
+    expect(result).toEqual(false);
+  });
+
+  test("isRare - occasional", () => {
+    const result = Sources.Services.SourceCadence.isRare(Sources.VO.SourceCadenceEnum.occasional);
+
+    expect(result).toEqual(true);
+  });
+
+  test("isRare - silent", () => {
+    const result = Sources.Services.SourceCadence.isRare(Sources.VO.SourceCadenceEnum.silent);
+
+    expect(result).toEqual(true);
+  });
+
   test("view - happy path", () => {
     const result = Sources.Services.SourceCadence.view(mocks.sourceRecent.single, mocks.T0.ms);
 
