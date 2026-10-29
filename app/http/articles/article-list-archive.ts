@@ -40,19 +40,15 @@ export const ArticleListArchive =
     const articleIds = articles.data.entries.map((article) => article.id);
     const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, articleIds);
 
-    const entries = articles.data.entries.map((article) => {
-      const articleAssessments = assessments.for(article.id);
-
-      return {
-        ...article,
-        assessments: articleAssessments,
-        markers: ArticleMarkers.for({
-          source: article.source,
-          assessments: articleAssessments,
-          rareSources: new Set(),
-        }),
-      };
-    });
+    const entries = articles.data.entries.map((article) => ({
+      ...article,
+      assessments: assessments.for(article.id),
+      markers: ArticleMarkers.for({
+        source: article.source,
+        assessments: assessments.for(article.id),
+        rareSources: new Set(),
+      }),
+    }));
 
     return Response.json({ data: { ...articles.data, entries } });
   };

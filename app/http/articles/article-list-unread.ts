@@ -46,15 +46,15 @@ export const ArticleListUnread =
     );
     const rareSources = await deps.RareSourcesReaderOHQ.read(userId, sourceIds);
 
-    const entries = articles.data.entries.map((article) => {
-      const articleAssessments = assessments.for(article.id);
-
-      return {
-        ...article,
-        assessments: articleAssessments,
-        markers: ArticleMarkers.for({ source: article.source, assessments: articleAssessments, rareSources }),
-      };
-    });
+    const entries = articles.data.entries.map((article) => ({
+      ...article,
+      assessments: assessments.for(article.id),
+      markers: ArticleMarkers.for({
+        source: article.source,
+        assessments: assessments.for(article.id),
+        rareSources,
+      }),
+    }));
 
     const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 
