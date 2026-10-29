@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@bgord/bun": "1.24.16",
-    "@bgord/design": "2.1.8",
+    "@bgord/design": "2.1.9",
     "@bgord/ui": "0.10.22",
     "@mozilla/readability": "0.6.0",
     "@tanstack/react-router": "1.170.46",
