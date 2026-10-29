@@ -415,3 +415,10 @@ export const sourceCrawlWindowItemInvalidCommentsUrl = {
 } satisfies Sources.Ports.FeedItemType;
 
 export const anotherSourceId = v.parse(Sources.VO.SourceId, "4f7e2a9c-1d3b-4c6e-8a5f-9b0c1d2e3f4a");
+
+export const sourceCadences = new Map([
+  [sourceId, Sources.VO.SourceCadenceEnum.occasional],
+  [anotherSourceId, Sources.VO.SourceCadenceEnum.daily],
+]);
+
+export const rareSources = new Set([sourceId]);

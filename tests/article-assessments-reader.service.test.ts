@@ -23,13 +23,17 @@ describe("ArticleAssessmentsReader", async () => {
 
     const assessments = await reader.read(mocks.userId, [mocks.articleId]);
 
-    expect(assessments.for(mocks.articleId)).toEqual(mocks.articleUnreadItem.assessments);
+    expect(assessments.for(mocks.articleId)).toEqual(mocks.articleAssessments);
   });
 
   test("happy path - missing", async () => {
     using spies = new DisposableStack();
-    spies.use(spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()));
-    spies.use(spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()));
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute").mockResolvedValue(new Map()),
+    );
+    spies.use(
+      spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute").mockResolvedValue(new Map()),
+    );
 
     const assessments = await reader.read(mocks.userId, [mocks.articleId]);
 

@@ -6,6 +6,7 @@ import * as Assessments from "+assessments";
 import type * as infra from "+infra";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
+import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
 import { host, localhost } from "+infra/config";
 
@@ -134,6 +135,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // Articles ====================
   const articles = new Hono<infra.Config>();
   const ArticleAssessmentsReader = new Assessments.Services.ArticleAssessmentsReader(Adapters.Assessments);
+  const RareSourcesReader = new Sources.Services.RareSourcesReader(Adapters.Sources);
 
   articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   articles.query(
@@ -142,6 +144,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       HTTP.Articles.ArticleListUnread({
         ...Adapters.Articles,
         ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
+        RareSourcesReaderOHQ: RareSourcesReader,
         NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
       }),
     ),

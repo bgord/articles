@@ -4,6 +4,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
+import { ArticleMarkerEnum } from "+app/services/article-cues";
 import {
   articleArchiveCursor,
   articleArchiveItem,
@@ -11,6 +12,7 @@ import {
   articleId,
   articleTitle,
   articleUnreadListItem,
+  articleUnreadListItemRss,
   articleUrl,
 } from "./articles";
 import { userId } from "./auth";
@@ -31,61 +33,69 @@ export const articleInterests = new Map([[articleId, articleInterest]]);
 
 export const articleClickbaits = new Map([[articleId, true]]);
 
-export const articleUnreadItem = {
-  ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: true },
+export const articleAssessments = {
+  interest: articleInterest,
+  band: Assessments.VO.InterestBandEnum.likely,
+  clickbait: true,
+} satisfies Assessments.Services.ArticleAssessmentsType;
+
+export const articleAssessmentsWithoutClickbait = {
+  ...articleAssessments,
+  clickbait: null,
+} satisfies Assessments.Services.ArticleAssessmentsType;
+
+export const articleCues = {
+  band: Assessments.VO.InterestBandEnum.likely,
+  interest: articleInterest,
+  markers: [ArticleMarkerEnum.clickbait],
 };
+
+const articleCuesWithoutInterest = {
+  band: Assessments.VO.InterestBandEnum.unscored,
+  interest: null,
+  markers: [ArticleMarkerEnum.clickbait],
+};
+
+export const articleCuesWithoutMarkers = { ...articleCues, markers: [] };
+
+export const articleCuesRareSource = { ...articleCues, markers: [ArticleMarkerEnum.rare_source] };
+
+export const articleCuesClickbaitRareSource = {
+  ...articleCues,
+  markers: [ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
+};
+
+export const articleUnreadItem = { ...articleUnreadListItem, cues: articleCues };
 
 export const articleUnreadItemWithoutInterest = {
   ...articleUnreadListItem,
-  assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
+  cues: articleCuesWithoutInterest,
 };
 
 export const articleUnreadItemWithoutClickbait = {
   ...articleUnreadListItem,
-  assessments: { interest: articleInterest, band: Assessments.VO.InterestBandEnum.likely, clickbait: null },
+  cues: articleCuesWithoutMarkers,
+};
+
+export const articleUnreadItemRareSource = {
+  ...articleUnreadListItemRss,
+  cues: articleCuesClickbaitRareSource,
 };
 
 export const articleArchiveInterestResponse = {
-  data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: {
-          interest: articleInterest,
-          band: Assessments.VO.InterestBandEnum.likely,
-          clickbait: true,
-        },
-      },
-    ],
-    next: articleArchiveCursor,
-  },
+  data: { entries: [{ ...articleArchiveItem, cues: articleCues }], next: articleArchiveCursor },
 };
 
 export const articleArchiveWithoutInterestResponse = {
   data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: { interest: null, band: Assessments.VO.InterestBandEnum.unscored, clickbait: true },
-      },
-    ],
+    entries: [{ ...articleArchiveItem, cues: articleCuesWithoutInterest }],
     next: articleArchiveCursor,
   },
 };
 
 export const articleArchiveWithoutClickbaitResponse = {
   data: {
-    entries: [
-      {
-        ...articleArchiveItem,
-        assessments: {
-          interest: articleInterest,
-          band: Assessments.VO.InterestBandEnum.likely,
-          clickbait: null,
-        },
-      },
-    ],
+    entries: [{ ...articleArchiveItem, cues: articleCuesWithoutMarkers }],
     next: articleArchiveCursor,
   },
 };

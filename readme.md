@@ -341,6 +341,8 @@ modules/
 │   │   └── source-crawl-job.handler.ts
 │   ├── jobs
 │   │   └── SOURCE_CRAWL_JOB.ts
+│   ├── open-host-queries
+│   │   └── rare-sources-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
 │   │   └── source-feed-prober.ts
@@ -356,11 +358,13 @@ modules/
 │   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
+│   │   ├── list-source-cadences.ts
 │   │   └── list-sources.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── rare-sources-reader.ts
 │   │   ├── source-add-availability.ts
 │   │   ├── source-cadence.ts
 │   │   ├── source-crawl-failure.ts
@@ -425,6 +429,7 @@ app/
 └── services
     ├── article-add-form.ts
     ├── article-archive-filters-form.ts
+    ├── article-cues.ts
     ├── article-host-blacklist-host-add-form.ts
     ├── article-title-blacklist-token-add-form.ts
     ├── newspaper-delivery-email-form.ts
@@ -496,6 +501,7 @@ infra/
 │   │   ├── get-source-url-for-user-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
+│   │   ├── list-source-cadences.adapter.ts
 │   │   ├── list-sources.adapter.ts
 │   │   ├── source-crawl-failures.adapter.ts
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts

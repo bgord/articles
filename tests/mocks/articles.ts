@@ -164,12 +164,17 @@ export const articleUnreadListItem = {
   actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
 
-const articleListSourceRss = {
+export const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
   url: sourceUrlParts,
   status: Sources.VO.SourceStatusEnum.active,
 } satisfies ArticleListSource;
+
+export const articleUnreadListItemRss = {
+  ...articleUnreadListItem,
+  source: articleListSourceRss,
+} satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
 
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,

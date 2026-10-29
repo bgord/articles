@@ -197,6 +197,24 @@ test.describe("Inbox - procrastinator", () => {
     await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
   });
 
+  test("shows the rare source marker", async ({ page }) => {
+    const rare = page.getByRole("listitem", { name: "Notes on a very long URL", exact: true });
+    const frequent = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const web = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+
+    await page.goto("/");
+
+    await expect(rare.getByRole("img", { name: "Rare source" })).toBeVisible();
+    await expect(frequent.getByRole("img", { name: "Rare source" })).toBeHidden();
+    await expect(web.getByRole("img", { name: "Rare source" })).toBeHidden();
+  });
+
   test("shows a complete article", async ({ page }) => {
     const row = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",

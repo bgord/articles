@@ -3,6 +3,7 @@ import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unr
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleHomepage } from "./article-homepage";
+import { ArticleMarkers } from "./article-markers";
 import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleSource } from "./article-source";
@@ -41,7 +42,11 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   });
 
   return (
-    <ArticleRail assessments={article.assessments} {...variants[variant]}>
+    <ArticleRail
+      band={article.cues.band}
+      markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
+      {...variants[variant]}
+    >
       <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
         {!article.title && <ArticleHomepage {...article} />}
 

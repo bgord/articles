@@ -1,9 +1,13 @@
-import type { ArticleAssessmentsType } from "../../modules/assessments/services/article-assessments";
+import type { InterestBandEnum } from "../../modules/assessments/value-objects/interest-band";
 import * as ui from "../components";
-import { ArticleClickbait } from "./article-clickbait";
 
-export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assessments: ArticleAssessmentsType }) {
-  const { assessments, children, ...rest } = props;
+export function ArticleRail(
+  props: React.JSX.IntrinsicElements["div"] & {
+    band: InterestBandEnum;
+    markers: React.ReactNode;
+  },
+) {
+  const { band, markers, children, ...rest } = props;
 
   return (
     <div
@@ -14,11 +18,10 @@ export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assess
       data-position="relative"
       data-stack="y"
       {...rest}
-      {...ui.InterestRail[assessments.band]}
-      {...(assessments.clickbait && { "data-bsl": "dashed" })}
+      {...ui.InterestRail[band]}
       {...ui.Gap.inline}
     >
-      <ArticleClickbait assessments={assessments} />
+      {markers}
 
       {children}
     </div>
