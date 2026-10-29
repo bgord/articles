@@ -5,6 +5,7 @@ import { ArticleStatusEnum } from "../../modules/articles/value-objects/article-
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleFavorite } from "./article-favorite";
+import { ArticleMarkers } from "./article-markers";
 import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleRestore } from "./article-restore";
@@ -36,7 +37,10 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
 
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
-      <ArticleRail assessments={props.assessments} markers={props.markers}>
+      <ArticleRail
+        assessments={props.assessments}
+        markers={props.markers.map((marker) => ArticleMarkers[marker])}
+      >
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
         {props.searchReveal === ArticleArchiveSearchRevealEnum.description && (
