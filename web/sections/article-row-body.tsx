@@ -41,7 +41,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   });
 
   return (
-    <ArticleRail assessments={article.assessments} {...variants[variant]}>
+    <ArticleRail assessments={article.assessments} markers={article.markers} {...variants[variant]}>
       <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
         {!article.title && <ArticleHomepage {...article} />}
 

@@ -1,9 +1,15 @@
+import type { ArticleMarkerEnum } from "../../app/services/article-markers";
 import type { ArticleAssessmentsType } from "../../modules/assessments/services/article-assessments";
 import * as ui from "../components";
-import { ArticleClickbait } from "./article-clickbait";
+import { ArticleMarker } from "./article-marker";
 
-export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assessments: ArticleAssessmentsType }) {
-  const { assessments, children, ...rest } = props;
+export function ArticleRail(
+  props: React.JSX.IntrinsicElements["div"] & {
+    assessments: ArticleAssessmentsType;
+    markers: Array<ArticleMarkerEnum>;
+  },
+) {
+  const { assessments, markers, children, ...rest } = props;
 
   return (
     <div
@@ -18,7 +24,9 @@ export function ArticleRail(props: React.JSX.IntrinsicElements["div"] & { assess
       {...(assessments.clickbait && { "data-bsl": "dashed" })}
       {...ui.Gap.inline}
     >
-      <ArticleClickbait assessments={assessments} />
+      {markers.map((marker) => (
+        <ArticleMarker key={marker} marker={marker} />
+      ))}
 
       {children}
     </div>

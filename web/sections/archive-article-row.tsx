@@ -36,7 +36,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
 
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
-      <ArticleRail assessments={props.assessments}>
+      <ArticleRail assessments={props.assessments} markers={props.markers}>
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
         {props.searchReveal === ArticleArchiveSearchRevealEnum.description && (

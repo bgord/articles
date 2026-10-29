@@ -99,13 +99,20 @@ a {
 
 [data-rail-marker] {
   position: absolute;
-  top: 0;
   left: calc(-1 * (var(--border-width-thin) / 2 + 8px));
   display: grid;
   place-items: center;
   width: 16px;
   height: 18px;
   background-color: var(--color-canvas);
+}
+
+[data-rail-marker="top"] {
+  top: 0;
+}
+
+[data-rail-marker="bottom"] {
+  bottom: 0;
 }
 
 ::view-transition-old(root),
