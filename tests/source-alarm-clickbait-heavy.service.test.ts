@@ -5,13 +5,17 @@ import * as mocks from "./mocks";
 
 describe("SourceAlarmClickbaitHeavyRule", () => {
   test("alarm - happy path", () => {
-    const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(mocks.sourceClickbaitCounts);
+    const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCounts),
+    );
 
     expect(rule.alarm()).toEqual(mocks.sourceAlarmClickbaitHeavy);
   });
 
   test("alarm - happy path - at threshold", () => {
-    const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(mocks.sourceClickbaitCountsAtThreshold);
+    const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCountsAtThreshold),
+    );
 
     expect(rule.alarm()).toEqual({
       kind: Sources.VO.SourceAlarmKindEnum.clickbait_heavy,
@@ -23,7 +27,7 @@ describe("SourceAlarmClickbaitHeavyRule", () => {
 
   test("alarm - assessed below threshold", () => {
     const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(
-      mocks.sourceClickbaitCountsAssessedBelowThreshold,
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCountsAssessedBelowThreshold),
     );
 
     expect(rule.alarm()).toEqual(null);
@@ -31,7 +35,7 @@ describe("SourceAlarmClickbaitHeavyRule", () => {
 
   test("alarm - share below threshold", () => {
     const rule = new Sources.Services.SourceAlarmClickbaitHeavyRule(
-      mocks.sourceClickbaitCountsShareBelowThreshold,
+      new Sources.Services.SourceClickbait(mocks.sourceClickbaitCountsShareBelowThreshold),
     );
 
     expect(rule.alarm()).toEqual(null);

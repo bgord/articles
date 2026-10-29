@@ -1,12 +1,8 @@
 import * as tools from "@bgord/tools";
 import * as VO from "+sources/value-objects";
 import type { SourceAlarmRule } from "./source-alarms";
+import type { SourceClickbait } from "./source-clickbait";
 import { SourceStatsWindow } from "./source-stats-window";
-
-export type SourceClickbaitCounts = {
-  assessed: tools.IntegerNonNegativeType;
-  clickbait: tools.IntegerNonNegativeType;
-};
 
 export type SourceAlarmClickbaitHeavy = {
   kind: VO.SourceAlarmKindEnum.clickbait_heavy;
@@ -19,10 +15,11 @@ export class SourceAlarmClickbaitHeavyRule implements SourceAlarmRule<SourceAlar
   static readonly ASSESSED_THRESHOLD = 10;
   static readonly SHARE_THRESHOLD = 50;
 
-  constructor(private readonly counts: SourceClickbaitCounts) {}
+  constructor(private readonly clickbait: SourceClickbait) {}
 
   alarm(): SourceAlarmClickbaitHeavy | null {
-    const { assessed, clickbait } = this.counts;
+    const assessed = this.clickbait.assessed();
+    const clickbait = this.clickbait.clickbait();
 
     if (assessed < SourceAlarmClickbaitHeavyRule.ASSESSED_THRESHOLD) return null;
     if (clickbait * 100 < assessed * SourceAlarmClickbaitHeavyRule.SHARE_THRESHOLD) return null;
