@@ -37,7 +37,7 @@ export function SourceAdd() {
 
   return (
     <form aria-busy={mutation.isLoading} data-stack="y" onSubmit={mutation.handleSubmit} {...ui.Gap.cluster}>
-      <div data-stack="x" {...ui.Gap.cluster}>
+      <div data-stack="x" {...ui.Gap.cluster} data-md-gap="1">
         <input
           aria-label={t("source.add.url.label")}
           className="c-input"

@@ -36,8 +36,16 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
   const restoreFailure = bg.useToggle({ name: `article-restore-failure-${props.id}` });
   const favoriteFailure = bg.useToggle({ name: `article-favorite-failure-${props.id}` });
 
-  const descriptionMatches =
-    filters.search && props.description?.toLowerCase().includes(filters.search.toLowerCase());
+  const query = filters.search?.toLowerCase();
+
+  const titleMatches = query && props.title?.toLowerCase().includes(query);
+  const descriptionMatches = query && props.description?.toLowerCase().includes(query);
+  const urlMatchesOnly =
+    query &&
+    props.title &&
+    !titleMatches &&
+    !descriptionMatches &&
+    props.url.full.toLowerCase().includes(query);
 
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
@@ -53,6 +61,20 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
           >
             {props.description}
           </p>
+        )}
+
+        {urlMatchesOnly && (
+          <ui.ExternalLink
+            data-color="neutral-600"
+            data-fs="xs"
+            data-hover-color="neutral-200"
+            data-minw="0"
+            data-transform="truncate"
+            href={props.url.full}
+            title={props.url.full}
+          >
+            {props.url.full}
+          </ui.ExternalLink>
         )}
 
         <div
