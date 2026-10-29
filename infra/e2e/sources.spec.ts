@@ -73,7 +73,10 @@ test.describe("Sources - reader", () => {
 
     await page.goto("/sources");
 
-    await expect(alarm.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
+    await expect(alarm.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
+    await expect(
+      alarm.getByRole("img", { name: "You never keep articles from this source", exact: true }),
+    ).toBeVisible();
     await expect(longUrl.getByRole("img", { name: "20% of articles kept", exact: true })).toBeVisible();
     await expect(mixed.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(healthy.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();

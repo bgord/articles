@@ -4,12 +4,16 @@ const slots = {
   "bottom-right": { "data-bottom": "0", "data-right": "0", transform: "translate(25%, 25%)" },
 } as const;
 
-export function SourceAvatarBadge(props: { slot: keyof typeof slots; children: React.ReactNode }) {
+export function SourceAvatarBadge(props: {
+  slot: keyof typeof slots;
+  label: string;
+  children: React.ReactNode;
+}) {
   const { transform, ...position } = slots[props.slot];
 
   return (
     <span
-      aria-hidden
+      aria-label={props.label}
       data-bg="danger-400"
       data-br="pill"
       data-color="neutral-950"
@@ -20,6 +24,8 @@ export function SourceAvatarBadge(props: { slot: keyof typeof slots; children: R
       data-main="center"
       data-position="absolute"
       data-stack="x"
+      role="img"
+      title={props.label}
       {...position}
       style={{ ...bg.Rhythm().times(1).style.square.style, transform }}
     >

@@ -1,6 +1,3 @@
-import * as bg from "@bgord/ui";
-import type { SourceListItem } from "../../modules/sources/queries/list-sources";
-import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
 
 const sizes = {
@@ -8,28 +5,21 @@ const sizes = {
   lg: { outline: 4, initial: 3, fs: "lg" },
 } as const;
 
-export function SourceAvatar(props: SourceListItem & { size?: keyof typeof sizes; badges: React.ReactNode }) {
-  const t = bg.useTranslations();
-
+export function SourceAvatar(props: {
+  initial: string;
+  size?: keyof typeof sizes;
+  ring: React.ReactNode;
+  marks: React.ReactNode;
+}) {
   const size = sizes[props.size ?? "md"];
-  const unkept = props.alarms.some((alarm) => alarm.kind === SourceAlarmKindEnum.unkept);
-
-  const label =
-    props.quality.value === null
-      ? t("source.avatar.new")
-      : unkept
-        ? t("source.avatar.alarm", { quality: props.quality.value })
-        : t("source.avatar.kept", { quality: props.quality.value });
 
   return (
-    <ui.SourceAvatar aria-label={label} role="img" size={size.outline} title={label}>
-      {props.quality.value === null && <ui.SourceRingDotted />}
-      {props.quality.value !== null && unkept && <ui.SourceRingDanger />}
-      {props.quality.value !== null && !unkept && <ui.SourceRingFilled progress={props.quality.value} />}
+    <ui.SourceAvatar size={size.outline}>
+      {props.ring}
 
-      <ui.SourceInitial fs={size.fs} initial={props.url.initial} size={size.initial} />
+      <ui.SourceInitial fs={size.fs} initial={props.initial} size={size.initial} />
 
-      {props.badges}
+      {props.marks}
     </ui.SourceAvatar>
   );
 }

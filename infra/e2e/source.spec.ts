@@ -58,7 +58,10 @@ test.describe("Source - reader", () => {
   test("shows the alarm for a source with no kept articles", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
-    await expect(page.getByRole("img", { name: "Alarm: 0% of articles kept", exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: "You never keep articles from this source", exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeVisible();
