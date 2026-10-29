@@ -109,11 +109,9 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         )}
       </ArticleRail>
 
-      <div data-md-dir="column-reverse" data-md-stack="y" data-shrink="0" data-stack="x" >
-        {(props.actions.favoriteAdd.available || props.actions.favoriteRemove.available) && (
-          <ArticleFavorite {...props} {...favoriteFailure} />
-        )}
-        {props.actions.restore.available && <ArticleRestore {...props} {...restoreFailure} />}
+      <div data-md-dir="column-reverse" data-md-stack="y" data-shrink="0" data-stack="x">
+        <ArticleFavorite {...props} {...favoriteFailure} />
+        <ArticleRestore {...props} {...restoreFailure} />
       </div>
     </ArticleRowItem>
   );

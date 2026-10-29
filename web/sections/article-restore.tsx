@@ -27,6 +27,8 @@ export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnTy
     onError: failure.enable,
   });
 
+  if (!article.actions.restore.available) return null;
+
   return (
     <ui.IconButton
       aria-busy={mutation.isLoading}
