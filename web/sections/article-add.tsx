@@ -47,8 +47,8 @@ export function ArticleAdd() {
           placeholder={t("article.add.url.placeholder")}
           ref={input}
           required
-          size={48}
           type="url"
+          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...url.input.props}
         />

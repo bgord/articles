@@ -30,22 +30,17 @@ export function ProfileNewspaperDeliveryEmail() {
 
       <ui.CardHint>{t("profile.newspaper_delivery_email.hint")}</ui.CardHint>
 
-      <form
-        aria-busy={mutation.isLoading}
-        data-stack="x"
-        onSubmit={mutation.handleSubmit}
-        {...bg.Rhythm(400).times(1).style.maxWidth}
-        {...ui.Gap.inline}
-      >
+      <form aria-busy={mutation.isLoading} data-stack="x" onSubmit={mutation.handleSubmit} {...ui.Gap.inline}>
         <input
           aria-label={t("profile.newspaper_delivery_email.header")}
           className="c-input"
-          data-grow="1"
+          data-md-grow="1"
           data-minw="0"
           maxLength={Form.email.pattern.max}
           placeholder={t("profile.newspaper_delivery_email.placeholder")}
           required
           type="email"
+          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...field.input.props}
         />

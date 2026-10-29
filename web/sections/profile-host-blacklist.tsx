@@ -55,23 +55,18 @@ export function ProfileHostBlacklist() {
 
       <ui.CardHint>{t("profile.host_blacklist.hint")}</ui.CardHint>
 
-      <form
-        aria-busy={mutation.isLoading}
-        data-stack="x"
-        onSubmit={mutation.handleSubmit}
-        {...bg.Rhythm(400).times(1).style.maxWidth}
-        {...ui.Gap.inline}
-      >
+      <form aria-busy={mutation.isLoading} data-stack="x" onSubmit={mutation.handleSubmit} {...ui.Gap.inline}>
         <input
           aria-label={t("profile.host_blacklist.header")}
           className="c-input"
-          data-grow="1"
+          data-md-grow="1"
           data-minw="0"
           maxLength={Form.host.pattern.max}
           pattern={Form.host.pattern.regex}
           placeholder={t("profile.host_blacklist.placeholder")}
           ref={input}
           required
+          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...field.input.props}
           onChange={(event) => {

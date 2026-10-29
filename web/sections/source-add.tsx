@@ -47,8 +47,8 @@ export function SourceAdd() {
           placeholder={t("source.add.url.placeholder")}
           ref={input}
           required
-          size={48}
           type="url"
+          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...url.input.props}
         />

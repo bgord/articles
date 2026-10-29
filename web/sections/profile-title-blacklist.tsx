@@ -55,17 +55,11 @@ export function ProfileTitleBlacklist() {
 
       <ui.CardHint>{t("profile.title_blacklist.hint")}</ui.CardHint>
 
-      <form
-        aria-busy={mutation.isLoading}
-        data-stack="x"
-        onSubmit={mutation.handleSubmit}
-        {...bg.Rhythm(400).times(1).style.maxWidth}
-        {...ui.Gap.inline}
-      >
+      <form aria-busy={mutation.isLoading} data-stack="x" onSubmit={mutation.handleSubmit} {...ui.Gap.inline}>
         <input
           aria-label={t("profile.title_blacklist.header")}
           className="c-input"
-          data-grow="1"
+          data-md-grow="1"
           data-minw="0"
           maxLength={Form.token.pattern.max}
           minLength={Form.token.pattern.min}
@@ -73,6 +67,7 @@ export function ProfileTitleBlacklist() {
           placeholder={t("profile.title_blacklist.placeholder")}
           ref={input}
           required
+          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...field.input.props}
           onChange={(event) => {

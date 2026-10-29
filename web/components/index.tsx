@@ -6,6 +6,7 @@ export * from "./clear-button";
 export * from "./dialog";
 export * from "./empty-state";
 export * from "./external-link";
+export * from "./field-width";
 export * from "./gap";
 export * from "./hairline";
 export * from "./heading-count";
