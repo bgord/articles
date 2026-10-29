@@ -2,6 +2,7 @@ export * from "./feed-format.strategy";
 export * from "./feed-format-atom.strategy";
 export * from "./feed-format-rss.strategy";
 export * from "./source-add-availability";
+export * from "./source-alarm-clickbait-heavy";
 export * from "./source-alarm-failing";
 export * from "./source-alarm-unkept";
 export * from "./source-alarms";

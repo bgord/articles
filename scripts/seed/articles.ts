@@ -15,7 +15,13 @@ const SPACING = tools.Duration.Hours(6);
 export async function addSourceArticles(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,
-  source: { id: string; url: string; newestAgo: number; articles: ArticleCounts; clickbait: number },
+  source: {
+    id: string;
+    url: string;
+    newestAgo: number;
+    articles: ArticleCounts;
+    clickbait: { assessed: number; clickbait: number };
+  },
 ) {
   const deps = { ...di.Adapters.System, ...di.Tools };
 
@@ -50,7 +56,9 @@ export async function addSourceArticles(
 
       await di.Tools.CommandBus.emit(add);
 
-      if (index < source.clickbait) await setArticleClickbait(di, userId, articleId, true);
+      if (index < source.clickbait.assessed) {
+        await setArticleClickbait(di, userId, articleId, index < source.clickbait.clickbait);
+      }
 
       if (status === "unread") return;
 

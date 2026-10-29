@@ -77,7 +77,7 @@ test.describe("Archive - reader", () => {
 
   test("shows the clickbait marker", async ({ page }) => {
     const clickbait = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
-    const unassessed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
+    const unassessed = page.getByRole("listitem", { name: "https://simonwillison.net/posts/1", exact: true });
 
     await page.goto("/archive");
 
