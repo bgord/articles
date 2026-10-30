@@ -276,6 +276,7 @@ modules/
 │   └── value-objects
 │       ├── newspaper-article-count.ts
 │       ├── newspaper-article-inclusion-options.ts
+│       ├── newspaper-article-inclusion.ts
 │       ├── newspaper-cursor.ts
 │       ├── newspaper-failure-reason-options.ts
 │       ├── newspaper-failure-reason.ts

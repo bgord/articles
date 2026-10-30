@@ -1,4 +1,5 @@
 export * from "./newspaper-article-count";
+export * from "./newspaper-article-inclusion";
 export * from "./newspaper-article-inclusion-options";
 export * from "./newspaper-cursor";
 export * from "./newspaper-failure-reason";

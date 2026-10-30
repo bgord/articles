@@ -7,8 +7,6 @@ import * as Newspapers from "+newspapers";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-const NewspaperArticleInclusion = v.enum(Newspapers.VO.NewspaperArticleInclusionOptions);
-
 class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
   async execute(
     userId: Auth.VO.UserIdType,
@@ -71,7 +69,7 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
               id: row.id,
               title: row.title,
               url: row.url,
-              inclusion: v.parse(NewspaperArticleInclusion, row.inclusion),
+              inclusion: v.parse(Newspapers.VO.NewspaperArticleInclusion, row.inclusion),
             })),
           };
         case Newspapers.VO.NewspaperStatusEnum.failed:

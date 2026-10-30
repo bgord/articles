@@ -11,7 +11,7 @@ export type NewspaperListArticle = {
 };
 
 export type NewspaperListSentArticle = NewspaperListArticle & {
-  inclusion: VO.NewspaperArticleInclusionOptions;
+  inclusion: VO.NewspaperArticleInclusionType;
 };
 
 export type NewspaperListItem =
