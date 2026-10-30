@@ -272,8 +272,8 @@ modules/
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
-│       ├── newspaper-channel-options.ts
-│       ├── newspaper-channel.ts
+│       ├── newspaper-delivery-channel-options.ts
+│       ├── newspaper-delivery-channel.ts
 │       ├── newspaper-id.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts

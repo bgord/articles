@@ -40,6 +40,7 @@ export class NewspapersProjector {
       id: event.payload.newspaperId,
       userId: event.payload.userId,
       status: Newspapers.VO.NewspaperStatusEnum.scheduled,
+      deliveryChannel: event.payload.deliveryChannel,
       createdAt: event.createdAt,
       updatedAt: event.createdAt,
     });
