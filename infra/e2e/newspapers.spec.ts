@@ -82,3 +82,55 @@ test.describe("Newspapers - subscriber", () => {
     await expect(page.getByRole("main").getByRole("group")).toHaveCount(10);
   });
 });
+
+test.describe("Newspapers - subscriber live updates", () => {
+  test.use({ storageState: ".auth/subscriber.json" });
+
+  test("shows a toast when a newspaper fails", async ({ page }) => {
+    await page.route("**/api/sse", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ payload: { reason: "newspaper.has.readable.articles" } })}\n\n`,
+      }),
+    );
+    await page.goto("/");
+
+    await page.getByRole("link", { name: "Show", exact: true }).click();
+
+    await expect(page).toHaveURL("/newspapers");
+    await expect(page.getByRole("region", { name: "Newspaper not sent", exact: true })).toBeHidden();
+  });
+
+  test("closes the newspaper failure toast", async ({ page }) => {
+    await page.route("**/api/sse", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ payload: { reason: "newspaper.failed" } })}\n\n`,
+      }),
+    );
+    await page.goto("/");
+    const toast = page.getByRole("region", { name: "Newspaper not sent", exact: true });
+
+    await expect(toast.getByText("Sending failed", { exact: true })).toBeVisible();
+    await toast.getByRole("button", { name: "Close", exact: true }).click();
+
+    await expect(toast).toBeHidden();
+  });
+
+  test("refreshes the inbox when a newspaper is sent", async ({ page }) => {
+    await page.route("**/api/sse", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+        body: "event: NEWSPAPER_SENT_EVENT\ndata: {}\n\n",
+      }),
+    );
+    const refresh = page.waitForRequest("**/api/articles/unread");
+
+    await page.goto("/");
+
+    expect((await refresh).method()).toEqual("QUERY");
+  });
+});

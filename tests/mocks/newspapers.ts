@@ -273,14 +273,14 @@ const scheduledNewspaperId = v.parse(Newspapers.VO.NewspaperId, "6b8d0f2a-4e3c-4
 
 const failedNewspaperId = v.parse(Newspapers.VO.NewspaperId, "7c9e1a3b-5f4d-4b8a-8c2e-4b6d8f0a2c3e");
 
-export const newspaperListItemScheduled = {
+const newspaperListItemScheduled = {
   id: scheduledNewspaperId,
   status: Newspapers.VO.NewspaperStatusEnum.scheduled,
   createdAt: T0.ms,
   articles: [{ id: articleId, title: articleTitle, url: articleUrl.get() }],
 } satisfies Newspapers.Queries.NewspaperListItem;
 
-export const newspaperListItemSent = {
+const newspaperListItemSent = {
   id: newspaperId,
   status: Newspapers.VO.NewspaperStatusEnum.sent,
   createdAt: T0.ms,
@@ -300,7 +300,7 @@ export const newspaperListItemSent = {
   ],
 } satisfies Newspapers.Queries.NewspaperListItem;
 
-export const newspaperListItemFailed = {
+const newspaperListItemFailed = {
   id: failedNewspaperId,
   status: Newspapers.VO.NewspaperStatusEnum.failed,
   reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles,
