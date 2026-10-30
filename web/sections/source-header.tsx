@@ -1,3 +1,4 @@
+import { Rss } from "lucide-react";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceRemove } from "./source-remove";
@@ -28,14 +29,17 @@ export function SourceHeader() {
         {source.data.title && (
           <ui.ExternalLink
             data-color="neutral-600"
+            data-cross="center"
             data-fs="xs"
             data-hover-color="neutral-200"
             data-minw="0"
-            data-transform="truncate"
+            data-stack="x"
             href={source.data.url.full}
             title={source.data.url.full}
+            {...ui.Gap.inline}
           >
-            {source.data.url.full}
+            <Rss data-size="xs" />
+            <span data-transform="truncate">{source.data.url.full}</span>
           </ui.ExternalLink>
         )}
       </div>
