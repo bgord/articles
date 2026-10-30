@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "609d7d5a-0e32-422d-9f6b-0588e04e8067",
+  "id": "2e578293-0eba-43c4-9260-79b7f2ed4c83",
   "prevId": "41afc96c-410f-4ccc-bbbe-7dc2d2370422",
   "tables": {
     "accounts": {
@@ -564,6 +564,13 @@
           "type": "text(36)",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "inclusion": {
+          "name": "inclusion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         }
       },
