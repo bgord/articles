@@ -10,14 +10,16 @@ import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readab
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
 import { NewspaperComposer } from "../services/newspaper-composer";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
-import { NewspaperFailureReason } from "../value-objects/newspaper-failure-reason";
 import { NewspaperFailureReasonOptions } from "../value-objects/newspaper-failure-reason-options";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
 const EXPECTED_FAILURES = [
-  NewspaperIsWithinReservationWindow,
-  NewspaperDeliveryEmailIsSet,
-  NewspaperHasReadableArticles,
+  {
+    invariant: NewspaperIsWithinReservationWindow,
+    reason: NewspaperFailureReasonOptions.outside_reservation_window,
+  },
+  { invariant: NewspaperDeliveryEmailIsSet, reason: NewspaperFailureReasonOptions.missing_delivery_email },
+  { invariant: NewspaperHasReadableArticles, reason: NewspaperFailureReasonOptions.no_readable_articles },
 ];
 
 type Config = { EMAIL_FROM: tools.EmailType };
@@ -87,11 +89,11 @@ export const NewspaperSendJobHandler =
         ),
       );
     } catch (error) {
-      const expected = EXPECTED_FAILURES.find((invariant) => error instanceof invariant.error);
+      const expected = EXPECTED_FAILURES.find((failure) => error instanceof failure.invariant.error);
 
       if (expected) {
         deps.Logger.info({
-          message: `Newspaper send failed: ${expected.message}`,
+          message: `Newspaper send failed: ${expected.invariant.message}`,
           component: "newspapers",
           operation: "newspaper_send_job_handler",
           metadata: job.payload,
@@ -113,10 +115,7 @@ export const NewspaperSendJobHandler =
           {
             newspaperId: job.payload.newspaperId,
             userId: newspaper.userId,
-            reason: v.parse(
-              NewspaperFailureReason,
-              expected?.message ?? NewspaperFailureReasonOptions.unspecified,
-            ),
+            reason: expected?.reason ?? NewspaperFailureReasonOptions.unspecified,
           },
           deps,
         ),
