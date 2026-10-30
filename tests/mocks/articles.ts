@@ -4,6 +4,9 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Sources from "+sources";
+import { ArticleArchiveCursor } from "+app/services/article-archive-cursor";
+import { ArticleUnreadCursor } from "+app/services/article-unread-cursor";
+import { SourceArticleCursor } from "+app/services/source-article-cursor";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { userId } from "./auth";
 import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
@@ -220,17 +223,17 @@ export const sourceGetResponse = {
   count: tools.Int.nonNegative(1),
 } satisfies Sources.Queries.SourceGetResponse<ArticleListSource>;
 
-export const sourceArticleCursor = v.parse(Sources.VO.SourceArticleCursor, {
+export const sourceArticleCursor = v.parse(SourceArticleCursor, {
   createdAt: T0.ms,
   id: articleId,
 });
 
-export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
+export const articleArchiveCursor = v.parse(ArticleArchiveCursor, {
   updatedAt: T0.ms,
   id: articleId,
 });
 
-export const articleUnreadCursor = v.parse(Articles.VO.ArticleUnreadCursor, {
+export const articleUnreadCursor = v.parse(ArticleUnreadCursor, {
   createdAt: T0.ms,
   id: articleId,
 });

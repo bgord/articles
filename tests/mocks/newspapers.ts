@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
+import { NewspaperCursor } from "+app/services/newspaper-cursor";
 import {
   anotherArticleId,
   articleId,
@@ -308,7 +309,7 @@ const newspaperListItemFailed = {
   articles: [{ id: anotherArticleId, title: null, url: anotherArticleUrl, inclusion: null }],
 } satisfies Newspapers.Queries.NewspaperListItem;
 
-export const newspaperCursor = v.parse(Newspapers.VO.NewspaperCursor, {
+export const newspaperCursor = v.parse(NewspaperCursor, {
   createdAt: T0.ms,
   id: failedNewspaperId,
 });

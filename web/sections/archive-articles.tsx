@@ -1,7 +1,7 @@
 import type * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
-import type { ArticleArchiveCursorType } from "../../modules/articles/value-objects/article-archive-cursor";
+import type { ArticleArchiveCursor } from "../../modules/articles/queries/list-archived-articles";
 import * as ui from "../components";
 import {
   ArticleCursorContext,
@@ -14,7 +14,7 @@ import { ArchiveFilters } from "./archive-filters";
 import { ArchiveNoMatches } from "./archive-no-matches";
 
 export function ArchiveArticles(props: {
-  list: bg.UseLoadMoreReturnType<ArticleArchiveEntry, ArticleArchiveCursorType>;
+  list: bg.UseLoadMoreReturnType<ArticleArchiveEntry, ArticleArchiveCursor>;
 }) {
   const { list } = props;
   const search = archiveRoute.useSearch();

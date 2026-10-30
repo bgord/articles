@@ -12,13 +12,15 @@ export type ArticleArchiveItem<Source> = ArticleListItem<Source> & {
   actions: { restore: bg.ActionState };
 };
 
-export type ArticleArchivePage<Source> = bg.Page<ArticleArchiveItem<Source>, VO.ArticleArchiveCursorType>;
+export type ArticleArchiveCursor = { updatedAt: tools.TimestampValueType; id: VO.ArticleIdType };
+
+export type ArticleArchivePage<Source> = bg.Page<ArticleArchiveItem<Source>, ArticleArchiveCursor>;
 
 export type ArticleArchivePageConfig = {
   status?: VO.ArticleArchiveStatusType;
   favorite?: VO.ArticleArchiveFavoriteType;
   search?: VO.ArticleArchiveSearchType;
-  cursor?: VO.ArticleArchiveCursorType;
+  cursor?: ArticleArchiveCursor;
   limit: tools.IntegerPositiveType;
 };
 

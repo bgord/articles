@@ -6,6 +6,10 @@ import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
 import * as Preferences from "+preferences";
 import * as Sources from "+sources";
+import { ArticleArchiveCursorError } from "+app/services/article-archive-cursor";
+import { ArticleUnreadCursorError } from "+app/services/article-unread-cursor";
+import { NewspaperCursorError } from "+app/services/newspaper-cursor";
+import { SourceArticleCursorError } from "+app/services/source-article-cursor";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
@@ -24,20 +28,20 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
 const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
 const validation = new bg.ErrorClassifierValidationStrategy([
-  Articles.VO.ArticleArchiveCursorError,
+  ArticleArchiveCursorError,
   Articles.VO.ArticleArchiveFavoriteError,
   Articles.VO.ArticleArchiveSearchError,
   Articles.VO.ArticleArchiveStatusError,
   Articles.VO.ArticleHostError,
   Articles.VO.ArticleOpenTargetError,
   Articles.VO.ArticleTitleTokenError,
-  Articles.VO.ArticleUnreadCursorError,
+  ArticleUnreadCursorError,
   Articles.VO.ArticleUrlValueError,
-  Newspapers.VO.NewspaperCursorError,
+  NewspaperCursorError,
   Preferences.VO.NewspaperDeliveryEmailError,
   Preferences.VO.UnreadReminderError,
   Preferences.VO.WeeklySummaryError,
-  Sources.VO.SourceArticleCursorError,
+  SourceArticleCursorError,
   Sources.VO.SourceUrlError,
   bg.HashValueError,
   bg.UUIDError,

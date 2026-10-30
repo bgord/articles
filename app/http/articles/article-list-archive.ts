@@ -2,6 +2,8 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
+import { ArticleArchiveCursor } from "+app/services/article-archive-cursor";
+import { ArticleArchivePageLimit } from "+app/services/article-archive-page-limit";
 import { ArticleCues, type ArticleCuesType } from "+app/services/article-cues";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
@@ -10,7 +12,7 @@ export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem<ArticleLis
 };
 
 export type ArticleArchiveListResponse = {
-  data: bg.Page<ArticleArchiveEntry, Articles.VO.ArticleArchiveCursorType>;
+  data: bg.Page<ArticleArchiveEntry, Articles.Queries.ArticleArchiveCursor>;
 };
 
 type Dependencies = {
@@ -27,14 +29,14 @@ export const ArticleListArchive =
     const status = v.parse(v.optional(Articles.VO.ArticleArchiveStatus), body["status"]);
     const favorite = v.parse(v.optional(Articles.VO.ArticleArchiveFavorite), body["favorite"]);
     const search = v.parse(v.optional(Articles.VO.ArticleArchiveSearch), body["search"]);
-    const cursor = v.parse(v.optional(Articles.VO.ArticleArchiveCursor), body["cursor"]);
+    const cursor = v.parse(v.optional(ArticleArchiveCursor), body["cursor"]);
 
     const articles = await deps.ListArchivedArticlesQuery.execute(userId, {
       status,
       favorite,
       search,
       cursor,
-      limit: Articles.VO.ArticleArchivePageLimit,
+      limit: ArticleArchivePageLimit,
     });
     const articleIds = articles.data.entries.map((article) => article.id);
     const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, articleIds);

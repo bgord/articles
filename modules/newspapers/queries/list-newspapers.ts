@@ -32,9 +32,11 @@ export type NewspaperListItem =
       articles: ReadonlyArray<NewspaperListArticle>;
     };
 
-export type NewspaperPage = bg.Page<NewspaperListItem, VO.NewspaperCursorType>;
+export type NewspaperCursor = { createdAt: tools.TimestampValueType; id: VO.NewspaperIdType };
 
-export type NewspaperPageConfig = { cursor?: VO.NewspaperCursorType; limit: tools.IntegerPositiveType };
+export type NewspaperPage = bg.Page<NewspaperListItem, NewspaperCursor>;
+
+export type NewspaperPageConfig = { cursor?: NewspaperCursor; limit: tools.IntegerPositiveType };
 
 export type NewspaperListResponse = { data: NewspaperPage; count: tools.IntegerNonNegativeType };
 

@@ -1,7 +1,9 @@
 import type * as tools from "@bgord/tools";
 import * as bg from "@bgord/ui";
-import type { NewspaperListResponse } from "../../modules/newspapers/queries/list-newspapers";
-import type { NewspaperCursorType } from "../../modules/newspapers/value-objects/newspaper-cursor";
+import type {
+  NewspaperCursor,
+  NewspaperListResponse,
+} from "../../modules/newspapers/queries/list-newspapers";
 
 export class Newspapers {
   static async list(request: Request | null): Promise<NewspaperListResponse> {
@@ -13,7 +15,7 @@ export class Newspapers {
     );
   }
 
-  static async page(cursor: NewspaperCursorType | undefined): Promise<NewspaperListResponse["data"] | null> {
+  static async page(cursor: NewspaperCursor | undefined): Promise<NewspaperListResponse["data"] | null> {
     const response = await bg.ApiClient.json<NewspaperListResponse | null>("/api/newspapers", null, null, {
       method: "QUERY",
       credentials: "include",

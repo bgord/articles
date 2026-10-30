@@ -21,10 +21,12 @@ export type ArticleUnreadListItem<Source> = ArticleListItem<Source> & {
   actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 
-export type ArticleUnreadPage<Source> = bg.Page<ArticleUnreadListItem<Source>, VO.ArticleUnreadCursorType>;
+export type ArticleUnreadCursor = { createdAt: tools.TimestampValueType; id: VO.ArticleIdType };
+
+export type ArticleUnreadPage<Source> = bg.Page<ArticleUnreadListItem<Source>, ArticleUnreadCursor>;
 
 export type ArticleUnreadPageConfig = {
-  cursor?: VO.ArticleUnreadCursorType;
+  cursor?: ArticleUnreadCursor;
   limit: tools.IntegerPositiveType;
 };
 

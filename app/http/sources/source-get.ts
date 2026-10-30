@@ -3,12 +3,14 @@ import * as v from "valibot";
 import type * as Assessments from "+assessments";
 import * as Sources from "+sources";
 import { ArticleCues, type ArticleCuesType } from "+app/services/article-cues";
+import { SourceArticleCursor } from "+app/services/source-article-cursor";
+import { SourceArticlePageLimit } from "+app/services/source-article-page-limit";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
 export type SourceGetEntry = Sources.Queries.SourceArticle<ArticleListSource> & { cues: ArticleCuesType };
 
 export type SourceGetHttpResponse = Omit<Sources.Queries.SourceGetResponse<ArticleListSource>, "articles"> & {
-  articles: bg.Page<SourceGetEntry, Sources.VO.SourceArticleCursorType>;
+  articles: bg.Page<SourceGetEntry, Sources.Queries.SourceArticleCursor>;
 };
 
 type Dependencies = {
@@ -24,11 +26,11 @@ export const SourceGet =
 
     const userId = context.identity.authenticatedUserId();
     const sourceId = v.parse(Sources.VO.SourceId, params["sourceId"]);
-    const cursor = v.parse(v.optional(Sources.VO.SourceArticleCursor), body["cursor"]);
+    const cursor = v.parse(v.optional(SourceArticleCursor), body["cursor"]);
 
     const source = await deps.GetSourceQuery.execute(userId, sourceId, {
       cursor,
-      limit: Sources.VO.SourceArticlePageLimit,
+      limit: SourceArticlePageLimit,
     });
 
     if (!source) return new Response(null, { status: 404 });

@@ -7,6 +7,8 @@ import * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
 import type * as Sources from "+sources";
 import { ArticleCues, type ArticleCuesType } from "+app/services/article-cues";
+import { ArticleUnreadCursor } from "+app/services/article-unread-cursor";
+import { ArticleUnreadPageLimit } from "+app/services/article-unread-page-limit";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleListSource> & {
@@ -14,7 +16,7 @@ export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleLi
 };
 
 export type ArticleUnreadResponse = {
-  data: bg.Page<ArticleUnreadItem, Articles.VO.ArticleUnreadCursorType>;
+  data: bg.Page<ArticleUnreadItem, Articles.Queries.ArticleUnreadCursor>;
   count: tools.IntegerNonNegativeType;
   actions: { newspaperSend: bg.ActionState };
 };
@@ -32,11 +34,11 @@ export const ArticleListUnread =
     const body = await context.request.json();
 
     const userId = context.identity.authenticatedUserId();
-    const cursor = v.parse(v.optional(Articles.VO.ArticleUnreadCursor), body["cursor"]);
+    const cursor = v.parse(v.optional(ArticleUnreadCursor), body["cursor"]);
 
     const articles = await deps.ListUnreadArticlesQuery.execute(userId, {
       cursor,
-      limit: Articles.VO.ArticleUnreadPageLimit,
+      limit: ArticleUnreadPageLimit,
     });
     const ids = articles.data.entries.map((article) => article.id);
     const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, ids);

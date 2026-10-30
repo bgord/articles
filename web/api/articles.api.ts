@@ -5,7 +5,7 @@ import type { ArticleUnreadResponse } from "../../app/http/articles/article-list
 import type { ArticleArchivePageConfig } from "../../modules/articles/queries/list-archived-articles";
 import type { ArticleHostBlacklistResponse } from "../../modules/articles/queries/list-article-host-blacklist";
 import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queries/list-article-title-blacklist";
-import type { ArticleUnreadCursorType } from "../../modules/articles/value-objects/article-unread-cursor";
+import type { ArticleUnreadCursor } from "../../modules/articles/queries/list-unread-articles";
 
 export class Articles {
   static async listUnread(request: Request | null): Promise<ArticleUnreadResponse> {
@@ -22,7 +22,7 @@ export class Articles {
   }
 
   static async unreadPage(
-    cursor: ArticleUnreadCursorType | undefined,
+    cursor: ArticleUnreadCursor | undefined,
   ): Promise<ArticleUnreadResponse["data"] | null> {
     const response = await bg.ApiClient.json<ArticleUnreadResponse | null>(
       "/api/articles/unread",

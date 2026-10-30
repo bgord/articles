@@ -10,10 +10,12 @@ export type SourceArticle<Source> = ArticlesQueries.ArticleListItem<Source> & {
   status: ArticlesVO.ArticleStatusEnum;
 };
 
-export type SourceArticlePage<Source> = bg.Page<SourceArticle<Source>, VO.SourceArticleCursorType>;
+export type SourceArticleCursor = { createdAt: tools.TimestampValueType; id: ArticlesVO.ArticleIdType };
+
+export type SourceArticlePage<Source> = bg.Page<SourceArticle<Source>, SourceArticleCursor>;
 
 export type SourceArticlePageConfig = {
-  cursor?: VO.SourceArticleCursorType;
+  cursor?: SourceArticleCursor;
   limit: tools.IntegerPositiveType;
 };
 
