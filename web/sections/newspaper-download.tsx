@@ -20,7 +20,7 @@ export function NewspaperDownload() {
       link.href = URL.createObjectURL(await response.blob());
       link.download = response.headers.get("Content-Disposition")?.match(/filename="(.+)"/)?.[1] ?? "";
       link.click();
-      URL.revokeObjectURL(link.href);
+      setTimeout(() => URL.revokeObjectURL(link.href));
     },
   });
 
