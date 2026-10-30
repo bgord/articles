@@ -1,9 +1,19 @@
-// cSpell:ignore lobste jvns danluu theverge overreacted simonwillison Zachowano Częstotliwość artykułu artykuły artykułów ostatnich Brak ciągu
+/* cSpell:disable */
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
 test.describe("Source - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
+
+  test("shows the source title", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.healthy.id}`);
+
+    await expect(page).toHaveTitle("Simon Willison's Weblog - Articles");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Simon Willison's Weblog", exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("simonwillison.net/atom/everything/", { exact: true })).toBeVisible();
+  });
 
   test("opens the source from the list and goes back", async ({ page }) => {
     await page.goto("/sources");

@@ -15,6 +15,7 @@ type Dependencies = {
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
   SourceCrawlFailures: Sources.Ports.SourceCrawlFailuresPort;
   SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
+  SourceFeedTitles: Sources.Ports.SourceFeedTitlesPort;
 };
 
 export const SourceCrawlJobHandler =
@@ -44,11 +45,13 @@ export const SourceCrawlJobHandler =
     });
     await deps.SourceCrawlFailures.clear(job.payload.sourceId);
 
-    const items = feed.filter((item) =>
+    if (feed.title) await deps.SourceFeedTitles.record(job.payload.sourceId, feed.title);
+
+    const items = feed.items.filter((item) =>
       new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt).includes(item),
     );
 
-    const summary = new SourceCrawlSummary(feed.length, items.length);
+    const summary = new SourceCrawlSummary(feed.items.length, items.length);
 
     for (const item of items) {
       const rejection = await deps.SourceCrawlRejections.get(job.payload.sourceId, item.url);

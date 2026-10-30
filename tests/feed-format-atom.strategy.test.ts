@@ -6,20 +6,42 @@ const strategy = new Sources.Services.FeedFormatAtomStrategy();
 
 describe("FeedFormatAtomStrategy", () => {
   test("happy path", () => {
-    expect(strategy.read(mocks.sourceFeedAtomDocument)).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
-      { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
-    ]);
+    expect(strategy.read(mocks.sourceFeedAtomDocument)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
+        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
+      ],
+    });
   });
 
   test("happy path - invalid entries", () => {
-    expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidEntries)).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: undefined },
-    ]);
+    expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidEntries)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }],
+    });
   });
 
   test("happy path - empty", () => {
-    expect(strategy.read(mocks.sourceFeedAtomDocumentEmpty)).toEqual([]);
+    expect(strategy.read(mocks.sourceFeedAtomDocumentEmpty)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [],
+    });
+  });
+
+  test("happy path - html title", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocumentHtmlTitle)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [],
+    });
+  });
+
+  test("happy path - untitled", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocumentUntitled)).toEqual({ title: undefined, items: [] });
+  });
+
+  test("happy path - invalid title", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidTitle)).toEqual({ title: undefined, items: [] });
   });
 
   test("not atom - rss", () => {

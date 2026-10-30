@@ -6,24 +6,39 @@ const strategy = new Sources.Services.FeedFormatRssStrategy();
 
 describe("FeedFormatRssStrategy", () => {
   test("happy path", () => {
-    expect(strategy.read(mocks.sourceFeedRssDocument)).toEqual([
-      {
-        url: mocks.sourceFeedItemUrl,
-        commentsUrl: mocks.sourceFeedItemCommentsUrl,
-        publishedAt: mocks.sourceFeedItemPublishedAt,
-      },
-      { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
-    ]);
+    expect(strategy.read(mocks.sourceFeedRssDocument)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        {
+          url: mocks.sourceFeedItemUrl,
+          commentsUrl: mocks.sourceFeedItemCommentsUrl,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
+      ],
+    });
   });
 
   test("happy path - invalid items", () => {
-    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItems)).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: undefined },
-    ]);
+    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItems)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }],
+    });
   });
 
   test("happy path - empty", () => {
-    expect(strategy.read(mocks.sourceFeedRssDocumentEmpty)).toEqual([]);
+    expect(strategy.read(mocks.sourceFeedRssDocumentEmpty)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [],
+    });
+  });
+
+  test("happy path - untitled", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentUntitled)).toEqual({ title: undefined, items: [] });
+  });
+
+  test("happy path - invalid title", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidTitle)).toEqual({ title: undefined, items: [] });
   });
 
   test("not rss - atom", () => {

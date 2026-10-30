@@ -10,6 +10,7 @@ import type * as VO from "+sources/value-objects";
 export type SourceListItem = {
   id: VO.SourceIdType;
   url: SourceUrlPartsType;
+  title: VO.SourceTitleType | null;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
   quality: SourceQualityView;

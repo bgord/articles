@@ -1,4 +1,4 @@
-// cSpell:ignore pgvector upcasting nytimes
+/* cSpell:disable */
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -8,6 +8,7 @@ export const password = "1234567890";
 export const feeds = {
   fresh: {
     url: "https://overreacted.io/rss.xml",
+    title: null,
     addedAgo: 2 * DAY,
     newestAgo: 2 * DAY,
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 0 },
@@ -16,6 +17,7 @@ export const feeds = {
   },
   silent: {
     url: "https://danluu.com/atom.xml",
+    title: null,
     addedAgo: 96 * DAY,
     newestAgo: 60 * DAY,
     articles: { read: 3, delivered: 0, dismissed: 0, unread: 0 },
@@ -24,6 +26,7 @@ export const feeds = {
   },
   sparse: {
     url: "https://jvns.ca/atom.xml",
+    title: null,
     addedAgo: 95 * DAY,
     newestAgo: 4 * DAY,
     articles: { read: 1, delivered: 0, dismissed: 0, unread: 0 },
@@ -32,6 +35,7 @@ export const feeds = {
   },
   longUrl: {
     url: "https://engineering.example-company-with-a-very-long-domain-name.com/blog/category/distributed-systems/feed.xml",
+    title: null,
     addedAgo: 97 * DAY,
     newestAgo: 9 * DAY,
     articles: { read: 1, delivered: 0, dismissed: 4, unread: 0 },
@@ -40,6 +44,7 @@ export const feeds = {
   },
   alarm: {
     url: "https://www.theverge.com/rss/index.xml",
+    title: null,
     addedAgo: 98 * DAY,
     newestAgo: 1 * HOUR,
     articles: { read: 0, delivered: 0, dismissed: 10, unread: 0 },
@@ -48,6 +53,7 @@ export const feeds = {
   },
   mixed: {
     url: "https://lobste.rs/rss",
+    title: null,
     addedAgo: 99 * DAY,
     newestAgo: 20 * MINUTE,
     articles: { read: 50, delivered: 10, dismissed: 20, unread: 10 },
@@ -56,6 +62,7 @@ export const feeds = {
   },
   healthy: {
     url: "https://simonwillison.net/atom/everything/",
+    title: "Simon Willison's Weblog",
     addedAgo: 100 * DAY,
     newestAgo: 3 * HOUR,
     articles: { read: 24, delivered: 0, dismissed: 8, unread: 0 },
@@ -64,6 +71,7 @@ export const feeds = {
   },
   backlog: {
     url: "https://martinfowler.com/feed.atom",
+    title: null,
     addedAgo: 30 * DAY,
     newestAgo: 1 * HOUR,
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 25 },

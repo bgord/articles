@@ -1,5 +1,5 @@
 import type * as Ports from "+sources/ports";
 
 export interface FeedFormatStrategy {
-  read(document: unknown): ReadonlyArray<Ports.FeedItemType> | null;
+  read(document: unknown): Ports.FeedType | null;
 }

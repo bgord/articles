@@ -1,4 +1,4 @@
-// cSpell:ignore theverge lobste simonwillison danluu jvns kanał kanały kanałów artykuł artykuły artykułów ostatnich dniach Brak Szukaj źródeł działa Źródła
+/* cSpell:disable */
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -271,6 +271,23 @@ test.describe("Sources - reader", () => {
     await expect(page).toHaveURL("/sources");
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toHaveValue("");
     await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
+  });
+
+  test("searches the sources by title", async ({ page }) => {
+    await page.goto("/sources");
+
+    await page.getByRole("searchbox", { name: "Search sources" }).fill("weblog");
+
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/simonwillison\.net/]);
+  });
+
+  test("shows the source title", async ({ page }) => {
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
+
+    await page.goto("/sources");
+
+    await expect(healthy.getByText("Simon Willison's Weblog", { exact: true })).toBeVisible();
+    await expect(healthy.getByText("simonwillison.net/atom/everything/", { exact: true })).toBeVisible();
   });
 
   test("keeps the search and the sort from the url", async ({ page }) => {

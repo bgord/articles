@@ -1,4 +1,4 @@
-// cSpell:ignore lobste theverge simonwillison
+/* cSpell:disable */
 import { expect, test } from "./test";
 
 test.describe("Archive - empty", () => {
@@ -73,6 +73,14 @@ test.describe("Archive - reader", () => {
     await expect(row.getByText("– min", { exact: true })).toBeVisible();
     await expect(row.getByRole("time")).toBeVisible();
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeVisible();
+  });
+
+  test("shows the archived article source title", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://simonwillison.net/posts/1", exact: true });
+
+    await page.goto("/archive");
+
+    await expect(row.getByRole("link", { name: "Simon Willison's Weblog", exact: true })).toBeVisible();
   });
 
   test("shows the clickbait marker", async ({ page }) => {

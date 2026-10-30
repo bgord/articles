@@ -1,3 +1,4 @@
+// cSpell:ignore clickbaits
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";

@@ -34,6 +34,8 @@ export const GenericSourceRemovedEvent = {
   payload: { sourceId, requesterId: userId },
 } satisfies Sources.Events.SourceRemovedEventType;
 
+export const sourceFeedTitle = v.parse(Sources.VO.SourceTitle, "Example");
+
 export const sourceFeedItemUrl = "https://example.com/autumn-comfort-cat-photos";
 
 export const sourceFeedItemAnotherUrl = "https://example.com/winter-comfort-cat-photos";
@@ -81,6 +83,10 @@ export const sourceFeedRssDocumentInvalidItems = {
 
 export const sourceFeedRssDocumentEmpty = { rss: { channel: { title: "Example" } } };
 
+export const sourceFeedRssDocumentUntitled = { rss: { channel: {} } };
+
+export const sourceFeedRssDocumentInvalidTitle = { rss: { channel: { title: "" } } };
+
 export const sourceFeedAtomDocument = {
   feed: {
     title: "Example",
@@ -110,6 +116,12 @@ export const sourceFeedAtomDocumentInvalidEntries = {
 };
 
 export const sourceFeedAtomDocumentEmpty = { feed: { title: "Example" } };
+
+export const sourceFeedAtomDocumentHtmlTitle = { feed: { title: { "#text": "Example", type: "html" } } };
+
+export const sourceFeedAtomDocumentUntitled = { feed: {} };
+
+export const sourceFeedAtomDocumentInvalidTitle = { feed: { title: "" } };
 
 export const sourceFeedHtmlDocument = { html: { head: { title: "Example" }, body: "" } };
 
@@ -368,6 +380,7 @@ export const sourceRecent = {
 export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
+  title: sourceFeedTitle,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {

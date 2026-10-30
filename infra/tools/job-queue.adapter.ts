@@ -38,6 +38,7 @@ type Dependencies = {
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
   SourceCrawlFailures: Sources.Ports.SourceCrawlFailuresPort;
   SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
+  SourceFeedTitles: Sources.Ports.SourceFeedTitlesPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
   GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;

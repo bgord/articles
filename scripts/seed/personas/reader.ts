@@ -5,7 +5,7 @@ import { createAccount } from "../account";
 import { addHostBlacklistHost, addSourceArticles, addTitleBlacklistToken } from "../articles";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
-import { addSource, addSourceCrawlFailure } from "../sources";
+import { addSource, addSourceCrawlFailure, addSourceTitle } from "../sources";
 
 export async function seedReader(
   di: BootstrapType,
@@ -22,6 +22,8 @@ export async function seedReader(
     await withClock(new bg.ClockFixedAdapter(now.subtract(tools.Duration.Ms(source.addedAgo))), () =>
       addSource(di, userId, source),
     );
+
+    if (source.title !== null) await addSourceTitle(di, source.id, source.title);
 
     await addSourceArticles(di, userId, source);
 
@@ -45,7 +47,5 @@ export async function seedReader(
     );
   }
 
-  console.log(
-    `[✓] ${persona.email} sources added, articles kept, dismissed and left unread, blacklists set`,
-  );
+  console.log(`[✓] ${persona.email} sources added, articles kept, dismissed and left unread, blacklists set`);
 }

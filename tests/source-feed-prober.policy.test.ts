@@ -29,7 +29,7 @@ describe("SourceFeedProber", async () => {
       .mockResolvedValue(mocks.sourcePageDiscoveredLinks);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read")).mockImplementation(async (url) => {
       if (url !== mocks.sourceUrl) throw new Error("source.feed.unreadable");
-      return [];
+      return { items: [] };
     });
     const record = spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "record")).mockResolvedValue();
 

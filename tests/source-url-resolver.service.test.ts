@@ -10,7 +10,7 @@ describe("SourceUrlResolver", async () => {
   test("happy path - input is a feed", async () => {
     using _ = spyOn(di.Adapters.Sources.FeedReader, "read").mockImplementation(async (url) => {
       if (url !== mocks.sourcePageUrl) throw new Error(Sources.Ports.FeedReaderError.Unreadable);
-      return [];
+      return { items: [] };
     });
 
     const result = await resolver.resolve(mocks.sourcePageUrl);
@@ -30,7 +30,7 @@ describe("SourceUrlResolver", async () => {
         if (url !== mocks.sourcePageAtomUrl && url !== mocks.sourcePageRssUrl) {
           throw new Error(Sources.Ports.FeedReaderError.Unreadable);
         }
-        return [];
+        return { items: [] };
       }),
     );
 
@@ -46,7 +46,7 @@ describe("SourceUrlResolver", async () => {
         mocks.sourcePageDiscoveredLinks,
       ),
     );
-    const read = spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue([]));
+    const read = spies.use(spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({ items: [] }));
 
     await resolver.resolve(mocks.sourcePageUrl);
 
