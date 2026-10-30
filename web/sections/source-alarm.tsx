@@ -1,5 +1,4 @@
 import * as bg from "@bgord/ui";
-import { TriangleAlert } from "lucide-react";
 import type { SourceAlarm as SourceAlarmType } from "../../modules/sources/services/source-alarms";
 import { SourceAlarmKindEnum } from "../../modules/sources/value-objects/source-alarm-kind";
 import * as ui from "../components";
@@ -11,9 +10,9 @@ export function SourceAlarm() {
   return (
     <>
       {source.data.alarms.map((alarm) => (
-        <SourceAlarmCard key={alarm.kind}>
+        <ui.AlarmCard key={alarm.kind} role="alert">
           <SourceAlarmMessage {...alarm} />
-        </SourceAlarmCard>
+        </ui.AlarmCard>
       ))}
     </>
   );
@@ -41,28 +40,4 @@ function SourceAlarmMessage(props: SourceAlarmType) {
     case SourceAlarmKindEnum.clickbait_heavy:
       return t("source.alarm.clickbait_heavy");
   }
-}
-
-function SourceAlarmCard(props: { children: React.ReactNode }) {
-  return (
-    <div
-      className="c-card"
-      data-color="danger-400"
-      data-cross="center"
-      data-fs="sm"
-      data-stack="x"
-      data-variant="flat"
-      role="alert"
-      style={{
-        backgroundColor: "color-mix(in oklab, var(--color-danger-400) 8%, transparent)",
-        borderColor: "color-mix(in oklab, var(--color-danger-400) 40%, transparent)",
-      }}
-      {...ui.Spacing.surfaceCompact}
-      {...ui.Gap.cluster}
-    >
-      <TriangleAlert data-shrink="0" data-size="sm" />
-
-      {props.children}
-    </div>
-  );
 }

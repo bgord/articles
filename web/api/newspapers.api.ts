@@ -1,3 +1,4 @@
+import type * as tools from "@bgord/tools";
 import * as bg from "@bgord/ui";
 import type { NewspaperListResponse } from "../../modules/newspapers/queries/list-newspapers";
 import type { NewspaperCursorType } from "../../modules/newspapers/value-objects/newspaper-cursor";
@@ -7,7 +8,7 @@ export class Newspapers {
     return bg.ApiClient.json<NewspaperListResponse>(
       "/api/newspapers",
       request,
-      { data: { entries: [], next: null } },
+      { data: { entries: [], next: null }, count: 0 as tools.IntegerNonNegativeType },
       { method: "QUERY" },
     );
   }

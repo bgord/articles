@@ -27,7 +27,7 @@ export function NewspaperCard(props: NewspaperListItem) {
       data-variant="flat"
       {...ui.Spacing.surface}
     >
-      <details data-marker={failed ? "danger" : undefined}>
+      <details>
         <summary data-cross="center" data-stack="x" {...ui.Gap.cluster}>
           <span data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
             <time

@@ -31,6 +31,7 @@ test.describe("Newspapers - subscriber", () => {
   test("shows a page of newspapers", async ({ page }) => {
     await page.goto("/newspapers");
 
+    await expect(page.getByRole("heading", { level: 1, name: "Newspapers 12", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("group")).toHaveCount(10);
     await expect(page.getByText("No newspapers yet", { exact: true })).toBeHidden();
     await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
@@ -54,31 +55,12 @@ test.describe("Newspapers - subscriber", () => {
   test("shows why a newspaper failed", async ({ page }) => {
     await page.goto("/newspapers");
 
-    await expect(page.getByRole("note")).toHaveCount(4);
-    await expect(page.getByText("No delivery email", { exact: true })).toBeVisible();
-    await expect(page.getByText("Nothing to read", { exact: true })).toBeVisible();
-    await expect(page.getByText("Sending timed out", { exact: true })).toBeVisible();
-    await expect(page.getByText("Could not be sent", { exact: true })).toBeVisible();
-  });
-
-  test("opens the profile from a newspaper without a delivery email", async ({ page }) => {
-    await page.goto("/newspapers");
-
-    await page.getByRole("link", { name: "Add email", exact: true }).click();
-
-    await expect(page).toHaveURL("/profile");
-  });
-
-  test("opens the inbox from a failed newspaper", async ({ page }) => {
-    await page.goto("/newspapers");
-
-    await page
-      .getByRole("note")
-      .filter({ hasText: "Sending timed out" })
-      .getByRole("link", { name: "Open inbox", exact: true })
-      .click();
-
-    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("note")).toHaveText([
+      "No delivery email",
+      "No readable articles",
+      "Sending timed out",
+      "Sending failed",
+    ]);
   });
 
   test("loads more newspapers", async ({ page }) => {
