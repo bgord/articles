@@ -10,7 +10,7 @@ type SourceSort = (a: SourceListItem, b: SourceListItem) => number;
 const byActivity: SourceSort = (a, b) => b.cadence.recent - a.cadence.recent;
 
 const byName: SourceSort = (a, b) =>
-  a.url.host.localeCompare(b.url.host) || a.url.path.localeCompare(b.url.path);
+  (a.title ?? a.url.host).localeCompare(b.title ?? b.url.host) || a.url.path.localeCompare(b.url.path);
 
 const sorts: Record<SourceListSortEnum, SourceSort> = {
   [SourceListSortEnum.quality_lowest]: (a, b) =>
@@ -34,7 +34,11 @@ export function SourceList() {
   const query = (search.query ?? "").trim().toLowerCase();
 
   const matching = sources.data
-    .filter((source) => `${source.url.host}${source.url.path}`.toLowerCase().includes(query))
+    .filter((source) =>
+      [source.title, `${source.url.host}${source.url.path}`].some((text) =>
+        text?.toLowerCase().includes(query),
+      ),
+    )
     .toSorted(sorts[search.sort ?? SourceListSortEnum.quality_lowest]);
 
   return (

@@ -1,4 +1,3 @@
-// cSpell:ignore epley
 import * as bg from "@bgord/bun";
 import { Hono } from "hono";
 import { HTTP } from "+app";

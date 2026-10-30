@@ -41,10 +41,17 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
         <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
           <div data-transform="truncate" title={props.url.full}>
             <span data-color="neutral-200" data-fw="medium">
-              {props.url.host}
+              {props.title ?? props.url.host}
             </span>
 
-            <span data-color="neutral-600">{props.url.path}</span>
+            {props.title ? (
+              <span data-color="neutral-600" data-ml="2">
+                {props.url.host}
+                {props.url.path}
+              </span>
+            ) : (
+              <span data-color="neutral-600">{props.url.path}</span>
+            )}
           </div>
 
           <div data-color="neutral-500" data-cross="center" data-fs="xs" data-stack="x" {...ui.Gap.related}>

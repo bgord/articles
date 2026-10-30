@@ -131,7 +131,13 @@ export const sourceRoute = createRoute({
     return { source };
   },
   head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.source.data.url.host} - Articles` : "Not found - Articles" }],
+    meta: [
+      {
+        title: loaderData
+          ? `${loaderData.source.data.title ?? loaderData.source.data.url.host} - Articles`
+          : "Not found - Articles",
+      },
+    ],
   }),
 });
 

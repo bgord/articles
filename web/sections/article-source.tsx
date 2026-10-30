@@ -26,7 +26,7 @@ export function ArticleSource(props: ArticleListItem<ArticleListSource>) {
     return (
       <span data-color="neutral-500" data-cross="center" data-minw="0" data-stack="x" {...ui.Gap.inline}>
         <Rss data-size="xs" />
-        <span data-transform="truncate">{props.source.url.host}</span>
+        <span data-transform="truncate">{props.source.title ?? props.source.url.host}</span>
       </span>
     );
   }
@@ -44,7 +44,7 @@ export function ArticleSource(props: ArticleListItem<ArticleListSource>) {
       {...ui.Gap.inline}
     >
       <Rss data-size="xs" />
-      <span data-transform="truncate">{props.source.url.host}</span>
+      <span data-transform="truncate">{props.source.title ?? props.source.url.host}</span>
     </Link>
   );
 }
