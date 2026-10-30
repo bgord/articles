@@ -16,7 +16,7 @@ export function SourceHeader() {
         </h1>
 
         <span data-color="neutral-600" data-fs="xs" data-transform="truncate">
-          {source.data.title ? `$source.data.{url.host}${source.data.url.path}` : source.data.url.path}
+          {source.data.title ? `${source.data.url.host}${source.data.url.path}` : source.data.url.path}
         </span>
       </div>
 
