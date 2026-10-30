@@ -208,22 +208,11 @@ export const GenericNewspaperScheduledEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: newspaperStream,
-  version: 2,
+  version: 1,
   commit,
   name: "NEWSPAPER_SCHEDULED_EVENT",
-  payload: {
-    newspaperId,
-    articleIds: [articleId, anotherArticleId],
-    userId,
-    deliveryChannel: Newspapers.VO.NewspaperDeliveryChannelOptions.email,
-  },
-} satisfies Newspapers.Events.NewspaperScheduledEventType;
-
-export const GenericNewspaperScheduledEventV1 = {
-  ...GenericNewspaperScheduledEvent,
-  version: 1,
   payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
-} satisfies bg.GenericEvent;
+} satisfies Newspapers.Events.NewspaperScheduledEventType;
 
 const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
 

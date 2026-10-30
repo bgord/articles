@@ -12,7 +12,6 @@ import { NewspaperArticlesAreNotReserved } from "../invariants/newspaper-article
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperSendJobSchema } from "../jobs/NEWSPAPER_SEND_JOB";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
-import { NewspaperDeliveryChannelOptions } from "../value-objects/newspaper-delivery-channel-options";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
 type Dependencies = {
@@ -54,7 +53,7 @@ export const handleNewspaperSendCommand =
     const event = bg.event(
       NewspaperScheduledEvent,
       NewspaperStream.of(command.payload.newspaperId),
-      { ...command.payload, deliveryChannel: NewspaperDeliveryChannelOptions.email },
+      command.payload,
       deps,
     );
     const job = bg.job(NewspaperSendJobSchema, { newspaperId: command.payload.newspaperId }, deps);

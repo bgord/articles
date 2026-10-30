@@ -1,1 +1,0 @@
-ALTER TABLE `newspapers` ADD `deliveryChannel` text DEFAULT 'email' NOT NULL;
