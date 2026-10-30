@@ -17,6 +17,7 @@ describe("SourceCrawlJobHandler", async () => {
     GetActiveSourceQuery: di.Adapters.Sources.GetActiveSourceQuery,
     SourceCrawlFailures: di.Adapters.Sources.SourceCrawlFailures,
     SourceCrawlRejections: di.Adapters.Sources.SourceCrawlRejections,
+    SourceFeedTitles: di.Adapters.Sources.SourceFeedTitles,
   });
 
   test("source not active", async () => {
@@ -97,11 +98,13 @@ describe("SourceCrawlJobHandler", async () => {
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    using record = spyOn(di.Adapters.Sources.SourceFeedTitles, "record");
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
+    expect(record).not.toHaveBeenCalled();
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -486,6 +489,25 @@ describe("SourceCrawlJobHandler", async () => {
         },
       }),
     );
+  });
+
+  test("happy path - title", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
+        title: mocks.sourceFeedTitle,
+        items: [],
+      }),
+    );
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    const record = spies.use(spyOn(di.Adapters.Sources.SourceFeedTitles, "record").mockResolvedValue());
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(record).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceFeedTitle);
   });
 
   test("happy path - invalid comments url", async () => {
