@@ -15,6 +15,7 @@ import type { ArticleUrlValueType } from "../modules/articles/value-objects/arti
 import type { InterestModelVersionType } from "../modules/assessments/value-objects/interest-model-version";
 import type { ProbabilityType } from "../modules/assessments/value-objects/probability";
 import type { UserIdType } from "../modules/auth/value-objects/user-id";
+import { NewspaperArticleInclusionOptions } from "../modules/newspapers/value-objects/newspaper-article-inclusion-options";
 import { NewspaperFailureReasonOptions } from "../modules/newspapers/value-objects/newspaper-failure-reason-options";
 import type { NewspaperIdType } from "../modules/newspapers/value-objects/newspaper-id";
 import { NewspaperStatusEnum } from "../modules/newspapers/value-objects/newspaper-status";
@@ -294,6 +295,10 @@ export const newspaperArticles = sqliteTable(
   {
     newspaperId: text("newspaperId", { length: 36 }).notNull().$type<NewspaperIdType>(),
     articleId: text("articleId", { length: 36 }).notNull().$type<ArticleIdType>(),
+    inclusion: text(
+      "inclusion",
+      toEnumList(NewspaperArticleInclusionOptions),
+    ).$type<NewspaperArticleInclusionOptions>(),
   },
   (table) => [
     primaryKey({ columns: [table.newspaperId, table.articleId] }),
