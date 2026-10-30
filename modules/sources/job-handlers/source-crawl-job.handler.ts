@@ -44,11 +44,11 @@ export const SourceCrawlJobHandler =
     });
     await deps.SourceCrawlFailures.clear(job.payload.sourceId);
 
-    const items = feed.filter((item) =>
+    const items = feed.items.filter((item) =>
       new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt).includes(item),
     );
 
-    const summary = new SourceCrawlSummary(feed.length, items.length);
+    const summary = new SourceCrawlSummary(feed.items.length, items.length);
 
     for (const item of items) {
       const rejection = await deps.SourceCrawlRejections.get(job.payload.sourceId, item.url);

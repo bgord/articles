@@ -11,14 +11,17 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
     const result = await adapter.read(mocks.sourceUrl);
 
-    expect(result).toEqual([
-      {
-        url: mocks.sourceFeedItemUrl,
-        commentsUrl: mocks.sourceFeedItemCommentsUrl,
-        publishedAt: mocks.sourceFeedItemPublishedAt,
-      },
-      { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
-    ]);
+    expect(result).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        {
+          url: mocks.sourceFeedItemUrl,
+          commentsUrl: mocks.sourceFeedItemCommentsUrl,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
+      ],
+    });
   });
 
   test("happy path - atom", async () => {
@@ -28,10 +31,13 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
     const result = await adapter.read(mocks.sourceUrl);
 
-    expect(result).toEqual([
-      { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
-      { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
-    ]);
+    expect(result).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
+        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
+      ],
+    });
   });
 
   test("not modified", async () => {
@@ -41,7 +47,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
     const result = await adapter.read(mocks.sourceUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual({ items: [] });
   });
 
   test("conditional request", async () => {
@@ -56,7 +62,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
     const result = await adapter.read(mocks.sourceUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual({ items: [] });
     expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, {
       headers: { "if-none-match": mocks.sourceFeedEtag, "if-modified-since": mocks.sourceFeedLastModified },
     });
@@ -70,7 +76,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
     const result = await adapter.read(mocks.sourceUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual({ items: [] });
     expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, { headers: {} });
   });
 

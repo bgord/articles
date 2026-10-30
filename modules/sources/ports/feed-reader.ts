@@ -11,5 +11,5 @@ export type FeedItemType = {
 export type FeedType = { title?: VO.SourceTitleType; items: ReadonlyArray<FeedItemType> };
 
 export interface FeedReaderPort {
-  read(url: VO.SourceUrlType): Promise<ReadonlyArray<FeedItemType>>;
+  read(url: VO.SourceUrlType): Promise<FeedType>;
 }

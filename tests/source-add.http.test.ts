@@ -119,7 +119,7 @@ describe(`POST ${url}`, async () => {
       .mockResolvedValue(mocks.sourcePageDiscoveredLinks);
     spies.use(spyOn(di.Adapters.Sources.FeedReader, "read")).mockImplementation(async (url) => {
       if (url !== mocks.sourceUrl) throw new Error("source.feed.unreadable");
-      return [];
+      return { items: [] };
     });
     const count = spies
       .use(spyOn(di.Adapters.Sources.GetSourceUrlForUserCountQuery, "execute"))
