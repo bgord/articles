@@ -12,18 +12,14 @@ export function NewspaperCard(props: NewspaperListItem) {
   const pluralize = bg.usePluralize();
   const date = bg.useDateTime({ value: props.createdAt, format: "ago" });
 
-  const skipped =
-    props.status === NewspaperStatusEnum.sent
-      ? props.articles.filter((article) => article.inclusion === NewspaperArticleInclusionOptions.skipped)
-          .length
-      : 0;
-
-  const failed = props.status === NewspaperStatusEnum.failed;
+  const skipped = props.articles.filter(
+    (article) => article.inclusion === NewspaperArticleInclusionOptions.skipped,
+  ).length;
 
   return (
     <li
       className="c-card"
-      data-bc={failed ? "danger-900" : undefined}
+      data-bc={props.status === NewspaperStatusEnum.failed ? "danger-900" : undefined}
       data-variant="flat"
       {...ui.Spacing.surface}
     >

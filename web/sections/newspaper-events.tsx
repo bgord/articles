@@ -3,16 +3,15 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { NewspaperFailedEventType } from "../../modules/newspapers/events/NEWSPAPER_FAILED_EVENT";
+import type { NewspaperFailureReasonType } from "../../modules/newspapers/value-objects/newspaper-failure-reason";
 import * as ui from "../components";
 import { inboxRoute, newspapersRoute } from "../router";
 import { NewspaperFailureLabels } from "./newspaper-failure";
 
-type NewspaperFailureReason = NewspaperFailedEventType["payload"]["reason"];
-
 export function NewspaperEvents() {
   const t = bg.useTranslations();
   const router = useRouter();
-  const [failure, setFailure] = useState<NewspaperFailureReason | null>(null);
+  const [failure, setFailure] = useState<NewspaperFailureReasonType | null>(null);
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {

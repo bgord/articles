@@ -8,10 +8,7 @@ export type NewspaperListArticle = {
   id: ArticlesVO.ArticleIdType;
   title: ArticlesVO.ArticleTitleType | null;
   url: ArticlesVO.ArticleUrlValueType;
-};
-
-export type NewspaperListSentArticle = NewspaperListArticle & {
-  inclusion: VO.NewspaperArticleInclusionType;
+  inclusion: VO.NewspaperArticleInclusionType | null;
 };
 
 export type NewspaperListItem =
@@ -25,7 +22,7 @@ export type NewspaperListItem =
       id: VO.NewspaperIdType;
       status: VO.NewspaperStatusEnum.sent;
       createdAt: tools.TimestampValueType;
-      articles: ReadonlyArray<NewspaperListSentArticle>;
+      articles: ReadonlyArray<NewspaperListArticle>;
     }
   | {
       id: VO.NewspaperIdType;

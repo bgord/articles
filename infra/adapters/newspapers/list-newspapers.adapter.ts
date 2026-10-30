@@ -49,28 +49,23 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
       .orderBy(asc(Schema.articles.createdAt));
 
     const entries = newspapers.map((newspaper): Newspapers.Queries.NewspaperListItem => {
-      const rows = articles.filter((article) => article.newspaperId === newspaper.id);
-      const list = rows.map((row) => ({ id: row.id, title: row.title, url: row.url }));
+      const list = articles
+        .filter((article) => article.newspaperId === newspaper.id)
+        .map((row) => ({
+          id: row.id,
+          title: row.title,
+          url: row.url,
+          inclusion: v.parse(v.nullable(Newspapers.VO.NewspaperArticleInclusion), row.inclusion),
+        }));
 
       switch (newspaper.status) {
         case Newspapers.VO.NewspaperStatusEnum.scheduled:
-          return {
-            id: newspaper.id,
-            status: newspaper.status,
-            createdAt: newspaper.createdAt,
-            articles: list,
-          };
         case Newspapers.VO.NewspaperStatusEnum.sent:
           return {
             id: newspaper.id,
             status: newspaper.status,
             createdAt: newspaper.createdAt,
-            articles: rows.map((row) => ({
-              id: row.id,
-              title: row.title,
-              url: row.url,
-              inclusion: v.parse(Newspapers.VO.NewspaperArticleInclusion, row.inclusion),
-            })),
+            articles: list,
           };
         case Newspapers.VO.NewspaperStatusEnum.failed:
           return {

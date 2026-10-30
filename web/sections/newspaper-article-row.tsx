@@ -1,9 +1,6 @@
 import * as bg from "@bgord/ui";
 import { FileCheck, FileText, FileX } from "lucide-react";
-import type {
-  NewspaperListArticle,
-  NewspaperListSentArticle,
-} from "../../modules/newspapers/queries/list-newspapers";
+import type { NewspaperListArticle } from "../../modules/newspapers/queries/list-newspapers";
 import { NewspaperArticleInclusionOptions } from "../../modules/newspapers/value-objects/newspaper-article-inclusion-options";
 import * as ui from "../components";
 
@@ -12,12 +9,11 @@ const icons = {
   [NewspaperArticleInclusionOptions.skipped]: FileX,
 };
 
-export function NewspaperArticleRow(props: NewspaperListArticle | NewspaperListSentArticle) {
+export function NewspaperArticleRow(props: NewspaperListArticle) {
   const t = bg.useTranslations();
 
-  const inclusion = "inclusion" in props ? props.inclusion : null;
-  const skipped = inclusion === NewspaperArticleInclusionOptions.skipped;
-  const Icon = inclusion ? icons[inclusion] : FileText;
+  const skipped = props.inclusion === NewspaperArticleInclusionOptions.skipped;
+  const Icon = props.inclusion ? icons[props.inclusion] : FileText;
 
   return (
     <li data-cross="center" data-fs="sm" data-minw="0" data-stack="x" {...ui.Gap.cluster}>

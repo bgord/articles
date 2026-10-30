@@ -277,7 +277,7 @@ const newspaperListItemScheduled = {
   id: scheduledNewspaperId,
   status: Newspapers.VO.NewspaperStatusEnum.scheduled,
   createdAt: T0.ms,
-  articles: [{ id: articleId, title: articleTitle, url: articleUrl.get() }],
+  articles: [{ id: articleId, title: articleTitle, url: articleUrl.get(), inclusion: null }],
 } satisfies Newspapers.Queries.NewspaperListItem;
 
 const newspaperListItemSent = {
@@ -305,7 +305,7 @@ const newspaperListItemFailed = {
   status: Newspapers.VO.NewspaperStatusEnum.failed,
   reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles,
   createdAt: T0.ms,
-  articles: [{ id: anotherArticleId, title: null, url: anotherArticleUrl }],
+  articles: [{ id: anotherArticleId, title: null, url: anotherArticleUrl, inclusion: null }],
 } satisfies Newspapers.Queries.NewspaperListItem;
 
 export const newspaperCursor = v.parse(Newspapers.VO.NewspaperCursor, {
