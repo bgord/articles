@@ -4,6 +4,7 @@ import { NewspaperArticleInclusionOptions } from "../../modules/newspapers/value
 import { NewspaperStatusEnum } from "../../modules/newspapers/value-objects/newspaper-status";
 import * as ui from "../components";
 import { NewspaperArticleRow } from "./newspaper-article-row";
+import { NewspaperFailure } from "./newspaper-failure";
 import { NewspaperStatusBadge } from "./newspaper-status-badge";
 
 export function NewspaperCard(props: NewspaperListItem) {
@@ -17,9 +18,16 @@ export function NewspaperCard(props: NewspaperListItem) {
           .length
       : 0;
 
+  const failed = props.status === NewspaperStatusEnum.failed;
+
   return (
-    <li className="c-card" data-variant="flat" {...ui.Spacing.surface}>
-      <details>
+    <li
+      className="c-card"
+      data-bc={failed ? "danger-900" : undefined}
+      data-variant="flat"
+      {...ui.Spacing.surface}
+    >
+      <details data-marker={failed ? "danger" : undefined}>
         <summary data-cross="center" data-stack="x" {...ui.Gap.cluster}>
           <span data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
             <span
@@ -59,6 +67,8 @@ export function NewspaperCard(props: NewspaperListItem) {
           ))}
         </ul>
       </details>
+
+      {props.status === NewspaperStatusEnum.failed && <NewspaperFailure reason={props.reason} />}
     </li>
   );
 }
