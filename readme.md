@@ -267,10 +267,13 @@ modules/
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
 │   ├── services
+│   │   ├── newspaper-composer.ts
 │   │   ├── newspaper-file.ts
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
+│       ├── newspaper-channel-options.ts
+│       ├── newspaper-channel.ts
 │       ├── newspaper-id.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
@@ -606,6 +609,7 @@ infra/
 │   ├── event-bus.ts
 │   ├── event-handler.ts
 │   ├── event-store.ts
+│   ├── event-upcaster.ts
 │   ├── hash-content.strategy.ts
 │   ├── job-queue.adapter.ts
 │   ├── prerequisites.ts
