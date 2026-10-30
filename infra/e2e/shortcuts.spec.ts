@@ -211,7 +211,20 @@ test.describe("Shortcuts - reader", () => {
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
   });
 
-  test("ignores the newspaper shortcut without a delivery email", async ({ page }) => {
+  test("opens the newspaper selection without a delivery email", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+N");
+
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeHidden();
+  });
+});
+
+test.describe("Shortcuts - empty", () => {
+  test.use({ storageState: ".auth/empty.json" });
+
+  test("ignores the newspaper shortcut in an empty inbox", async ({ page }) => {
     await page.goto("/");
 
     await page.keyboard.press("Shift+N");

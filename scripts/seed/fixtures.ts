@@ -293,3 +293,106 @@ export const polyglotMutation = {
 };
 
 export const disposable = { email: "disposable@example.com" };
+
+type NewspaperFixture = {
+  createdAgo: number;
+  articles: ReadonlyArray<{ url: string; title: string | null; skipped: boolean }>;
+} & (
+  | { status: "scheduled" | "sent" }
+  | {
+      status: "failed";
+      reason:
+        "missing_delivery_email" | "no_readable_articles" | "outside_reservation_window" | "unspecified";
+    }
+);
+
+const filler = Array.from({ length: 6 }, (_, index): NewspaperFixture => ({
+  status: "sent",
+  createdAgo: (10 + index) * DAY,
+  articles: [
+    {
+      url: `https://brr.fyi/posts/${index + 1}`,
+      title: `Notes from the station, part ${index + 1}`,
+      skipped: false,
+    },
+  ],
+}));
+
+const newspapers: ReadonlyArray<NewspaperFixture> = [
+  {
+    status: "scheduled",
+    createdAgo: 1 * HOUR,
+    articles: [
+      {
+        url: "https://matklad.github.io/2026/10/29/ci-in-one-file.html",
+        title: "CI in one file",
+        skipped: false,
+      },
+      {
+        url: "https://www.quantamagazine.org/the-shape-of-primes/",
+        title: "The hidden shape of prime numbers",
+        skipped: false,
+      },
+    ],
+  },
+  {
+    status: "sent",
+    createdAgo: 1 * DAY,
+    articles: [
+      { url: "https://overreacted.io/a-chain-reaction/", title: "A chain reaction", skipped: false },
+      {
+        url: "https://www.economist.com/finance-and-economics/the-euro-zones-quiet-recovery",
+        title: "The euro zone's quiet recovery",
+        skipped: true,
+      },
+      { url: "https://danluu.com/cocktail-ideas/", title: null, skipped: false },
+    ],
+  },
+  {
+    status: "failed",
+    reason: "missing_delivery_email",
+    createdAgo: 3 * DAY,
+    articles: [
+      {
+        url: "https://notes.kasia-nowak.dev/posts/why-i-stopped-using-orms",
+        title: "Why I stopped using ORMs",
+        skipped: false,
+      },
+    ],
+  },
+  {
+    status: "failed",
+    reason: "no_readable_articles",
+    createdAgo: 6 * DAY,
+    articles: [
+      {
+        url: "https://www.ft.com/content/europes-battery-bet",
+        title: "Europe's battery bet",
+        skipped: false,
+      },
+    ],
+  },
+  {
+    status: "failed",
+    reason: "outside_reservation_window",
+    createdAgo: 8 * DAY,
+    articles: [
+      {
+        url: "https://www.bbc.com/future/why-we-sleep-worse-in-autumn",
+        title: "Why we sleep worse in autumn",
+        skipped: false,
+      },
+    ],
+  },
+  {
+    status: "failed",
+    reason: "unspecified",
+    createdAgo: 9 * DAY,
+    articles: [
+      { url: "https://lwn.net/Articles/990001/", title: "A look at the 6.12 merge window", skipped: false },
+    ],
+  },
+  ...filler,
+];
+
+export const subscriber = { email: "subscriber@example.com", newspapers };

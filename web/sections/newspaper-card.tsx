@@ -10,7 +10,7 @@ import { NewspaperStatusBadge } from "./newspaper-status-badge";
 export function NewspaperCard(props: NewspaperListItem) {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
-  const format = bg.useDateFormat();
+  const date = bg.useDateTime({ value: props.createdAt, format: "ago" });
 
   const skipped =
     props.status === NewspaperStatusEnum.sent
@@ -30,14 +30,16 @@ export function NewspaperCard(props: NewspaperListItem) {
       <details data-marker={failed ? "danger" : undefined}>
         <summary data-cross="center" data-stack="x" {...ui.Gap.cluster}>
           <span data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-            <span
+            <time
               data-color="neutral-100"
               data-fs="sm"
               data-fw="semibold"
               data-transform="font-variant-numeric"
+              dateTime={date.dateTime}
+              suppressHydrationWarning
             >
-              {format.instantFull(props.createdAt)}
-            </span>
+              {date.full}
+            </time>
 
             <span data-color="neutral-500" data-fs="xs" data-fw="regular" data-stack="x" {...ui.Gap.related}>
               <span>

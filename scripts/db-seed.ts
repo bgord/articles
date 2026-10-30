@@ -16,6 +16,7 @@ import { seedEmpty } from "./seed/personas/empty";
 import { seedPolyglot } from "./seed/personas/polyglot";
 import { seedProcrastinator } from "./seed/personas/procrastinator";
 import { seedReader } from "./seed/personas/reader";
+import { seedSubscriber } from "./seed/personas/subscriber";
 
 const tables = Object.values(Schema).filter((value) => is(value, SQLiteTable));
 
@@ -44,6 +45,7 @@ void (async function main() {
     await seedProcrastinator(di, fixtures.procrastinatorMutation);
     await seedPolyglot(di, fixtures.polyglot);
     await seedPolyglot(di, fixtures.polyglotMutation);
+    await seedSubscriber(di, fixtures.subscriber);
     await seedDisposable(di);
 
     await di.Adapters.System.Sleeper.wait(tools.Duration.Ms(1));

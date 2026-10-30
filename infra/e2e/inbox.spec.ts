@@ -555,6 +555,16 @@ test.describe("Inbox - procrastinator", () => {
   });
 
   test("downloads the newspaper", async ({ page }) => {
+    await page.route("**/api/newspapers/file?*", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: {
+          "Content-Type": "text/html",
+          "Content-Disposition": 'attachment; filename="articles-2026-10-30-0742.html"',
+        },
+        body: "<!doctype html><html><body></body></html>",
+      }),
+    );
     await page.goto("/");
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
     await page
@@ -566,7 +576,7 @@ test.describe("Inbox - procrastinator", () => {
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name: "Download", exact: true }).click();
 
-    expect((await download).suggestedFilename()).toMatch(/^articles-.+\.html$/);
+    expect((await download).suggestedFilename()).toEqual("articles-2026-10-30-0742.html");
     await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
   });
 

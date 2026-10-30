@@ -28,6 +28,7 @@ export function NewspaperDownload() {
     <div data-cross="end" data-stack="y" {...ui.Gap.inline}>
       <button
         aria-busy={mutation.isLoading}
+        aria-label={t("inbox.newspaper.download.cta")}
         className="c-button"
         data-variant={articles.actions.newspaperSend.available ? "secondary" : "primary"}
         disabled={newspaper.articleIds.length === 0 || mutation.isLoading}
@@ -35,7 +36,7 @@ export function NewspaperDownload() {
         type="button"
       >
         <Download data-size="sm" />
-        {t("inbox.newspaper.download.cta")}
+        <span data-md-disp="none">{t("inbox.newspaper.download.cta")}</span>
       </button>
 
       {mutation.isError && (

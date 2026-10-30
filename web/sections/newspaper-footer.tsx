@@ -113,7 +113,16 @@ export function NewspaperFooter() {
               </div>
             </div>
 
-            <ui.ButtonCancel onClick={bg.exec([mutation.reset, newspaper.close])} />
+            <button
+              aria-label={t("app.cancel")}
+              className="c-button"
+              data-variant="ghost"
+              onClick={bg.exec([mutation.reset, newspaper.close])}
+              type="button"
+            >
+              <X data-disp="none" data-md-disp="block" data-size="sm" />
+              <span data-md-disp="none">{t("app.cancel")}</span>
+            </button>
 
             <NewspaperDownload />
 
