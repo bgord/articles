@@ -4,10 +4,11 @@ import { createRootRouteWithContext, createRoute, notFound, Router, redirect } f
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import type { ArticleArchivePageConfig } from "../modules/articles/queries/list-archived-articles";
-import { Articles, I18N, Preferences, Session, Sources, Statistics } from "./api";
+import { Articles, I18N, Newspapers, Preferences, Session, Sources, Statistics } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
+import { Newspapers as NewspapersPage } from "./pages/newspapers";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
 import { Sources as SourcesPage } from "./pages/sources";
@@ -90,6 +91,14 @@ export const archiveRoute = createRoute({
   head: () => ({ meta: [{ title: "Archive - Articles" }] }),
 });
 
+export const newspapersRoute = createRoute({
+  path: "/newspapers",
+  getParentRoute: () => rootRoute,
+  component: NewspapersPage,
+  loader: async ({ context }) => ({ newspapers: await Newspapers.list(context.request) }),
+  head: () => ({ meta: [{ title: "Newspapers - Articles" }] }),
+});
+
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
@@ -141,7 +150,14 @@ export const sourceRoute = createRoute({
   }),
 });
 
-const routeTree = rootRoute.addChildren([inboxRoute, archiveRoute, profileRoute, sourcesRoute, sourceRoute]);
+const routeTree = rootRoute.addChildren([
+  inboxRoute,
+  archiveRoute,
+  newspapersRoute,
+  profileRoute,
+  sourcesRoute,
+  sourceRoute,
+]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
