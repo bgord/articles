@@ -8,6 +8,8 @@ export type FeedItemType = {
   publishedAt?: VO.FeedItemPublishedAtType;
 };
 
+export type FeedType = { title?: VO.SourceTitleType; items: ReadonlyArray<FeedItemType> };
+
 export interface FeedReaderPort {
   read(url: VO.SourceUrlType): Promise<ReadonlyArray<FeedItemType>>;
 }

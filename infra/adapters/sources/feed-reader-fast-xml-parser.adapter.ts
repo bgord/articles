@@ -42,9 +42,9 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     }
 
     for (const format of this.formats) {
-      const items = format.read(document);
+      const feed = format.read(document);
 
-      if (!items) continue;
+      if (!feed) continue;
 
       const etag = response.headers.get("etag");
       const lastModified = response.headers.get("last-modified");
@@ -54,7 +54,7 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
         ...(lastModified ? { "if-modified-since": lastModified } : {}),
       });
 
-      return items;
+      return feed.items;
     }
 
     throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: "Unknown feed format" });
