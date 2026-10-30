@@ -3,6 +3,7 @@ import { HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { NavigationProgress } from "./components/navigation-progress";
 import { rootRoute } from "./router";
 import { Navigation } from "./sections/navigation";
+import { NewspaperEvents } from "./sections/newspaper-events";
 import { Shortcuts } from "./sections/shortcuts";
 
 export function Shell() {
@@ -21,6 +22,7 @@ export function Shell() {
               <Navigation />
               <Outlet />
               <Shortcuts />
+              <NewspaperEvents />
             </bg.TimeZoneContext.Provider>
           </bg.TranslationsContext.Provider>
         </div>

@@ -11,8 +11,7 @@ export function NewspaperStart() {
   const newspaper = useNewspaper();
   const undo = useArticleUndo();
 
-  const available =
-    articles.actions.newspaperSend.available && articles.data.entries.length > 0 && !newspaper.active;
+  const available = articles.data.entries.length > 0 && !newspaper.active;
 
   bg.useShortcuts({
     [ShortcutDefinitions.StartNewspaper.trigger]: (event) => {

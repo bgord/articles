@@ -264,14 +264,24 @@ modules/
 │   ├── ports
 │   │   ├── article-content-reader.ts
 │   ├── queries
+│   │   ├── get-newspaper-articles.ts
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
+│   │   ├── list-newspapers.ts
+│   │   └── newspaper-article.ts
 │   ├── services
+│   │   ├── newspaper-composer.ts
 │   │   ├── newspaper-file.ts
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
+│       ├── newspaper-article-inclusion-options.ts
+│       ├── newspaper-article-inclusion.ts
+│       ├── newspaper-cursor.ts
+│       ├── newspaper-failure-reason-options.ts
+│       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
+│       ├── newspaper-page-limit.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
 ├── notifications
@@ -427,6 +437,8 @@ app/
 │   │   ├── article-title-blacklist-token-remove.ts
 │   ├── error-handler.ts
 │   ├── newspapers
+│   │   ├── newspaper-download.ts
+│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── sources
 │   │   ├── source-add.ts
@@ -488,8 +500,10 @@ infra/
 │   │   ├── article-content-reader-noop.adapter.ts
 │   │   ├── article-content-reader-readability.adapter.ts
 │   │   ├── article-content-reader.adapter.ts
+│   │   ├── get-newspaper-articles.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
+│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
@@ -555,6 +569,7 @@ infra/
 │   ├── inbox.mobile.spec.ts
 │   ├── inbox.mutation.spec.ts
 │   ├── inbox.spec.ts
+│   ├── newspapers.spec.ts
 │   ├── not-found.spec.ts
 │   ├── playwright.config.ts
 │   ├── profile.mutation.spec.ts
@@ -598,6 +613,7 @@ infra/
 ├── register-cron-tasks.ts
 ├── register-event-handlers.ts
 ├── register-projectors.ts
+├── register-sse-handlers.ts
 ├── schema.ts
 ├── tools
 │   ├── build-info-config.adapter.ts
@@ -606,6 +622,7 @@ infra/
 │   ├── event-bus.ts
 │   ├── event-handler.ts
 │   ├── event-store.ts
+│   ├── event-upcaster.ts
 │   ├── hash-content.strategy.ts
 │   ├── job-queue.adapter.ts
 │   ├── prerequisites.ts
@@ -615,6 +632,8 @@ infra/
 │   ├── shield-rate-limit.strategy.ts
 │   ├── shield-security.strategy.ts
 │   ├── shield-timeout.strategy.ts
+│   ├── sse-registry.adapter.ts
+│   ├── sse-subject.ts
 │   └── translations-provider.adapter.ts
 └── translations
     ├── en.json

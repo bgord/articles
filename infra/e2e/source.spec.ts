@@ -264,7 +264,7 @@ test.describe("Source - reader", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not load more", { exact: true })).toBeVisible();
     await expect(page.getByRole("list", { name: "Articles", exact: true }).getByRole("link")).toHaveCount(20);
   });
 

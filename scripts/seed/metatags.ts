@@ -16,6 +16,13 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
           : undefined,
       };
 
+    const delivered = fixtures.subscriber.newspapers
+      .flatMap((newspaper) => newspaper.articles)
+      .find((article) => article.url === url.get());
+
+    if (delivered)
+      return { title: delivered.title ? v.parse(Articles.VO.ArticleTitle, delivered.title) : undefined };
+
     const article = fixtures.procrastinator.inbox.find((article) => article.url === url.get());
 
     if (!article) return {};

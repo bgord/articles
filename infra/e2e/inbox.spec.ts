@@ -417,7 +417,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeHidden();
@@ -544,7 +544,7 @@ test.describe("Inbox - procrastinator", () => {
       .check();
     await page.getByRole("button", { name: "Cancel" }).click();
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeHidden();
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(10);
@@ -552,6 +552,49 @@ test.describe("Inbox - procrastinator", () => {
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
+  });
+
+  test("downloads the newspaper", async ({ page }) => {
+    await page.route("**/api/newspapers/file?*", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: {
+          "Content-Type": "text/html",
+          "Content-Disposition": 'attachment; filename="articles-2026-10-30-0742.html"',
+        },
+        body: "",
+      }),
+    );
+    await page.goto("/");
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      })
+      .check();
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download", exact: true }).click();
+
+    expect((await download).suggestedFilename()).toEqual("articles-2026-10-30-0742.html");
+    await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
+  });
+
+  test("shows an error when the newspaper cannot be downloaded", async ({ page }) => {
+    await page.route("**/api/newspapers/file?*", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page
+      .getByRole("checkbox", {
+        name: "Add to newspaper: Vector search in SQLite is now good enough for most side projects",
+        exact: true,
+      })
+      .check();
+    await page.getByRole("button", { name: "Download", exact: true }).click();
+
+    await expect(page.getByText("Could not download the newspaper", { exact: true })).toBeVisible();
+    await expect(page.getByText("1 of 5", { exact: true })).toBeVisible();
   });
 
   test("shows an error when the newspaper cannot be sent", async ({ page }) => {
@@ -694,11 +737,12 @@ test.describe("Inbox - procrastinator", () => {
 test.describe("Inbox - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
-  test("hides the newspaper without a delivery email", async ({ page }) => {
+  test("hides the newspaper send without a delivery email", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
-    await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
+    await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeHidden();
   });
 
   test("rejects adding an article from a blacklisted site", async ({ page }) => {
@@ -743,7 +787,7 @@ test.describe("Inbox - hoarder", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not load more", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
   });
 });

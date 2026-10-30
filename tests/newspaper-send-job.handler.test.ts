@@ -42,7 +42,7 @@ describe("NewspaperSendJobHandler", async () => {
 
     expect(read).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventOutsideReservationWindow]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Newspaper send failed: newspaper.is.within.reservation.window",
@@ -60,9 +60,7 @@ describe("NewspaperSendJobHandler", async () => {
         mocks.newspaperToSend,
       ),
     );
-    spies.use(
-      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null),
-    );
+    spies.use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null));
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using send = spyOn(di.Adapters.System.Mailer, "send");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -72,7 +70,7 @@ describe("NewspaperSendJobHandler", async () => {
 
     expect(read).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventMissingDeliveryEmail]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({ message: "Newspaper send failed: newspaper.delivery.email.is.set" }),
     );
@@ -98,7 +96,7 @@ describe("NewspaperSendJobHandler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
 
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventNoReadableArticles]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({ message: "Newspaper send failed: newspaper.has.readable.articles" }),
     );
@@ -220,10 +218,14 @@ describe("NewspaperSendJobHandler", async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperSentEventPartial]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: "Newspaper article skipped: not readable",
+        message: "Newspaper composed",
         component: "newspapers",
         operation: "newspaper_send_job_handler",
-        metadata: { ...mocks.GenericNewspaperSendJob.payload, articleId: mocks.anotherArticleId },
+        metadata: {
+          ...mocks.GenericNewspaperSendJob.payload,
+          articleIds: [mocks.articleId],
+          skippedArticleIds: [mocks.anotherArticleId],
+        },
       }),
     );
   });

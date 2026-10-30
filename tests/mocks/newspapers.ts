@@ -3,7 +3,14 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
-import { anotherArticleId, articleId, articleReadingTime, articleStream, articleUrl } from "./articles";
+import {
+  anotherArticleId,
+  articleId,
+  articleReadingTime,
+  articleStream,
+  articleTitle,
+  articleUrl,
+} from "./articles";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -74,7 +81,37 @@ export const newspaperFileHtmlWithoutReadingTime = [
   "</body></html>",
 ].join("\n");
 
+export const newspaperFileHtmlPartial = [
+  "<!doctype html>",
+  '<html><head><meta charset="utf-8">',
+  "<title>Articles - 2025/01/01 00:00</title>",
+  "</head><body>",
+  "<p>Total reading time: 3 min</p>",
+  '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li></ul>',
+  '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
+    "<div><p>Autumn comfort.</p></div>",
+  "</body></html>",
+].join("\n");
+
 export const newspaperFileFilename = "articles-2025-01-01-0000.html";
+
+export const newspaperComposition = {
+  file: new Newspapers.Services.NewspaperFile([newspaperFileArticle, anotherNewspaperFileArticle], T0),
+  articleIds: [articleId, anotherArticleId],
+  skippedArticleIds: [],
+} satisfies Newspapers.Services.NewspaperComposition;
+
+export const newspaperCompositionPartial = {
+  file: new Newspapers.Services.NewspaperFile([newspaperFileArticle], T0),
+  articleIds: [articleId],
+  skippedArticleIds: [anotherArticleId],
+} satisfies Newspapers.Services.NewspaperComposition;
+
+export const newspaperCompositionEmpty = {
+  file: new Newspapers.Services.NewspaperFile([], T0),
+  articleIds: [],
+  skippedArticleIds: [articleId, anotherArticleId],
+} satisfies Newspapers.Services.NewspaperComposition;
 
 const articlePageSentence =
   "Cats spend most of the autumn looking for the warmest spot in the house, usually the one you wanted. ";
@@ -168,11 +205,40 @@ export const GenericNewspaperFailedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: newspaperStream,
-  version: 1,
+  version: 2,
   commit,
   name: "NEWSPAPER_FAILED_EVENT",
-  payload: { newspaperId, userId },
+  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.unspecified },
 } satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventOutsideReservationWindow = {
+  ...GenericNewspaperFailedEvent,
+  payload: {
+    newspaperId,
+    userId,
+    reason: Newspapers.VO.NewspaperFailureReasonOptions.outside_reservation_window,
+  },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventMissingDeliveryEmail = {
+  ...GenericNewspaperFailedEvent,
+  payload: {
+    newspaperId,
+    userId,
+    reason: Newspapers.VO.NewspaperFailureReasonOptions.missing_delivery_email,
+  },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventNoReadableArticles = {
+  ...GenericNewspaperFailedEvent,
+  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventV1 = {
+  ...GenericNewspaperFailedEvent,
+  version: 1,
+  payload: { newspaperId, userId },
+} satisfies bg.GenericEvent;
 
 export const newspaperReservationWindowStart = T0.subtract(tools.Duration.Minutes(10));
 
@@ -202,3 +268,55 @@ export const newspaperToSendExpired = {
   ...newspaperToSend,
   createdAt: newspaperCreatedAtStalled,
 } satisfies Newspapers.Queries.NewspaperToSend;
+
+const scheduledNewspaperId = v.parse(Newspapers.VO.NewspaperId, "6b8d0f2a-4e3c-4a7f-9b1d-3a5c7e9f1b2d");
+
+const failedNewspaperId = v.parse(Newspapers.VO.NewspaperId, "7c9e1a3b-5f4d-4b8a-8c2e-4b6d8f0a2c3e");
+
+const newspaperListItemScheduled = {
+  id: scheduledNewspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.scheduled,
+  createdAt: T0.ms,
+  articles: [{ id: articleId, title: articleTitle, url: articleUrl.get(), inclusion: null }],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+const newspaperListItemSent = {
+  id: newspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.sent,
+  createdAt: T0.ms,
+  articles: [
+    {
+      id: articleId,
+      title: articleTitle,
+      url: articleUrl.get(),
+      inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.included,
+    },
+    {
+      id: anotherArticleId,
+      title: null,
+      url: anotherArticleUrl,
+      inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.skipped,
+    },
+  ],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+const newspaperListItemFailed = {
+  id: failedNewspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.failed,
+  reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles,
+  createdAt: T0.ms,
+  articles: [{ id: anotherArticleId, title: null, url: anotherArticleUrl, inclusion: null }],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+export const newspaperCursor = v.parse(Newspapers.VO.NewspaperCursor, {
+  createdAt: T0.ms,
+  id: failedNewspaperId,
+});
+
+export const newspaperListResponse = {
+  data: {
+    entries: [newspaperListItemScheduled, newspaperListItemSent, newspaperListItemFailed],
+    next: newspaperCursor,
+  },
+  count: tools.Int.nonNegative(3),
+} satisfies Newspapers.Queries.NewspaperListResponse;

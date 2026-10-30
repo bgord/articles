@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { HTTP } from "+app";
 import * as Assessments from "+assessments";
@@ -253,13 +254,42 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const newspapers = new Hono<infra.Config>();
 
   newspapers.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  newspapers.query(
+    "/",
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Newspapers.NewspaperList({ ListNewspapersQuery: Adapters.Newspapers.ListNewspapersQuery }),
+    ),
+  );
   newspapers.post(
     "/send",
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperSend(deps)),
   );
+  newspapers.get(
+    "/file",
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Newspapers.NewspaperDownload({
+        ...deps,
+        GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
+        GetNewspaperArticlesQuery: Adapters.Newspapers.GetNewspaperArticlesQuery,
+        ArticleContentReader: Adapters.Newspapers.ArticleContentReader,
+      }),
+    ),
+  );
 
   server.route("/newspapers", newspapers);
+  // =============================
+
+  // SSE =========================
+  server.get(
+    "/sse",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    ...new bg.SseHonoHandler(
+      { keepalive: tools.Duration.Seconds(5) },
+      { resolver: Tools.SseSubject.request, registry: Tools.SseRegistry, HashContent: Tools.HashContent },
+    ).handle(),
+  );
   // =============================
 
   // Statistics ==================

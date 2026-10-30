@@ -64,6 +64,13 @@
       "when": 1793360882580,
       "tag": "0008_happy_vanisher",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1793385444163,
+      "tag": "0009_nasty_prowler",
+      "breakpoints": true
     }
   ]
 }
