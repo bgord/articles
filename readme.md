@@ -267,6 +267,7 @@ modules/
 │   │   ├── get-newspaper-articles.ts
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
+│   │   └── list-newspapers.ts
 │   ├── services
 │   │   ├── newspaper-composer.ts
 │   │   ├── newspaper-file.ts
@@ -274,9 +275,11 @@ modules/
 │   └── value-objects
 │       ├── newspaper-article-count.ts
 │       ├── newspaper-article-inclusion-options.ts
+│       ├── newspaper-cursor.ts
 │       ├── newspaper-failure-reason-options.ts
 │       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
+│       ├── newspaper-page-limit.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
 ├── notifications
