@@ -258,6 +258,17 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperSend(deps)),
   );
+  newspapers.get(
+    "/file",
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Newspapers.NewspaperDownload({
+        ...deps,
+        GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
+        GetNewspaperArticlesQuery: Adapters.Newspapers.GetNewspaperArticlesQuery,
+        ArticleContentReader: Adapters.Newspapers.ArticleContentReader,
+      }),
+    ),
+  );
 
   server.route("/newspapers", newspapers);
   // =============================
