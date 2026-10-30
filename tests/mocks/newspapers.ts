@@ -222,7 +222,11 @@ export const GenericNewspaperFailedEventOutsideReservationWindow = {
 
 export const GenericNewspaperFailedEventMissingDeliveryEmail = {
   ...GenericNewspaperFailedEvent,
-  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.missing_delivery_email },
+  payload: {
+    newspaperId,
+    userId,
+    reason: Newspapers.VO.NewspaperFailureReasonOptions.missing_delivery_email,
+  },
 } satisfies Newspapers.Events.NewspaperFailedEventType;
 
 export const GenericNewspaperFailedEventNoReadableArticles = {
@@ -314,4 +318,5 @@ export const newspaperListResponse = {
     entries: [newspaperListItemScheduled, newspaperListItemSent, newspaperListItemFailed],
     next: newspaperCursor,
   },
+  count: tools.Int.nonNegative(3),
 } satisfies Newspapers.Queries.NewspaperListResponse;

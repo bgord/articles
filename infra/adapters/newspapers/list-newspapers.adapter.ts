@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import * as v from "valibot";
 import type * as Auth from "+auth";
@@ -25,6 +26,8 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
       orderBy: [desc(Schema.newspapers.createdAt), desc(Schema.newspapers.id)],
       limit: bg.Page.take(config.limit),
     });
+
+    const count = await db.$count(Schema.newspapers, eq(Schema.newspapers.userId, userId));
 
     const articles = await db
       .select({
@@ -53,7 +56,12 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
 
       switch (newspaper.status) {
         case Newspapers.VO.NewspaperStatusEnum.scheduled:
-          return { id: newspaper.id, status: newspaper.status, createdAt: newspaper.createdAt, articles: list };
+          return {
+            id: newspaper.id,
+            status: newspaper.status,
+            createdAt: newspaper.createdAt,
+            articles: list,
+          };
         case Newspapers.VO.NewspaperStatusEnum.sent:
           return {
             id: newspaper.id,
@@ -79,6 +87,7 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id })),
+      count: tools.Int.nonNegative(count),
     };
   }
 }

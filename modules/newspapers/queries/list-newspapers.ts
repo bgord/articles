@@ -39,7 +39,7 @@ export type NewspaperPage = bg.Page<NewspaperListItem, VO.NewspaperCursorType>;
 
 export type NewspaperPageConfig = { cursor?: VO.NewspaperCursorType; limit: tools.IntegerPositiveType };
 
-export type NewspaperListResponse = { data: NewspaperPage };
+export type NewspaperListResponse = { data: NewspaperPage; count: tools.IntegerNonNegativeType };
 
 export interface ListNewspapers {
   execute(userId: Auth.VO.UserIdType, config: NewspaperPageConfig): Promise<NewspaperListResponse>;
