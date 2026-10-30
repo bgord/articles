@@ -5,4 +5,5 @@ export * from "./source-article-page-limit";
 export * from "./source-cadence";
 export * from "./source-id";
 export * from "./source-status";
+export * from "./source-title";
 export * from "./source-url";
