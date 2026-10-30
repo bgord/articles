@@ -24,6 +24,16 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     });
   });
 
+  test("happy path - encoded title", async () => {
+    const adapter = new FeedReaderFastXmlParserAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRssEncodedTitle)),
+    });
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual({ title: mocks.sourceFeedTitleEncoded, items: [] });
+  });
+
   test("happy path - atom", async () => {
     const adapter = new FeedReaderFastXmlParserAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedAtom)),

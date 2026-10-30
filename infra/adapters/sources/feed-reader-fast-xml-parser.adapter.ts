@@ -14,6 +14,7 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     ignoreAttributes: false,
     attributeNamePrefix: "",
     parseTagValue: false,
+    htmlEntities: true,
     isArray: (name) => ["item", "entry", "link"].includes(name),
   });
 

@@ -50,6 +50,10 @@ export const sourceFeedRss = `<?xml version="1.0"?><rss version="2.0" xmlns:atom
 
 export const sourceFeedAtom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Example</title><link href="https://example.com/"/><entry><link rel="replies" href="${sourceFeedItemUrl}#comments"/><link rel="alternate" href="${sourceFeedItemUrl}"/><published>2024-10-01T10:00:00Z</published><updated>2024-10-02T10:00:00Z</updated></entry><entry><link href="${sourceFeedItemAnotherUrl}"/><updated>2024-10-02T10:00:00Z</updated></entry></feed>`;
 
+export const sourceFeedTitleEncoded = v.parse(Sources.VO.SourceTitle, "Example's </> blog");
+
+export const sourceFeedRssEncodedTitle = `<?xml version="1.0"?><rss version="2.0"><channel><title>Example&#39;s &lt;&#x2F;&gt; blog</title></channel></rss>`;
+
 export const sourceFeedRssDocument = {
   rss: {
     channel: {
