@@ -10,6 +10,8 @@ import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readab
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
 import { NewspaperComposer } from "../services/newspaper-composer";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
+import { NewspaperFailureReason } from "../value-objects/newspaper-failure-reason";
+import { NewspaperFailureReasonOptions } from "../value-objects/newspaper-failure-reason-options";
 import { NewspaperStream } from "../value-objects/newspaper-stream";
 
 const EXPECTED_FAILURES = [
@@ -108,7 +110,14 @@ export const NewspaperSendJobHandler =
         bg.event(
           NewspaperFailedEvent,
           stream,
-          { newspaperId: job.payload.newspaperId, userId: newspaper.userId },
+          {
+            newspaperId: job.payload.newspaperId,
+            userId: newspaper.userId,
+            reason: v.parse(
+              NewspaperFailureReason,
+              expected?.message ?? NewspaperFailureReasonOptions.unspecified,
+            ),
+          },
           deps,
         ),
       ]);

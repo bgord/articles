@@ -42,7 +42,7 @@ describe("NewspaperSendJobHandler", async () => {
 
     expect(read).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventOutsideReservationWindow]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Newspaper send failed: newspaper.is.within.reservation.window",
@@ -70,7 +70,7 @@ describe("NewspaperSendJobHandler", async () => {
 
     expect(read).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventMissingDeliveryEmail]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({ message: "Newspaper send failed: newspaper.delivery.email.is.set" }),
     );
@@ -96,7 +96,7 @@ describe("NewspaperSendJobHandler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericNewspaperSendJob));
 
     expect(send).not.toHaveBeenCalled();
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperFailedEventNoReadableArticles]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({ message: "Newspaper send failed: newspaper.has.readable.articles" }),
     );

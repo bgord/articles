@@ -198,11 +198,36 @@ export const GenericNewspaperFailedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: newspaperStream,
-  version: 1,
+  version: 2,
   commit,
   name: "NEWSPAPER_FAILED_EVENT",
-  payload: { newspaperId, userId },
+  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.unspecified },
 } satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventOutsideReservationWindow = {
+  ...GenericNewspaperFailedEvent,
+  payload: {
+    newspaperId,
+    userId,
+    reason: Newspapers.VO.NewspaperFailureReasonOptions.outside_reservation_window,
+  },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventMissingDeliveryEmail = {
+  ...GenericNewspaperFailedEvent,
+  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.missing_delivery_email },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventNoReadableArticles = {
+  ...GenericNewspaperFailedEvent,
+  payload: { newspaperId, userId, reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles },
+} satisfies Newspapers.Events.NewspaperFailedEventType;
+
+export const GenericNewspaperFailedEventV1 = {
+  ...GenericNewspaperFailedEvent,
+  version: 1,
+  payload: { newspaperId, userId },
+} satisfies bg.GenericEvent;
 
 export const newspaperReservationWindowStart = T0.subtract(tools.Duration.Minutes(10));
 

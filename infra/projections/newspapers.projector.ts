@@ -76,7 +76,11 @@ export class NewspapersProjector {
   async onNewspaperFailedEvent(event: Newspapers.Events.NewspaperFailedEventType) {
     await db
       .update(Schema.newspapers)
-      .set({ status: Newspapers.VO.NewspaperStatusEnum.failed, updatedAt: event.createdAt })
+      .set({
+        status: Newspapers.VO.NewspaperStatusEnum.failed,
+        reason: event.payload.reason,
+        updatedAt: event.createdAt,
+      })
       .where(
         and(
           eq(Schema.newspapers.id, event.payload.newspaperId),
