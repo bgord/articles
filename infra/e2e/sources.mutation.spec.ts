@@ -14,7 +14,9 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page).toHaveTitle("example.com - Articles");
-    await expect(page.getByRole("heading", { level: 1, name: "example.com", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "example.com/feed.xml", exact: true }),
+    ).toBeVisible();
 
     await page.getByRole("link", { name: "Back" }).click();
 

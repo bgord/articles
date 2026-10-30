@@ -12,7 +12,9 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Simon Willison's Weblog", exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("simonwillison.net/atom/everything/", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: fixtures.reader.sources.healthy.url, exact: true }),
+    ).toHaveAttribute("href", fixtures.reader.sources.healthy.url);
   });
 
   test("opens the source from the list and goes back", async ({ page }) => {
@@ -22,7 +24,7 @@ test.describe("Source - reader", () => {
 
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
     await expect(page).toHaveTitle("lobste.rs - Articles");
-    await expect(page.getByRole("heading", { level: 1, name: "lobste.rs" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "lobste.rs/rss", exact: true })).toBeVisible();
 
     await page.getByRole("link", { name: "Back" }).click();
 
@@ -36,12 +38,16 @@ test.describe("Source - reader", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "engineering.example-company-with-a-very-long-domain-name.com",
+        name: "engineering.example-company-with-a-very-long-domain-name.com/blog/category/distributed-systems/feed.xml",
+        exact: true,
       }),
     ).toBeVisible();
     await expect(
-      page.getByText("/blog/category/distributed-systems/feed.xml", { exact: true }),
-    ).toBeVisible();
+      page.getByRole("link", {
+        name: "engineering.example-company-with-a-very-long-domain-name.com/blog/category/distributed-systems/feed.xml",
+        exact: true,
+      }),
+    ).toHaveAttribute("href", fixtures.reader.sources.longUrl.url);
     await expect(
       page.getByRole("button", {
         name: "Remove engineering.example-company-with-a-very-long-domain-name.com",
@@ -286,7 +292,7 @@ test.describe("Source - reader", () => {
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toBeHidden();
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.mixed.id}`);
-    await expect(page.getByRole("heading", { level: 1, name: "lobste.rs" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "lobste.rs/rss", exact: true })).toBeVisible();
   });
 
   test("shows the error when removing the source fails", async ({ page }) => {
