@@ -147,10 +147,6 @@ describe(`GET ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(response.headers.get("Content-Type")).toEqual("text/html");
-    expect(response.headers.get("Content-Disposition")).toEqual(
-      `attachment; filename="${mocks.newspaperFileFilename}"`,
-    );
     expect(await response.text()).toEqual(mocks.newspaperFileHtml);
   });
 

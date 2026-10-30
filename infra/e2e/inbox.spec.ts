@@ -562,7 +562,7 @@ test.describe("Inbox - procrastinator", () => {
           "Content-Type": "text/html",
           "Content-Disposition": 'attachment; filename="articles-2026-10-30-0742.html"',
         },
-        body: "<!doctype html><html><body></body></html>",
+        body: "",
       }),
     );
     await page.goto("/");

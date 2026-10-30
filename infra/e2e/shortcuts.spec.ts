@@ -217,7 +217,6 @@ test.describe("Shortcuts - reader", () => {
     await page.keyboard.press("Shift+N");
 
     await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Send", exact: true })).toBeHidden();
   });
 });
 

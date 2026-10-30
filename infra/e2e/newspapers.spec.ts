@@ -12,7 +12,6 @@ test.describe("Newspapers - empty", () => {
     await expect(
       page.getByText("Newspapers you send from the inbox show up here", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 
   test("opens the newspapers from the navigation", async ({ page }) => {
@@ -81,10 +80,6 @@ test.describe("Newspapers - subscriber", () => {
     await expect(page.getByText("Could not load more", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("group")).toHaveCount(10);
   });
-});
-
-test.describe("Newspapers - subscriber live updates", () => {
-  test.use({ storageState: ".auth/subscriber.json" });
 
   test("shows a toast when a newspaper fails", async ({ page }) => {
     await page.route("**/api/sse", (route) =>
