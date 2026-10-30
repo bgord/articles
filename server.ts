@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { HTTP } from "+app";
 import * as Assessments from "+assessments";
@@ -278,18 +277,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
 
   server.route("/newspapers", newspapers);
-  // =============================
-
-  // SSE =========================
-  server.get(
-    "/sse",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    ...new bg.SseHonoHandler(
-      { keepalive: tools.Duration.Seconds(5) },
-      { resolver: Tools.SseSubject.request, registry: Tools.SseRegistry, HashContent: Tools.HashContent },
-    ).handle(),
-  );
   // =============================
 
   // Statistics ==================

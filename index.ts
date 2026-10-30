@@ -7,7 +7,6 @@ import { db } from "+infra/db";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerCronTasks } from "+infra/register-cron-tasks";
 import { registerEventHandlers } from "+infra/register-event-handlers";
-import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { AdminAccountCreator } from "./scripts/admin-account-creator";
 import { createServer } from "./server";
 import { handler } from "./web/entry-server";
@@ -21,7 +20,6 @@ void (async function main() {
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
-  registerSseHandlers(di);
 
   await new bg.PrerequisiteRunnerStartup(di.Adapters.System).check(di.Tools.Prerequisites.healthcheck);
 

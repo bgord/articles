@@ -613,7 +613,6 @@ infra/
 ├── register-cron-tasks.ts
 ├── register-event-handlers.ts
 ├── register-projectors.ts
-├── register-sse-handlers.ts
 ├── schema.ts
 ├── tools
 │   ├── build-info-config.adapter.ts
@@ -632,8 +631,6 @@ infra/
 │   ├── shield-rate-limit.strategy.ts
 │   ├── shield-security.strategy.ts
 │   ├── shield-timeout.strategy.ts
-│   ├── sse-registry.adapter.ts
-│   ├── sse-subject.ts
 │   └── translations-provider.adapter.ts
 └── translations
     ├── en.json

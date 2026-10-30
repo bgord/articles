@@ -13,8 +13,6 @@ import { createShieldCaptcha } from "./shield-captcha.strategy";
 import { createShieldRateLimit } from "./shield-rate-limit.strategy";
 import { createShieldSecurity } from "./shield-security.strategy";
 import { ShieldTimeout } from "./shield-timeout.strategy";
-import { createSseRegistry } from "./sse-registry.adapter";
-import { SseSubject } from "./sse-subject";
 import { createTranslationsProvider } from "./translations-provider.adapter";
 
 type Dependencies = {
@@ -54,8 +52,6 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     BuildInfoConfig,
     CommitConfig,
     HashContent,
-    SseRegistry: createSseRegistry(),
-    SseSubject,
     TranslationsProvider,
   };
 }
