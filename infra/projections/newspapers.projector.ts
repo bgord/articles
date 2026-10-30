@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import { and, eq, inArray, notInArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
 import { db } from "+infra/db";
@@ -69,21 +69,16 @@ export class NewspapersProjector {
 
     await db
       .update(Schema.newspaperArticles)
+      .set({ inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.skipped })
+      .where(eq(Schema.newspaperArticles.newspaperId, event.payload.newspaperId));
+
+    await db
+      .update(Schema.newspaperArticles)
       .set({ inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.included })
       .where(
         and(
           eq(Schema.newspaperArticles.newspaperId, event.payload.newspaperId),
           inArray(Schema.newspaperArticles.articleId, event.payload.articleIds),
-        ),
-      );
-
-    await db
-      .update(Schema.newspaperArticles)
-      .set({ inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.skipped })
-      .where(
-        and(
-          eq(Schema.newspaperArticles.newspaperId, event.payload.newspaperId),
-          notInArray(Schema.newspaperArticles.articleId, event.payload.articleIds),
         ),
       );
 
