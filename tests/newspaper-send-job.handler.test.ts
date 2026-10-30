@@ -60,9 +60,7 @@ describe("NewspaperSendJobHandler", async () => {
         mocks.newspaperToSend,
       ),
     );
-    spies.use(
-      spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null),
-    );
+    spies.use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null));
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using send = spyOn(di.Adapters.System.Mailer, "send");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -220,10 +218,14 @@ describe("NewspaperSendJobHandler", async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewspaperSentEventPartial]);
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: "Newspaper article skipped: not readable",
+        message: "Newspaper composed",
         component: "newspapers",
         operation: "newspaper_send_job_handler",
-        metadata: { ...mocks.GenericNewspaperSendJob.payload, articleId: mocks.anotherArticleId },
+        metadata: {
+          ...mocks.GenericNewspaperSendJob.payload,
+          articleIds: [mocks.articleId],
+          skippedArticleIds: [mocks.anotherArticleId],
+        },
       }),
     );
   });
