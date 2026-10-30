@@ -267,7 +267,8 @@ modules/
 │   │   ├── get-newspaper-articles.ts
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
-│   │   └── list-newspapers.ts
+│   │   ├── list-newspapers.ts
+│   │   └── newspaper-article.ts
 │   ├── services
 │   │   ├── newspaper-composer.ts
 │   │   ├── newspaper-file.ts

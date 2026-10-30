@@ -1,7 +1,7 @@
 import type * as tools from "@bgord/tools";
 import type * as ArticlesVO from "+articles/value-objects";
 import type { ArticleContentReaderPort, ReadableArticle } from "../ports/article-content-reader";
-import type { NewspaperToSendArticle } from "../queries/get-newspaper-to-send";
+import type { NewspaperArticle } from "../queries/newspaper-article";
 import { NewspaperFile } from "./newspaper-file";
 
 type Dependencies = { ArticleContentReader: ArticleContentReaderPort };
@@ -16,10 +16,10 @@ export class NewspaperComposer {
   constructor(private readonly deps: Dependencies) {}
 
   async compose(
-    articles: ReadonlyArray<NewspaperToSendArticle>,
+    articles: ReadonlyArray<NewspaperArticle>,
     scheduledAt: tools.Timestamp,
   ): Promise<NewspaperComposition> {
-    const readable: Array<{ article: NewspaperToSendArticle; content: ReadableArticle }> = [];
+    const readable: Array<{ article: NewspaperArticle; content: ReadableArticle }> = [];
     const skippedArticleIds: Array<ArticlesVO.ArticleIdType> = [];
 
     for (const article of articles) {

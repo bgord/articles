@@ -7,7 +7,7 @@ import * as Schema from "+infra/schema";
 class GetNewspaperArticlesQueryDrizzle implements Newspapers.Queries.GetNewspaperArticles {
   async execute(
     articleIds: ReadonlyArray<ArticlesVO.ArticleIdType>,
-  ): Promise<ReadonlyArray<Newspapers.Queries.NewspaperToSendArticle>> {
+  ): Promise<ReadonlyArray<Newspapers.Queries.NewspaperArticle>> {
     return db
       .select({
         articleId: Schema.articles.id,

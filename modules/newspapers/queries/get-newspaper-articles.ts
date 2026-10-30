@@ -1,8 +1,6 @@
 import type * as ArticlesVO from "+articles/value-objects";
-import type { NewspaperToSendArticle } from "./get-newspaper-to-send";
+import type { NewspaperArticle } from "./newspaper-article";
 
 export interface GetNewspaperArticles {
-  execute(
-    articleIds: ReadonlyArray<ArticlesVO.ArticleIdType>,
-  ): Promise<ReadonlyArray<NewspaperToSendArticle>>;
+  execute(articleIds: ReadonlyArray<ArticlesVO.ArticleIdType>): Promise<ReadonlyArray<NewspaperArticle>>;
 }
