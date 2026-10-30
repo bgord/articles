@@ -76,6 +76,24 @@ export const newspaperFileHtmlWithoutReadingTime = [
 
 export const newspaperFileFilename = "articles-2025-01-01-0000.html";
 
+export const newspaperComposition = {
+  file: new Newspapers.Services.NewspaperFile([newspaperFileArticle, anotherNewspaperFileArticle], T0),
+  articleIds: [articleId, anotherArticleId],
+  skippedArticleIds: [],
+} satisfies Newspapers.Services.NewspaperComposition;
+
+export const newspaperCompositionPartial = {
+  file: new Newspapers.Services.NewspaperFile([newspaperFileArticle], T0),
+  articleIds: [articleId],
+  skippedArticleIds: [anotherArticleId],
+} satisfies Newspapers.Services.NewspaperComposition;
+
+export const newspaperCompositionEmpty = {
+  file: new Newspapers.Services.NewspaperFile([], T0),
+  articleIds: [],
+  skippedArticleIds: [articleId, anotherArticleId],
+} satisfies Newspapers.Services.NewspaperComposition;
+
 const articlePageSentence =
   "Cats spend most of the autumn looking for the warmest spot in the house, usually the one you wanted. ";
 
@@ -190,11 +208,22 @@ export const GenericNewspaperScheduledEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: newspaperStream,
-  version: 1,
+  version: 2,
   commit,
   name: "NEWSPAPER_SCHEDULED_EVENT",
-  payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
+  payload: {
+    newspaperId,
+    articleIds: [articleId, anotherArticleId],
+    userId,
+    deliveryChannel: Newspapers.VO.NewspaperDeliveryChannelOptions.email,
+  },
 } satisfies Newspapers.Events.NewspaperScheduledEventType;
+
+export const GenericNewspaperScheduledEventV1 = {
+  ...GenericNewspaperScheduledEvent,
+  version: 1,
+  payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
+} satisfies bg.GenericEvent;
 
 const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
 

@@ -1,4 +1,4 @@
-export enum NewspaperChannelOptions {
+export enum NewspaperDeliveryChannelOptions {
   email = "email",
   download = "download",
 }
