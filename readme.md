@@ -264,6 +264,7 @@ modules/
 │   ├── ports
 │   │   ├── article-content-reader.ts
 │   ├── queries
+│   │   ├── get-newspaper-articles.ts
 │   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
 │   ├── services
@@ -489,6 +490,7 @@ infra/
 │   │   ├── article-content-reader-noop.adapter.ts
 │   │   ├── article-content-reader-readability.adapter.ts
 │   │   ├── article-content-reader.adapter.ts
+│   │   ├── get-newspaper-articles.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
 │   ├── notifications
