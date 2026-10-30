@@ -94,6 +94,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
         data-mt="1"
         data-stack="x"
         data-wrap="wrap"
+        style={{ rowGap: "var(--spacing-1)" }}
         {...ui.Gap.block}
       >
         <ArticleReadingTime {...article} />
