@@ -6,12 +6,14 @@ import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
+import { NewspaperDownload } from "./newspaper-download";
 
 const slots = Array.from({ length: NewspaperArticleCountMax }, (_, slot) => slot);
 
 export function NewspaperFooter() {
   const t = bg.useTranslations();
   const router = useRouter();
+  const { articles } = inboxRoute.useLoaderData();
   const newspaper = useNewspaper();
 
   const mutation = bg.useMutation({
@@ -113,17 +115,21 @@ export function NewspaperFooter() {
 
             <ui.ButtonCancel onClick={bg.exec([mutation.reset, newspaper.close])} />
 
-            <button
-              aria-busy={mutation.isLoading}
-              className="c-button"
-              data-variant="primary"
-              disabled={newspaper.articleIds.length === 0 || mutation.isLoading}
-              onClick={() => mutation.mutate()}
-              type="button"
-            >
-              <Send data-size="sm" />
-              {t("inbox.newspaper.send.cta")}
-            </button>
+            <NewspaperDownload />
+
+            {articles.actions.newspaperSend.available && (
+              <button
+                aria-busy={mutation.isLoading}
+                className="c-button"
+                data-variant="primary"
+                disabled={newspaper.articleIds.length === 0 || mutation.isLoading}
+                onClick={() => mutation.mutate()}
+                type="button"
+              >
+                <Send data-size="sm" />
+                {t("inbox.newspaper.send.cta")}
+              </button>
+            )}
           </div>
         )}
 
