@@ -9,7 +9,6 @@ import { NewspaperStatusBadge } from "./newspaper-status-badge";
 
 export function NewspaperCard(props: NewspaperListItem) {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
   const date = bg.useDateTime({ value: props.createdAt, format: "ago" });
 
   const skipped = props.articles.filter(
@@ -38,17 +37,7 @@ export function NewspaperCard(props: NewspaperListItem) {
             </time>
 
             <span data-color="neutral-500" data-fs="xs" data-fw="regular" data-stack="x" {...ui.Gap.related}>
-              <span>
-                {t("newspaper.articles.count", {
-                  count: props.articles.length,
-                  noun: pluralize({
-                    value: props.articles.length,
-                    singular: t("newspaper.articles.noun.singular"),
-                    plural: t("newspaper.articles.noun.plural"),
-                    genitive: t("newspaper.articles.noun.genitive"),
-                  }),
-                })}
-              </span>
+              <span>{t("newspaper.articles.count", { count: props.articles.length })}</span>
 
               {skipped > 0 && <span>{t("newspaper.articles.skipped", { count: skipped })}</span>}
 

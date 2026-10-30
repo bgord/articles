@@ -40,7 +40,7 @@ export const UnreadReminderComposeJobHandler =
 
     const language = await deps.UserLanguageOHQ.get(job.payload.userId);
     const translations = await deps.TranslationsProvider.getTranslationsFor(language);
-    const t = bg.TranslatorService.use(translations);
+    const t = bg.TranslatorService.use(translations, language);
 
     const html = await deps.UnreadReminderEmailRenderer.render({
       intro: t("notifications.unread_reminder.intro", { count }),

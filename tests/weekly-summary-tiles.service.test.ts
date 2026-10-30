@@ -8,8 +8,8 @@ import * as mocks from "./mocks";
 describe("WeeklySummaryTiles", async () => {
   const di = await bootstrap();
 
-  const en = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("en"));
-  const pl = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("pl"));
+  const en = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("en"), "en");
+  const pl = bg.TranslatorService.use(await di.Tools.TranslationsProvider.getTranslationsFor("pl"), "pl");
 
   test("tiles - en", () => {
     const tiles = new Notifications.Services.WeeklySummaryTiles(mocks.weekStatistics, en, "en");

@@ -1,11 +1,10 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceCadence, useDaysNoun } from "./source-cadence";
+import { SourceCadence } from "./source-cadence";
 
 export function SourceTiles() {
   const t = bg.useTranslations();
-  const daysNoun = useDaysNoun();
   const format = bg.useDateFormat();
   const timeZone = bg.useTimeZone();
   const { source } = sourceRoute.useLoaderData();
@@ -16,11 +15,7 @@ export function SourceTiles() {
 
   const cadenceContext =
     cadence.recent > 0
-      ? t("source.tile.cadence.recent", {
-          count: cadence.recent,
-          days: cadence.window,
-          daysNoun: daysNoun(cadence.window),
-        })
+      ? t("source.tile.cadence.recent", { count: cadence.recent, days: cadence.window })
       : lastAddedAt === null
         ? t("source.tile.cadence.waiting")
         : null;
@@ -29,7 +24,6 @@ export function SourceTiles() {
     clickbait: clickbait.clickbait,
     assessed: clickbait.assessed,
     days: clickbait.window,
-    daysNoun: daysNoun(clickbait.window),
   };
 
   return (

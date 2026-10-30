@@ -3,13 +3,10 @@ import * as ui from "../components";
 import { sourceRoute } from "../router";
 import { SourceAvatar } from "./source-avatar";
 import { SourceAvatarMarkers } from "./source-avatar-markers";
-import { useDaysNoun } from "./source-cadence";
 import { SourceRingQuality } from "./source-ring-quality";
 
 export function SourceScore() {
   const t = bg.useTranslations();
-  const pluralize = bg.usePluralize();
-  const daysNoun = useDaysNoun();
   const { source } = sourceRoute.useLoaderData();
 
   const { quality } = source.data;
@@ -17,14 +14,7 @@ export function SourceScore() {
   const params = {
     kept: quality.kept,
     considered: quality.considered,
-    noun: pluralize({
-      value: quality.considered,
-      singular: t("source.score.noun.singular"),
-      plural: t("source.score.noun.plural"),
-      genitive: t("source.score.noun.genitive"),
-    }),
     days: quality.window,
-    daysNoun: daysNoun(quality.window),
   };
 
   return (
