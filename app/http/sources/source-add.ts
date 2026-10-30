@@ -2,6 +2,8 @@ import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Sources from "+sources";
 
+export type SourceAddResponse = { id: Sources.VO.SourceIdType };
+
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;

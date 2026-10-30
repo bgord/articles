@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { useRouter } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useRef } from "react";
+import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
@@ -14,7 +14,7 @@ const SourceAddRejections: Record<string, string> = {
 
 export function SourceAdd() {
   const t = bg.useTranslations();
-  const router = useRouter();
+  const navigate = sourcesRoute.useNavigate();
 
   const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
@@ -38,10 +38,9 @@ export function SourceAdd() {
       const { message } = await response.json();
       throw new Error(message);
     },
-    onSuccess: async (_, context) => {
-      await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
-      bg.Fields.clearAll([url]);
-      context.form?.reset();
+    onSuccess: async (response) => {
+      const { id }: SourceAddResponse = await response.json();
+      await navigate({ to: "/sources/$sourceId", params: { sourceId: id } });
     },
   });
 

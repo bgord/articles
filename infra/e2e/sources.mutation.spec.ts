@@ -13,13 +13,12 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
-    await expect(page.getByText("No sources yet", { exact: true })).toBeHidden();
-    await expect(page.getByRole("textbox", { name: "Feed URL" })).toHaveValue("");
+    await expect(page).toHaveTitle("example.com - Articles");
+    await expect(page.getByRole("heading", { level: 1, name: "example.com", exact: true })).toBeVisible();
 
-    await page.reload();
+    await page.getByRole("link", { name: "Back" }).click();
 
+    await expect(page).toHaveURL("/sources");
     await expect(row.getByText("No articles yet", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Sources 1", exact: true })).toBeVisible();
   });
