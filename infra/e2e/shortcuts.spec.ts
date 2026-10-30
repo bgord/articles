@@ -216,7 +216,7 @@ test.describe("Shortcuts - reader", () => {
 
     await page.keyboard.press("Shift+N");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
   });
 });
@@ -229,7 +229,7 @@ test.describe("Shortcuts - procrastinator", () => {
 
     await page.keyboard.press("Shift+N");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
   });
 
@@ -239,7 +239,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.keyboard.press("Shift+N");
     await page.keyboard.press("Escape");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeHidden();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeHidden();
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeVisible();
   });
@@ -252,7 +252,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.keyboard.press("Escape");
 
     await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeHidden();
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
   });
 
   test("moves between the inbox articles", async ({ page }) => {
@@ -395,7 +395,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.keyboard.press("Shift+N");
     await page.keyboard.press("j");
 
-    await expect(page.getByText("Select up to 5 articles for your Kindle", { exact: true })).toBeVisible();
+    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
     await expect(current).toHaveCount(0);
   });
 });
