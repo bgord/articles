@@ -22,6 +22,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
       .select({
         id: Schema.sources.id,
         url: Schema.sources.url,
+        title: Schema.sources.title,
         revision: Schema.sources.revision,
         createdAt: Schema.sources.createdAt,
         total: sql<number>`count(case when ${Schema.articles.createdAt} >= ${statsSince} then 1 end)`,
@@ -91,6 +92,7 @@ class ListSourcesQueryDrizzle implements Sources.Queries.ListSources {
         return {
           id: source.id,
           url: Sources.Services.SourceUrlParts.from(source.url),
+          title: source.title,
           revision: source.revision,
           createdAt: source.createdAt,
           quality: quality.view(),

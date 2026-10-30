@@ -380,6 +380,7 @@ export const sourceRecent = {
 export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
+  title: sourceFeedTitle,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {

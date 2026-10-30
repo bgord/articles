@@ -28,7 +28,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         updatedAt: true,
       },
       with: {
-        rssSource: { columns: { id: true, url: true, status: true } },
+        rssSource: { columns: { id: true, url: true, title: true, status: true } },
         favorite: { columns: { articleId: true } },
       },
       where: and(

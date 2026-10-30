@@ -7,7 +7,7 @@ import * as Sources from "+sources";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { userId } from "./auth";
 import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceId, sourceListItem, sourceUrlParts } from "./sources";
+import { sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -168,6 +168,7 @@ export const articleListSourceRss = {
   type: Articles.VO.ArticleSourceTypeEnum.rss,
   sourceId,
   url: sourceUrlParts,
+  title: sourceFeedTitle,
   status: Sources.VO.SourceStatusEnum.active,
 } satisfies ArticleListSource;
 
