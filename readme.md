@@ -352,6 +352,7 @@ modules/
 │   │   ├── source-crawl-failures.ts
 │   │   ├── source-crawl-rejections.ts
 │   │   ├── source-feed-probes.ts
+│   │   ├── source-feed-titles.ts
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
@@ -515,7 +516,8 @@ infra/
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts
 │   │   ├── source-crawl-rejections-noop.adapter.ts
 │   │   ├── source-crawl-rejections.adapter.ts
-│   │   └── source-feed-probes.adapter.ts
+│   │   ├── source-feed-probes.adapter.ts
+│   │   └── source-feed-titles.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts

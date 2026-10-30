@@ -20,6 +20,7 @@ import { NewspaperStatusEnum } from "../modules/newspapers/value-objects/newspap
 import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
 import type { SourceIdType } from "../modules/sources/value-objects/source-id";
 import { SourceStatusEnum } from "../modules/sources/value-objects/source-status";
+import type { SourceTitleType } from "../modules/sources/value-objects/source-title";
 import type { SourceUrlType } from "../modules/sources/value-objects/source-url";
 
 const id = text("id", { length: 36 })
@@ -200,6 +201,7 @@ export const sources = sqliteTable(
   {
     id: identifier<SourceIdType>(),
     url: text("url").notNull().$type<SourceUrlType>(),
+    title: text("title").$type<SourceTitleType>(),
     status: text("status", toEnumList(SourceStatusEnum)).notNull().$type<SourceStatusEnum>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
