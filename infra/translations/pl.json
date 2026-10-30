@@ -195,7 +195,7 @@
   "source.list.empty.hint": "Dodaj kanał RSS lub Atom, a nowe artykuły trafią na listę nieprzeczytanych",
   "source.list.header": "Źródła",
   "source.list.search.label": "Szukaj źródeł",
-  "source.list.search.placeholder": "Szukaj po adresie",
+  "source.list.search.placeholder": "Szukaj po tytule lub adresie",
   "source.list.shortcuts.search": "Przejdź do wyszukiwania",
   "source.list.sort.activity_highest": "Aktywność: od najwyższej",
   "source.list.sort.activity_lowest": "Aktywność: od najniższej",
