@@ -3,7 +3,14 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
-import { anotherArticleId, articleId, articleReadingTime, articleStream, articleUrl } from "./articles";
+import {
+  anotherArticleId,
+  articleId,
+  articleReadingTime,
+  articleStream,
+  articleTitle,
+  articleUrl,
+} from "./articles";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -257,3 +264,54 @@ export const newspaperToSendExpired = {
   ...newspaperToSend,
   createdAt: newspaperCreatedAtStalled,
 } satisfies Newspapers.Queries.NewspaperToSend;
+
+const scheduledNewspaperId = v.parse(Newspapers.VO.NewspaperId, "6b8d0f2a-4e3c-4a7f-9b1d-3a5c7e9f1b2d");
+
+const failedNewspaperId = v.parse(Newspapers.VO.NewspaperId, "7c9e1a3b-5f4d-4b8a-8c2e-4b6d8f0a2c3e");
+
+export const newspaperListItemScheduled = {
+  id: scheduledNewspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.scheduled,
+  createdAt: T0.ms,
+  articles: [{ id: articleId, title: articleTitle, url: articleUrl.get() }],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+export const newspaperListItemSent = {
+  id: newspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.sent,
+  createdAt: T0.ms,
+  articles: [
+    {
+      id: articleId,
+      title: articleTitle,
+      url: articleUrl.get(),
+      inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.included,
+    },
+    {
+      id: anotherArticleId,
+      title: null,
+      url: anotherArticleUrl,
+      inclusion: Newspapers.VO.NewspaperArticleInclusionOptions.skipped,
+    },
+  ],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+export const newspaperListItemFailed = {
+  id: failedNewspaperId,
+  status: Newspapers.VO.NewspaperStatusEnum.failed,
+  reason: Newspapers.VO.NewspaperFailureReasonOptions.no_readable_articles,
+  createdAt: T0.ms,
+  articles: [{ id: anotherArticleId, title: null, url: anotherArticleUrl }],
+} satisfies Newspapers.Queries.NewspaperListItem;
+
+export const newspaperCursor = v.parse(Newspapers.VO.NewspaperCursor, {
+  createdAt: T0.ms,
+  id: failedNewspaperId,
+});
+
+export const newspaperListResponse = {
+  data: {
+    entries: [newspaperListItemScheduled, newspaperListItemSent, newspaperListItemFailed],
+    next: newspaperCursor,
+  },
+} satisfies Newspapers.Queries.NewspaperListResponse;

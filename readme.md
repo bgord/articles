@@ -436,6 +436,7 @@ app/
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   ├── newspaper-download.ts
+│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── sources
 │   │   ├── source-add.ts
@@ -500,6 +501,7 @@ infra/
 │   │   ├── get-newspaper-articles.adapter.ts
 │   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
+│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
