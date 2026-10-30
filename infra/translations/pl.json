@@ -102,7 +102,7 @@
   "inbox.shortcuts.newspaper": "Rozpocznij gazetę",
   "inbox.shortcuts.newspaper_close": "Zamknij gazetę",
   "list.more.cta": "Wczytaj więcej",
-  "list.more.error": "Nie udało się wczytać kolejnych artykułów",
+  "list.more.error": "Nie udało się wczytać więcej",
   "newspaper.article.skipped": "Pominięty",
   "newspaper.articles.count": "{{count}} {{noun}}",
   "newspaper.articles.noun.genitive": "artykułów",

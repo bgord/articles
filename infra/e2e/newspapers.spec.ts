@@ -78,7 +78,7 @@ test.describe("Newspapers - subscriber", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not load more", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("group")).toHaveCount(10);
   });
 });

@@ -787,7 +787,7 @@ test.describe("Inbox - hoarder", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByText("Could not load more articles", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not load more", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
   });
 });

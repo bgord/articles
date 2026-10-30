@@ -102,7 +102,7 @@
   "inbox.shortcuts.newspaper": "Start newspaper",
   "inbox.shortcuts.newspaper_close": "Close newspaper",
   "list.more.cta": "Load more",
-  "list.more.error": "Could not load more articles",
+  "list.more.error": "Could not load more",
   "newspaper.article.skipped": "Skipped",
   "newspaper.articles.count": "{{count}} {{noun}}",
   "newspaper.articles.noun.genitive": "articles",
