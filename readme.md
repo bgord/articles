@@ -273,6 +273,8 @@ modules/
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
+│       ├── newspaper-failure-reason-options.ts
+│       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
