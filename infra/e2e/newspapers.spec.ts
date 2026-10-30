@@ -86,7 +86,7 @@ test.describe("Newspapers - subscriber", () => {
       route.fulfill({
         status: 200,
         headers: { "Content-Type": "text/event-stream" },
-        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ payload: { reason: "newspaper.has.readable.articles" } })}\n\n`,
+        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ name: "NEWSPAPER_FAILED_EVENT", payload: { reason: "newspaper.has.readable.articles" } })}\n\n`,
       }),
     );
     await page.goto("/");
@@ -102,7 +102,7 @@ test.describe("Newspapers - subscriber", () => {
       route.fulfill({
         status: 200,
         headers: { "Content-Type": "text/event-stream" },
-        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ payload: { reason: "newspaper.failed" } })}\n\n`,
+        body: `event: NEWSPAPER_FAILED_EVENT\ndata: ${JSON.stringify({ name: "NEWSPAPER_FAILED_EVENT", payload: { reason: "newspaper.failed" } })}\n\n`,
       }),
     );
     await page.goto("/");
@@ -119,7 +119,7 @@ test.describe("Newspapers - subscriber", () => {
       route.fulfill({
         status: 200,
         headers: { "Content-Type": "text/event-stream" },
-        body: "event: NEWSPAPER_SENT_EVENT\ndata: {}\n\n",
+        body: `event: NEWSPAPER_SENT_EVENT\ndata: ${JSON.stringify({ name: "NEWSPAPER_SENT_EVENT", payload: { articleIds: ["a", "b"] } })}\n\n`,
       }),
     );
     const refresh = page.waitForRequest("**/api/articles/unread");
@@ -127,5 +127,22 @@ test.describe("Newspapers - subscriber", () => {
     await page.goto("/");
 
     expect((await refresh).method()).toEqual("QUERY");
+  });
+
+  test("shows a toast when a newspaper is sent", async ({ page }) => {
+    await page.route("**/api/sse", (route) =>
+      route.fulfill({
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+        body: `event: NEWSPAPER_SENT_EVENT\ndata: ${JSON.stringify({ name: "NEWSPAPER_SENT_EVENT", payload: { articleIds: ["a", "b"] } })}\n\n`,
+      }),
+    );
+    await page.goto("/");
+    const toast = page.getByRole("region", { name: "Newspaper sent", exact: true });
+
+    await expect(toast.getByText("2 articles", { exact: true })).toBeVisible();
+    await toast.getByRole("button", { name: "Close", exact: true }).click();
+
+    await expect(toast).toBeHidden();
   });
 });
