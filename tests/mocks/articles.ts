@@ -48,7 +48,7 @@ export const GenericArticleAddedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: articleStream,
-  version: 1,
+  version: 2,
   commit,
   name: "ARTICLE_ADDED_EVENT",
   payload: {
@@ -57,6 +57,7 @@ export const GenericArticleAddedEvent = {
     title: articleTitle,
     description: articleDescription,
     readingTime: articleReadingTime,
+    kind: Articles.VO.ArticleKindEnum.article,
     source: articleSourceWeb,
     userId,
   },
@@ -67,7 +68,7 @@ export const GenericArticleAddedFromRssEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: articleStream,
-  version: 1,
+  version: 2,
   commit,
   name: "ARTICLE_ADDED_EVENT",
   payload: {
@@ -77,6 +78,7 @@ export const GenericArticleAddedFromRssEvent = {
     title: articleTitle,
     description: articleDescription,
     readingTime: articleReadingTime,
+    kind: Articles.VO.ArticleKindEnum.article,
     source: articleSourceRss,
     userId,
   },
@@ -87,7 +89,7 @@ export const GenericArticleAddedFromRssWithoutCommentsEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: articleStream,
-  version: 1,
+  version: 2,
   commit,
   name: "ARTICLE_ADDED_EVENT",
   payload: {
@@ -96,6 +98,7 @@ export const GenericArticleAddedFromRssWithoutCommentsEvent = {
     title: articleTitle,
     description: articleDescription,
     readingTime: articleReadingTime,
+    kind: Articles.VO.ArticleKindEnum.article,
     source: articleSourceRss,
     userId,
   },
@@ -106,11 +109,30 @@ export const GenericArticleAddedWithoutMetadataEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: articleStream,
-  version: 1,
+  version: 2,
   commit,
   name: "ARTICLE_ADDED_EVENT",
-  payload: { articleId, url: articleUrl.get(), source: articleSourceWeb, userId },
+  payload: { articleId, url: articleUrl.get(), kind: Articles.VO.ArticleKindEnum.article, source: articleSourceWeb, userId },
 } satisfies Articles.Events.ArticleAddedEventType;
+
+export const GenericArticleAddedVideoEvent = {
+  ...GenericArticleAddedEvent,
+  payload: { ...GenericArticleAddedEvent.payload, kind: Articles.VO.ArticleKindEnum.video },
+} satisfies Articles.Events.ArticleAddedEventType;
+
+export const GenericArticleAddedEventV1 = {
+  ...GenericArticleAddedEvent,
+  version: 1,
+  payload: {
+    articleId,
+    url: articleUrl.get(),
+    title: articleTitle,
+    description: articleDescription,
+    readingTime: articleReadingTime,
+    source: articleSourceWeb,
+    userId,
+  },
+} satisfies bg.GenericEvent;
 
 export const GenericArticleReadEvent = {
   id: expectAnyId,
@@ -267,7 +289,21 @@ export const articleYoutubeVideoUrl = Articles.VO.ArticleUrl.fromString(
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
 
-export const articleYoutubeVideoUrlWithoutWww = Articles.VO.ArticleUrl.fromString(
+export const GenericArticleAddedYoutubeEventV1 = {
+  ...GenericArticleAddedEventV1,
+  payload: { ...GenericArticleAddedEventV1.payload, url: articleYoutubeVideoUrl.get() },
+} satisfies bg.GenericEvent;
+
+export const GenericArticleAddedYoutubeEvent = {
+  ...GenericArticleAddedEvent,
+  payload: {
+    ...GenericArticleAddedEvent.payload,
+    url: articleYoutubeVideoUrl.get(),
+    kind: Articles.VO.ArticleKindEnum.video,
+  },
+} satisfies Articles.Events.ArticleAddedEventType;
+
+export const articleYoutubeVideoUrlWithoutWww =Articles.VO.ArticleUrl.fromString(
   "https://youtube.com/watch?v=dQw4w9WgXcQ",
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
