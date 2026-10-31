@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import * as Newspapers from "+newspapers";
+import { YoutubeVideoUrl } from "+infra/adapters/articles/youtube-video-url";
 
 export const EventUpcaster = new bg.EventUpcasterChainAdapter({
   [Articles.Events.ARTICLE_ADDED_EVENT]: [
@@ -9,7 +10,7 @@ export const EventUpcaster = new bg.EventUpcasterChainAdapter({
       toVersion: 2,
       upcast: (payload) => ({
         ...payload,
-        kind: Articles.Services.YoutubeVideoUrl.matches(Articles.VO.ArticleUrl.fromValue(payload["url"]))
+        kind: YoutubeVideoUrl.matches(Articles.VO.ArticleUrl.fromValue(payload["url"]))
           ? Articles.VO.ArticleKindEnum.video
           : Articles.VO.ArticleKindEnum.article,
       }),

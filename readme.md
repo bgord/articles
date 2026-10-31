@@ -153,8 +153,7 @@ modules/
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
-│   │   ├── reading-time.ts
-│   │   └── youtube-video-url.ts
+│   │   └── reading-time.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-favorite.ts
@@ -480,7 +479,8 @@ infra/
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   ├── metatags-scraper-youtube.adapter.ts
-│   │   └── metatags-scraper.adapter.ts
+│   │   ├── metatags-scraper.adapter.ts
+│   │   └── youtube-video-url.ts
 │   ├── assessments
 │   │   ├── article-clickbait-repository.adapter.ts
 │   │   ├── article-interest-repository.adapter.ts

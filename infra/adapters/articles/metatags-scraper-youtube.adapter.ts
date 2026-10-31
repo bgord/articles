@@ -2,6 +2,7 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
+import { YoutubeVideoUrl } from "./youtube-video-url";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
@@ -13,7 +14,7 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
-    if (!Articles.Services.YoutubeVideoUrl.matches(url)) return { kind: Articles.VO.ArticleKindEnum.article };
+    if (!YoutubeVideoUrl.matches(url)) return { kind: Articles.VO.ArticleKindEnum.article };
 
     const response = await this.deps.WebPageFetcher.fetch(
       `${MetatagsScraperYoutubeAdapter.OEMBED}?url=${encodeURIComponent(url.get())}&format=json`,

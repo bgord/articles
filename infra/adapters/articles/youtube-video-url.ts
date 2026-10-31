@@ -1,8 +1,8 @@
 // cSpell:ignore youtu
-import type * as VO from "+articles/value-objects";
+import type * as Articles from "+articles";
 
 export class YoutubeVideoUrl {
-  static matches(url: VO.ArticleUrl): boolean {
+  static matches(url: Articles.VO.ArticleUrl): boolean {
     const host = url.host();
     const { pathname } = new URL(url.get());
 
