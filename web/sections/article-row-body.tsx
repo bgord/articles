@@ -22,8 +22,10 @@ const variants = {
   [ArticleRowBodyVariant.locked]: { inert: true, "data-opacity": "low", "data-pointer-events": "none" },
 } as const;
 
-export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowBodyVariant }) {
-  const { variant, ...article } = props;
+export function ArticleRowBody(
+  props: ArticleUnreadItem & { variant: ArticleRowBodyVariant; controls?: React.ReactNode },
+) {
+  const { variant, controls, ...article } = props;
   const t = bg.useTranslations();
 
   const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
@@ -47,45 +49,51 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
       {...variants[variant]}
     >
-      <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-        {!article.title && <ArticleHomepage {...article} />}
+      <div data-stack="x" {...ui.Gap.cluster}>
+        <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
+          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+            {!article.title && <ArticleHomepage {...article} />}
 
-        <ArticleTitle {...article} />
+            <ArticleTitle {...article} />
 
-        {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
-      </div>
+            {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+          </div>
 
-      {article.description && (
-        <p
-          data-color="neutral-500"
-          data-fs="sm"
-          data-lines="3"
-          data-transform="line-clamp"
-          title={article.description}
-        >
-          {article.description}
-        </p>
-      )}
+          {article.description && (
+            <p
+              data-color="neutral-500"
+              data-fs="sm"
+              data-lines="3"
+              data-transform="line-clamp"
+              title={article.description}
+            >
+              {article.description}
+            </p>
+          )}
 
-      {article.title && (
-        <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-          <ArticleHomepage {...article} />
+          {article.title && (
+            <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+              <ArticleHomepage {...article} />
 
-          <ui.ExternalLink
-            data-color="neutral-600"
-            data-fs="xs"
-            data-hover-color="neutral-200"
-            data-minw="0"
-            data-transform="truncate"
-            href={article.url.full}
-            title={article.url.full}
-          >
-            {article.url.full}
-          </ui.ExternalLink>
+              <ui.ExternalLink
+                data-color="neutral-600"
+                data-fs="xs"
+                data-hover-color="neutral-200"
+                data-minw="0"
+                data-transform="truncate"
+                href={article.url.full}
+                title={article.url.full}
+              >
+                {article.url.full}
+              </ui.ExternalLink>
 
-          {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+              {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+            </div>
+          )}
         </div>
-      )}
+
+        {controls}
+      </div>
 
       <div
         data-color="neutral-600"
