@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import * as Articles from "+articles";
+import type * as Articles from "+articles";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -8,7 +8,7 @@ class GetArticleFactsQueryDrizzle implements Articles.Queries.GetArticleFacts {
     const [article] = await db
       .select({
         status: Schema.articles.status,
-        url: Schema.articles.url,
+        kind: Schema.articles.kind,
         userId: Schema.articles.userId,
         favoriteArticleId: Schema.articleFavorites.articleId,
       })
@@ -21,7 +21,7 @@ class GetArticleFactsQueryDrizzle implements Articles.Queries.GetArticleFacts {
 
     return {
       status: article.status,
-      kind: Articles.Services.ArticleKind.from(Articles.VO.ArticleUrl.fromValue(article.url)),
+      kind: article.kind,
       userId: article.userId,
       favorite: article.favoriteArticleId !== null,
     };

@@ -36,6 +36,7 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
         title: true,
         description: true,
         readingTime: true,
+        kind: true,
         status: true,
         revision: true,
         createdAt: true,
@@ -59,7 +60,6 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
         return {
           ...article,
           url: url.parts(),
-          kind: Articles.Services.ArticleKind.from(url),
           source: ArticleListSourceMapper.from(rssSource),
         };
       },
