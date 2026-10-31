@@ -28,12 +28,28 @@ describe("MetatagsScraperYoutubeAdapter", () => {
     expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
   });
 
+  test("happy path - shorts", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembed));
+
+    const result = await adapter.scrape(mocks.articleYoutubeShortsUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
+  });
+
+  test("happy path - not a video type", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembedNotVideo));
+
+    const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.article });
+  });
+
   test("title too long", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembedLongTitle));
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("blank title", async () => {
@@ -41,7 +57,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("oembed invalid", async () => {

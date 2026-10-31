@@ -9,7 +9,9 @@ export const EventUpcaster = new bg.EventUpcasterChainAdapter({
       toVersion: 2,
       upcast: (payload) => ({
         ...payload,
-        kind: Articles.Services.ArticleKind.from(Articles.VO.ArticleUrl.fromValue(payload["url"])),
+        kind: Articles.Services.YoutubeVideoUrl.matches(Articles.VO.ArticleUrl.fromValue(payload["url"]))
+          ? Articles.VO.ArticleKindEnum.video
+          : Articles.VO.ArticleKindEnum.article,
       }),
     }),
   ],

@@ -5,7 +5,7 @@ import * as Articles from "+articles";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
-const Oembed = v.object({ title: v.string() });
+const Oembed = v.object({ title: v.string(), type: v.string() });
 
 export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScraperPort {
   static readonly OEMBED = "https://www.youtube.com/oembed";
@@ -13,9 +13,7 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
-    const { hostname, pathname } = new URL(url.get());
-
-    if (hostname.replace(/^www\./, "") !== "youtube.com" || pathname !== "/watch") return { kind: Articles.VO.ArticleKindEnum.article };
+    if (!Articles.Services.YoutubeVideoUrl.matches(url)) return { kind: Articles.VO.ArticleKindEnum.article };
 
     const response = await this.deps.WebPageFetcher.fetch(
       `${MetatagsScraperYoutubeAdapter.OEMBED}?url=${encodeURIComponent(url.get())}&format=json`,
@@ -27,8 +25,12 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
 
     if (!oembed.success) return { kind: Articles.VO.ArticleKindEnum.article };
 
+    const kind =
+      oembed.output.type === "video"
+        ? Articles.VO.ArticleKindEnum.video
+        : Articles.VO.ArticleKindEnum.article;
     const title = v.safeParse(Articles.VO.ArticleTitle, oembed.output.title);
 
-    return title.success ? { title: title.output, kind: Articles.VO.ArticleKindEnum.video } : { kind: Articles.VO.ArticleKindEnum.article };
+    return title.success ? { title: title.output, kind } : { kind };
   }
 }

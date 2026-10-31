@@ -112,7 +112,13 @@ export const GenericArticleAddedWithoutMetadataEvent = {
   version: 2,
   commit,
   name: "ARTICLE_ADDED_EVENT",
-  payload: { articleId, url: articleUrl.get(), kind: Articles.VO.ArticleKindEnum.article, source: articleSourceWeb, userId },
+  payload: {
+    articleId,
+    url: articleUrl.get(),
+    kind: Articles.VO.ArticleKindEnum.article,
+    source: articleSourceWeb,
+    userId,
+  },
 } satisfies Articles.Events.ArticleAddedEventType;
 
 export const GenericArticleAddedVideoEvent = {
@@ -303,7 +309,7 @@ export const GenericArticleAddedYoutubeEvent = {
   },
 } satisfies Articles.Events.ArticleAddedEventType;
 
-export const articleYoutubeVideoUrlWithoutWww =Articles.VO.ArticleUrl.fromString(
+export const articleYoutubeVideoUrlWithoutWww = Articles.VO.ArticleUrl.fromString(
   "https://youtube.com/watch?v=dQw4w9WgXcQ",
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
@@ -343,11 +349,13 @@ export const articleNonYoutubeWatchUrl = Articles.VO.ArticleUrl.fromString(
   new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
 );
 
-export const articleYoutubeOembed = { title: articleTitle };
+export const articleYoutubeOembed = { title: articleTitle, type: "video" };
 
-export const articleYoutubeOembedLongTitle = { title: "a".repeat(300) };
+export const articleYoutubeOembedNotVideo = { title: articleTitle, type: "rich" };
 
-export const articleYoutubeOembedBlankTitle = { title: "   " };
+export const articleYoutubeOembedLongTitle = { title: "a".repeat(300), type: "video" };
+
+export const articleYoutubeOembedBlankTitle = { title: "   ", type: "video" };
 
 export const articleYoutubeOembedInvalid = { author_name: "Author" };
 
