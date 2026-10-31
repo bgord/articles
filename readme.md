@@ -148,13 +148,13 @@ modules/
 │   ├── services
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
-│   │   ├── article-kind.ts
 │   │   ├── article-list-archive-actions.ts
 │   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
-│   │   └── reading-time.ts
+│   │   ├── reading-time.ts
+│   │   └── youtube-video-url.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-favorite.ts
