@@ -60,6 +60,7 @@ export class ArticlesProjector {
       title: event.payload.title,
       description: event.payload.description,
       readingTime: event.payload.readingTime,
+      kind: event.payload.kind,
       source: event.payload.source.type,
       sourceId:
         event.payload.source.type === Articles.VO.ArticleSourceTypeEnum.rss
