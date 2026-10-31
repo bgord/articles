@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import * as Articles from "+articles";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -158,7 +159,11 @@ describe(`POST ${url}`, async () => {
       .mockResolvedValue(mocks.articleHostBlacklistResponse);
     spies
       .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
-      .mockResolvedValue({ title: mocks.articleTitle, description: mocks.articleDescription });
+      .mockResolvedValue({
+        title: mocks.articleTitle,
+        description: mocks.articleDescription,
+        kind: Articles.VO.ArticleKindEnum.article,
+      });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistMatchingResponse);
@@ -192,6 +197,7 @@ describe(`POST ${url}`, async () => {
       title: mocks.articleTitle,
       description: mocks.articleDescription,
       readingTime: mocks.articleReadingTime,
+      kind: Articles.VO.ArticleKindEnum.article,
     });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
@@ -223,7 +229,9 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleHostBlacklistResponse);
-    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({});
+    spies
+      .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
+      .mockResolvedValue({ kind: Articles.VO.ArticleKindEnum.article });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistMatchingResponse);
@@ -243,6 +251,42 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedWithoutMetadataEvent]);
   });
 
+  test("happy path - video", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleHostBlacklistResponse);
+    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      readingTime: mocks.articleReadingTime,
+      kind: Articles.VO.ArticleKindEnum.video,
+    });
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
+      .mockResolvedValue(mocks.articleTitleBlacklistResponse);
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdHeaders,
+        body: JSON.stringify({ url: mocks.articleUrl.get() }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ id: mocks.articleId });
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedVideoEvent]);
+  });
+
   test("happy path - marketing params removed", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -258,6 +302,7 @@ describe(`POST ${url}`, async () => {
       title: mocks.articleTitle,
       description: mocks.articleDescription,
       readingTime: mocks.articleReadingTime,
+      kind: Articles.VO.ArticleKindEnum.article,
     });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))

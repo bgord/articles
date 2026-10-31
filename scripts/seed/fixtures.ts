@@ -1,4 +1,6 @@
 /* cSpell:disable */
+import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
+
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -167,6 +169,7 @@ export const procrastinator = {
       description:
         "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",
       readingTime: 6,
+      kind: ArticleKindEnum.article,
       interest: 0.91,
       clickbait: false,
       source: "main",
@@ -177,6 +180,7 @@ export const procrastinator = {
       title: "How DNS TTLs actually work (and why your change took 3 hours)",
       description: "Resolvers, negative caching, and the surprising number of places a TTL is ignored.",
       readingTime: 11,
+      kind: ArticleKindEnum.article,
       interest: 0.25,
       clickbait: true,
       source: "main",
@@ -187,6 +191,7 @@ export const procrastinator = {
       title: "Apple cuts the Vision Pro price again as sales stall",
       description: "The headset now starts at $2,499 in the US, with a cheaper model rumoured for spring.",
       readingTime: 3,
+      kind: ArticleKindEnum.article,
       interest: 0.04,
       clickbait: null,
       source: null,
@@ -199,6 +204,7 @@ export const procrastinator = {
       description:
         "Upcasting, projections that drift, snapshots nobody needed, and the one decision we would make differently if we were starting again tomorrow morning with what we know now.",
       readingTime: 24,
+      kind: ArticleKindEnum.article,
       interest: 0.18,
       clickbait: null,
       source: null,
@@ -209,6 +215,7 @@ export const procrastinator = {
       title: null,
       description: null,
       readingTime: null,
+      kind: ArticleKindEnum.article,
       interest: null,
       clickbait: null,
       source: "main",
@@ -219,6 +226,7 @@ export const procrastinator = {
       title: "Why I stopped using ORMs",
       description: "Three years, two rewrites and one very long migration later.",
       readingTime: 7,
+      kind: ArticleKindEnum.article,
       interest: 0.1,
       clickbait: null,
       source: "main",
@@ -229,6 +237,7 @@ export const procrastinator = {
       title: "The euro zone's quiet recovery",
       description: "Growth is back above 1%, and almost nobody noticed.",
       readingTime: null,
+      kind: ArticleKindEnum.article,
       interest: 0.09,
       clickbait: null,
       source: null,
@@ -239,6 +248,7 @@ export const procrastinator = {
       title: "Making Architecture Matter",
       description: null,
       readingTime: 1,
+      kind: ArticleKindEnum.video,
       interest: 0.3,
       clickbait: null,
       source: null,
@@ -249,6 +259,7 @@ export const procrastinator = {
       title: "The two Reacts",
       description: null,
       readingTime: 14,
+      kind: ArticleKindEnum.article,
       interest: 0.83,
       clickbait: null,
       source: "main",
@@ -259,6 +270,7 @@ export const procrastinator = {
       title: "Notes on a very long URL",
       description: null,
       readingTime: 2,
+      kind: ArticleKindEnum.article,
       interest: null,
       clickbait: null,
       source: "rare",

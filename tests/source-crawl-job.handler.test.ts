@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as Articles from "+articles";
 import * as Sources from "+sources";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -340,6 +341,7 @@ describe("SourceCrawlJobHandler", async () => {
       spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
         title: mocks.articleTitle,
         description: mocks.articleDescription,
+        kind: Articles.VO.ArticleKindEnum.article,
       }),
     );
     spies.use(
@@ -457,6 +459,7 @@ describe("SourceCrawlJobHandler", async () => {
         title: mocks.articleTitle,
         description: mocks.articleDescription,
         readingTime: mocks.articleReadingTime,
+        kind: Articles.VO.ArticleKindEnum.article,
       }),
     );
     spies.use(
@@ -535,6 +538,7 @@ describe("SourceCrawlJobHandler", async () => {
         title: mocks.articleTitle,
         description: mocks.articleDescription,
         readingTime: mocks.articleReadingTime,
+        kind: Articles.VO.ArticleKindEnum.article,
       }),
     );
     spies.use(

@@ -14,6 +14,7 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
         description: archived.description
           ? v.parse(Articles.VO.ArticleDescription, archived.description)
           : undefined,
+        kind: Articles.VO.ArticleKindEnum.article,
       };
 
     const delivered = fixtures.subscriber.newspapers
@@ -21,11 +22,14 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
       .find((article) => article.url === url.get());
 
     if (delivered)
-      return { title: delivered.title ? v.parse(Articles.VO.ArticleTitle, delivered.title) : undefined };
+      return {
+        title: delivered.title ? v.parse(Articles.VO.ArticleTitle, delivered.title) : undefined,
+        kind: Articles.VO.ArticleKindEnum.article,
+      };
 
     const article = fixtures.procrastinator.inbox.find((article) => article.url === url.get());
 
-    if (!article) return {};
+    if (!article) return { kind: Articles.VO.ArticleKindEnum.article };
 
     return {
       title: article.title ? v.parse(Articles.VO.ArticleTitle, article.title) : undefined,
@@ -33,6 +37,7 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
         ? v.parse(Articles.VO.ArticleDescription, article.description)
         : undefined,
       readingTime: article.readingTime ? tools.Int.positive(article.readingTime) : undefined,
+      kind: article.kind,
     };
   },
 };
