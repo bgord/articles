@@ -8,4 +8,16 @@ describe("EventUpcaster", () => {
 
     expect(event).toEqual(mocks.GenericNewspaperFailedEvent);
   });
+
+  test("ARTICLE_ADDED_EVENT - v1 to v2", () => {
+    const event = EventUpcaster.upcast(mocks.GenericArticleAddedEventV1);
+
+    expect(event).toEqual(mocks.GenericArticleAddedEvent);
+  });
+
+  test("ARTICLE_ADDED_EVENT - v1 to v2 - video", () => {
+    const event = EventUpcaster.upcast(mocks.GenericArticleAddedYoutubeEventV1);
+
+    expect(event).toEqual(mocks.GenericArticleAddedYoutubeEvent);
+  });
 });

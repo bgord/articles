@@ -16,9 +16,9 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
     const response = await this.deps.WebPageFetcher.fetch(url.get()).catch(() => null);
 
-    if (!response) return {};
+    if (!response) return { kind: Articles.VO.ArticleKindEnum.article };
     if (response.status === 404) throw new Error(Articles.Ports.MetatagsScraperError.NotFound);
-    if (!response.ok) return {};
+    if (!response.ok) return { kind: Articles.VO.ArticleKindEnum.article };
     if (!response.headers.get("content-type")?.includes("text/html")) {
       throw new Error(Articles.Ports.MetatagsScraperError.NotHtml);
     }
@@ -27,7 +27,7 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
     const tags = new Map<string, string>();
 
     new HTMLRewriter()
-      .on('meta[property="og:title"], meta[property="og:description"]', {
+      .on('meta[property="og:title"], meta[property="og:description"], meta[property="og:type"]', {
         element(element) {
           const property = element.getAttribute("property");
           const content = element.getAttribute("content");
@@ -53,6 +53,9 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         ArticleDescriptionMax,
       ),
       readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
+      kind: tags.get("og:type")?.startsWith("video.")
+        ? Articles.VO.ArticleKindEnum.video
+        : Articles.VO.ArticleKindEnum.article,
     };
   }
 

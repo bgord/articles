@@ -1,6 +1,7 @@
 // cSpell:ignore oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as Articles from "+articles";
 import { MetatagsScraperYoutubeAdapter } from "+infra/adapters/articles/metatags-scraper-youtube.adapter";
 import * as mocks from "./mocks";
 
@@ -12,7 +13,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle });
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
     expect(fetch).toHaveBeenCalledWith(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(mocks.articleYoutubeVideoUrl.get())}&format=json`,
       undefined,
@@ -24,7 +25,23 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrlWithoutWww);
 
-    expect(result).toEqual({ title: mocks.articleTitle });
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
+  });
+
+  test("happy path - shorts", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembed));
+
+    const result = await adapter.scrape(mocks.articleYoutubeShortsUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
+  });
+
+  test("happy path - not a video type", async () => {
+    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.articleYoutubeOembedNotVideo));
+
+    const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("title too long", async () => {
@@ -32,7 +49,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("blank title", async () => {
@@ -40,7 +57,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("oembed invalid", async () => {
@@ -48,7 +65,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed not json", async () => {
@@ -56,7 +73,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed server error", async () => {
@@ -64,7 +81,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed fetch error", async () => {
@@ -72,7 +89,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("not a video", async () => {
@@ -80,7 +97,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeHandleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -89,7 +106,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
     expect(fetch).not.toHaveBeenCalled();
   });
 });

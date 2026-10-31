@@ -14,7 +14,22 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle, description: mocks.articleDescription });
+    expect(result).toEqual({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
+  });
+
+  test("happy path - video", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlVideo, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("happy path - without metatags", async () => {
@@ -25,7 +40,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: undefined, description: undefined });
+    expect(result).toEqual({ title: undefined, description: undefined, kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("happy path - blank metatags", async () => {
@@ -36,7 +51,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: undefined, description: undefined });
+    expect(result).toEqual({ title: undefined, description: undefined, kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("happy path - reading time", async () => {
@@ -51,6 +66,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
       title: undefined,
       description: undefined,
       readingTime: mocks.articleReadingTime,
+      kind: Articles.VO.ArticleKindEnum.article,
     });
   });
 
@@ -62,7 +78,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: undefined, description: undefined });
+    expect(result).toEqual({ title: undefined, description: undefined, kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("happy path - clipped", async () => {
@@ -76,6 +92,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     expect(result).toEqual({
       title: v.parse(Articles.VO.ArticleTitle, "a".repeat(256)),
       description: v.parse(Articles.VO.ArticleDescription, "b".repeat(1024)),
+      kind: Articles.VO.ArticleKindEnum.article,
     });
   });
 
@@ -90,6 +107,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     expect(result).toEqual({
       title: v.parse(Articles.VO.ArticleTitle, "Cats & dogs"),
       description: v.parse(Articles.VO.ArticleDescription, 'It\'s "fine"'),
+      kind: Articles.VO.ArticleKindEnum.article,
     });
   });
 
@@ -104,6 +122,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
     expect(result).toEqual({
       title: v.parse(Articles.VO.ArticleTitle, "© 2026 — �"),
       description: undefined,
+      kind: Articles.VO.ArticleKindEnum.article,
     });
   });
 
@@ -129,7 +148,7 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("fetch error", async () => {
@@ -139,6 +158,6 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 });

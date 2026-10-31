@@ -22,6 +22,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         title: true,
         description: true,
         readingTime: true,
+        kind: true,
         status: true,
         revision: true,
         createdAt: true,
@@ -82,7 +83,6 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         return {
           ...article,
           url: url.parts(),
-          kind: Articles.Services.ArticleKind.from(url),
           source: ArticleListSourceMapper.from(rssSource),
           favorite: favorite !== null,
           searchReveal: Articles.Services.ArticleArchiveSearchReveal.from(

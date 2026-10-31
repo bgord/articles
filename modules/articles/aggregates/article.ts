@@ -62,6 +62,7 @@ export class Article {
     title: VO.ArticleTitleType | undefined,
     description: VO.ArticleDescriptionType | undefined,
     readingTime: tools.IntegerPositiveType | undefined,
+    kind: VO.ArticleKindEnum,
     source: VO.ArticleSourceType,
     userId: Auth.VO.UserIdType,
     deps: Dependencies,
@@ -71,7 +72,7 @@ export class Article {
     const ArticleAddedEvent = bg.event(
       Events.ArticleAddedEvent,
       Article.getStream(articleId),
-      { articleId, url: url.get(), commentsUrl, title, description, readingTime, source, userId },
+      { articleId, url: url.get(), commentsUrl, title, description, readingTime, kind, source, userId },
       deps,
     );
 

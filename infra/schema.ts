@@ -7,6 +7,7 @@ import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleHostType } from "../modules/articles/value-objects/article-host";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
+import { ArticleKindEnum } from "../modules/articles/value-objects/article-kind";
 import { ArticleSourceTypeEnum } from "../modules/articles/value-objects/article-source-type";
 import { ArticleStatusEnum } from "../modules/articles/value-objects/article-status";
 import type { ArticleTitleType } from "../modules/articles/value-objects/article-title";
@@ -170,6 +171,10 @@ export const articles = sqliteTable(
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
     readingTime: integer("readingTime").$type<tools.IntegerPositiveType>(),
+    kind: text("kind", toEnumList(ArticleKindEnum))
+      .notNull()
+      .default(ArticleKindEnum.article)
+      .$type<ArticleKindEnum>(),
     source: text("source", toEnumList(ArticleSourceTypeEnum)).notNull().$type<ArticleSourceTypeEnum>(),
     sourceId: text("sourceId", { length: 36 }).$type<bg.UUIDType>(),
     status: text("status", toEnumList(ArticleStatusEnum)).notNull().$type<ArticleStatusEnum>(),

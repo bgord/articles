@@ -148,7 +148,6 @@ modules/
 │   ├── services
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
-│   │   ├── article-kind.ts
 │   │   ├── article-list-archive-actions.ts
 │   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
@@ -480,7 +479,8 @@ infra/
 │   │   ├── metatags-scraper-html-rewriter.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   ├── metatags-scraper-youtube.adapter.ts
-│   │   └── metatags-scraper.adapter.ts
+│   │   ├── metatags-scraper.adapter.ts
+│   │   └── youtube-video-url.ts
 │   ├── assessments
 │   │   ├── article-clickbait-repository.adapter.ts
 │   │   ├── article-interest-repository.adapter.ts
