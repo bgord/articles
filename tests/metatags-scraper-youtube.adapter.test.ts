@@ -33,7 +33,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("blank title", async () => {
@@ -41,7 +41,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed invalid", async () => {
@@ -49,7 +49,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed not json", async () => {
@@ -57,7 +57,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed server error", async () => {
@@ -65,7 +65,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("oembed fetch error", async () => {
@@ -73,7 +73,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 
   test("not a video", async () => {
@@ -81,7 +81,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeHandleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -90,7 +90,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
     expect(fetch).not.toHaveBeenCalled();
   });
 });

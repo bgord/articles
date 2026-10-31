@@ -70,6 +70,7 @@ export const handleArticleAddCommand =
       metatags.title,
       metatags.description,
       metatags.readingTime,
+      metatags.kind,
       command.payload.source,
       command.payload.userId,
       deps,

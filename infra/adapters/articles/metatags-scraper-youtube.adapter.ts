@@ -15,20 +15,20 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
     const { hostname, pathname } = new URL(url.get());
 
-    if (hostname.replace(/^www\./, "") !== "youtube.com" || pathname !== "/watch") return {};
+    if (hostname.replace(/^www\./, "") !== "youtube.com" || pathname !== "/watch") return { kind: Articles.VO.ArticleKindEnum.article };
 
     const response = await this.deps.WebPageFetcher.fetch(
       `${MetatagsScraperYoutubeAdapter.OEMBED}?url=${encodeURIComponent(url.get())}&format=json`,
     ).catch(() => null);
 
-    if (!response?.ok) return {};
+    if (!response?.ok) return { kind: Articles.VO.ArticleKindEnum.article };
 
     const oembed = v.safeParse(Oembed, await response.json().catch(() => null));
 
-    if (!oembed.success) return {};
+    if (!oembed.success) return { kind: Articles.VO.ArticleKindEnum.article };
 
     const title = v.safeParse(Articles.VO.ArticleTitle, oembed.output.title);
 
-    return title.success ? { title: title.output, kind: Articles.VO.ArticleKindEnum.video } : {};
+    return title.success ? { title: title.output, kind: Articles.VO.ArticleKindEnum.video } : { kind: Articles.VO.ArticleKindEnum.article };
   }
 }

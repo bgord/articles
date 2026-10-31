@@ -47,6 +47,6 @@ describe("MetatagsScraperCompositeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({});
+    expect(result).toEqual({ kind: Articles.VO.ArticleKindEnum.article });
   });
 });

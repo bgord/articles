@@ -16,9 +16,9 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
     const response = await this.deps.WebPageFetcher.fetch(url.get()).catch(() => null);
 
-    if (!response) return {};
+    if (!response) return { kind: Articles.VO.ArticleKindEnum.article };
     if (response.status === 404) throw new Error(Articles.Ports.MetatagsScraperError.NotFound);
-    if (!response.ok) return {};
+    if (!response.ok) return { kind: Articles.VO.ArticleKindEnum.article };
     if (!response.headers.get("content-type")?.includes("text/html")) {
       throw new Error(Articles.Ports.MetatagsScraperError.NotHtml);
     }
@@ -53,16 +53,10 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         ArticleDescriptionMax,
       ),
       readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
-      kind: this.kind(tags.get("og:type")),
+      kind: tags.get("og:type")?.startsWith("video.")
+        ? Articles.VO.ArticleKindEnum.video
+        : Articles.VO.ArticleKindEnum.article,
     };
-  }
-
-  private kind(type: string | undefined): Articles.VO.ArticleKindEnum | undefined {
-    if (type === undefined) return undefined;
-
-    return type.startsWith("video.")
-      ? Articles.VO.ArticleKindEnum.video
-      : Articles.VO.ArticleKindEnum.article;
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {

@@ -1,5 +1,5 @@
 // cSpell:ignore metatags
-import type * as Articles from "+articles";
+import * as Articles from "+articles";
 
 type Dependencies = { inner: ReadonlyArray<Articles.Ports.MetatagsScraperPort> };
 
@@ -7,12 +7,14 @@ export class MetatagsScraperCompositeAdapter implements Articles.Ports.MetatagsS
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
-    for (const scraper of this.deps.inner) {
-      const metatags = await scraper.scrape(url);
+    let metatags: Articles.Ports.MetatagsType = { kind: Articles.VO.ArticleKindEnum.article };
 
-      if (Object.values(metatags).some((value) => value !== undefined)) return metatags;
+    for (const scraper of this.deps.inner) {
+      metatags = await scraper.scrape(url);
+
+      if (metatags.title !== undefined) return metatags;
     }
 
-    return {};
+    return metatags;
   }
 }
