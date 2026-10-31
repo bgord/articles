@@ -8,6 +8,7 @@ export type MetatagsType = {
   title?: VO.ArticleTitleType;
   description?: VO.ArticleDescriptionType;
   readingTime?: tools.IntegerPositiveType;
+  kind?: VO.ArticleKindEnum;
 };
 
 export interface MetatagsScraperPort {

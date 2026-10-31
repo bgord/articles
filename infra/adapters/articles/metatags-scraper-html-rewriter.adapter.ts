@@ -27,7 +27,7 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
     const tags = new Map<string, string>();
 
     new HTMLRewriter()
-      .on('meta[property="og:title"], meta[property="og:description"]', {
+      .on('meta[property="og:title"], meta[property="og:description"], meta[property="og:type"]', {
         element(element) {
           const property = element.getAttribute("property");
           const content = element.getAttribute("content");
@@ -53,7 +53,16 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
         ArticleDescriptionMax,
       ),
       readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
+      kind: this.kind(tags.get("og:type")),
     };
+  }
+
+  private kind(type: string | undefined): Articles.VO.ArticleKindEnum | undefined {
+    if (type === undefined) return undefined;
+
+    return type.startsWith("video.")
+      ? Articles.VO.ArticleKindEnum.video
+      : Articles.VO.ArticleKindEnum.article;
   }
 
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {

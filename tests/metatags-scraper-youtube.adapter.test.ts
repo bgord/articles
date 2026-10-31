@@ -1,6 +1,7 @@
 // cSpell:ignore oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as Articles from "+articles";
 import { MetatagsScraperYoutubeAdapter } from "+infra/adapters/articles/metatags-scraper-youtube.adapter";
 import * as mocks from "./mocks";
 
@@ -12,7 +13,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle });
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
     expect(fetch).toHaveBeenCalledWith(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(mocks.articleYoutubeVideoUrl.get())}&format=json`,
       undefined,
@@ -24,7 +25,7 @@ describe("MetatagsScraperYoutubeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrlWithoutWww);
 
-    expect(result).toEqual({ title: mocks.articleTitle });
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("title too long", async () => {

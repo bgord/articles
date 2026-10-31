@@ -1,6 +1,7 @@
 // cSpell:ignore Oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as Articles from "+articles";
 import { MetatagsScraperCompositeAdapter } from "+infra/adapters/articles/metatags-scraper-composite.adapter";
 import { MetatagsScraperHtmlRewriterAdapter } from "+infra/adapters/articles/metatags-scraper-html-rewriter.adapter";
 import { MetatagsScraperYoutubeAdapter } from "+infra/adapters/articles/metatags-scraper-youtube.adapter";
@@ -21,7 +22,7 @@ describe("MetatagsScraperCompositeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleYoutubeVideoUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle });
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
@@ -32,7 +33,11 @@ describe("MetatagsScraperCompositeAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle, description: mocks.articleDescription });
+    expect(result).toEqual({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
   });
 
   test("happy path - without metatags", async () => {

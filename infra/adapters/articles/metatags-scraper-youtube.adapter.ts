@@ -29,6 +29,6 @@ export class MetatagsScraperYoutubeAdapter implements Articles.Ports.MetatagsScr
 
     const title = v.safeParse(Articles.VO.ArticleTitle, oembed.output.title);
 
-    return title.success ? { title: title.output } : {};
+    return title.success ? { title: title.output, kind: Articles.VO.ArticleKindEnum.video } : {};
   }
 }

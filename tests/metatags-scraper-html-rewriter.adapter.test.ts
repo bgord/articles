@@ -14,7 +14,22 @@ describe("MetatagsScraperHtmlRewriterAdapter", () => {
 
     const result = await adapter.scrape(mocks.articleUrl);
 
-    expect(result).toEqual({ title: mocks.articleTitle, description: mocks.articleDescription });
+    expect(result).toEqual({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
+  });
+
+  test("happy path - video", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlVideo, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.video });
   });
 
   test("happy path - without metatags", async () => {

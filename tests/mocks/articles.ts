@@ -247,7 +247,9 @@ export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },
 } satisfies Articles.Queries.ArticleArchiveResponse<ArticleListSource>;
 
-export const articleHtml = `<html><head><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
+export const articleHtml = `<html><head><meta property="og:type" content="article"><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
+
+export const articleHtmlVideo = `<html><head><meta property="og:type" content="video.other"><meta property="og:title" content="${articleTitle}"></head><body></body></html>`;
 
 export const articleHtmlWithoutMetatags = "<html><head><title>Untitled</title></head><body></body></html>";
 
