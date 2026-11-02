@@ -25,8 +25,8 @@ export class SourceFeedProber {
   // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
-    const { origin } = new URL(event.payload.url);
-    const host = Articles.VO.ArticleUrl.fromValue(event.payload.url).host();
+    const { origin, hostname } = new URL(event.payload.url);
+    const host = v.parse(VO.SourceHost, hostname);
 
     if (await this.deps.SourceFeedProbes.exists(host)) return;
 

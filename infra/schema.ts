@@ -21,6 +21,7 @@ import { NewspaperFailureReasonOptions } from "../modules/newspapers/value-objec
 import type { NewspaperIdType } from "../modules/newspapers/value-objects/newspaper-id";
 import { NewspaperStatusEnum } from "../modules/newspapers/value-objects/newspaper-status";
 import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
+import type { SourceHostType } from "../modules/sources/value-objects/source-host";
 import type { SourceIdType } from "../modules/sources/value-objects/source-id";
 import { SourceStatusEnum } from "../modules/sources/value-objects/source-status";
 import type { SourceTitleType } from "../modules/sources/value-objects/source-title";
@@ -230,7 +231,7 @@ export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
 });
 
 export const sourceFeedProbes = sqliteTable("source_feed_probes", {
-  host: text("host").primaryKey(),
+  host: text("host").primaryKey().$type<SourceHostType>(),
   feedUrl: text("feedUrl").$type<SourceUrlType>(),
   checkedAt: timestamp("checkedAt").notNull(),
 });
