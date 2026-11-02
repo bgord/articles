@@ -7,7 +7,7 @@ import { SourceUrlParts } from "./source-url-parts";
 type SourceAddAvailabilityFacts = {
   host: Articles.VO.ArticleHostType;
   sourceUrls: ReadonlyArray<VO.SourceUrlType>;
-  hostsWithoutFeed: ReadonlyArray<string>;
+  hostsWithoutFeed: ReadonlyArray<VO.SourceHostType>;
 };
 
 export class SourceAddAvailability {

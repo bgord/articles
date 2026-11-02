@@ -37,10 +37,7 @@ describe("SourceAddAvailability", () => {
     const availability = new Sources.Services.SourceAddAvailability({
       host: mocks.articleUrl.host(),
       sourceUrls: [],
-      hostsWithoutFeed: [
-        mocks.articleListSourceRssAnotherHost.url.host,
-        mocks.articleUnreadListItem.url.host,
-      ],
+      hostsWithoutFeed: [mocks.articleListSourceRssAnotherHost.url.host, mocks.sourceUrlParts.host],
     });
 
     expect(availability.calculate()).toEqual(mocks.actionUnavailable);
