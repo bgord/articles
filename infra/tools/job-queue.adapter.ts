@@ -39,6 +39,8 @@ type Dependencies = {
   SourceCrawlFailures: Sources.Ports.SourceCrawlFailuresPort;
   SourceCrawlRejections: Sources.Ports.SourceCrawlRejectionsPort;
   SourceFeedTitles: Sources.Ports.SourceFeedTitlesPort;
+  FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
+  SourceFeedProbes: Sources.Ports.SourceFeedProbesPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
   GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
@@ -55,6 +57,7 @@ type AcceptedJob =
   | Notifications.Jobs.WeeklySummaryComposeJobType
   | Notifications.Jobs.UnreadReminderComposeJobType
   | Sources.Jobs.SourceCrawlJobType
+  | Sources.Jobs.SourceFeedProbeJobType
   | Newspapers.Jobs.NewspaperSendJobType
   | Assessments.Jobs.ArticleInterestPredictJobType
   | Assessments.Jobs.InterestModelTrainJobType
@@ -120,6 +123,16 @@ export async function createJobQueue(
         new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
       ]),
       handler: JobHandler.handle(Sources.JobHandlers.SourceCrawlJobHandler(deps)),
+    },
+    [Sources.Jobs.SOURCE_FEED_PROBE_JOB]: {
+      schema: Sources.Jobs.SourceFeedProbeJobSchema,
+      retry,
+      handler: JobHandler.handle(
+        Sources.JobHandlers.SourceFeedProbeJobHandler({
+          ...deps,
+          SourceUrlResolver: new Sources.Services.SourceUrlResolver(deps),
+        }),
+      ),
     },
     [Newspapers.Jobs.NEWSPAPER_SEND_JOB]: {
       schema: Newspapers.Jobs.NewspaperSendJobSchema,
