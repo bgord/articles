@@ -55,59 +55,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 304 })),
     });
 
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual({ items: [] });
-  });
-
-  test("conditional request", async () => {
-    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
-      new Response(mocks.sourceFeedRss, {
-        headers: { etag: mocks.sourceFeedEtag, "last-modified": mocks.sourceFeedLastModified },
-      }),
-    );
-    const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
-    await adapter.read(mocks.sourceUrl);
-    using fetch = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(null, { status: 304 }));
-
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual({
-      title: mocks.sourceFeedTitle,
-      items: [
-        {
-          url: mocks.sourceFeedItemUrl,
-          commentsUrl: mocks.sourceFeedItemCommentsUrl,
-          publishedAt: mocks.sourceFeedItemPublishedAt,
-        },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
-      ],
-    });
-    expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, {
-      headers: { "if-none-match": mocks.sourceFeedEtag, "if-modified-since": mocks.sourceFeedLastModified },
-    });
-  });
-
-  test("conditional request - no validators", async () => {
-    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRss));
-    const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
-    await adapter.read(mocks.sourceUrl);
-    using fetch = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(null, { status: 304 }));
-
-    const result = await adapter.read(mocks.sourceUrl);
-
-    expect(result).toEqual({
-      title: mocks.sourceFeedTitle,
-      items: [
-        {
-          url: mocks.sourceFeedItemUrl,
-          commentsUrl: mocks.sourceFeedItemCommentsUrl,
-          publishedAt: mocks.sourceFeedItemPublishedAt,
-        },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
-      ],
-    });
-    expect(fetch).toHaveBeenCalledWith(mocks.sourceUrl, { headers: {} });
+    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
   test("not a feed", async () => {

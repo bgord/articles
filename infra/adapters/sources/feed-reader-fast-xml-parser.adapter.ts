@@ -18,22 +18,12 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     isArray: (name) => ["item", "entry", "link"].includes(name),
   });
 
-  private readonly cache = new Map<
-    Sources.VO.SourceUrlType,
-    { validators: Record<string, string>; feed: Sources.Ports.FeedType }
-  >();
-
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.FeedType> {
-    const cached = this.cache.get(url);
-    const response = await this.deps.WebPageFetcher.fetch(url, { headers: cached?.validators }).catch(
-      (error) => {
-        throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
-      },
-    );
-
-    if (response.status === 304) return cached?.feed ?? { items: [] };
+    const response = await this.deps.WebPageFetcher.fetch(url).catch((error) => {
+      throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
+    });
 
     if (!response.ok) {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: `HTTP ${response.status}` });
@@ -50,20 +40,7 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     for (const format of this.formats) {
       const feed = format.read(document);
 
-      if (!feed) continue;
-
-      const etag = response.headers.get("etag");
-      const lastModified = response.headers.get("last-modified");
-
-      this.cache.set(url, {
-        validators: {
-          ...(etag ? { "if-none-match": etag } : {}),
-          ...(lastModified ? { "if-modified-since": lastModified } : {}),
-        },
-        feed,
-      });
-
-      return feed;
+      if (feed) return feed;
     }
 
     throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: "Unknown feed format" });
