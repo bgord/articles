@@ -347,14 +347,16 @@ modules/
 │   │   ├── source-is-active.ts
 │   │   └── source-url-is-unique.ts
 │   ├── job-handlers
-│   │   └── source-crawl-job.handler.ts
+│   │   ├── source-crawl-job.handler.ts
+│   │   └── source-feed-probe-job.handler.ts
 │   ├── jobs
-│   │   └── SOURCE_CRAWL_JOB.ts
+│   │   ├── SOURCE_CRAWL_JOB.ts
+│   │   └── SOURCE_FEED_PROBE_JOB.ts
 │   ├── open-host-queries
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
-│   │   └── source-feed-prober.ts
+│   │   └── source-feed-probe-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
