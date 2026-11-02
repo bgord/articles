@@ -48,12 +48,22 @@ test.describe("Source - reader", () => {
         exact: true,
       }),
     ).toHaveAttribute("href", fixtures.reader.sources.longUrl.url);
-    await expect(
-      page.getByRole("button", {
-        name: "Remove engineering.example-company-with-a-very-long-domain-name.com",
-        exact: true,
-      }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "More actions", exact: true })).toBeVisible();
+  });
+
+  test("refreshes the source", async ({ page }) => {
+    await page.goto(`/sources/${fixtures.reader.sources.healthy.id}`);
+    await page.route(`**/api/sources/${fixtures.reader.sources.healthy.id}`, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, title: "Simon Willison" } } });
+    });
+
+    await page.getByRole("button", { name: "More actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Refresh", exact: true }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Simon Willison", exact: true })).toBeVisible();
+    await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.healthy.id}`);
   });
 
   test("shows the source quality", async ({ page }) => {
@@ -282,7 +292,8 @@ test.describe("Source - reader", () => {
   test("keeps the source when removing is cancelled", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
-    await page.getByRole("button", { name: "Remove lobste.rs" }).click();
+    await page.getByRole("button", { name: "More actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Remove", exact: true }).click();
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toHaveAccessibleDescription(
       "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
@@ -299,7 +310,8 @@ test.describe("Source - reader", () => {
     await page.route("**/api/sources/*/remove", (route) => route.fulfill({ status: 500 }));
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
-    await page.getByRole("button", { name: "Remove lobste.rs" }).click();
+    await page.getByRole("button", { name: "More actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Remove", exact: true }).click();
     await page
       .getByRole("dialog", { name: "Remove source" })
       .getByRole("button", { name: "Remove", exact: true })

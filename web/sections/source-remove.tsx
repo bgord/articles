@@ -5,25 +5,12 @@ import type { SourceListItem } from "../../modules/sources/queries/list-sources"
 import * as ui from "../components";
 import { sourcesRoute } from "../router";
 
-export function SourceRemove(props: SourceListItem & { onRemoved?: () => Promise<void> }) {
+type SourceRemoveProps = SourceListItem & { onRemoved?: () => Promise<void> };
+
+export function SourceRemove(props: SourceRemoveProps) {
   const t = bg.useTranslations();
-  const router = useRouter();
 
   const sourceRemove = bg.useToggle({ name: `source-remove-${props.id}` });
-
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch(`/api/sources/${props.id}/remove`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: bg.WeakETag.fromRevision(props.revision),
-      }),
-    onSuccess: async () => {
-      sourceRemove.disable();
-      await props.onRemoved?.();
-      await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
-    },
-  });
 
   return (
     <>
@@ -39,34 +26,66 @@ export function SourceRemove(props: SourceListItem & { onRemoved?: () => Promise
         <Trash2 {...bg.Rhythm(14).times(1).style.square} />
       </ui.IconButton>
 
-      <ui.Dialog {...sourceRemove}>
-        <ui.DialogHeader>{t("source.remove.header")}</ui.DialogHeader>
-
-        <ui.DialogBody>
-          <ui.DialogInfo>{t("source.remove.info", { host: props.url.host })}</ui.DialogInfo>
-          <ui.DialogStatus />
-        </ui.DialogBody>
-
-        <form
-          aria-busy={mutation.isLoading}
-          data-stack="y"
-          onSubmit={mutation.handleSubmit}
-          {...ui.Gap.stack}
-        >
-          {mutation.isError && <ui.DialogError>{t("source.remove.error")}</ui.DialogError>}
-
-          <ui.DialogFooter disabled={mutation.isLoading} onCancel={sourceRemove.disable}>
-            <button
-              className="c-button"
-              data-variant="destructive"
-              disabled={mutation.isLoading}
-              type="submit"
-            >
-              {t("source.remove.cta")}
-            </button>
-          </ui.DialogFooter>
-        </form>
-      </ui.Dialog>
+      <SourceRemoveDialog {...props} {...sourceRemove} />
     </>
+  );
+}
+
+export function SourceRemoveMenuItem(props: SourceRemoveProps) {
+  const t = bg.useTranslations();
+
+  const sourceRemove = bg.useToggle({ name: `source-remove-${props.id}` });
+
+  return (
+    <>
+      <bg.MenuItem aria-haspopup="dialog" onClick={sourceRemove.enable} tone="danger">
+        <Trash2 data-size="sm" />
+        {t("source.remove.cta")}
+      </bg.MenuItem>
+
+      <SourceRemoveDialog {...props} {...sourceRemove} />
+    </>
+  );
+}
+
+function SourceRemoveDialog(props: SourceRemoveProps & bg.UseToggleReturnType) {
+  const t = bg.useTranslations();
+  const router = useRouter();
+
+  const { toggle: sourceRemove, rest: source } = bg.extractUseToggle(props);
+
+  const mutation = bg.useMutation({
+    perform: () =>
+      fetch(`/api/sources/${source.id}/remove`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: bg.WeakETag.fromRevision(source.revision),
+      }),
+    onSuccess: async () => {
+      sourceRemove.disable();
+      await source.onRemoved?.();
+      await router.invalidate({ filter: (match) => match.routeId === sourcesRoute.id, sync: true });
+    },
+  });
+
+  return (
+    <ui.Dialog {...sourceRemove}>
+      <ui.DialogHeader>{t("source.remove.header")}</ui.DialogHeader>
+
+      <ui.DialogBody>
+        <ui.DialogInfo>{t("source.remove.info", { host: source.url.host })}</ui.DialogInfo>
+        <ui.DialogStatus />
+      </ui.DialogBody>
+
+      <form aria-busy={mutation.isLoading} data-stack="y" onSubmit={mutation.handleSubmit} {...ui.Gap.stack}>
+        {mutation.isError && <ui.DialogError>{t("source.remove.error")}</ui.DialogError>}
+
+        <ui.DialogFooter disabled={mutation.isLoading} onCancel={sourceRemove.disable}>
+          <button className="c-button" data-variant="destructive" disabled={mutation.isLoading} type="submit">
+            {t("source.remove.cta")}
+          </button>
+        </ui.DialogFooter>
+      </form>
+    </ui.Dialog>
   );
 }

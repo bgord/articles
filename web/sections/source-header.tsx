@@ -1,7 +1,9 @@
+import * as bg from "@bgord/ui";
 import { Rss } from "lucide-react";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceRemove } from "./source-remove";
+import { SourceRefresh } from "./source-refresh";
+import { SourceRemoveMenuItem } from "./source-remove";
 import { SourceUrl } from "./source-url";
 
 export function SourceHeader() {
@@ -38,13 +40,23 @@ export function SourceHeader() {
             title={source.data.url.full}
             {...ui.Gap.inline}
           >
-            <Rss data-size="xs" />
+            <Rss data-shrink="0" data-size="xs" />
             <span data-transform="truncate">{source.data.url.full}</span>
           </ui.ExternalLink>
         )}
       </div>
 
-      <SourceRemove {...source.data} onRemoved={() => navigate({ to: "/sources" })} />
+      <bg.Menu data-self="baseline" name="source-menu">
+        <ui.MenuTrigger />
+
+        <bg.MenuContent>
+          <SourceRefresh />
+
+          <bg.MenuSeparator />
+
+          <SourceRemoveMenuItem {...source.data} onRemoved={() => navigate({ to: "/sources" })} />
+        </bg.MenuContent>
+      </bg.Menu>
     </div>
   );
 }

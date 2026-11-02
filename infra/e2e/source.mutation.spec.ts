@@ -9,7 +9,8 @@ test.describe("Source - reader-source-mutation", () => {
   test("removes the source from its page", async ({ page }) => {
     await page.goto(`/sources/${fixtures.readerSourceMutation.sources.sparse.id}`);
 
-    await page.getByRole("button", { name: "Remove jvns.ca" }).click();
+    await page.getByRole("button", { name: "More actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Remove", exact: true }).click();
     await page
       .getByRole("dialog", { name: "Remove source" })
       .getByRole("button", { name: "Remove", exact: true })

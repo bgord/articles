@@ -20,6 +20,7 @@ export * from "./logo";
 export * from "./logo-mark";
 export * from "./logout";
 export * from "./main";
+export * from "./menu";
 export * from "./navigation-progress";
 export * from "./search-input";
 export * from "./select";
