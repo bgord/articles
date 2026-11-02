@@ -42,5 +42,5 @@ export async function addSourceCrawlFailure(di: BootstrapType, sourceId: string,
 }
 
 export async function addSourceFeedProbeWithoutFeed(di: BootstrapType, host: string) {
-  await di.Adapters.Sources.SourceFeedProbes.record(host, null);
+  await di.Adapters.Sources.SourceFeedProbes.record(v.parse(Sources.VO.SourceHost, host), null);
 }

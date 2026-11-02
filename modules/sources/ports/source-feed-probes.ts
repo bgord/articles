@@ -1,6 +1,6 @@
 import type * as VO from "+sources/value-objects";
 
 export interface SourceFeedProbesPort {
-  exists(host: string): Promise<boolean>;
-  record(host: string, feedUrl: VO.SourceUrlType | null): Promise<void>;
+  exists(host: VO.SourceHostType): Promise<boolean>;
+  record(host: VO.SourceHostType, feedUrl: VO.SourceUrlType | null): Promise<void>;
 }

@@ -9,13 +9,13 @@ type Dependencies = { Clock: bg.ClockPort };
 class SourceFeedProbesDrizzle implements Sources.Ports.SourceFeedProbesPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async exists(host: string): Promise<boolean> {
+  async exists(host: Sources.VO.SourceHostType): Promise<boolean> {
     const count = await db.$count(Schema.sourceFeedProbes, eq(Schema.sourceFeedProbes.host, host));
 
     return count > 0;
   }
 
-  async record(host: string, feedUrl: Sources.VO.SourceUrlType | null): Promise<void> {
+  async record(host: Sources.VO.SourceHostType, feedUrl: Sources.VO.SourceUrlType | null): Promise<void> {
     const checkedAt = this.deps.Clock.now().ms;
 
     await db
