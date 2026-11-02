@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import * as Sources from "+sources";
+import type * as Sources from "+sources";
 
 type Dependencies = { ListSourceSuggestionsQuery: Sources.Queries.ListSourceSuggestions };
 
@@ -10,5 +10,5 @@ export const SourceSuggestionList =
 
     const suggestions = await deps.ListSourceSuggestionsQuery.execute(userId);
 
-    return Response.json(Sources.Services.SourceSuggestions.rank(suggestions));
+    return Response.json(suggestions);
   };

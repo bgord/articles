@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "6a4c7255-ef7c-4425-9fb5-a22469be9840",
+  "id": "fa11cc56-da58-408d-bc3f-ad80fc719614",
   "prevId": "88053420-2cef-4d29-8106-79fc2019d58c",
   "tables": {
     "accounts": {
@@ -852,20 +852,6 @@
         "feedUrl": {
           "name": "feedUrl",
           "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "read": {
-          "name": "read",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "considered": {
-          "name": "considered",
-          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false

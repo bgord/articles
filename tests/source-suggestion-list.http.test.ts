@@ -22,7 +22,6 @@ describe(`GET ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Sources.ListSourceSuggestionsQuery, "execute").mockResolvedValue([
         mocks.sourceSuggestion,
-        mocks.sourceSuggestionHigherReadShare,
       ]),
     );
 
@@ -30,6 +29,6 @@ describe(`GET ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual([mocks.sourceSuggestionHigherReadShare, mocks.sourceSuggestion]);
+    expect(json).toEqual([mocks.sourceSuggestion]);
   });
 });

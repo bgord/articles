@@ -260,8 +260,6 @@ export const sourceSuggestions = sqliteTable(
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
     host: text("host").notNull().$type<SourceHostType>(),
     feedUrl: text("feedUrl").notNull().$type<SourceUrlType>(),
-    read: integer("read").notNull().$type<tools.IntegerNonNegativeType>(),
-    considered: integer("considered").notNull().$type<tools.IntegerNonNegativeType>(),
     status: text("status", toEnumList(SourceSuggestionStatusEnum))
       .notNull()
       .$type<SourceSuggestionStatusEnum>(),

@@ -32,9 +32,7 @@ export class SourceSuggestionSlots {
     );
 
     return selected
-      .flatMap(({ host, read, considered, feedUrl }) =>
-        feedUrl === null ? [] : [{ host, read, considered, feedUrl }],
-      )
+      .flatMap(({ host, feedUrl }) => (feedUrl === null ? [] : [{ host, feedUrl }]))
       .slice(0, this.open);
   }
 }

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import type * as Auth from "+auth";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
@@ -9,8 +9,6 @@ class ListSourceSuggestionsQueryDrizzle implements Sources.Queries.ListSourceSug
     return db
       .select({
         host: Schema.sourceSuggestions.host,
-        read: Schema.sourceSuggestions.read,
-        considered: Schema.sourceSuggestions.considered,
         feedUrl: Schema.sourceSuggestions.feedUrl,
       })
       .from(Schema.sourceSuggestions)
@@ -19,7 +17,8 @@ class ListSourceSuggestionsQueryDrizzle implements Sources.Queries.ListSourceSug
           eq(Schema.sourceSuggestions.userId, userId),
           eq(Schema.sourceSuggestions.status, Sources.VO.SourceSuggestionStatusEnum.pending),
         ),
-      );
+      )
+      .orderBy(desc(Schema.sourceSuggestions.createdAt));
   }
 }
 

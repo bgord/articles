@@ -659,16 +659,7 @@ export const sourceSuggestionFactsFull = {
 
 export const sourceSuggestion = {
   host: sourceIndirectHost,
-  read: tools.Int.nonNegative(2),
-  considered: tools.Int.nonNegative(4),
   feedUrl: sourcePageAtomUrl,
-} satisfies Sources.Queries.SourceSuggestion;
-
-export const sourceSuggestionHigherReadShare = {
-  host: sourceUnreadHost,
-  read: tools.Int.nonNegative(3),
-  considered: tools.Int.nonNegative(4),
-  feedUrl: sourceUrl,
 } satisfies Sources.Queries.SourceSuggestion;
 
 export const sourceSuggestionFactsUnprobed = {
