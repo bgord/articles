@@ -1,21 +1,24 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
+import { SourceFeedProbeJobSchema } from "../jobs/SOURCE_FEED_PROBE_JOB";
 import { SourceUrlParts } from "../services/source-url-parts";
-import type { SourceUrlResolver } from "../services/source-url-resolver";
 import * as VO from "../value-objects";
 
 type AcceptedEvent = Articles.Events.ArticleAddedEventType;
+type AcceptedJob = Sources.Jobs.SourceFeedProbeJobType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
   EventHandler: bg.EventHandlerStrategy;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
   SourceFeedProbes: Sources.Ports.SourceFeedProbesPort;
-  SourceUrlResolver: SourceUrlResolver;
 };
 
-export class SourceFeedProber {
+export class SourceFeedProbeScheduler {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
@@ -26,16 +29,12 @@ export class SourceFeedProber {
   // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
-    const origin = v.parse(VO.SourceUrl, new URL(event.payload.url).origin);
-    const { host } = SourceUrlParts.from(origin);
+    const url = v.parse(VO.SourceUrl, new URL(event.payload.url).origin);
 
-    if (await this.deps.SourceFeedProbes.exists(host)) return;
+    if (await this.deps.SourceFeedProbes.exists(SourceUrlParts.from(url).host)) return;
 
-    try {
-      const url = await this.deps.SourceUrlResolver.resolve(origin);
-      await this.deps.SourceFeedProbes.record(host, url);
-    } catch {
-      await this.deps.SourceFeedProbes.record(host, null);
-    }
+    const job = bg.job(SourceFeedProbeJobSchema, { url }, this.deps);
+
+    await this.deps.JobDispatcher.enqueue(job);
   }
 }

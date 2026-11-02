@@ -47,6 +47,8 @@ export async function bootstrap() {
     SourceCrawlFailures: Sources.SourceCrawlFailures,
     SourceCrawlRejections: Sources.SourceCrawlRejections,
     SourceFeedTitles: Sources.SourceFeedTitles,
+    FeedLinkDiscoverer: Sources.FeedLinkDiscoverer,
+    SourceFeedProbes: Sources.SourceFeedProbes,
     ArticleContentReader: Newspapers.ArticleContentReader,
     GetNewspaperToSendQuery: Newspapers.GetNewspaperToSendQuery,
     NewspaperDeliveryEmailOHQ: Preferences.NewspaperDeliveryEmailOHQ,
