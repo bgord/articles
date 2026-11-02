@@ -149,12 +149,26 @@ test.describe("Shortcuts - reader", () => {
     await page.keyboard.press("j");
 
     await expect(second).toHaveAttribute("aria-current", "true");
+    await expect(second).toBeFocused();
     await expect(first).not.toHaveAttribute("aria-current");
 
     await page.keyboard.press("k");
 
     await expect(first).toHaveAttribute("aria-current", "true");
+    await expect(first).toBeFocused();
     await expect(second).not.toHaveAttribute("aria-current");
+  });
+
+  test("moves the focus from a row control to the archived article", async ({ page }) => {
+    const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+    const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
+
+    await page.goto("/archive");
+    await second.getByRole("button", { name: "Favorite" }).focus();
+
+    await page.keyboard.press("j");
+
+    await expect(first).toBeFocused();
   });
 
   test("jumps to the first and last archived articles", async ({ page }) => {

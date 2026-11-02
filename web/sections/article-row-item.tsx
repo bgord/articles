@@ -18,7 +18,15 @@ export function ArticleRowItem(
   const item = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    if (active) item.current?.scrollIntoView({ block: "center" });
+    const element = item.current;
+
+    if (!(active && element)) return;
+
+    element.scrollIntoView({ block: "center" });
+
+    if (element.parentElement?.contains(document.activeElement) || document.activeElement === document.body) {
+      element.focus({ preventScroll: true });
+    }
   }, [active]);
 
   return (
@@ -31,7 +39,8 @@ export function ArticleRowItem(
       data-bwb="hairline"
       data-stack="x"
       ref={item}
-      style={{ scrollMarginTop: "-100px" }}
+      style={{ outline: "none", scrollMarginTop: "-100px" }}
+      tabIndex={-1}
       title={t(ui.InterestRailTitle[article.cues.band], ui.InterestRailVariables(article.cues.interest))}
       {...rest}
     />
