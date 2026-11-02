@@ -24,7 +24,6 @@ import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/
 import type { SourceHostType } from "../modules/sources/value-objects/source-host";
 import type { SourceIdType } from "../modules/sources/value-objects/source-id";
 import { SourceStatusEnum } from "../modules/sources/value-objects/source-status";
-import { SourceSuggestionStatusEnum } from "../modules/sources/value-objects/source-suggestion-status";
 import type { SourceTitleType } from "../modules/sources/value-objects/source-title";
 import type { SourceUrlType } from "../modules/sources/value-objects/source-url";
 
@@ -254,17 +253,12 @@ export const titleBlacklist = sqliteTable(
   (table) => [primaryKey({ columns: [table.userId, table.token] })],
 );
 
-export const sourceSuggestions = sqliteTable(
-  "source_suggestions",
+export const sourceSuggestionDismissals = sqliteTable(
+  "source_suggestion_dismissals",
   {
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
     host: text("host").notNull().$type<SourceHostType>(),
-    feedUrl: text("feedUrl").notNull().$type<SourceUrlType>(),
-    status: text("status", toEnumList(SourceSuggestionStatusEnum))
-      .notNull()
-      .$type<SourceSuggestionStatusEnum>(),
     createdAt: timestamp("createdAt").notNull(),
-    updatedAt: timestamp("updatedAt").notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.host] })],
 );

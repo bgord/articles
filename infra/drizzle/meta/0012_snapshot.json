@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "fa11cc56-da58-408d-bc3f-ad80fc719614",
+  "id": "31ffce35-6af8-4473-949c-871504853577",
   "prevId": "88053420-2cef-4d29-8106-79fc2019d58c",
   "tables": {
     "accounts": {
@@ -832,8 +832,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "source_suggestions": {
-      "name": "source_suggestions",
+    "source_suggestion_dismissals": {
+      "name": "source_suggestion_dismissals",
       "columns": {
         "userId": {
           "name": "userId",
@@ -849,29 +849,8 @@
           "notNull": true,
           "autoincrement": false
         },
-        "feedUrl": {
-          "name": "feedUrl",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "createdAt": {
           "name": "createdAt",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "updatedAt": {
-          "name": "updatedAt",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
@@ -881,9 +860,9 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {
-        "source_suggestions_userId_host_pk": {
+        "source_suggestion_dismissals_userId_host_pk": {
           "columns": ["userId", "host"],
-          "name": "source_suggestions_userId_host_pk"
+          "name": "source_suggestion_dismissals_userId_host_pk"
         }
       },
       "uniqueConstraints": {},

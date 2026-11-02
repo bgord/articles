@@ -2,7 +2,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Articles from "+articles";
 import * as Sources from "+sources";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
@@ -13,8 +12,6 @@ const sourceStream = v.parse(bg.EventStream, `source_${sourceId}`);
 
 export const sourceUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/feed.xml");
 
-export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.example.com/feed.xml?format=atom");
-
 export const GenericSourceAddedEvent = {
   id: expectAnyId,
   correlationId,
@@ -24,11 +21,6 @@ export const GenericSourceAddedEvent = {
   commit,
   name: "SOURCE_ADDED_EVENT",
   payload: { sourceId, url: sourceUrl, userId },
-} satisfies Sources.Events.SourceAddedEventType;
-
-export const GenericSourceAddedEventWithWww = {
-  ...GenericSourceAddedEvent,
-  payload: { ...GenericSourceAddedEvent.payload, url: sourceUrlWithWww },
 } satisfies Sources.Events.SourceAddedEventType;
 
 export const GenericSourceRemovedEvent = {
@@ -358,6 +350,8 @@ export const sourceUrlParts = {
   initial: "E",
 } satisfies Sources.Services.SourceUrlPartsType;
 
+export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.example.com/feed.xml?format=atom");
+
 export const sourceUrlWithWwwParts = {
   full: sourceUrlWithWww,
   host: v.parse(Sources.VO.SourceHost, "example.com"),
@@ -505,184 +499,87 @@ export const sourceCadences = new Map([
 
 export const rareSources = new Set([sourceId]);
 
-export const sourceSuggestionHost = v.parse(Sources.VO.SourceHost, "example.com");
+export const sourceSuggestionHost = v.parse(Sources.VO.SourceHost, "suggested.example.org");
 
 export const sourceSuggestionCandidate = {
   host: sourceSuggestionHost,
-  indirect: tools.Int.nonNegative(5),
-  read: tools.Int.nonNegative(2),
-  considered: tools.Int.nonNegative(5),
-  feedUrl: sourceUrl,
+  feedUrl: sourcePageAtomUrl,
+  articles: sourceArticleCounts,
 } satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const sourceSuggestionCandidateHigherReadShare = {
-  host: v.parse(Sources.VO.SourceHost, "higher-read-share.example.com"),
-  indirect: tools.Int.nonNegative(6),
-  read: tools.Int.nonNegative(3),
-  considered: tools.Int.nonNegative(5),
-  feedUrl: sourceUrl,
-} satisfies Sources.Services.SourceSuggestionCandidate;
+export const sourceSuggestion = {
+  host: sourceSuggestionHost,
+  feedUrl: sourcePageAtomUrl,
+} satisfies Sources.Queries.SourceSuggestion;
 
-export const sourceSuggestionCandidateMoreRead = {
-  host: v.parse(Sources.VO.SourceHost, "more-read.example.com"),
-  indirect: tools.Int.nonNegative(10),
-  read: tools.Int.nonNegative(4),
-  considered: tools.Int.nonNegative(10),
-  feedUrl: sourceUrl,
-} satisfies Sources.Services.SourceSuggestionCandidate;
-
-export const sourceSuggestionCandidateFewIndirect = {
+export const sourceSuggestionCandidateFollowed = {
   ...sourceSuggestionCandidate,
-  indirect: tools.Int.nonNegative(4),
-  considered: tools.Int.nonNegative(4),
+  host: v.parse(Sources.VO.SourceHost, "example.com"),
 } satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const sourceSuggestionCandidateLowReadShare = {
+export const sourceSuggestionCandidateFewArticles = {
   ...sourceSuggestionCandidate,
-  indirect: tools.Int.nonNegative(6),
-  considered: tools.Int.nonNegative(6),
+  articles: {
+    total: tools.Int.nonNegative(4),
+    unread: tools.Int.nonNegative(0),
+    read: tools.Int.nonNegative(4),
+    delivered: tools.Int.nonNegative(0),
+  },
 } satisfies Sources.Services.SourceSuggestionCandidate;
 
 export const sourceSuggestionCandidateNothingConsidered = {
   ...sourceSuggestionCandidate,
-  read: tools.Int.nonNegative(0),
-  considered: tools.Int.nonNegative(0),
+  articles: {
+    total: tools.Int.nonNegative(5),
+    unread: tools.Int.nonNegative(5),
+    read: tools.Int.nonNegative(0),
+    delivered: tools.Int.nonNegative(0),
+  },
 } satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const sourceIndirectHost = v.parse(Sources.VO.SourceHost, "indirect.example.org");
-
-const sourceUnreadHost = v.parse(Sources.VO.SourceHost, "unread.example.net");
-
-const articleHostIndirect = v.parse(Articles.VO.ArticleHost, "indirect.example.org");
-
-const articleHostUnread = v.parse(Articles.VO.ArticleHost, "unread.example.net");
-
-export const sourceHosts = new Map([
-  [sourceId, v.parse(Sources.VO.SourceHost, "example.com")],
-  [anotherSourceId, v.parse(Sources.VO.SourceHost, "blog.another.example.com")],
-]);
-
-export const articleHostCounts = [
-  {
-    sourceId,
-    host: v.parse(Articles.VO.ArticleHost, "example.com"),
-    total: tools.Int.nonNegative(3),
-    unread: tools.Int.nonNegative(1),
-    read: tools.Int.nonNegative(1),
+export const sourceSuggestionCandidateLowQuality = {
+  ...sourceSuggestionCandidate,
+  articles: {
+    total: tools.Int.nonNegative(100),
+    unread: tools.Int.nonNegative(0),
+    read: tools.Int.nonNegative(39),
+    delivered: tools.Int.nonNegative(0),
   },
-  {
-    sourceId,
-    host: articleHostIndirect,
-    total: tools.Int.nonNegative(1),
+} satisfies Sources.Services.SourceSuggestionCandidate;
+
+export const sourceSuggestionCandidateAtThresholds = {
+  ...sourceSuggestionCandidate,
+  articles: {
+    total: tools.Int.nonNegative(5),
     unread: tools.Int.nonNegative(0),
     read: tools.Int.nonNegative(1),
+    delivered: tools.Int.nonNegative(1),
   },
-  {
-    sourceId: anotherSourceId,
-    host: v.parse(Articles.VO.ArticleHost, "blog.another.example.com"),
-    total: tools.Int.nonNegative(2),
-    unread: tools.Int.nonNegative(0),
-    read: tools.Int.nonNegative(0),
-  },
-  {
-    sourceId: anotherSourceId,
-    host: articleHostIndirect,
-    total: tools.Int.nonNegative(2),
-    unread: tools.Int.nonNegative(0),
-    read: tools.Int.nonNegative(1),
-  },
-  {
-    sourceId: null,
-    host: articleHostIndirect,
-    total: tools.Int.nonNegative(2),
-    unread: tools.Int.nonNegative(1),
-    read: tools.Int.nonNegative(0),
-  },
-  {
-    sourceId: null,
-    host: articleHostUnread,
-    total: tools.Int.nonNegative(1),
-    unread: tools.Int.nonNegative(1),
-    read: tools.Int.nonNegative(0),
-  },
-] satisfies Array<Articles.OHQ.ArticleHostCounts>;
+} satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const sourceFeeds = new Map([[sourceIndirectHost, sourcePageAtomUrl]]);
-
-export const sourceSuggestionCandidates = [
-  {
-    host: sourceIndirectHost,
-    indirect: tools.Int.nonNegative(5),
-    read: tools.Int.nonNegative(2),
-    considered: tools.Int.nonNegative(4),
-    feedUrl: sourcePageAtomUrl,
-  },
-  {
-    host: sourceUnreadHost,
-    indirect: tools.Int.nonNegative(1),
-    read: tools.Int.nonNegative(0),
-    considered: tools.Int.nonNegative(0),
-    feedUrl: null,
-  },
-] satisfies Array<Sources.Services.SourceSuggestionCandidate>;
-
-export const sourceSuggestionFacts = {
-  sources: [
-    { id: sourceId, url: sourceUrl },
-    { id: anotherSourceId, url: v.parse(Sources.VO.SourceUrl, "https://blog.another.example.com/rss") },
-  ],
-  feeds: sourceFeeds,
-  suggested: new Set(),
-  pending: tools.Int.nonNegative(0),
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
-export const sourceSuggestionFactsFollowed = {
-  ...sourceSuggestionFacts,
-  sources: [
-    ...sourceSuggestionFacts.sources,
-    {
-      id: v.parse(Sources.VO.SourceId, "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"),
-      url: v.parse(Sources.VO.SourceUrl, "https://indirect.example.org/feed"),
-    },
-  ],
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
-export const sourceSuggestionFactsSuggested = {
-  ...sourceSuggestionFacts,
-  suggested: new Set([sourceIndirectHost]),
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
-export const sourceSuggestionFactsFull = {
-  ...sourceSuggestionFacts,
-  pending: tools.Int.nonNegative(10),
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
-export const sourceSuggestion = {
-  host: sourceIndirectHost,
+export const sourceSuggestionCandidateHigherQuality = {
+  host: v.parse(Sources.VO.SourceHost, "higher-quality.example.org"),
   feedUrl: sourcePageAtomUrl,
-} satisfies Sources.Queries.SourceSuggestion;
+  articles: {
+    total: tools.Int.nonNegative(5),
+    unread: tools.Int.nonNegative(0),
+    read: tools.Int.nonNegative(4),
+    delivered: tools.Int.nonNegative(0),
+  },
+} satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const sourceSuggestionFactsUnprobed = {
-  ...sourceSuggestionFacts,
-  feeds: new Map(),
-} satisfies Sources.Queries.SourceSuggestionFacts;
+export const sourceSuggestionCandidateMoreKept = {
+  host: v.parse(Sources.VO.SourceHost, "more-kept.example.org"),
+  feedUrl: sourcePageAtomUrl,
+  articles: {
+    total: tools.Int.nonNegative(20),
+    unread: tools.Int.nonNegative(4),
+    read: tools.Int.nonNegative(8),
+    delivered: tools.Int.nonNegative(0),
+  },
+} satisfies Sources.Services.SourceSuggestionCandidate;
 
-export const articleHostCountsOverLimit = Array.from({ length: 11 }, (_, index) => ({
-  sourceId: null,
-  host: v.parse(Articles.VO.ArticleHost, `host-${index}.example.com`),
-  total: tools.Int.nonNegative(5),
-  unread: tools.Int.nonNegative(0),
-  read: tools.Int.nonNegative(5),
-})) satisfies Array<Articles.OHQ.ArticleHostCounts>;
-
-export const sourceSuggestionFactsOverLimit = {
-  ...sourceSuggestionFacts,
-  feeds: new Map(
-    articleHostCountsOverLimit.map((row) => [v.parse(Sources.VO.SourceHost, row.host), sourceUrl]),
-  ),
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
-export const sourceSuggestionFactsOverLimitAlmostFull = {
-  ...sourceSuggestionFactsOverLimit,
-  pending: tools.Int.nonNegative(9),
-} satisfies Sources.Queries.SourceSuggestionFacts;
+export const sourceSuggestionCandidatesOverLimit = Array.from({ length: 11 }, (_, index) => ({
+  ...sourceSuggestionCandidate,
+  host: v.parse(Sources.VO.SourceHost, `host-${index}.example.org`),
+})) satisfies Array<Sources.Services.SourceSuggestionCandidate>;

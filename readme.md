@@ -143,7 +143,6 @@ modules/
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
 │   │   ├── list-article-host-blacklist.ts
-│   │   ├── list-article-host-counts.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -359,8 +358,7 @@ modules/
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
-│   │   ├── source-feed-probe-scheduler.ts
-│   │   └── source-suggester.ts
+│   │   └── source-feed-probe-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
@@ -369,14 +367,13 @@ modules/
 │   │   ├── source-feed-probes.ts
 │   │   ├── source-feed-titles.ts
 │   │   ├── source-repository.ts
-│   │   └── source-suggestions.ts
+│   │   └── source-suggestion-dismissals.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
 │   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
 │   │   ├── list-source-cadences.ts
-│   │   ├── list-source-suggestion-facts.ts
 │   │   ├── list-source-suggestions.ts
 │   │   └── list-sources.ts
 │   ├── services
@@ -395,9 +392,6 @@ modules/
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
 │   │   ├── source-stats-window.ts
-│   │   ├── source-suggestion-candidates.ts
-│   │   ├── source-suggestion-eligibility.ts
-│   │   ├── source-suggestion-slots.ts
 │   │   ├── source-suggestions.ts
 │   │   ├── source-url-candidates.ts
 │   │   ├── source-url-parts.ts
@@ -412,7 +406,6 @@ modules/
 │       ├── source-host.validation.ts
 │       ├── source-id.ts
 │       ├── source-status.ts
-│       ├── source-suggestion-status.ts
 │       ├── source-title.ts
 │       ├── source-title.validation.ts
 │       ├── source-url.ts
@@ -491,7 +484,6 @@ infra/
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-host-blacklist.adapter.ts
-│   │   ├── list-article-host-counts.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
@@ -544,7 +536,6 @@ infra/
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
 │   │   ├── list-source-cadences.adapter.ts
-│   │   ├── list-source-suggestion-facts.adapter.ts
 │   │   ├── list-source-suggestions.adapter.ts
 │   │   ├── list-sources.adapter.ts
 │   │   ├── source-crawl-failures.adapter.ts
@@ -553,7 +544,7 @@ infra/
 │   │   ├── source-crawl-rejections.adapter.ts
 │   │   ├── source-feed-probes.adapter.ts
 │   │   ├── source-feed-titles.adapter.ts
-│   │   └── source-suggestions.adapter.ts
+│   │   └── source-suggestion-dismissals.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts

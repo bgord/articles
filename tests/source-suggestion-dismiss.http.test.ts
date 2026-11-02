@@ -42,19 +42,19 @@ describe(`POST ${url}`, async () => {
 
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using dismiss = spyOn(di.Adapters.Sources.SourceSuggestions, "dismiss").mockResolvedValue();
+    using dismiss = spyOn(di.Adapters.Sources.SourceSuggestionDismissals, "dismiss").mockResolvedValue();
 
     const response = await server.request(
       url,
       {
         method: "POST",
         headers: mocks.correlationIdHeaders,
-        body: JSON.stringify({ host: mocks.sourceIndirectHost }),
+        body: JSON.stringify({ host: mocks.sourceSuggestionHost }),
       },
       mocks.ip,
     );
 
     expect(response.status).toEqual(200);
-    expect(dismiss).toHaveBeenCalledWith(mocks.userId, mocks.sourceIndirectHost);
+    expect(dismiss).toHaveBeenCalledWith(mocks.userId, mocks.sourceSuggestionHost);
   });
 });
