@@ -7,7 +7,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class ListSourceSuggestionsQueryDrizzle implements Sources.Queries.ListSourceSuggestions {
-  async execute(userId: Auth.VO.UserIdType): Promise<Array<Sources.Queries.SourceSuggestion>> {
+  async execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<Sources.Queries.SourceSuggestion>> {
     const followed = await db
       .select({ url: Schema.sources.url })
       .from(Schema.sources)

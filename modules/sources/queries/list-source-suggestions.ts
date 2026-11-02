@@ -7,5 +7,5 @@ export type SourceSuggestion = {
 };
 
 export interface ListSourceSuggestions {
-  execute(userId: Auth.VO.UserIdType): Promise<Array<SourceSuggestion>>;
+  execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<SourceSuggestion>>;
 }
