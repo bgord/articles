@@ -168,6 +168,7 @@ export const articles = sqliteTable(
   {
     id: identifier<ArticleIdType>(),
     url: text("url").notNull().$type<ArticleUrlValueType>(),
+    host: text("host").notNull().$type<ArticleHostType>(),
     commentsUrl: text("commentsUrl").$type<ArticleUrlValueType>(),
     title: text("title").$type<ArticleTitleType>(),
     description: text("description").$type<ArticleDescriptionType>(),
@@ -196,6 +197,12 @@ export const articles = sqliteTable(
     ),
     index("articles_userId_url_idx").on(table.userId, table.url),
     index("articles_sourceId_createdAt_id_idx").on(table.sourceId, table.createdAt, table.id),
+    index("articles_userId_sourceId_host_status_idx").on(
+      table.userId,
+      table.sourceId,
+      table.host,
+      table.status,
+    ),
   ],
 );
 
