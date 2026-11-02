@@ -29,6 +29,7 @@ export function SourceRemove(props: SourceListItem & { onRemoved?: () => Promise
     <>
       <ui.IconButton
         aria-label={t("source.remove.title", { host: props.url.host })}
+        data-self="baseline"
         data-shrink="0"
         onClick={sourceRemove.enable}
         title={t("source.remove.title", { host: props.url.host })}
