@@ -535,7 +535,8 @@ infra/
 │   │   ├── source-crawl-rejections-noop.adapter.ts
 │   │   ├── source-crawl-rejections.adapter.ts
 │   │   ├── source-feed-probes.adapter.ts
-│   │   └── source-feed-titles.adapter.ts
+│   │   ├── source-feed-titles.adapter.ts
+│   │   └── web-page-fetcher-with-conditional-cache.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
