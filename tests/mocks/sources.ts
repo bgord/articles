@@ -345,7 +345,7 @@ export const sourceAlarmClickbaitHeavy = {
 
 export const sourceUrlParts = {
   full: sourceUrl,
-  host: "example.com",
+  host: v.parse(Sources.VO.SourceHost, "example.com"),
   path: "/feed.xml",
   initial: "E",
 } satisfies Sources.Services.SourceUrlPartsType;
@@ -354,7 +354,7 @@ export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.examp
 
 export const sourceUrlWithWwwParts = {
   full: sourceUrlWithWww,
-  host: "example.com",
+  host: v.parse(Sources.VO.SourceHost, "example.com"),
   path: "/feed.xml?format=atom",
   initial: "E",
 } satisfies Sources.Services.SourceUrlPartsType;
@@ -363,7 +363,7 @@ export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://blog.www.exa
 
 export const sourceUrlRootParts = {
   full: sourceUrlRoot,
-  host: "blog.www.example.com",
+  host: v.parse(Sources.VO.SourceHost, "blog.www.example.com"),
   path: "/",
   initial: "B",
 } satisfies Sources.Services.SourceUrlPartsType;
