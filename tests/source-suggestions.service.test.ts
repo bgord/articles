@@ -4,69 +4,65 @@ import * as mocks from "./mocks";
 
 describe("SourceSuggestions", () => {
   test("from - happy path", () => {
-    const result = Sources.Services.SourceSuggestions.from(
-      [mocks.sourceSuggestionCandidate],
-      [mocks.sourceUrl],
-    );
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFacts);
 
     expect(result).toEqual([mocks.sourceSuggestion]);
   });
 
   test("from - happy path - at thresholds", () => {
-    const result = Sources.Services.SourceSuggestions.from([mocks.sourceSuggestionCandidateAtThresholds], []);
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsAtThresholds);
 
     expect(result).toEqual([mocks.sourceSuggestion]);
   });
 
+  test("from - no feed", () => {
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsNoFeed);
+
+    expect(result).toEqual([]);
+  });
+
+  test("from - dismissed", () => {
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsDismissed);
+
+    expect(result).toEqual([]);
+  });
+
   test("from - followed", () => {
-    const result = Sources.Services.SourceSuggestions.from(
-      [mocks.sourceSuggestionCandidateFollowed],
-      [mocks.sourceUrlWithWww],
-    );
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsFollowed);
 
     expect(result).toEqual([]);
   });
 
   test("from - few articles", () => {
-    const result = Sources.Services.SourceSuggestions.from([mocks.sourceSuggestionCandidateFewArticles], []);
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsFewArticles);
 
     expect(result).toEqual([]);
   });
 
   test("from - nothing considered", () => {
-    const result = Sources.Services.SourceSuggestions.from(
-      [mocks.sourceSuggestionCandidateNothingConsidered],
-      [],
-    );
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsNothingConsidered);
 
     expect(result).toEqual([]);
   });
 
   test("from - low quality", () => {
-    const result = Sources.Services.SourceSuggestions.from([mocks.sourceSuggestionCandidateLowQuality], []);
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsLowQuality);
 
     expect(result).toEqual([]);
   });
 
   test("from - ranked", () => {
-    const result = Sources.Services.SourceSuggestions.from(
-      [
-        mocks.sourceSuggestionCandidate,
-        mocks.sourceSuggestionCandidateMoreKept,
-        mocks.sourceSuggestionCandidateHigherQuality,
-      ],
-      [],
-    );
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsRanked);
 
     expect(result.map((suggestion) => suggestion.host)).toEqual([
-      mocks.sourceSuggestionCandidateHigherQuality.host,
-      mocks.sourceSuggestionCandidateMoreKept.host,
-      mocks.sourceSuggestionCandidate.host,
+      mocks.sourceHostFactsHigherQuality.host,
+      mocks.sourceHostFactsMoreKept.host,
+      mocks.sourceHostFacts.host,
     ]);
   });
 
   test("from - limit", () => {
-    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionCandidatesOverLimit, []);
+    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsOverLimit);
 
     expect(result).toHaveLength(10);
   });

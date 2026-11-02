@@ -20,9 +20,9 @@ describe(`GET ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
-      spyOn(di.Adapters.Sources.ListSourceSuggestionsQuery, "execute").mockResolvedValue([
-        mocks.sourceSuggestion,
-      ]),
+      spyOn(di.Adapters.Sources.ListSourceSuggestionFactsQuery, "execute").mockResolvedValue(
+        mocks.sourceSuggestionFacts,
+      ),
     );
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);

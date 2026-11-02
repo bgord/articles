@@ -8,7 +8,7 @@ import { createGetSourceQuery } from "./get-source.adapter";
 import { GetSourceUrlForUserCountQuery } from "./get-source-url-for-user-count.adapter";
 import { ListActiveSourceIdsQuery } from "./list-active-source-ids.adapter";
 import { createListSourceCadencesQuery } from "./list-source-cadences.adapter";
-import { ListSourceSuggestionsQuery } from "./list-source-suggestions.adapter";
+import { ListSourceSuggestionFactsQuery } from "./list-source-suggestion-facts.adapter";
 import { createListSourcesQuery } from "./list-sources.adapter";
 import { createSourceCrawlFailures } from "./source-crawl-failures.adapter";
 import { createSourceCrawlRejections } from "./source-crawl-rejections.adapter";
@@ -35,7 +35,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     GetSourceUrlForUserCountQuery,
     ListActiveSourceIdsQuery,
     ListSourceCadencesQuery: createListSourceCadencesQuery(deps),
-    ListSourceSuggestionsQuery,
+    ListSourceSuggestionFactsQuery,
     ListSourcesQuery,
     SourceCrawlFailures: createSourceCrawlFailures(deps),
     SourceCrawlRejections: createSourceCrawlRejections(Env),

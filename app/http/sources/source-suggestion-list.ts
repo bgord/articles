@@ -1,14 +1,14 @@
 import type * as bg from "@bgord/bun";
-import type * as Sources from "+sources";
+import * as Sources from "+sources";
 
-type Dependencies = { ListSourceSuggestionsQuery: Sources.Queries.ListSourceSuggestions };
+type Dependencies = { ListSourceSuggestionFactsQuery: Sources.Queries.ListSourceSuggestionFacts };
 
 export const SourceSuggestionList =
   (deps: Dependencies): bg.EndpointPort =>
   async (context) => {
     const userId = context.identity.authenticatedUserId();
 
-    const suggestions = await deps.ListSourceSuggestionsQuery.execute(userId);
+    const facts = await deps.ListSourceSuggestionFactsQuery.execute(userId);
 
-    return Response.json(suggestions);
+    return Response.json(Sources.Services.SourceSuggestions.from(facts));
   };
