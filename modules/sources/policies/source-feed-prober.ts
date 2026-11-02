@@ -2,6 +2,7 @@ import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
+import { SourceUrlParts } from "../services/source-url-parts";
 import type { SourceUrlResolver } from "../services/source-url-resolver";
 import * as VO from "../value-objects";
 
@@ -25,13 +26,13 @@ export class SourceFeedProber {
   // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
-    const { origin, hostname } = new URL(event.payload.url);
-    const host = v.parse(VO.SourceHost, hostname);
+    const origin = v.parse(VO.SourceUrl, new URL(event.payload.url).origin);
+    const { host } = SourceUrlParts.from(origin);
 
     if (await this.deps.SourceFeedProbes.exists(host)) return;
 
     try {
-      const url = await this.deps.SourceUrlResolver.resolve(v.parse(VO.SourceUrl, origin));
+      const url = await this.deps.SourceUrlResolver.resolve(origin);
       await this.deps.SourceFeedProbes.record(host, url);
     } catch {
       await this.deps.SourceFeedProbes.record(host, null);
