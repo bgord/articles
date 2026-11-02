@@ -148,6 +148,11 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     SourcesCommandHandlers.handleSourceRemoveCommand({ ...deps, repo: Adapters.Sources.SourceRepository }),
   );
 
+  Tools.CommandBus.on(
+    SourcesCommands.SOURCE_SUGGESTION_DISMISS_COMMAND,
+    SourcesCommandHandlers.handleSourceSuggestionDismissCommand(Adapters.Sources),
+  );
+
   // Newspapers =============================================================
   Tools.CommandBus.on(
     NewspapersCommands.NEWSPAPER_SEND_COMMAND,

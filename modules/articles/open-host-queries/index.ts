@@ -9,3 +9,7 @@ export type GetArticleFactsOHQ = Queries.GetArticleFacts;
 export type GetFavoriteArticleCountOHQ = Queries.GetFavoriteArticleCount;
 
 export type GetUnreadArticleCountOHQ = Queries.GetUnreadArticleCount;
+
+export type ArticleHostCounts = Queries.ArticleHostCounts;
+
+export type ListArticleHostCountsOHQ = Queries.ListArticleHostCounts;

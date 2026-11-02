@@ -32,6 +32,12 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ...deps,
     SourceFeedProbes: Adapters.Sources.SourceFeedProbes,
   });
+  new Sources.Policies.SourceSuggester({
+    ...deps,
+    ...Adapters.Sources,
+    UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
+    ListArticleHostCountsOHQ: Adapters.Articles.ListArticleHostCountsQuery,
+  });
   new Newspapers.Policies.NewspaperArticleDeliverer(deps);
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
   new Assessments.Policies.ArticleClickbaitAssessmentScheduler(deps);

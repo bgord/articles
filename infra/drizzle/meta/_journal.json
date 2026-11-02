@@ -85,6 +85,13 @@
       "when": 1793643466293,
       "tag": "0011_silent_morlun",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1793645990559,
+      "tag": "0012_thick_warbound",
+      "breakpoints": true
     }
   ]
 }

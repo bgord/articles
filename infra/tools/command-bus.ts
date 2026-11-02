@@ -22,6 +22,7 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleHostBlacklistHostRemoveCommandType
   | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType
+  | SourcesCommands.SourceSuggestionDismissCommandType
   | NewspapersCommands.NewspaperSendCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {

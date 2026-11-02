@@ -57,5 +57,8 @@ export class SourcesProjector {
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     await db.delete(Schema.sources).where(eq(Schema.sources.userId, event.payload.userId));
+    await db
+      .delete(Schema.sourceSuggestions)
+      .where(eq(Schema.sourceSuggestions.userId, event.payload.userId));
   }
 }
