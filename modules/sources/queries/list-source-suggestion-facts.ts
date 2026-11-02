@@ -4,7 +4,7 @@ import type * as VO from "+sources/value-objects";
 
 export type SourceHostFacts = {
   host: VO.SourceHostType;
-  feedUrl: VO.SourceUrlType | null;
+  feedUrl: VO.SourceUrlType;
   articles: SourceArticleCounts;
 };
 

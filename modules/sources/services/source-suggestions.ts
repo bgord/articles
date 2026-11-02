@@ -21,8 +21,6 @@ export class SourceSuggestions {
       .filter((fact) => !followed.has(fact.host))
       .filter((fact) => fact.articles.total >= SourceSuggestions.MINIMUM_ARTICLES)
       .flatMap((fact) => {
-        if (fact.feedUrl === null) return [];
-
         const quality = new SourceQuality(fact.articles);
         const value = quality.value();
 

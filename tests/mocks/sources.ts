@@ -540,11 +540,6 @@ export const sourceSuggestionFacts = {
   dismissed: new Set(),
 } satisfies Sources.Queries.SourceSuggestionFacts;
 
-export const sourceSuggestionFactsNoFeed = {
-  ...sourceSuggestionFacts,
-  hosts: [{ ...sourceHostFacts, feedUrl: null }],
-} satisfies Sources.Queries.SourceSuggestionFacts;
-
 export const sourceSuggestionFactsDismissed = {
   ...sourceSuggestionFacts,
   dismissed: new Set([sourceSuggestionHost]),

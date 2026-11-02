@@ -15,12 +15,6 @@ describe("SourceSuggestions", () => {
     expect(result).toEqual([mocks.sourceSuggestion]);
   });
 
-  test("from - no feed", () => {
-    const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsNoFeed);
-
-    expect(result).toEqual([]);
-  });
-
   test("from - dismissed", () => {
     const result = Sources.Services.SourceSuggestions.from(mocks.sourceSuggestionFactsDismissed);
 
