@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { X } from "lucide-react";
+import { Undo2, X } from "lucide-react";
 import { useContext, useEffect } from "react";
 import * as ui from "../components";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
@@ -67,6 +67,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
           data-bs="solid"
           data-bw="hairline"
           data-mb="8"
+          data-md-pr="2"
           data-overflow="hidden"
           data-position="relative"
           data-shadow="lg"
@@ -79,7 +80,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
           {...ui.Gap.inline}
           {...swipe}
         >
-          <div data-cross="center" data-md-gap="1" data-stack="x" {...ui.Gap.cluster}>
+          <div data-cross="center" data-md-cross="start" data-md-gap="1" data-stack="x" {...ui.Gap.cluster}>
             <output aria-live="polite" data-grow="1" data-minw="0" data-stack="y">
               <span data-color="neutral-500" data-fs="xs">
                 {t(labels[props.kind])}
@@ -97,29 +98,49 @@ export function ArticleUndo(props: ArticleUndoEntry) {
               </span>
             </output>
 
-            <button
-              aria-busy={mutation.isLoading}
-              className="c-button"
-              data-md-px="2"
+            <div
+              data-cross="center"
+              data-md-dir="column-reverse"
               data-shrink="0"
-              data-variant="ghost"
-              disabled={mutation.isLoading}
-              onClick={() => mutation.mutate()}
-              type="button"
+              data-stack="x"
               {...ui.Gap.cluster}
             >
-              {t("article.undo.cta")}
-              <kbd data-md-disp="none">{ShortcutDefinitions.UndoArticle.keys}</kbd>
-            </button>
+              <button
+                aria-busy={mutation.isLoading}
+                className="c-button"
+                data-md-disp="none"
+                data-variant="ghost"
+                disabled={mutation.isLoading}
+                onClick={() => mutation.mutate()}
+                type="button"
+                {...ui.Gap.cluster}
+              >
+                {t("article.undo.cta")}
+                <kbd>{ShortcutDefinitions.UndoArticle.keys}</kbd>
+              </button>
 
-            <ui.IconButton
-              aria-label={t("app.close")}
-              data-md-disp="none"
-              onClick={undo.clear}
-              title={t("app.close")}
-            >
-              <X data-size="sm" />
-            </ui.IconButton>
+              <ui.IconButton
+                aria-busy={mutation.isLoading}
+                aria-label={t("article.undo.cta")}
+                data-disp="none"
+                data-md-disp="flex"
+                data-md-size="lg"
+                disabled={mutation.isLoading}
+                onClick={() => mutation.mutate()}
+                title={t("article.undo.cta")}
+              >
+                <Undo2 data-size="sm" />
+              </ui.IconButton>
+
+              <ui.IconButton
+                aria-label={t("app.close")}
+                data-md-size="lg"
+                onClick={undo.clear}
+                title={t("app.close")}
+              >
+                <X data-size="sm" />
+              </ui.IconButton>
+            </div>
           </div>
 
           {mutation.isError && (
