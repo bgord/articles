@@ -3,25 +3,24 @@ import * as Sources from "+sources";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("SourceFeedProber", async () => {
+describe("SourceFeedProbeJobHandler", async () => {
   const di = await bootstrap();
-  const policy = new Sources.Policies.SourceFeedProber({
-    ...di.Tools,
+  const handler = Sources.JobHandlers.SourceFeedProbeJobHandler({
     SourceFeedProbes: di.Adapters.Sources.SourceFeedProbes,
     SourceUrlResolver: new Sources.Services.SourceUrlResolver(di.Adapters.Sources),
   });
 
-  test("onArticleAddedEvent - already probed", async () => {
+  test("already probed", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "exists")).mockResolvedValue(true);
     const record = spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "record")).mockResolvedValue();
 
-    await policy.onArticleAddedEvent(mocks.GenericArticleAddedEvent);
+    await handler(mocks.GenericSourceFeedProbeJob);
 
     expect(record).not.toHaveBeenCalled();
   });
 
-  test("onArticleAddedEvent - feed", async () => {
+  test("feed", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "exists")).mockResolvedValue(false);
     spies
@@ -33,12 +32,12 @@ describe("SourceFeedProber", async () => {
     });
     const record = spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "record")).mockResolvedValue();
 
-    await policy.onArticleAddedEvent(mocks.GenericArticleAddedEvent);
+    await handler(mocks.GenericSourceFeedProbeJob);
 
-    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.url.host, mocks.sourceUrl);
+    expect(record).toHaveBeenCalledWith(mocks.sourceUrlParts.host, mocks.sourceUrl);
   });
 
-  test("onArticleAddedEvent - no feed", async () => {
+  test("no feed", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "exists")).mockResolvedValue(false);
     spies
@@ -46,8 +45,8 @@ describe("SourceFeedProber", async () => {
       .mockRejectedValue(new Error("source.feed.unreadable"));
     const record = spies.use(spyOn(di.Adapters.Sources.SourceFeedProbes, "record")).mockResolvedValue();
 
-    await policy.onArticleAddedEvent(mocks.GenericArticleAddedEvent);
+    await handler(mocks.GenericSourceFeedProbeJob);
 
-    expect(record).toHaveBeenCalledWith(mocks.articleUnreadListItem.url.host, null);
+    expect(record).toHaveBeenCalledWith(mocks.sourceUrlParts.host, null);
   });
 });

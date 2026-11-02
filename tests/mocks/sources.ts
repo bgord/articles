@@ -457,6 +457,17 @@ export const GenericSourceCrawlJob = {
   payload: { sourceId },
 } satisfies Sources.Jobs.SourceCrawlJobType;
 
+const sourceOriginUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
+
+export const GenericSourceFeedProbeJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "SOURCE_FEED_PROBE_JOB",
+  revision: revision.value,
+  payload: { url: sourceOriginUrl },
+} satisfies Sources.Jobs.SourceFeedProbeJobType;
+
 export const activeSource = {
   url: sourceUrl,
   userId,
