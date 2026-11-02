@@ -18,17 +18,22 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
     isArray: (name) => ["item", "entry", "link"].includes(name),
   });
 
-  private readonly validators = new Map<Sources.VO.SourceUrlType, Record<string, string>>();
+  private readonly cache = new Map<
+    Sources.VO.SourceUrlType,
+    { validators: Record<string, string>; feed: Sources.Ports.FeedType }
+  >();
 
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.FeedType> {
-    const headers = this.validators.get(url);
-    const response = await this.deps.WebPageFetcher.fetch(url, { headers }).catch((error) => {
-      throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
-    });
+    const cached = this.cache.get(url);
+    const response = await this.deps.WebPageFetcher.fetch(url, { headers: cached?.validators }).catch(
+      (error) => {
+        throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
+      },
+    );
 
-    if (response.status === 304) return { items: [] };
+    if (response.status === 304) return cached?.feed ?? { items: [] };
 
     if (!response.ok) {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: `HTTP ${response.status}` });
@@ -50,9 +55,12 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
       const etag = response.headers.get("etag");
       const lastModified = response.headers.get("last-modified");
 
-      this.validators.set(url, {
-        ...(etag ? { "if-none-match": etag } : {}),
-        ...(lastModified ? { "if-modified-since": lastModified } : {}),
+      this.cache.set(url, {
+        validators: {
+          ...(etag ? { "if-none-match": etag } : {}),
+          ...(lastModified ? { "if-modified-since": lastModified } : {}),
+        },
+        feed,
       });
 
       return feed;
