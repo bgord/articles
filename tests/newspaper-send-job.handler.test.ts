@@ -13,13 +13,42 @@ describe("NewspaperSendJobHandler", async () => {
       ...di.Adapters.System,
       ...di.Tools,
       ArticleContentReader: di.Adapters.Newspapers.ArticleContentReader,
-      GetNewspaperToSendQuery: di.Adapters.Newspapers.GetNewspaperToSendQuery,
+      GetNewspaperArticlesQuery: di.Adapters.Newspapers.GetNewspaperArticlesQuery,
       NewspaperDeliveryEmailOHQ: di.Adapters.Preferences.NewspaperDeliveryEmailOHQ,
+      repo: di.Adapters.Newspapers.NewspaperRepository,
     },
   );
 
-  test("newspaper not scheduled", async () => {
-    using _ = spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(null);
+  test("NewspaperExists", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await expect(() => handler(mocks.GenericNewspaperSendJob)).toThrow(
+      Newspapers.Invariants.NewspaperExists.error,
+    );
+
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("NewspaperIsScheduled - sent", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewspaperScheduledEvent,
+      mocks.GenericNewspaperSentEvent,
+    ]);
+    using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await handler(mocks.GenericNewspaperSendJob);
+
+    expect(read).not.toHaveBeenCalled();
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("NewspaperIsScheduled - failed", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewspaperScheduledEvent,
+      mocks.GenericNewspaperFailedEvent,
+    ]);
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
@@ -30,9 +59,9 @@ describe("NewspaperSendJobHandler", async () => {
   });
 
   test("NewspaperIsWithinReservationWindow", async () => {
-    using _ = spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-      mocks.newspaperToSendExpired,
-    );
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewspaperScheduledEventExpired,
+    ]);
     using read = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read");
     using send = spyOn(di.Adapters.System.Mailer, "send");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -55,9 +84,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("NewspaperDeliveryEmailIsSet", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(spyOn(di.Adapters.Preferences.NewspaperDeliveryEmailOHQ, "get").mockResolvedValue(null));
@@ -78,9 +108,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("NewspaperHasReadableArticles", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(
@@ -104,9 +135,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("mailer error", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(
@@ -136,9 +168,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("event store error - after mail sent", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(
@@ -162,9 +195,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("happy path", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(
@@ -194,9 +228,10 @@ describe("NewspaperSendJobHandler", async () => {
 
   test("happy path - unreadable article skipped", async () => {
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue([mocks.GenericNewspaperScheduledEvent]);
     spies.use(
-      spyOn(di.Adapters.Newspapers.GetNewspaperToSendQuery, "execute").mockResolvedValue(
-        mocks.newspaperToSend,
+      spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute").mockResolvedValue(
+        mocks.newspaperArticles,
       ),
     );
     spies.use(

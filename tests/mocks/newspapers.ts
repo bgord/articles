@@ -162,14 +162,10 @@ export const GenericNewspaperSendJob = {
   payload: { newspaperId },
 } satisfies Newspapers.Jobs.NewspaperSendJobType;
 
-export const newspaperToSend = {
-  userId,
-  createdAt: T0.ms,
-  articles: [
-    { articleId, url: articleUrl.get(), readingTime: readableArticleReadingTime },
-    { articleId: anotherArticleId, url: anotherArticleUrl, readingTime: articleReadingTime },
-  ],
-} satisfies Newspapers.Queries.NewspaperToSend;
+export const newspaperArticles = [
+  { articleId, url: articleUrl.get(), readingTime: readableArticleReadingTime },
+  { articleId: anotherArticleId, url: anotherArticleUrl, readingTime: articleReadingTime },
+] satisfies ReadonlyArray<Newspapers.Queries.NewspaperArticle>;
 
 export const newspaperMailTo = v.parse(tools.Email, "reader@kindle.com");
 
@@ -262,12 +258,10 @@ export const GenericNewspaperScheduledEvent = {
   payload: { newspaperId, articleIds: [articleId, anotherArticleId], userId },
 } satisfies Newspapers.Events.NewspaperScheduledEventType;
 
-const newspaperCreatedAtStalled = newspaperReservationWindowStart.ms;
-
-export const newspaperToSendExpired = {
-  ...newspaperToSend,
-  createdAt: newspaperCreatedAtStalled,
-} satisfies Newspapers.Queries.NewspaperToSend;
+export const GenericNewspaperScheduledEventExpired = {
+  ...GenericNewspaperScheduledEvent,
+  createdAt: newspaperReservationWindowStart.ms,
+} satisfies Newspapers.Events.NewspaperScheduledEventType;
 
 const scheduledNewspaperId = v.parse(Newspapers.VO.NewspaperId, "6b8d0f2a-4e3c-4a7f-9b1d-3a5c7e9f1b2d");
 

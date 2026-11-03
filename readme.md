@@ -282,7 +282,6 @@ modules/
 │   │   └── newspaper-repository.ts
 │   ├── queries
 │   │   ├── get-newspaper-articles.ts
-│   │   ├── get-newspaper-to-send.ts
 │   │   ├── get-reserved-article-count.ts
 │   │   ├── list-newspapers.ts
 │   │   └── newspaper-article.ts
@@ -532,7 +531,6 @@ infra/
 │   │   ├── article-content-reader-readability.adapter.ts
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-articles.adapter.ts
-│   │   ├── get-newspaper-to-send.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
 │   │   └── list-newspapers.adapter.ts
 │   ├── notifications

@@ -21,6 +21,7 @@ describe("Newspaper.build", async () => {
     );
 
     expect(newspaper.createdAt).toEqual(mocks.T0);
+    expect(newspaper.articleIds).toEqual([mocks.articleId, mocks.anotherArticleId]);
     expect(newspaper.pullEvents()).toEqual([]);
   });
 

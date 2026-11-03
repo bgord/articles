@@ -114,7 +114,7 @@ describe(`GET ${url}`, async () => {
       .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute"))
-      .mockResolvedValue(mocks.newspaperToSend.articles);
+      .mockResolvedValue(mocks.newspaperArticles);
     spies.use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read")).mockResolvedValue(null);
 
     const response = await server.request(
@@ -134,7 +134,7 @@ describe(`GET ${url}`, async () => {
       .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute"))
-      .mockResolvedValue(mocks.newspaperToSend.articles);
+      .mockResolvedValue(mocks.newspaperArticles);
     spies
       .use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read"))
       .mockResolvedValueOnce(mocks.readableArticle)
@@ -158,7 +158,7 @@ describe(`GET ${url}`, async () => {
       .mockResolvedValue(mocks.articleFacts);
     spies
       .use(spyOn(di.Adapters.Newspapers.GetNewspaperArticlesQuery, "execute"))
-      .mockResolvedValue(mocks.newspaperToSend.articles);
+      .mockResolvedValue(mocks.newspaperArticles);
     spies
       .use(spyOn(di.Adapters.Newspapers.ArticleContentReader, "read"))
       .mockResolvedValueOnce(mocks.readableArticle)

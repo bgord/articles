@@ -3,7 +3,6 @@ import * as Newspapers from "+newspapers";
 import type { EnvironmentResultType } from "+infra/env";
 import { createArticleContentReader } from "./article-content-reader.adapter";
 import { GetNewspaperArticlesQuery } from "./get-newspaper-articles.adapter";
-import { GetNewspaperToSendQuery } from "./get-newspaper-to-send.adapter";
 import { GetReservedArticleCountQuery } from "./get-reserved-article-count.adapter";
 import { ListNewspapersQuery } from "./list-newspapers.adapter";
 
@@ -19,7 +18,6 @@ export function createNewspapersAdapters(Env: EnvironmentResultType, deps: Depen
   return {
     ArticleContentReader: createArticleContentReader(Env, deps),
     GetNewspaperArticlesQuery,
-    GetNewspaperToSendQuery,
     GetReservedArticleCountQuery,
     ListNewspapersQuery,
     NewspaperRepository: new bg.EventSourcedRepositoryAdapter(

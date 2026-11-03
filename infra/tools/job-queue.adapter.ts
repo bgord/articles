@@ -22,8 +22,6 @@ type Dependencies = {
     | Notifications.Events.WeeklySummarySentEventType
     | Notifications.Events.WeeklySummarySkippedEventType
     | Notifications.Events.UnreadReminderSentEventType
-    | Newspapers.Events.NewspaperSentEventType
-    | Newspapers.Events.NewspaperFailedEventType
   >;
   GetWeeklySummaryStatusQuery: Notifications.Queries.GetWeeklySummaryStatus;
   WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
@@ -47,7 +45,8 @@ type Dependencies = {
   FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
   SourceFeedProbes: Sources.Ports.SourceFeedProbesPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
-  GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
+  GetNewspaperArticlesQuery: Newspapers.Queries.GetNewspaperArticles;
+  NewspaperRepository: Newspapers.Ports.NewspaperRepositoryPort;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
   InterestModel: Assessments.Ports.InterestModelPort;
@@ -149,7 +148,10 @@ export async function createJobQueue(
       schema: Newspapers.Jobs.NewspaperSendJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
       handler: JobHandler.handle(
-        Newspapers.JobHandlers.NewspaperSendJobHandler({ EMAIL_FROM: Env.EMAIL_FROM }, deps),
+        Newspapers.JobHandlers.NewspaperSendJobHandler(
+          { EMAIL_FROM: Env.EMAIL_FROM },
+          { ...deps, repo: deps.NewspaperRepository },
+        ),
       ),
     },
     [Assessments.Jobs.ARTICLE_INTEREST_PREDICT_JOB]: {

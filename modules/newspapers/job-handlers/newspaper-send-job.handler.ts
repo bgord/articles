@@ -3,15 +3,13 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
-import { NewspaperFailedEvent } from "../events/NEWSPAPER_FAILED_EVENT";
-import { NewspaperSentEvent } from "../events/NEWSPAPER_SENT_EVENT";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperHasReadableArticles } from "../invariants/newspaper-has-readable-articles";
+import { NewspaperIsScheduled } from "../invariants/newspaper-is-scheduled";
 import { NewspaperIsWithinReservationWindow } from "../invariants/newspaper-is-within-reservation-window";
 import { NewspaperComposer } from "../services/newspaper-composer";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
 import { NewspaperFailureReasonOptions } from "../value-objects/newspaper-failure-reason-options";
-import { NewspaperStream } from "../value-objects/newspaper-stream";
 
 const EXPECTED_FAILURES = [
   {
@@ -25,32 +23,27 @@ const EXPECTED_FAILURES = [
 type Config = { EMAIL_FROM: tools.EmailType };
 
 type Dependencies = {
-  EventStore: bg.EventStorePort<
-    Newspapers.Events.NewspaperSentEventType | Newspapers.Events.NewspaperFailedEventType
-  >;
-  IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   Logger: bg.LoggerPort;
   Mailer: bg.MailerPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
-  GetNewspaperToSendQuery: Newspapers.Queries.GetNewspaperToSend;
+  GetNewspaperArticlesQuery: Newspapers.Queries.GetNewspaperArticles;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
+  repo: Newspapers.Ports.NewspaperRepositoryPort;
 };
 
 export const NewspaperSendJobHandler =
   (config: Config, deps: Dependencies) =>
   async (job: Newspapers.Jobs.NewspaperSendJobType): Promise<void> => {
     const composer = new NewspaperComposer(deps);
-    const newspaper = await deps.GetNewspaperToSendQuery.execute(job.payload.newspaperId);
-    if (!newspaper) return;
+    const newspaper = await deps.repo.load(job.payload.newspaperId);
+    if (!NewspaperIsScheduled.passes({ status: newspaper.status })) return;
 
-    const stream = NewspaperStream.of(job.payload.newspaperId);
     let composition: Newspapers.Services.NewspaperComposition;
 
     try {
       NewspaperIsWithinReservationWindow.enforce({
-        createdAt: tools.Timestamp.fromValueSafe(newspaper.createdAt),
+        createdAt: newspaper.createdAt,
         start: new NewspaperReservationWindow(deps.Clock.now()).start(),
       });
 
@@ -59,8 +52,8 @@ export const NewspaperSendJobHandler =
       });
 
       composition = await composer.compose(
-        newspaper.articles,
-        tools.Timestamp.fromValueSafe(newspaper.createdAt),
+        await deps.GetNewspaperArticlesQuery.execute(newspaper.articleIds),
+        newspaper.createdAt,
       );
 
       deps.Logger.info({
@@ -108,32 +101,12 @@ export const NewspaperSendJobHandler =
         });
       }
 
-      await deps.EventStore.save([
-        bg.event(
-          NewspaperFailedEvent,
-          stream,
-          {
-            newspaperId: job.payload.newspaperId,
-            userId: newspaper.userId,
-            reason: expected?.reason ?? NewspaperFailureReasonOptions.unspecified,
-          },
-          deps,
-        ),
-      ]);
+      newspaper.fail(expected?.reason ?? NewspaperFailureReasonOptions.unspecified);
+      await deps.repo.save(newspaper);
 
       return;
     }
 
-    await deps.EventStore.save([
-      bg.event(
-        NewspaperSentEvent,
-        stream,
-        {
-          newspaperId: job.payload.newspaperId,
-          articleIds: [...composition.articleIds],
-          userId: newspaper.userId,
-        },
-        deps,
-      ),
-    ]);
+    newspaper.send(composition.articleIds);
+    await deps.repo.save(newspaper);
   };

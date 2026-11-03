@@ -26,8 +26,9 @@ export class Newspaper {
 
   readonly id: VO.NewspaperIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private status?: VO.NewspaperStatusEnum;
-  private userId!: Auth.VO.UserIdType;
+  status?: VO.NewspaperStatusEnum;
+  userId!: Auth.VO.UserIdType;
+  articleIds!: ReadonlyArray<ArticlesVO.ArticleIdType>;
   createdAt!: tools.Timestamp;
 
   private readonly pending: Array<NewspaperEventType> = [];
@@ -122,6 +123,7 @@ export class Newspaper {
       case Events.NEWSPAPER_SCHEDULED_EVENT: {
         this.status = VO.NewspaperStatusEnum.scheduled;
         this.userId = event.payload.userId;
+        this.articleIds = event.payload.articleIds;
         this.createdAt = tools.Timestamp.fromValueSafe(event.createdAt);
         break;
       }

@@ -16,7 +16,7 @@ describe("NewspaperComposer", async () => {
       .mockResolvedValueOnce(mocks.readableArticle)
       .mockResolvedValueOnce(mocks.anotherReadableArticle);
 
-    const composition = await composer.compose(mocks.newspaperToSend.articles, mocks.T0);
+    const composition = await composer.compose(mocks.newspaperArticles, mocks.T0);
 
     expect(composition).toEqual(mocks.newspaperComposition);
   });
@@ -28,7 +28,7 @@ describe("NewspaperComposer", async () => {
       .mockResolvedValueOnce(mocks.readableArticle)
       .mockResolvedValueOnce(null);
 
-    const composition = await composer.compose(mocks.newspaperToSend.articles, mocks.T0);
+    const composition = await composer.compose(mocks.newspaperArticles, mocks.T0);
 
     expect(composition).toEqual(mocks.newspaperCompositionPartial);
   });
@@ -36,7 +36,7 @@ describe("NewspaperComposer", async () => {
   test("happy path - no readable articles", async () => {
     using _ = spyOn(di.Adapters.Newspapers.ArticleContentReader, "read").mockResolvedValue(null);
 
-    const composition = await composer.compose(mocks.newspaperToSend.articles, mocks.T0);
+    const composition = await composer.compose(mocks.newspaperArticles, mocks.T0);
 
     expect(composition).toEqual(mocks.newspaperCompositionEmpty);
   });
