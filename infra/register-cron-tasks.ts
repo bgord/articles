@@ -22,6 +22,18 @@ export function registerCronTasks({ Tools, Adapters }: BootstrapType) {
   );
   Tools.CronScheduler.schedule(JobQueueWorker);
 
+  const NewspaperJobQueueWorker = CronTaskHandler.handle(
+    bg.JobQueueWorker(
+      {
+        label: "Newspaper job queue worker",
+        cron: bg.CronExpressionSchedules.EVERY_MINUTE,
+        limit: tools.Int.positive(5),
+      },
+      { JobQueue: Tools.NewspaperJobQueue },
+    ),
+  );
+  Tools.CronScheduler.schedule(NewspaperJobQueueWorker);
+
   const JobPrunerWorker = CronTaskHandler.handle(
     bg.JobPrunerWorker(
       {

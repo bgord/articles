@@ -32,7 +32,7 @@ export async function bootstrap() {
   const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
   const Assessments = createAssessmentsAdapters(Env, System);
 
-  const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
+  const { JobQueue, NewspaperJobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, {
     ...System,
     ...Tools,
     GetWeeklySummaryStatusQuery: Notifications.GetWeeklySummaryStatusQuery,
@@ -81,6 +81,7 @@ export async function bootstrap() {
       ...Tools,
       Auth: createShieldAuth(Env, { ...System, ...Tools, JobDispatcher }),
       JobQueue,
+      NewspaperJobQueue,
       JobDispatcher,
       JobQueueStatsProvider,
       JobPruner,

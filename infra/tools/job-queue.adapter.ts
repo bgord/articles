@@ -86,6 +86,7 @@ export async function createJobQueue(
   deps: Dependencies,
 ): Promise<{
   JobQueue: bg.JobQueuePort<AcceptedJob>;
+  NewspaperJobQueue: bg.JobQueuePort<AcceptedJob>;
   JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   JobQueueStatsProvider: bg.JobQueueStatsProviderPort;
   JobPruner: bg.JobPrunerPort;
@@ -177,17 +178,35 @@ export async function createJobQueue(
     },
   });
 
-  const inner = new bg.JobQueueAdapter<AcceptedJob>({
+  const claimer = new bg.JobClaimerSqliteAdapter({ db: store.db, ...deps });
+
+  const config = {
     registry,
     enqueuer: new bg.JobEnqueuerSqliteAdapter({ db: store.db, ...deps }),
-    claimer: new bg.JobClaimerSqliteAdapter({ db: store.db, ...deps }),
     completer: new bg.JobCompleterSqliteAdapter({ db: store.db }),
     failer: new bg.JobFailerSqliteAdapter({ db: store.db }),
     requeuer: new bg.JobRequeuerSqliteAdapter({ db: store.db, ...deps }),
     serializer: new bg.PayloadSerializerJsonAdapter(),
+  };
+
+  const inner = new bg.JobQueueAdapter<AcceptedJob>({
+    ...config,
+    claimer: {
+      claim: (names, limit) =>
+        claimer.claim(
+          names.filter((name) => name !== Newspapers.Jobs.NEWSPAPER_SEND_JOB),
+          limit,
+        ),
+    },
+  });
+
+  const newspaperInner = new bg.JobQueueAdapter<AcceptedJob>({
+    ...config,
+    claimer: { claim: (_names, limit) => claimer.claim([Newspapers.Jobs.NEWSPAPER_SEND_JOB], limit) },
   });
 
   const JobQueue = new bg.JobQueueWithLoggerAdapter<AcceptedJob>({ inner, ...deps });
+  const NewspaperJobQueue = new bg.JobQueueWithLoggerAdapter<AcceptedJob>({ inner: newspaperInner, ...deps });
 
   const EnvironmentJobQueue = {
     [bg.NodeEnvironmentEnum.local]: JobQueue,
@@ -196,8 +215,16 @@ export async function createJobQueue(
     [bg.NodeEnvironmentEnum.production]: JobQueue,
   }[Env.type];
 
+  const EnvironmentNewspaperJobQueue = {
+    [bg.NodeEnvironmentEnum.local]: NewspaperJobQueue,
+    [bg.NodeEnvironmentEnum.test]: new bg.JobQueueAdapterNoop<AcceptedJob>({ registry }),
+    [bg.NodeEnvironmentEnum.staging]: new bg.JobQueueAdapterNoop<AcceptedJob>({ registry }),
+    [bg.NodeEnvironmentEnum.production]: NewspaperJobQueue,
+  }[Env.type];
+
   return {
     JobQueue: EnvironmentJobQueue,
+    NewspaperJobQueue: EnvironmentNewspaperJobQueue,
     JobDispatcher: EnvironmentJobQueue,
 
     JobQueueStatsProvider: {
