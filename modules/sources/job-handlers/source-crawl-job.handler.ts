@@ -3,8 +3,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
+import { SourceCrawlSelection } from "../services/source-crawl-selection";
 import { SourceCrawlSummary } from "../services/source-crawl-summary";
-import { SourceCrawlWindow } from "../services/source-crawl-window";
 
 type Dependencies = {
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;
@@ -47,9 +47,7 @@ export const SourceCrawlJobHandler =
 
     if (feed.title) await deps.SourceFeedTitles.record(job.payload.sourceId, feed.title);
 
-    const items = feed.items.filter((item) =>
-      new SourceCrawlWindow(deps.Clock.now(), source.lastAddedAt).includes(item),
-    );
+    const items = SourceCrawlSelection.for(deps.Clock.now(), source.lastAddedAt).select(feed.items);
 
     const summary = new SourceCrawlSummary(feed.items.length, items.length);
 

@@ -6,37 +6,37 @@ describe("SourceCrawlSelectionNewestStrategy", () => {
   const strategy = new Sources.Services.SourceCrawlSelectionNewestStrategy(mocks.T0);
 
   test("happy path", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItem])).toEqual([mocks.sourceCrawlWindowItem]);
+    expect(strategy.select([mocks.sourceCrawlItem])).toEqual([mocks.sourceCrawlItem]);
   });
 
   test("happy path - older than lookback", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemTooOld])).toEqual([mocks.sourceCrawlWindowItemTooOld]);
+    expect(strategy.select([mocks.sourceCrawlItemTooOld])).toEqual([mocks.sourceCrawlItemTooOld]);
   });
 
   test("happy path - end of today", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemEndOfToday])).toEqual([
-      mocks.sourceCrawlWindowItemEndOfToday,
+    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([
+      mocks.sourceCrawlItemEndOfToday,
     ]);
   });
 
   test("happy path - newest first", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemOldest, mocks.sourceCrawlWindowItem])).toEqual([
-      mocks.sourceCrawlWindowItem,
-      mocks.sourceCrawlWindowItemOldest,
+    expect(strategy.select([mocks.sourceCrawlItemOldest, mocks.sourceCrawlItem])).toEqual([
+      mocks.sourceCrawlItem,
+      mocks.sourceCrawlItemOldest,
     ]);
   });
 
   test("happy path - limit", () => {
-    expect(strategy.select(mocks.sourceCrawlWindowItemsOverLimit)).toEqual(
-      mocks.sourceCrawlWindowItemsOverLimit.slice(0, 20),
+    expect(strategy.select(mocks.sourceCrawlItemsOverLimit)).toEqual(
+      mocks.sourceCrawlItemsOverLimit.slice(0, 20),
     );
   });
 
   test("tomorrow", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemTomorrow])).toEqual([]);
+    expect(strategy.select([mocks.sourceCrawlItemTomorrow])).toEqual([]);
   });
 
   test("undated", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemUndated])).toEqual([]);
+    expect(strategy.select([mocks.sourceCrawlItemUndated])).toEqual([]);
   });
 });

@@ -10,40 +10,40 @@ describe("SourceCrawlSelectionWindowStrategy", () => {
   );
 
   test("happy path", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItem])).toEqual([mocks.sourceCrawlWindowItem]);
+    expect(strategy.select([mocks.sourceCrawlItem])).toEqual([mocks.sourceCrawlItem]);
   });
 
   test("happy path - end of today", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemEndOfToday])).toEqual([
-      mocks.sourceCrawlWindowItemEndOfToday,
+    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([
+      mocks.sourceCrawlItemEndOfToday,
     ]);
   });
 
   test("happy path - within slack", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemWithinSlack])).toEqual([
-      mocks.sourceCrawlWindowItemWithinSlack,
+    expect(strategy.select([mocks.sourceCrawlItemWithinSlack])).toEqual([
+      mocks.sourceCrawlItemWithinSlack,
     ]);
   });
 
   test("happy path - oldest", () => {
-    expect(longAgoStrategy.select([mocks.sourceCrawlWindowItemOldest])).toEqual([
-      mocks.sourceCrawlWindowItemOldest,
+    expect(longAgoStrategy.select([mocks.sourceCrawlItemOldest])).toEqual([
+      mocks.sourceCrawlItemOldest,
     ]);
   });
 
   test("before last added", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemBeforeLastAdded])).toEqual([]);
+    expect(strategy.select([mocks.sourceCrawlItemBeforeLastAdded])).toEqual([]);
   });
 
   test("too old", () => {
-    expect(longAgoStrategy.select([mocks.sourceCrawlWindowItemTooOld])).toEqual([]);
+    expect(longAgoStrategy.select([mocks.sourceCrawlItemTooOld])).toEqual([]);
   });
 
   test("tomorrow", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemTomorrow])).toEqual([]);
+    expect(strategy.select([mocks.sourceCrawlItemTomorrow])).toEqual([]);
   });
 
   test("undated", () => {
-    expect(strategy.select([mocks.sourceCrawlWindowItemUndated])).toEqual([]);
+    expect(strategy.select([mocks.sourceCrawlItemUndated])).toEqual([]);
   });
 });

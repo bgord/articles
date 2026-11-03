@@ -408,42 +408,49 @@ export const sourceListItem = {
   lastAddedAt: T0.ms,
 } satisfies Sources.Queries.SourceListItem;
 
-export const sourceCrawlWindowItem = {
+export const sourceCrawlItem = {
   url: sourceFeedItemUrl,
   commentsUrl: sourceFeedItemCommentsUrl,
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemOldest = {
+export const sourceCrawlItemOldest = {
   url: sourceFeedItemUrl,
   publishedAt: T0.subtract(tools.Duration.Days(90)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemTooOld = {
+export const sourceCrawlItemTooOld = {
   url: sourceFeedItemUrl,
   publishedAt: T0.subtract(tools.Duration.Days(90)).subtract(tools.Duration.Ms(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemEndOfToday = {
+export const sourceCrawlItemEndOfToday = {
   url: sourceFeedItemUrl,
   publishedAt: tools.Day.fromTimestamp(T0).getEnd().ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemTomorrow = {
+export const sourceCrawlItemTomorrow = {
   url: sourceFeedItemUrl,
   publishedAt: tools.Day.fromTimestamp(T0).next().getStart().ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemUndated = { url: sourceFeedItemUrl } satisfies Sources.Ports.FeedItemType;
+export const sourceCrawlItemUndated = { url: sourceFeedItemUrl } satisfies Sources.Ports.FeedItemType;
 
 export const sourceLastAddedAt = T0.subtract(tools.Duration.Days(10)).ms;
 
-export const sourceCrawlWindowItemWithinSlack = {
+export const sourceLastAddedAtLongAgo = T0.subtract(tools.Duration.Days(200)).ms;
+
+export const sourceCrawlItemsOverLimit = Array.from({ length: 21 }, (_, index) => ({
+  url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(index * 30)).ms,
+})) satisfies ReadonlyArray<Sources.Ports.FeedItemType>;
+
+export const sourceCrawlItemWithinSlack = {
   url: sourceFeedItemUrl,
   publishedAt: T0.subtract(tools.Duration.Days(11)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemBeforeLastAdded = {
+export const sourceCrawlItemBeforeLastAdded = {
   url: sourceFeedItemUrl,
   publishedAt: T0.subtract(tools.Duration.Days(11)).subtract(tools.Duration.Ms(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
@@ -474,17 +481,22 @@ export const activeSource = {
   lastAddedAt: null,
 } satisfies Sources.Queries.ActiveSource;
 
-export const sourceCrawlWindowItemAnother = {
+export const activeSourceCrawled = {
+  ...activeSource,
+  lastAddedAt: sourceLastAddedAt,
+} satisfies Sources.Queries.ActiveSource;
+
+export const sourceCrawlItemAnother = {
   url: sourceFeedItemAnotherUrl,
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemInvalidUrl = {
+export const sourceCrawlItemInvalidUrl = {
   url: "not a url",
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
-export const sourceCrawlWindowItemInvalidCommentsUrl = {
+export const sourceCrawlItemInvalidCommentsUrl = {
   url: sourceFeedItemUrl,
   commentsUrl: "not a url",
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
