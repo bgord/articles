@@ -71,11 +71,11 @@ export function ArticleRowBody(
                 data-fs="xs"
                 data-hover-color="neutral-200"
                 data-minw="0"
-                data-transform="truncate"
+                data-stack="x"
                 href={article.url.full}
                 title={article.url.full}
               >
-                {article.url.full}
+                <span data-transform="truncate">{article.url.full}</span>
               </ui.ExternalLink>
 
               {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
