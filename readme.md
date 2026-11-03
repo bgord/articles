@@ -251,6 +251,8 @@ modules/
 │       └── user-id.ts
 ├── languages.ts
 ├── newspapers
+│   ├── aggregates
+│   │   └── newspaper.ts
 │   ├── command-handlers
 │   │   ├── handleNewspaperSendCommand.ts
 │   ├── commands
@@ -265,7 +267,9 @@ modules/
 │   │   ├── newspaper-articles-are-distinct.ts
 │   │   ├── newspaper-articles-are-not-reserved.ts
 │   │   ├── newspaper-delivery-email-is-set.ts
+│   │   ├── newspaper-exists.ts
 │   │   ├── newspaper-has-readable-articles.ts
+│   │   ├── newspaper-is-scheduled.ts
 │   │   └── newspaper-is-within-reservation-window.ts
 │   ├── job-handlers
 │   │   └── newspaper-send-job.handler.ts
@@ -275,6 +279,7 @@ modules/
 │   │   └── newspaper-article-deliverer.ts
 │   ├── ports
 │   │   ├── article-content-reader.ts
+│   │   └── newspaper-repository.ts
 │   ├── queries
 │   │   ├── get-newspaper-articles.ts
 │   │   ├── get-newspaper-to-send.ts

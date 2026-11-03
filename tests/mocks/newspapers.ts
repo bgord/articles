@@ -249,7 +249,7 @@ export const newspaperArticleIdsAboveMax = [
   "6e3c9d1b-5fa4-4a8d-8b47-0c1d4f5a6b7e",
   "7f4d0e2c-6ab5-4b9e-9c58-1d2e5a6b7c8f",
   "8a5e1f3d-7bc6-4caf-8d69-2e3f6b7c8d9a",
-];
+].map((articleId) => v.parse(Articles.VO.ArticleId, articleId));
 
 export const GenericNewspaperScheduledEvent = {
   id: expectAnyId,
