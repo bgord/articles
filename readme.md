@@ -150,6 +150,9 @@ modules/
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
 │   │   ├── article-list-archive-actions.ts
+│   │   ├── article-resurface-selection-oldest.strategy.ts
+│   │   ├── article-resurface-selection-random.strategy.ts
+│   │   ├── article-resurface-selection.strategy.ts
 │   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
@@ -173,6 +176,7 @@ modules/
 │       ├── article-kind.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
+│       ├── article-resurface-limit.ts
 │       ├── article-signals-stream.ts
 │       ├── article-source-type.ts
 │       ├── article-source.ts
