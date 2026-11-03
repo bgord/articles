@@ -25,25 +25,21 @@ export function ArticleTitle(props: ArticleListItem<ArticleListSource> & { varia
       data-fw="medium"
       data-hover-color="neutral-0"
       data-minw="0"
-      data-stack="x"
+      {...variants[props.variant ?? ArticleTitleVariant.full]}
+      {...(!props.title && { "data-transform": "truncate" })}
       href={props.url.full}
       open={ArticleOpenTargetOptions.article}
       ref={shortcut.ref}
       title={props.title ?? props.url.full}
     >
-      <span
-        {...variants[props.variant ?? ArticleTitleVariant.full]}
-        {...(!props.title && { "data-transform": "truncate" })}
-      >
-        {props.title ?? (
-          <>
-            {props.url.host}
-            <span data-fw="regular" data-opacity="medium">
-              {props.url.path}
-            </span>
-          </>
-        )}
-      </span>
+      {props.title ?? (
+        <>
+          {props.url.host}
+          <span data-fw="regular" data-opacity="medium">
+            {props.url.path}
+          </span>
+        </>
+      )}
     </ArticleOpenLink>
   );
 }

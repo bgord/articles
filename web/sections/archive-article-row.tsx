@@ -44,11 +44,11 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
             data-fs="xs"
             data-hover-color="neutral-200"
             data-minw="0"
-            data-stack="x"
+            data-transform="truncate"
             href={props.url.full}
             title={props.url.full}
           >
-            <span data-transform="truncate">{props.url.full}</span>
+            {props.url.full}
           </ui.ExternalLink>
         )}
 
