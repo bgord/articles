@@ -19,6 +19,10 @@ export function createPreferencesAdapters() {
       Preferences.VO.UnreadReminderPreference,
       PreferenceReader,
     ),
+    ArticleResurfacingOHQ: new bg.Preferences.OHQ.PreferenceAdapter(
+      Preferences.VO.ArticleResurfacingPreference,
+      PreferenceReader,
+    ),
     NewspaperDeliveryEmailOHQ: new bg.Preferences.OHQ.PreferenceAdapter(
       Preferences.VO.NewspaperDeliveryEmailPreference,
       PreferenceReader,

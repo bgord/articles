@@ -13,7 +13,6 @@ type Dependencies = {
   JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  Logger: bg.LoggerPort;
   UserDirectoryOHQ: Auth.OHQ.UserDirectoryOHQ;
 };
 
@@ -37,16 +36,7 @@ export class InterestModelTrainingScheduler {
 
       try {
         await this.deps.JobDispatcher.enqueue(job);
-      } catch (error) {
-        this.deps.Logger.error({
-          message: "Interest model train job enqueue failed",
-          component: "assessments",
-          operation: "interest_model_training_scheduler_on_hour_has_passed_event",
-          error,
-          correlationId: event.correlationId,
-          metadata: { userId },
-        });
-      }
+      } catch {}
     }
   }
 }

@@ -30,16 +30,6 @@ describe("Article.restore", async () => {
     expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsRestorable.error);
   });
 
-  test("ArticleIsRestorable - delivered", () => {
-    const article = Articles.Aggregates.Article.build(
-      mocks.articleId,
-      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent],
-      deps,
-    );
-
-    expect(() => article.restore(mocks.userId)).toThrow(Articles.Invariants.ArticleIsRestorable.error);
-  });
-
   test("happy path", async () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
@@ -56,6 +46,18 @@ describe("Article.restore", async () => {
     const article = Articles.Aggregates.Article.build(
       mocks.articleId,
       [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => article.restore(mocks.userId));
+
+    expect(article.pullEvents()).toEqual([mocks.GenericArticleRestoredEvent]);
+  });
+
+  test("happy path - delivered", async () => {
+    const article = Articles.Aggregates.Article.build(
+      mocks.articleId,
+      [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent],
       deps,
     );
 

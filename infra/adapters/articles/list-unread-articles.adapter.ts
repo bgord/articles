@@ -37,16 +37,17 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
         kind: true,
         revision: true,
         createdAt: true,
+        updatedAt: true,
       },
       with: { rssSource: { columns: { id: true, url: true, title: true, status: true } } },
       where: and(
         where,
         config.cursor
-          ? sql`(${Schema.articles.createdAt}, ${Schema.articles.id})
-              < (${config.cursor.createdAt}, ${config.cursor.id})`
+          ? sql`(${Schema.articles.updatedAt}, ${Schema.articles.id})
+              < (${config.cursor.updatedAt}, ${config.cursor.id})`
           : undefined,
       ),
-      orderBy: [desc(Schema.articles.createdAt), desc(Schema.articles.id)],
+      orderBy: [desc(Schema.articles.updatedAt), desc(Schema.articles.id)],
       limit: bg.Page.take(config.limit),
     });
 
@@ -94,7 +95,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     );
 
     return {
-      data: bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id })),
+      data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),
       count: tools.Int.nonNegative(count),
     };
   }

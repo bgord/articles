@@ -93,7 +93,7 @@ test.describe("Archive - reader", () => {
     await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
   });
 
-  test("shows restore only for a read or dismissed article", async ({ page }) => {
+  test("shows restore for a read or dismissed article", async ({ page }) => {
     const read = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
     const dismissed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
 
@@ -103,6 +103,15 @@ test.describe("Archive - reader", () => {
     await expect(dismissed.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
     await expect(read.getByText("Read", { exact: true })).toBeVisible();
     await expect(read.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
+  });
+
+  test("shows restore for a delivered article", async ({ page }) => {
+    const delivered = page.getByRole("listitem", { name: "https://lobste.rs/posts/51", exact: true });
+
+    await page.goto("/archive?status=delivered");
+
+    await expect(delivered.getByText("Delivered", { exact: true })).toBeVisible();
+    await expect(delivered.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
   });
 
   test("shows an error when the article cannot be restored", async ({ page }) => {

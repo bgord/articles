@@ -30,12 +30,12 @@ describe(`QUERY ${url}`, async () => {
     await testcases.assertErrorResponse(response, 400, "article.unread.cursor.invalid");
   });
 
-  test("validation - incorrect cursor createdAt", async () => {
+  test("validation - incorrect cursor updatedAt", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ cursor: { createdAt: "abc", id: mocks.articleId } }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: { updatedAt: "abc", id: mocks.articleId } }) },
       mocks.ip,
     );
 
@@ -47,7 +47,7 @@ describe(`QUERY ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "QUERY", body: JSON.stringify({ cursor: { createdAt: mocks.T0.ms, id: "abc" } }) },
+      { method: "QUERY", body: JSON.stringify({ cursor: { updatedAt: mocks.T0.ms, id: "abc" } }) },
       mocks.ip,
     );
 

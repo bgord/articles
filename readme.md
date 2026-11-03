@@ -52,6 +52,7 @@ bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --inpu
 ```mermaid
 graph LR
   articles --> auth
+  articles --> preferences
   assessments --> articles
   assessments --> auth
   newspapers --> articles
@@ -124,12 +125,19 @@ modules/
 │   │   ├── article-is-not-favorite.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
+│   │   ├── article-resurface-schedule.ts
 │   │   ├── article-title-blacklist-token-exists.ts
 │   │   ├── article-title-blacklist-token-is-unique.ts
 │   │   ├── article-title-not-blacklisted.ts
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
+│   ├── job-handlers
+│   │   ├── article-resurface-job.handler.ts
+│   ├── jobs
+│   │   ├── ARTICLE_RESURFACE_JOB.ts
 │   ├── open-host-queries
+│   ├── policies
+│   │   ├── article-resurface-scheduler.ts
 │   ├── ports
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
@@ -143,12 +151,16 @@ modules/
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
 │   │   ├── list-article-host-blacklist.ts
+│   │   ├── list-article-resurface-candidates.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
 │   │   ├── article-list-archive-actions.ts
+│   │   ├── article-resurface-selection-oldest.strategy.ts
+│   │   ├── article-resurface-selection-random.strategy.ts
+│   │   ├── article-resurface-selection.strategy.ts
 │   │   ├── article-title-tokenizer.ts
 │   │   ├── article-url-normalizer-all-params.strategy.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
@@ -172,6 +184,7 @@ modules/
 │       ├── article-kind.ts
 │       ├── article-open-target-options.ts
 │       ├── article-open-target.ts
+│       ├── article-resurface-limit.ts
 │       ├── article-signals-stream.ts
 │       ├── article-source-type.ts
 │       ├── article-source.ts
@@ -316,10 +329,14 @@ modules/
 │       └── weekly-summary-stream.ts
 ├── preferences
 │   ├── open-host-queries
+│   │   ├── article-resurfacing.ts
 │   │   ├── newspaper-delivery-email.ts
 │   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
 │   └── value-objects
+│       ├── article-resurfacing-options.ts
+│       ├── article-resurfacing.ts
+│       ├── article-resurfacing.validation.ts
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
 │       ├── preference-definitions.ts
@@ -471,6 +488,7 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── article-list-source.mapper.ts
+│   │   ├── article-resurface-selection.strategy.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
@@ -480,6 +498,7 @@ infra/
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-host-blacklist.adapter.ts
+│   │   ├── list-article-resurface-candidates.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
