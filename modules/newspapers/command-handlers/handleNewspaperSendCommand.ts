@@ -1,34 +1,34 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type * as Articles from "+articles";
 import type * as Newspapers from "+newspapers";
 import type * as Preferences from "+preferences";
 import * as ArticlesInvariants from "+articles/invariants";
-import { NewspaperScheduledEvent } from "../events/NEWSPAPER_SCHEDULED_EVENT";
-import { NewspaperArticleCount } from "../invariants/newspaper-article-count";
+import { Newspaper } from "../aggregates/newspaper";
 import { NewspaperArticleKindIsSupported } from "../invariants/newspaper-article-kind-is-supported";
-import { NewspaperArticlesAreDistinct } from "../invariants/newspaper-articles-are-distinct";
 import { NewspaperArticlesAreNotReserved } from "../invariants/newspaper-articles-are-not-reserved";
 import { NewspaperDeliveryEmailIsSet } from "../invariants/newspaper-delivery-email-is-set";
 import { NewspaperSendJobSchema } from "../jobs/NEWSPAPER_SEND_JOB";
 import { NewspaperReservationWindow } from "../services/newspaper-reservation-window";
-import { NewspaperStream } from "../value-objects/newspaper-stream";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
-  EventStore: bg.EventStorePort<Newspapers.Events.NewspaperScheduledEventType>;
   JobDispatcher: bg.JobDispatcherPort<Newspapers.Jobs.NewspaperSendJobType>;
   GetArticleFactsOHQ: Articles.OHQ.GetArticleFactsOHQ;
   GetReservedArticleCountQuery: Newspapers.Queries.GetReservedArticleCount;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
+  repo: Newspapers.Ports.NewspaperRepositoryPort;
 };
 
 export const handleNewspaperSendCommand =
   (deps: Dependencies) => async (command: Newspapers.Commands.NewspaperSendCommandType) => {
-    NewspaperArticleCount.enforce({ count: tools.Int.nonNegative(command.payload.articleIds.length) });
-    NewspaperArticlesAreDistinct.enforce({ articleIds: command.payload.articleIds });
+    const newspaper = Newspaper.schedule(
+      command.payload.newspaperId,
+      command.payload.articleIds,
+      command.payload.userId,
+      deps,
+    );
 
     for (const articleId of command.payload.articleIds) {
       const { article } = ArticlesInvariants.ArticleFactsExist.enforce({
@@ -50,14 +50,8 @@ export const handleNewspaperSendCommand =
       email: await deps.NewspaperDeliveryEmailOHQ.get(command.payload.userId),
     });
 
-    const event = bg.event(
-      NewspaperScheduledEvent,
-      NewspaperStream.of(command.payload.newspaperId),
-      command.payload,
-      deps,
-    );
     const job = bg.job(NewspaperSendJobSchema, { newspaperId: command.payload.newspaperId }, deps);
 
-    await deps.EventStore.save([event]);
+    await deps.repo.save(newspaper);
     await deps.JobDispatcher.enqueue(job);
   };

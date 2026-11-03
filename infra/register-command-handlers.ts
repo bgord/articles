@@ -156,6 +156,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
       GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
       NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
+      repo: Adapters.Newspapers.NewspaperRepository,
     }),
   );
 }
