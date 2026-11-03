@@ -125,6 +125,7 @@ modules/
 │   │   ├── article-is-not-favorite.ts
 │   │   ├── article-is-restorable.ts
 │   │   ├── article-is-unread.ts
+│   │   ├── article-resurface-schedule.ts
 │   │   ├── article-title-blacklist-token-exists.ts
 │   │   ├── article-title-blacklist-token-is-unique.ts
 │   │   ├── article-title-not-blacklisted.ts
@@ -135,6 +136,8 @@ modules/
 │   ├── jobs
 │   │   ├── ARTICLE_RESURFACE_JOB.ts
 │   ├── open-host-queries
+│   ├── policies
+│   │   ├── article-resurface-scheduler.ts
 │   ├── ports
 │   │   ├── article-repository.ts
 │   │   └── metatags-scraper.ts
@@ -485,6 +488,7 @@ infra/
 ├── adapters
 │   ├── articles
 │   │   ├── article-list-source.mapper.ts
+│   │   ├── article-resurface-selection.strategy.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
