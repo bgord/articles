@@ -27,9 +27,7 @@ describe("SourceCrawlSelectionNewestStrategy", () => {
   });
 
   test("happy path - limit", () => {
-    expect(strategy.select(mocks.sourceCrawlItemsOverLimit)).toEqual(
-      mocks.sourceCrawlItemsOverLimit.slice(0, 20),
-    );
+    expect(strategy.select(mocks.sourceCrawlItemsOverLimit)).toEqual(mocks.sourceCrawlItemsOverLimitNewest);
   });
 
   test("tomorrow", () => {

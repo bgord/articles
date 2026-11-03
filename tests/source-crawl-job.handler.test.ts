@@ -91,11 +91,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSourceCrawled);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [
-          mocks.sourceCrawlItemTooOld,
-          mocks.sourceCrawlItemTomorrow,
-          mocks.sourceCrawlItemUndated,
-        ],
+        items: [mocks.sourceCrawlItemTooOld, mocks.sourceCrawlItemTomorrow, mocks.sourceCrawlItemUndated],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -117,7 +113,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 3,
-          inWindow: 0,
+          selected: 0,
           added: 0,
           rejected: {},
           failed: 0,
@@ -161,7 +157,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.invalid": 1 },
           failed: 0,
@@ -201,7 +197,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.is.unique": 1 },
           failed: 0,
@@ -237,11 +233,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
-    expect(add).toHaveBeenCalledWith(
-      mocks.sourceId,
-      mocks.sourceCrawlItem.url,
-      "article.url.is.unique",
-    );
+    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlItem.url, "article.url.is.unique");
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
@@ -261,7 +253,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.is.unique": 1 },
           failed: 0,
@@ -423,7 +415,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 2,
-          inWindow: 2,
+          selected: 2,
           added: 0,
           rejected: {},
           failed: 2,
@@ -485,7 +477,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 2,
-          inWindow: 1,
+          selected: 1,
           added: 1,
           rejected: {},
           failed: 0,
@@ -545,7 +537,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 1,
           rejected: {},
           failed: 0,

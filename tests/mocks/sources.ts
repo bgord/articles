@@ -442,6 +442,11 @@ export const sourceLastAddedAtLongAgo = T0.subtract(tools.Duration.Days(200)).ms
 
 export const sourceCrawlItemsOverLimit = Array.from({ length: 21 }, (_, index) => ({
   url: sourceFeedItemUrl,
+  publishedAt: T0.subtract(tools.Duration.Days((20 - index) * 30)).ms,
+})) satisfies ReadonlyArray<Sources.Ports.FeedItemType>;
+
+export const sourceCrawlItemsOverLimitNewest = Array.from({ length: 20 }, (_, index) => ({
+  url: sourceFeedItemUrl,
   publishedAt: T0.subtract(tools.Duration.Days(index * 30)).ms,
 })) satisfies ReadonlyArray<Sources.Ports.FeedItemType>;
 
