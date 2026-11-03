@@ -13,6 +13,10 @@ export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14
 
 export const anotherArticleId = v.parse(Articles.VO.ArticleId, "4c1a7b9f-3d82-4e6b-8f25-8a9b2d3e4f5c");
 
+export const thirdArticleId = v.parse(Articles.VO.ArticleId, "5d2b8c0a-4e93-4f7c-9a36-9b0c3e4f5a6d");
+
+export const fourthArticleId = v.parse(Articles.VO.ArticleId, "6e3c9d1b-5fa4-4a8d-8b47-0c1d4f5a6b7e");
+
 export const articleStream = v.parse(bg.EventStream, `article_${articleId}`);
 
 const articleSignalsStream = v.parse(bg.EventStream, `article_signals_${articleId}`);
@@ -551,3 +555,27 @@ export const articleHtmlEncodedMetatags =
 
 export const articleHtmlNamedAndOutOfRangeEntities =
   '<html><head><meta property="og:title" content="&copy; 2026 &#x2014; &#99999999;"></head></html>';
+
+export const articleResurfaceCandidate2022 = {
+  articleId,
+  revision: v.parse(tools.RevisionValue, 1),
+  createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2022-11-03T08:00:00Z")).ms,
+} satisfies Articles.Queries.ArticleResurfaceCandidate;
+
+export const articleResurfaceCandidate2023 = {
+  articleId: anotherArticleId,
+  revision: v.parse(tools.RevisionValue, 1),
+  createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2023-11-03T08:00:00Z")).ms,
+} satisfies Articles.Queries.ArticleResurfaceCandidate;
+
+export const articleResurfaceCandidate2024 = {
+  articleId: thirdArticleId,
+  revision: v.parse(tools.RevisionValue, 1),
+  createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2024-11-03T08:00:00Z")).ms,
+} satisfies Articles.Queries.ArticleResurfaceCandidate;
+
+export const articleResurfaceCandidate2025 = {
+  articleId: fourthArticleId,
+  revision: v.parse(tools.RevisionValue, 1),
+  createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2025-11-03T08:00:00Z")).ms,
+} satisfies Articles.Queries.ArticleResurfaceCandidate;
