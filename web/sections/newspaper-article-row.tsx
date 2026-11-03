@@ -23,12 +23,12 @@ export function NewspaperArticleRow(props: NewspaperListArticle) {
         data-color={skipped ? "neutral-600" : "neutral-200"}
         data-hover-color="neutral-0"
         data-minw="0"
-        data-transform="truncate"
+        data-stack="x"
         href={props.url}
         style={skipped ? { textDecoration: "line-through" } : undefined}
         title={props.title ?? props.url}
       >
-        {props.title ?? props.url}
+        <span data-transform="truncate">{props.title ?? props.url}</span>
       </ui.ExternalLink>
 
       {skipped && (

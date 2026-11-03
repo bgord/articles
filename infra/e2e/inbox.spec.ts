@@ -301,6 +301,29 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
   });
 
+  test("toggles the full description of an article", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const description = row.getByRole("button", {
+      name: "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",
+      exact: true,
+    });
+
+    await page.goto("/");
+
+    await expect(description).toHaveAttribute("aria-expanded", "false");
+
+    await description.click();
+
+    await expect(description).toHaveAttribute("aria-expanded", "true");
+
+    await description.click();
+
+    await expect(description).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("shows an article without metadata", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "https://danluu.com/slow-websites-2026/", exact: true });
     const url = "https://danluu.com/slow-websites-2026/";
@@ -326,7 +349,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await expect(row.getByRole("link", { name: "The two Reacts", exact: true })).toBeVisible();
-    await expect(row.getByRole("paragraph")).toHaveCount(0);
+    await expect(row.getByRole("button", { expanded: false })).toHaveCount(0);
     await expect(row.getByText("14 min", { exact: true })).toBeVisible();
   });
 
