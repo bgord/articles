@@ -1,3 +1,4 @@
+// cSpell:ignore unixepoch
 import type * as tools from "@bgord/tools";
 import { and, eq, inArray, lt, sql } from "drizzle-orm";
 import * as Articles from "+articles";

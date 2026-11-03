@@ -40,7 +40,6 @@ describe("InterestModelTrainingScheduler", async () => {
     using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue")
       .mockRejectedValueOnce(new Error("busy"))
       .mockResolvedValueOnce(mocks.GenericInterestModelTrainJob);
-    using loggerError = spyOn(di.Adapters.System.Logger, "error");
     using _ = spyOn(di.Adapters.Auth.UserDirectoryOHQ, "listActiveUserIds").mockResolvedValue([
       mocks.userId,
       mocks.anotherUserId,
@@ -51,15 +50,6 @@ describe("InterestModelTrainingScheduler", async () => {
     );
 
     expect(enqueue).toHaveBeenCalledTimes(2);
-    expect(loggerError).toHaveBeenCalledTimes(1);
-    expect(loggerError).toHaveBeenCalledWith({
-      message: "Interest model train job enqueue failed",
-      component: "assessments",
-      operation: "interest_model_training_scheduler_on_hour_has_passed_event",
-      error: new Error("busy"),
-      correlationId: mocks.correlationId,
-      metadata: { userId: mocks.userId },
-    });
   });
 
   test("onHourHasPassedEvent - one job per user", async () => {

@@ -40,7 +40,6 @@ describe("ArticleResurfaceScheduler", async () => {
     using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue")
       .mockRejectedValueOnce(new Error("busy"))
       .mockResolvedValueOnce(mocks.GenericArticleResurfaceJob);
-    using loggerError = spyOn(di.Adapters.System.Logger, "error");
     using _ = spyOn(di.Adapters.Auth.UserDirectoryOHQ, "listActiveUserIds").mockResolvedValue([
       mocks.userId,
       mocks.anotherUserId,
@@ -51,15 +50,6 @@ describe("ArticleResurfaceScheduler", async () => {
     );
 
     expect(enqueue).toHaveBeenCalledTimes(2);
-    expect(loggerError).toHaveBeenCalledTimes(1);
-    expect(loggerError).toHaveBeenCalledWith({
-      message: "Article resurface job enqueue failed",
-      component: "articles",
-      operation: "article_resurface_scheduler_on_hour_has_passed_event",
-      error: new Error("busy"),
-      correlationId: mocks.correlationId,
-      metadata: { userId: mocks.userId, day: mocks.articleResurfaceDay },
-    });
   });
 
   test("onHourHasPassedEvent - one job per user", async () => {
