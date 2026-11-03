@@ -201,6 +201,7 @@ const articleListItem = {
 
 export const articleUnreadListItem = {
   ...articleListItem,
+  updatedAt: T0.ms,
   homepage: { url: "https://example.com" },
   actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
@@ -272,7 +273,7 @@ export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
 });
 
 export const articleUnreadCursor = v.parse(Articles.VO.ArticleUnreadCursor, {
-  createdAt: T0.ms,
+  updatedAt: T0.ms,
   id: articleId,
 });
 

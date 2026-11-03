@@ -6,7 +6,7 @@ import * as mocks from "./mocks";
 describe("ArticleUnreadCursor", () => {
   test("happy path", () => {
     expect(
-      v.safeParse(Articles.VO.ArticleUnreadCursor, { createdAt: mocks.T0.ms, id: mocks.articleId }).success,
+      v.safeParse(Articles.VO.ArticleUnreadCursor, { updatedAt: mocks.T0.ms, id: mocks.articleId }).success,
     ).toEqual(true);
   });
 
@@ -14,26 +14,26 @@ describe("ArticleUnreadCursor", () => {
     expect(() => v.parse(Articles.VO.ArticleUnreadCursor, "cursor")).toThrow("article.unread.cursor.invalid");
   });
 
-  test("rejects missing createdAt", () => {
+  test("rejects missing updatedAt", () => {
     expect(() => v.parse(Articles.VO.ArticleUnreadCursor, { id: mocks.articleId })).toThrow(
       "article.unread.cursor.invalid",
     );
   });
 
   test("rejects missing id", () => {
-    expect(() => v.parse(Articles.VO.ArticleUnreadCursor, { createdAt: mocks.T0.ms })).toThrow(
+    expect(() => v.parse(Articles.VO.ArticleUnreadCursor, { updatedAt: mocks.T0.ms })).toThrow(
       "article.unread.cursor.invalid",
     );
   });
 
-  test("rejects invalid createdAt", () => {
+  test("rejects invalid updatedAt", () => {
     expect(() =>
-      v.parse(Articles.VO.ArticleUnreadCursor, { createdAt: "2025-01-01", id: mocks.articleId }),
+      v.parse(Articles.VO.ArticleUnreadCursor, { updatedAt: "2025-01-01", id: mocks.articleId }),
     ).toThrow("timestamp.type");
   });
 
   test("rejects invalid id", () => {
-    expect(() => v.parse(Articles.VO.ArticleUnreadCursor, { createdAt: mocks.T0.ms, id: "invalid" })).toThrow(
+    expect(() => v.parse(Articles.VO.ArticleUnreadCursor, { updatedAt: mocks.T0.ms, id: "invalid" })).toThrow(
       "uuid.type",
     );
   });

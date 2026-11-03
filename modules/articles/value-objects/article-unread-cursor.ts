@@ -5,7 +5,7 @@ import { ArticleId } from "./article-id";
 export const ArticleUnreadCursorError = { invalid: "article.unread.cursor.invalid" };
 
 export const ArticleUnreadCursor = v.object(
-  { createdAt: tools.TimestampValue, id: ArticleId },
+  { updatedAt: tools.TimestampValue, id: ArticleId },
   ArticleUnreadCursorError.invalid,
 );
 export type ArticleUnreadCursorType = v.InferOutput<typeof ArticleUnreadCursor>;

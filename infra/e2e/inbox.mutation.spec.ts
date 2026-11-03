@@ -237,7 +237,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await undo.getByRole("button", { name: "Undo" }).click();
 
     await expect(undo).toBeHidden();
-    await expect(page.getByRole("main").getByRole("listitem").nth(1)).toHaveAccessibleName(
+    await expect(page.getByRole("main").getByRole("listitem").nth(0)).toHaveAccessibleName(
       "Why I stopped using ORMs",
     );
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
@@ -255,7 +255,6 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    await page.keyboard.press("j");
     await page.keyboard.press("n");
 
     await expect(row).toBeHidden();
@@ -265,7 +264,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.keyboard.press("j");
 
     await expect(
-      page.getByRole("listitem", { name: "Making Architecture Matter", exact: true }),
+      page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true }),
     ).toHaveAttribute("aria-current", "true");
 
     await page.keyboard.press("u");
