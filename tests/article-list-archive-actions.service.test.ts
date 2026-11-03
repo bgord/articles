@@ -28,7 +28,7 @@ describe("ArticleListArchiveActions", () => {
       unreadUrlCount: tools.Int.nonNegative(0),
     });
 
-    expect(actions.calculate()).toEqual({ restore: mocks.actionUnavailable });
+    expect(actions.calculate()).toEqual({ restore: mocks.actionAvailable });
   });
 
   test("unread duplicate", () => {

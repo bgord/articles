@@ -80,23 +80,6 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("ArticleIsRestorable - delivered", async () => {
-    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent];
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
-    using spies = new DisposableStack();
-    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
-
-    const response = await server.request(
-      url,
-      { method: "PATCH", headers: mocks.revisionHeaders(events.length) },
-      mocks.ip,
-    );
-
-    await testcases.assertErrorResponse(response, 403, "article.is.restorable");
-    expect(eventStoreSave).not.toHaveBeenCalled();
-  });
-
   test("ArticleUrlIsUniqueAmongUnread", async () => {
     const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDismissedEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
@@ -154,6 +137,26 @@ describe("PATCH /api/articles/:articleId/restore", async () => {
 
   test("happy path - read", async () => {
     const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleReadEvent];
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+    spies
+      .use(spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+
+    const response = await server.request(
+      url,
+      { method: "PATCH", headers: mocks.headers(events.length) },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleRestoredEvent]);
+  });
+
+  test("happy path - delivered", async () => {
+    const events = [mocks.GenericArticleAddedEvent, mocks.GenericArticleDeliveredEvent];
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
