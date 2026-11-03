@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
+import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleMarkers } from "./article-markers";
 import { ArticleRail } from "./article-rail";
@@ -59,17 +60,7 @@ export function ArticleRowBody(
             {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
           </div>
 
-          {article.description && (
-            <p
-              data-color="neutral-500"
-              data-fs="sm"
-              data-lines="3"
-              data-transform="line-clamp"
-              title={article.description}
-            >
-              {article.description}
-            </p>
-          )}
+          {article.description && <ArticleDescription description={article.description} />}
 
           {article.title && (
             <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
