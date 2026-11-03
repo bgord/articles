@@ -1,6 +1,6 @@
 export type SourceCrawlSummaryView = {
   fetched: number;
-  inWindow: number;
+  selected: number;
   added: number;
   rejected: Record<string, number>;
   failed: number;
@@ -13,7 +13,7 @@ export class SourceCrawlSummary {
 
   constructor(
     private readonly fetched: number,
-    private readonly inWindow: number,
+    private readonly selected: number,
   ) {}
 
   recordAdded(): void {
@@ -31,7 +31,7 @@ export class SourceCrawlSummary {
   view(): SourceCrawlSummaryView {
     return {
       fetched: this.fetched,
-      inWindow: this.inWindow,
+      selected: this.selected,
       added: this.added,
       rejected: this.rejected,
       failed: this.failed,

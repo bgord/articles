@@ -88,14 +88,10 @@ describe("SourceCrawlJobHandler", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
-      .mockResolvedValue(mocks.activeSource);
+      .mockResolvedValue(mocks.activeSourceCrawled);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [
-          mocks.sourceCrawlWindowItemTooOld,
-          mocks.sourceCrawlWindowItemTomorrow,
-          mocks.sourceCrawlWindowItemUndated,
-        ],
+        items: [mocks.sourceCrawlItemTooOld, mocks.sourceCrawlItemTomorrow, mocks.sourceCrawlItemUndated],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -117,7 +113,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 3,
-          inWindow: 0,
+          selected: 0,
           added: 0,
           rejected: {},
           failed: 0,
@@ -133,7 +129,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies
       .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
-      .mockResolvedValue({ items: [mocks.sourceCrawlWindowItemInvalidUrl] });
+      .mockResolvedValue({ items: [mocks.sourceCrawlItemInvalidUrl] });
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     using emit = spyOn(di.Tools.CommandBus, "emit");
     using loggerDebug = spyOn(di.Adapters.System.Logger, "debug");
@@ -148,7 +144,7 @@ describe("SourceCrawlJobHandler", async () => {
         correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItemInvalidUrl.url },
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlItemInvalidUrl.url },
       }),
     );
     expect(loggerInfo).toHaveBeenCalledWith(
@@ -161,7 +157,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.invalid": 1 },
           failed: 0,
@@ -177,7 +173,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem],
+        items: [mocks.sourceCrawlItem],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -189,7 +185,7 @@ describe("SourceCrawlJobHandler", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
-    expect(get).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlWindowItem.url);
+    expect(get).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlItem.url);
     expect(emit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -201,7 +197,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.is.unique": 1 },
           failed: 0,
@@ -217,7 +213,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem],
+        items: [mocks.sourceCrawlItem],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -237,18 +233,14 @@ describe("SourceCrawlJobHandler", async () => {
     expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
-    expect(add).toHaveBeenCalledWith(
-      mocks.sourceId,
-      mocks.sourceCrawlWindowItem.url,
-      "article.url.is.unique",
-    );
+    expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlItem.url, "article.url.is.unique");
     expect(loggerDebug).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Source crawl item skipped: article.url.is.unique",
         correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlItem.url },
       }),
     );
     expect(loggerInfo).toHaveBeenCalledWith(
@@ -261,7 +253,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 1,
-          inWindow: 1,
+          selected: 1,
           added: 0,
           rejected: { "article.url.is.unique": 1 },
           failed: 0,
@@ -277,7 +269,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem],
+        items: [mocks.sourceCrawlItem],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -302,7 +294,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(add).toHaveBeenCalledWith(
       mocks.sourceId,
-      mocks.sourceCrawlWindowItem.url,
+      mocks.sourceCrawlItem.url,
       "article.host.not.blacklisted",
     );
     expect(loggerDebug).toHaveBeenCalledWith(
@@ -311,7 +303,7 @@ describe("SourceCrawlJobHandler", async () => {
         correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlItem.url },
       }),
     );
   });
@@ -323,7 +315,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem],
+        items: [mocks.sourceCrawlItem],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -358,7 +350,7 @@ describe("SourceCrawlJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(add).toHaveBeenCalledWith(
       mocks.sourceId,
-      mocks.sourceCrawlWindowItem.url,
+      mocks.sourceCrawlItem.url,
       "article.title.not.blacklisted",
     );
     expect(loggerDebug).toHaveBeenCalledWith(
@@ -367,7 +359,7 @@ describe("SourceCrawlJobHandler", async () => {
         correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlItem.url },
       }),
     );
   });
@@ -379,7 +371,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem, mocks.sourceCrawlWindowItemAnother],
+        items: [mocks.sourceCrawlItem, mocks.sourceCrawlItemAnother],
       }),
     );
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
@@ -410,7 +402,7 @@ describe("SourceCrawlJobHandler", async () => {
         correlationId: mocks.correlationId,
         component: "sources",
         operation: "source_crawl_job_handler",
-        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlWindowItem.url },
+        metadata: { sourceId: mocks.sourceId, url: mocks.sourceCrawlItem.url },
       }),
     );
     expect(loggerInfo).toHaveBeenCalledWith(
@@ -423,7 +415,7 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 2,
-          inWindow: 2,
+          selected: 2,
           added: 0,
           rejected: {},
           failed: 2,
@@ -437,10 +429,10 @@ describe("SourceCrawlJobHandler", async () => {
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
     spies
       .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
-      .mockResolvedValue(mocks.activeSource);
+      .mockResolvedValue(mocks.activeSourceCrawled);
     spies.use(
       spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
-        items: [mocks.sourceCrawlWindowItem, mocks.sourceCrawlWindowItemTooOld],
+        items: [mocks.sourceCrawlItem, mocks.sourceCrawlItemTooOld],
       }),
     );
     const clear = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear").mockResolvedValue());
@@ -485,7 +477,67 @@ describe("SourceCrawlJobHandler", async () => {
           sourceId: mocks.sourceId,
           url: mocks.activeSource.url,
           fetched: 2,
-          inWindow: 1,
+          selected: 1,
+          added: 1,
+          rejected: {},
+          failed: 0,
+        },
+      }),
+    );
+  });
+
+  test("happy path - first crawl", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies.use(
+      spyOn(di.Adapters.Sources.FeedReader, "read").mockResolvedValue({
+        items: [mocks.sourceCrawlItemTooOld],
+      }),
+    );
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear").mockResolvedValue());
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
+        title: mocks.articleTitle,
+        description: mocks.articleDescription,
+        readingTime: mocks.articleReadingTime,
+        kind: Articles.VO.ArticleKindEnum.article,
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleTitleBlacklistResponse,
+      ),
+    );
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(eventStoreSave).toHaveBeenCalledTimes(1);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        correlationId: mocks.correlationId,
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 1,
+          selected: 1,
           added: 1,
           rejected: {},
           failed: 0,
@@ -521,7 +573,7 @@ describe("SourceCrawlJobHandler", async () => {
       .mockResolvedValue(mocks.activeSource);
     spies
       .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
-      .mockResolvedValue({ items: [mocks.sourceCrawlWindowItemInvalidCommentsUrl] });
+      .mockResolvedValue({ items: [mocks.sourceCrawlItemInvalidCommentsUrl] });
     spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
     spies.use(
       spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(

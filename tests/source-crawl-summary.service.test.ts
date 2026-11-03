@@ -14,7 +14,7 @@ describe("SourceCrawlSummary", () => {
 
     expect(view).toEqual({
       fetched: 5,
-      inWindow: 4,
+      selected: 4,
       added: 1,
       rejected: { "article.url.is.unique": 2, "article.host.not.blacklisted": 1 },
       failed: 1,
@@ -26,6 +26,6 @@ describe("SourceCrawlSummary", () => {
 
     const view = summary.view();
 
-    expect(view).toEqual({ fetched: 0, inWindow: 0, added: 0, rejected: {}, failed: 0 });
+    expect(view).toEqual({ fetched: 0, selected: 0, added: 0, rejected: {}, failed: 0 });
   });
 });
