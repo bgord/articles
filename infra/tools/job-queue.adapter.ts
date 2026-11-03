@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Articles from "+articles";
+import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
@@ -32,7 +32,12 @@ type Dependencies = {
   UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<SupportedLanguage>;
   GetWeekStatisticsOHQ: Statistics.OHQ.GetWeekStatisticsOHQ;
   GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
-  CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;
+  ArticleResurfacingOHQ: Preferences.OHQ.ArticleResurfacingOHQ;
+  ListArticleResurfaceCandidatesQuery: Articles.Queries.ListArticleResurfaceCandidates;
+  ArticleResurfaceSelection: Articles.Services.ArticleResurfaceSelectionStrategy;
+  CommandBus: bg.CommandBusPort<
+    Articles.Commands.ArticleAddCommandType | Articles.Commands.ArticleRestoreCommandType
+  >;
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
   GetActiveSourceQuery: Sources.Queries.GetActiveSource;
@@ -56,6 +61,7 @@ type AcceptedJob =
   | bg.System.Jobs.SendEmailJobType
   | Notifications.Jobs.WeeklySummaryComposeJobType
   | Notifications.Jobs.UnreadReminderComposeJobType
+  | Articles.Jobs.ArticleResurfaceJobType
   | Sources.Jobs.SourceCrawlJobType
   | Sources.Jobs.SourceFeedProbeJobType
   | Newspapers.Jobs.NewspaperSendJobType
@@ -112,6 +118,11 @@ export async function createJobQueue(
         { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
         { ...deps, JobDispatcher, UnreadReminderEmailRenderer },
       ),
+    },
+    [Articles.Jobs.ARTICLE_RESURFACE_JOB]: {
+      schema: Articles.Jobs.ArticleResurfaceJobSchema,
+      retry,
+      handler: JobHandler.handle(Articles.JobHandlers.ArticleResurfaceJobHandler(deps)),
     },
     [Sources.Jobs.SOURCE_CRAWL_JOB]: {
       schema: Sources.Jobs.SourceCrawlJobSchema,

@@ -2,6 +2,7 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
+import { createArticleResurfaceSelection } from "./article-resurface-selection.strategy";
 import { GetArticleContentQuery } from "./get-article-content.adapter";
 import { GetArticleFactsQuery } from "./get-article-facts.adapter";
 import { GetArticleHostBlacklistHostCountQuery } from "./get-article-host-blacklist-host-count.adapter";
@@ -36,6 +37,7 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     ListArchivedArticlesQuery,
     ListArticleHostBlacklistQuery,
     ListArticleResurfaceCandidatesQuery,
+    ArticleResurfaceSelection: createArticleResurfaceSelection(Env),
     ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery: createListUnreadArticlesQuery(deps),
     MetatagsScraper: createMetatagsScraper(Env, deps),

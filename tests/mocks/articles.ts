@@ -6,7 +6,7 @@ import * as Articles from "+articles";
 import * as Sources from "+sources";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { userId } from "./auth";
-import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
+import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 import { sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
@@ -579,3 +579,14 @@ export const articleResurfaceCandidate2025 = {
   revision: v.parse(tools.RevisionValue, 1),
   createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2025-11-03T08:00:00Z")).ms,
 } satisfies Articles.Queries.ArticleResurfaceCandidate;
+
+export const articleResurfaceDay = v.parse(tools.DayIsoId, "2026-11-03");
+
+export const GenericArticleResurfaceJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "ARTICLE_RESURFACE_JOB",
+  revision: revision.value,
+  payload: { userId, day: articleResurfaceDay },
+} satisfies Articles.Jobs.ArticleResurfaceJobType;
