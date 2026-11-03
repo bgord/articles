@@ -316,10 +316,14 @@ modules/
 │       └── weekly-summary-stream.ts
 ├── preferences
 │   ├── open-host-queries
+│   │   ├── article-resurfacing.ts
 │   │   ├── newspaper-delivery-email.ts
 │   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
 │   └── value-objects
+│       ├── article-resurfacing-options.ts
+│       ├── article-resurfacing.ts
+│       ├── article-resurfacing.validation.ts
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
 │       ├── preference-definitions.ts

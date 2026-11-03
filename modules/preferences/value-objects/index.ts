@@ -1,3 +1,6 @@
+export * from "./article-resurfacing";
+export * from "./article-resurfacing.validation";
+export * from "./article-resurfacing-options";
 export * from "./newspaper-delivery-email";
 export * from "./preference-definitions";
 export * from "./unread-reminder";
