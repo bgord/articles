@@ -17,6 +17,7 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
 
   // Policies
   new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Auth.Policies.EventStreamEraser(deps);
   new Notifications.Policies.WeeklySummaryScheduler({
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
