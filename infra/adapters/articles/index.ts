@@ -11,6 +11,7 @@ import { GetFavoriteArticleCountQuery } from "./get-favorite-article-count.adapt
 import { GetUnreadArticleCountQuery } from "./get-unread-article-count.adapter";
 import { ListArchivedArticlesQuery } from "./list-archived-articles.adapter";
 import { ListArticleHostBlacklistQuery } from "./list-article-host-blacklist.adapter";
+import { ListArticleResurfaceCandidatesQuery } from "./list-article-resurface-candidates.adapter";
 import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
 import { createListUnreadArticlesQuery } from "./list-unread-articles.adapter";
 import { createMetatagsScraper } from "./metatags-scraper.adapter";
@@ -34,6 +35,7 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     GetUnreadArticleCountQuery,
     ListArchivedArticlesQuery,
     ListArticleHostBlacklistQuery,
+    ListArticleResurfaceCandidatesQuery,
     ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery: createListUnreadArticlesQuery(deps),
     MetatagsScraper: createMetatagsScraper(Env, deps),

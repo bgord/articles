@@ -143,6 +143,7 @@ modules/
 │   │   ├── get-unread-article-count.ts
 │   │   ├── list-archived-articles.ts
 │   │   ├── list-article-host-blacklist.ts
+│   │   ├── list-article-resurface-candidates.ts
 │   │   ├── list-article-title-blacklist.ts
 │   │   └── list-unread-articles.ts
 │   ├── services
@@ -484,6 +485,7 @@ infra/
 │   │   ├── get-unread-article-count.adapter.ts
 │   │   ├── list-archived-articles.adapter.ts
 │   │   ├── list-article-host-blacklist.adapter.ts
+│   │   ├── list-article-resurface-candidates.adapter.ts
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
