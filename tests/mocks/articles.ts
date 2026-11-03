@@ -6,7 +6,16 @@ import * as Articles from "+articles";
 import * as Sources from "+sources";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { userId } from "./auth";
-import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, revision, T0 } from "./shared";
+import {
+  actionAvailable,
+  actionUnavailable,
+  commit,
+  correlationId,
+  expectAnyId,
+  passageOfTimeStream,
+  revision,
+  T0,
+} from "./shared";
 import { sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
@@ -580,7 +589,20 @@ export const articleResurfaceCandidate2025 = {
   createdAt: tools.Timestamp.fromInstant(Temporal.Instant.from("2025-11-03T08:00:00Z")).ms,
 } satisfies Articles.Queries.ArticleResurfaceCandidate;
 
-export const articleResurfaceDay = v.parse(tools.DayIsoId, "2026-11-03");
+const articleResurfaceSixAM = tools.Timestamp.fromInstant(Temporal.Instant.from("2026-11-03T06:00:00Z"));
+
+export const articleResurfaceDay = tools.Day.fromTimestamp(articleResurfaceSixAM).toIsoId();
+
+export const GenericHourHasPassedEventResurface = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: passageOfTimeStream,
+  version: 1,
+  commit,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: articleResurfaceSixAM.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
 
 export const GenericArticleResurfaceJob = {
   id: expectAnyId,
