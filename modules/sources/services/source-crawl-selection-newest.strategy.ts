@@ -15,14 +15,12 @@ export class SourceCrawlSelectionNewestStrategy implements SourceCrawlSelectionS
 
   select(items: ReadonlyArray<Ports.FeedItemType>): ReadonlyArray<Ports.FeedItemType> {
     return items
-      .filter((item) => this.includes(item))
+      .filter((item): item is DatedFeedItem => {
+        if (item.publishedAt === undefined) return false;
+
+        return tools.Timestamp.fromValueSafe(item.publishedAt).isBeforeOrEqual(this.end);
+      })
       .toSorted((a, b) => b.publishedAt - a.publishedAt)
       .slice(0, SourceCrawlSelectionNewestStrategy.LIMIT);
-  }
-
-  private includes(item: Ports.FeedItemType): item is DatedFeedItem {
-    if (item.publishedAt === undefined) return false;
-
-    return tools.Timestamp.fromValueSafe(item.publishedAt).isBeforeOrEqual(this.end);
   }
 }
