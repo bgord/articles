@@ -52,6 +52,7 @@ bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --inpu
 ```mermaid
 graph LR
   articles --> auth
+  articles --> preferences
   assessments --> articles
   assessments --> auth
   newspapers --> articles
@@ -129,6 +130,10 @@ modules/
 │   │   ├── article-title-not-blacklisted.ts
 │   │   ├── article-url-is-unique-among-unread.ts
 │   │   ├── article-url-is-unique.ts
+│   ├── job-handlers
+│   │   ├── article-resurface-job.handler.ts
+│   ├── jobs
+│   │   ├── ARTICLE_RESURFACE_JOB.ts
 │   ├── open-host-queries
 │   ├── ports
 │   │   ├── article-repository.ts
