@@ -256,6 +256,15 @@ test.describe("Sources - reader", () => {
     await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
   });
 
+  test("drops the sort from the url for the lowest quality first", async ({ page }) => {
+    await page.goto("/sources?sort=name_a_z");
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("quality_lowest");
+
+    await expect(page).toHaveURL("/sources");
+    await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
+  });
+
   test("searches the sources by address and clears the search", async ({ page }) => {
     await page.goto("/sources");
 
