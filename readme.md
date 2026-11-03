@@ -651,6 +651,7 @@ infra/
 │   ├── event-bus.ts
 │   ├── event-handler.ts
 │   ├── event-store.ts
+│   ├── event-stream-eraser.ts
 │   ├── event-upcaster.ts
 │   ├── hash-content.strategy.ts
 │   ├── job-queue.adapter.ts
