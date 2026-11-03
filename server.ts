@@ -110,6 +110,23 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     ),
   );
   server.get(
+    "/preferences/article-resurfacing/get",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(
+      bg.Preferences.HTTP.GetPreference(Preferences.VO.ArticleResurfacingPreference, Adapters.Preferences),
+    ),
+  );
+  server.post(
+    "/preferences/article-resurfacing/update",
+    Tools.ShieldCaptcha.handle(),
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    bg.EndpointHonoAdapter.adapt(
+      bg.Preferences.HTTP.UpdatePreference(Preferences.VO.ArticleResurfacingPreference, deps),
+    ),
+  );
+  server.get(
     "/preferences/newspaper-delivery-email/get",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,

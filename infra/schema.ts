@@ -79,7 +79,7 @@ export const userPreferences = sqliteTable(
     // NOTE: length 2 is a legacy artifact of passing SupportedLanguages here; kept to avoid DDL drift
     preference: text("preference", {
       length: 2,
-      enum: ["language", "weekly_summary", "unread_reminder", "newspaper_delivery_email"],
+      enum: ["language", "weekly_summary", "unread_reminder", "article_resurfacing", "newspaper_delivery_email"],
     }).notNull(),
     value: text("value").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
