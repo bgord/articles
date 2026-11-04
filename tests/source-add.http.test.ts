@@ -41,6 +41,18 @@ describe(`POST ${url}`, async () => {
     await testcases.assertErrorResponse(response, 400, "source.url.invalid");
   });
 
+  test("validation - url - protocol", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "POST", body: JSON.stringify({ url: "file:///etc/hosts" }) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "source.url.invalid");
+  });
+
   test("validation - url - unresolvable", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
