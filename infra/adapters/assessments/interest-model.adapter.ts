@@ -12,10 +12,7 @@ export function createInterestModel(
   Env: EnvironmentResultType,
   deps: Dependencies,
 ): Assessments.Ports.InterestModelPort {
-  return {
-    [bg.NodeEnvironmentEnum.local]: new InterestModelNoopAdapter(),
-    [bg.NodeEnvironmentEnum.test]: new InterestModelNoopAdapter(),
-    [bg.NodeEnvironmentEnum.staging]: new InterestModelNoopAdapter(),
-    [bg.NodeEnvironmentEnum.production]: new InterestModelBagOfWordsAdapter(config, deps),
-  }[Env.type];
+  if (Env.type === bg.NodeEnvironmentEnum.production) return new InterestModelBagOfWordsAdapter(config, deps);
+
+  return new InterestModelNoopAdapter();
 }
