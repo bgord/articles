@@ -604,4 +604,44 @@ describe("SourceCrawlJobHandler", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssWithoutCommentsEvent]);
   });
+
+  test("happy path - comments url protocol", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies
+      .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
+      .mockResolvedValue({ items: [mocks.sourceCrawlItemDataCommentsUrl] });
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    spies.use(
+      spyOn(di.Adapters.Articles.GetArticleUrlForUserCountQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(0),
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleHostBlacklistResponse,
+      ),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.MetatagsScraper, "scrape").mockResolvedValue({
+        title: mocks.articleTitle,
+        description: mocks.articleDescription,
+        readingTime: mocks.articleReadingTime,
+        kind: Articles.VO.ArticleKindEnum.article,
+      }),
+    );
+    spies.use(
+      spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute").mockResolvedValue(
+        mocks.articleTitleBlacklistResponse,
+      ),
+    );
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssWithoutCommentsEvent]);
+  });
 });

@@ -7,6 +7,10 @@ describe("ArticleUrlValue", () => {
     expect(v.safeParse(Articles.VO.ArticleUrlValue, "https://example.com/article").success).toEqual(true);
   });
 
+  test("happy path - http", () => {
+    expect(v.safeParse(Articles.VO.ArticleUrlValue, "http://example.com/article").success).toEqual(true);
+  });
+
   test("happy path - trimmed", () => {
     expect(v.parse(Articles.VO.ArticleUrlValue, "  https://example.com/article\n")).toEqual(
       v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article"),
@@ -39,6 +43,26 @@ describe("ArticleUrlValue", () => {
 
   test("rejects not a url", () => {
     expect(() => v.parse(Articles.VO.ArticleUrlValue, "example")).toThrow("article.url.invalid");
+  });
+
+  test("rejects protocol - javascript", () => {
+    expect(() => v.parse(Articles.VO.ArticleUrlValue, "javascript:alert(1)")).toThrow("article.url.invalid");
+  });
+
+  test("rejects protocol - file", () => {
+    expect(() => v.parse(Articles.VO.ArticleUrlValue, "file:///etc/hosts")).toThrow("article.url.invalid");
+  });
+
+  test("rejects protocol - data", () => {
+    expect(() => v.parse(Articles.VO.ArticleUrlValue, "data:text/html,<p></p>")).toThrow(
+      "article.url.invalid",
+    );
+  });
+
+  test("rejects protocol - ftp", () => {
+    expect(() => v.parse(Articles.VO.ArticleUrlValue, "ftp://example.com/article")).toThrow(
+      "article.url.invalid",
+    );
   });
 
   test("rejects too long", () => {

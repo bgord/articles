@@ -507,6 +507,12 @@ export const sourceCrawlItemInvalidCommentsUrl = {
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
+export const sourceCrawlItemDataCommentsUrl = {
+  url: sourceFeedItemUrl,
+  commentsUrl: "data:text/html,<p></p>",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
 export const anotherSourceId = v.parse(Sources.VO.SourceId, "4f7e2a9c-1d3b-4c6e-8a5f-9b0c1d2e3f4a");
 
 export const sourceCadences = new Map([
