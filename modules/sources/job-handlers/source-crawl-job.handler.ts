@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
+import { SourceCrawlExclusions } from "../services/source-crawl-exclusions";
 import { SourceCrawlSelection } from "../services/source-crawl-selection";
 import { SourceCrawlSummary } from "../services/source-crawl-summary";
 
@@ -47,7 +48,8 @@ export const SourceCrawlJobHandler =
 
     if (feed.title) await deps.SourceFeedTitles.record(job.payload.sourceId, feed.title);
 
-    const items = SourceCrawlSelection.for(deps.Clock.now(), source.lastAddedAt).select(feed.items);
+    const candidates = feed.items.filter((item) => !SourceCrawlExclusions.excludes(item));
+    const items = SourceCrawlSelection.for(deps.Clock.now(), source.lastAddedAt).select(candidates);
 
     const summary = new SourceCrawlSummary(feed.items.length, items.length);
 

@@ -122,6 +122,40 @@ describe("SourceCrawlJobHandler", async () => {
     );
   });
 
+  test("excluded item", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies
+      .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
+      .mockResolvedValue({ items: [mocks.sourceCrawlItemYoutubeShort] });
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    using emit = spyOn(di.Tools.CommandBus, "emit");
+    using loggerInfo = spyOn(di.Adapters.System.Logger, "info");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(emit).not.toHaveBeenCalled();
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Source crawl summary",
+        correlationId: mocks.correlationId,
+        component: "sources",
+        operation: "source_crawl_job_handler",
+        metadata: {
+          sourceId: mocks.sourceId,
+          url: mocks.activeSource.url,
+          fetched: 1,
+          selected: 0,
+          added: 0,
+          rejected: {},
+          failed: 0,
+        },
+      }),
+    );
+  });
+
   test("invalid item url", async () => {
     using spies = new DisposableStack();
     spies

@@ -501,6 +501,26 @@ export const sourceCrawlItemInvalidUrl = {
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
+export const sourceCrawlItemYoutubeVideo = {
+  url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlItemYoutubeShort = {
+  url: "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlItemYoutubeShortWithoutWww = {
+  url: "https://youtube.com/shorts/dQw4w9WgXcQ",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlItemNonYoutubeShort = {
+  url: "https://example.com/shorts/dQw4w9WgXcQ",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
 export const sourceCrawlItemInvalidCommentsUrl = {
   url: sourceFeedItemUrl,
   commentsUrl: "not a url",
