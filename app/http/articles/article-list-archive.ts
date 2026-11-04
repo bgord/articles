@@ -1,4 +1,5 @@
 import type * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
@@ -11,6 +12,7 @@ export type ArticleArchiveEntry = Articles.Queries.ArticleArchiveItem<ArticleLis
 
 export type ArticleArchiveListResponse = {
   data: bg.Page<ArticleArchiveEntry, Articles.VO.ArticleArchiveCursorType>;
+  count: tools.IntegerNonNegativeType;
 };
 
 type Dependencies = {
@@ -48,5 +50,5 @@ export const ArticleListArchive =
       }),
     }));
 
-    return Response.json({ data: { ...articles.data, entries } });
+    return Response.json({ data: { ...articles.data, entries }, count: articles.count });
   };

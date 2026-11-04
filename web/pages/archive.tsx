@@ -22,7 +22,7 @@ export function Archive() {
         <h1 data-cross="center" data-stack="x">
           {t("app.archive")}
 
-          {list.entries.length > 0 && <ui.HeadingCount count={list.entries.length} />}
+          {articles.count > 0 && <ui.HeadingCount count={articles.count} />}
         </h1>
 
         <ArchiveStatistics />

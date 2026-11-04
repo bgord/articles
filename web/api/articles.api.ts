@@ -45,7 +45,7 @@ export class Articles {
     return bg.ApiClient.json<ArticleArchiveListResponse>(
       "/api/articles/archive",
       request,
-      { data: { entries: [], next: null } },
+      { data: { entries: [], next: null }, count: 0 as tools.IntegerNonNegativeType },
       { method: "QUERY", body: JSON.stringify(filters) },
     );
   }

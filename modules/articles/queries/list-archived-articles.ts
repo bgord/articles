@@ -22,7 +22,10 @@ export type ArticleArchivePageConfig = {
   limit: tools.IntegerPositiveType;
 };
 
-export type ArticleArchiveResponse<Source> = { data: ArticleArchivePage<Source> };
+export type ArticleArchiveResponse<Source> = {
+  data: ArticleArchivePage<Source>;
+  count: tools.IntegerNonNegativeType;
+};
 
 export interface ListArchivedArticles<Source> {
   execute(

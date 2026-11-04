@@ -14,6 +14,25 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
   ): Promise<Articles.Queries.ArticleArchiveResponse<ArticleListSource>> {
     const statuses = config.status ? [config.status] : Articles.VO.ArticleArchiveStatusOptions;
 
+    const where = and(
+      eq(Schema.articles.userId, userId),
+      inArray(Schema.articles.status, statuses),
+      config.favorite
+        ? exists(
+            db
+              .select({ articleId: Schema.articleFavorites.articleId })
+              .from(Schema.articleFavorites)
+              .where(eq(Schema.articleFavorites.articleId, Schema.articles.id)),
+          )
+        : undefined,
+      config.search
+        ? sql`instr(
+            lower(concat_ws(' ', ${Schema.articles.title}, ${Schema.articles.url}, ${Schema.articles.description})),
+            lower(${config.search})
+          ) > 0`
+        : undefined,
+    );
+
     const articles = await db.query.articles.findMany({
       columns: {
         id: true,
@@ -33,22 +52,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         favorite: { columns: { articleId: true } },
       },
       where: and(
-        eq(Schema.articles.userId, userId),
-        inArray(Schema.articles.status, statuses),
-        config.favorite
-          ? exists(
-              db
-                .select({ articleId: Schema.articleFavorites.articleId })
-                .from(Schema.articleFavorites)
-                .where(eq(Schema.articleFavorites.articleId, Schema.articles.id)),
-            )
-          : undefined,
-        config.search
-          ? sql`instr(
-              lower(concat_ws(' ', ${Schema.articles.title}, ${Schema.articles.url}, ${Schema.articles.description})),
-              lower(${config.search})
-            ) > 0`
-          : undefined,
+        where,
         config.cursor
           ? sql`(${Schema.articles.updatedAt}, ${Schema.articles.id})
               < (${config.cursor.updatedAt}, ${config.cursor.id})`
@@ -57,6 +61,8 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       orderBy: [desc(Schema.articles.updatedAt), desc(Schema.articles.id)],
       limit: bg.Page.take(config.limit),
     });
+
+    const count = await db.$count(Schema.articles, where);
 
     const unread = await db
       .select({ url: Schema.articles.url })
@@ -96,6 +102,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),
+      count: tools.Int.nonNegative(count),
     };
   }
 }

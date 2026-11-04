@@ -299,6 +299,7 @@ describe(`QUERY ${url}`, async () => {
     spies.use(
       spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute").mockResolvedValue({
         data: { entries: [], next: null },
+        count: tools.Int.nonNegative(0),
       }),
     );
     spies.use(
@@ -311,6 +312,6 @@ describe(`QUERY ${url}`, async () => {
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
 
     expect(response.status).toEqual(200);
-    expect(await response.json()).toEqual({ data: { entries: [], next: null } });
+    expect(await response.json()).toEqual({ data: { entries: [], next: null }, count: 0 });
   });
 });

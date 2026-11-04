@@ -41,7 +41,7 @@ test.describe("Archive - reader", () => {
     await page.goto("/archive");
 
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
-    await expect(page.getByRole("heading", { level: 1, name: "Archive 20", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
     await expect(page.getByRole("main").getByRole("listitem").nth(0)).toHaveAccessibleName(
       "https://lobste.rs/posts/1",
@@ -206,7 +206,7 @@ test.describe("Archive - reader", () => {
     await page.getByRole("searchbox", { name: "Search archive" }).fill("ve");
 
     await expect(page).toHaveURL("/archive?query=ve");
-    await expect(page.getByRole("heading", { level: 1, name: "Archive 20", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
   });
 
   test("shows no matches for a search", async ({ page }) => {
@@ -227,7 +227,7 @@ test.describe("Archive - reader", () => {
     await expect(page).toHaveURL("/archive");
     await expect(page.getByRole("searchbox", { name: "Search archive" })).toHaveValue("");
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
-    await expect(page.getByRole("heading", { level: 1, name: "Archive 20", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
   });
 
   test("loads more articles", async ({ page }) => {
@@ -235,8 +235,8 @@ test.describe("Archive - reader", () => {
 
     await page.getByRole("button", { name: "Load more" }).click();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Archive 40", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
   });
 
   test("shows the error when loading more articles fails", async ({ page }) => {

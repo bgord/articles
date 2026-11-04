@@ -86,6 +86,7 @@ export const articleUnreadItemRareSource = {
 
 export const articleArchiveInterestResponse = {
   data: { entries: [{ ...articleArchiveItem, cues: articleCues }], next: articleArchiveCursor },
+  count: 1,
 };
 
 export const articleArchiveWithoutInterestResponse = {
@@ -93,6 +94,7 @@ export const articleArchiveWithoutInterestResponse = {
     entries: [{ ...articleArchiveItem, cues: articleCuesWithoutInterest }],
     next: articleArchiveCursor,
   },
+  count: 1,
 };
 
 export const articleArchiveWithoutClickbaitResponse = {
@@ -100,6 +102,7 @@ export const articleArchiveWithoutClickbaitResponse = {
     entries: [{ ...articleArchiveItem, cues: articleCuesWithoutMarkers }],
     next: articleArchiveCursor,
   },
+  count: 1,
 };
 
 export const sourceGetInterestResponse = {

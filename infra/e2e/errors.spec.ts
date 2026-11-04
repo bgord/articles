@@ -35,7 +35,7 @@ test.describe("Errors - reader", () => {
 
     await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Archive 20", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Statistics" })).toBeHidden();
   });
 });

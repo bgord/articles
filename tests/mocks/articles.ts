@@ -287,6 +287,7 @@ export const articleArchiveSearchUnmatched = v.parse(Articles.VO.ArticleArchiveS
 
 export const articleArchiveResponse = {
   data: { entries: [articleArchiveItem], next: articleArchiveCursor },
+  count: tools.Int.nonNegative(1),
 } satisfies Articles.Queries.ArticleArchiveResponse<ArticleListSource>;
 
 export const articleHtml = `<html><head><meta property="og:type" content="article"><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
