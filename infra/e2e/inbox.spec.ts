@@ -310,18 +310,22 @@ test.describe("Inbox - procrastinator", () => {
       name: "Notes on sqlite-vec 0.3, what changed in the index format, and benchmarks against pgvector on a laptop with a million rows and a cold cache.",
       exact: true,
     });
+    const clamp = description.locator('[data-transform="line-clamp"]');
 
     await page.goto("/");
 
     await expect(description).toHaveAttribute("aria-expanded", "false");
+    await expect(clamp).toHaveCount(1);
 
     await description.click();
 
     await expect(description).toHaveAttribute("aria-expanded", "true");
+    await expect(clamp).toHaveCount(0);
 
     await description.click();
 
     await expect(description).toHaveAttribute("aria-expanded", "false");
+    await expect(clamp).toHaveCount(1);
   });
 
   test("shows an article without metadata", async ({ page }) => {

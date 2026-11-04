@@ -10,12 +10,12 @@ export function ArticleDescription(props: { description: ArticleDescriptionType 
       data-color="neutral-500"
       data-cursor="pointer"
       data-fs="sm"
-      data-lines="3"
       onClick={expanded.toggle}
       type="button"
-      {...(expanded.off && { "data-transform": "line-clamp" })}
     >
-      {props.description}
+      <span data-lines="3" {...(expanded.off && { "data-transform": "line-clamp" })}>
+        {props.description}
+      </span>
     </button>
   );
 }
