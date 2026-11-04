@@ -10,8 +10,9 @@ import {
 } from "+infra/adapters/articles/article-list-source.mapper";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import type { SourceListItemsReader } from "./source-list-items.reader";
 
-type Dependencies = { ListSourcesQuery: Sources.Queries.ListSources };
+type Dependencies = { SourceListItems: SourceListItemsReader };
 
 class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSource> {
   constructor(private readonly deps: Dependencies) {}
@@ -21,8 +22,7 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
     sourceId: Sources.VO.SourceIdType,
     config: Sources.Queries.SourceArticlePageConfig,
   ): Promise<Sources.Queries.SourceGetResponse<ArticleListSource> | null> {
-    const sources = await this.deps.ListSourcesQuery.execute(userId);
-    const source = sources.data.find((source) => source.id === sourceId);
+    const source = await this.deps.SourceListItems.find(userId, sourceId);
 
     if (!source) return null;
 

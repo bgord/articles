@@ -13,6 +13,7 @@ import { createSourceCrawlFailures } from "./source-crawl-failures.adapter";
 import { createSourceCrawlRejections } from "./source-crawl-rejections.adapter";
 import { createSourceFeedProbes } from "./source-feed-probes.adapter";
 import { createSourceFeedTitles } from "./source-feed-titles.adapter";
+import { SourceListItemsReader } from "./source-list-items.reader";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -23,17 +24,17 @@ type Dependencies = {
 };
 
 export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
-  const ListSourcesQuery = createListSourcesQuery(deps);
+  const SourceListItems = new SourceListItemsReader(deps);
 
   return {
     FeedLinkDiscoverer: createFeedLinkDiscoverer(Env, deps),
     FeedReader: createFeedReader(Env, deps),
     GetActiveSourceQuery,
-    GetSourceQuery: createGetSourceQuery({ ListSourcesQuery }),
+    GetSourceQuery: createGetSourceQuery({ SourceListItems }),
     GetSourceUrlForUserCountQuery,
     ListActiveSourceIdsQuery,
     ListSourceCadencesQuery: createListSourceCadencesQuery(deps),
-    ListSourcesQuery,
+    ListSourcesQuery: createListSourcesQuery({ SourceListItems }),
     SourceCrawlFailures: createSourceCrawlFailures(deps),
     SourceCrawlRejections: createSourceCrawlRejections(Env),
     SourceFeedProbes: createSourceFeedProbes(deps),
