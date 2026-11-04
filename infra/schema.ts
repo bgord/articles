@@ -79,7 +79,13 @@ export const userPreferences = sqliteTable(
     // NOTE: length 2 is a legacy artifact of passing SupportedLanguages here; kept to avoid DDL drift
     preference: text("preference", {
       length: 2,
-      enum: ["language", "weekly_summary", "unread_reminder", "article_resurfacing", "newspaper_delivery_email"],
+      enum: [
+        "language",
+        "weekly_summary",
+        "unread_reminder",
+        "article_resurfacing",
+        "newspaper_delivery_email",
+      ],
     }).notNull(),
     value: text("value").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
@@ -194,6 +200,12 @@ export const articles = sqliteTable(
       table.status,
       table.updatedAt,
       table.id,
+    ),
+    index("articles_userId_updatedAt_id_status_idx").on(
+      table.userId,
+      table.updatedAt,
+      table.id,
+      table.status,
     ),
     index("articles_userId_url_idx").on(table.userId, table.url),
     index("articles_sourceId_createdAt_id_idx").on(table.sourceId, table.createdAt, table.id),
