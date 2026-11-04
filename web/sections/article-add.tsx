@@ -54,14 +54,13 @@ export function ArticleAdd() {
         <input
           aria-label={t("article.add.url.label")}
           className="c-input"
-          data-md-grow="1"
+          data-grow="1"
           data-minw="0"
           maxLength={Form.url.pattern.max}
           placeholder={t("article.add.url.placeholder")}
           ref={input}
           required
           type="url"
-          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...url.input.props}
         />

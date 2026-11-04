@@ -50,14 +50,13 @@ export function SourceAdd() {
         <input
           aria-label={t("source.add.url.label")}
           className="c-input"
-          data-md-grow="1"
+          data-grow="1"
           data-minw="0"
           maxLength={Form.url.pattern.max}
           placeholder={t("source.add.url.placeholder")}
           ref={input}
           required
           type="url"
-          {...ui.FieldWidth}
           {...bg.Autocomplete.off}
           {...url.input.props}
         />
