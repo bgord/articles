@@ -602,9 +602,11 @@ infra/
 │   ├── inbox.spec.ts
 │   ├── newspapers.spec.ts
 │   ├── not-found.spec.ts
+│   ├── password-recovery.spec.ts
 │   ├── playwright.config.ts
 │   ├── profile.mutation.spec.ts
 │   ├── profile.spec.ts
+│   ├── registration.mutation.spec.ts
 │   ├── shortcuts.spec.ts
 │   ├── source.mobile.spec.ts
 │   ├── source.mutation.spec.ts
