@@ -36,10 +36,7 @@ class ListNewspapersQueryDrizzle implements Newspapers.Queries.ListNewspapers {
         inclusion: Schema.newspaperArticles.inclusion,
       })
       .from(Schema.newspaperArticles)
-      .innerJoin(
-        Schema.articles,
-        and(eq(Schema.articles.id, Schema.newspaperArticles.articleId), eq(Schema.articles.userId, userId)),
-      )
+      .innerJoin(Schema.articles, eq(Schema.articles.id, Schema.newspaperArticles.articleId))
       .where(
         inArray(
           Schema.newspaperArticles.newspaperId,
