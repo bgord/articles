@@ -54,3 +54,5 @@ rm "$INTEREST_MODEL_BACKUP_PATH"
 
 find "$BACKUPS_PATH" -mtime +7 -exec rm {} \;
 echo "Backups older than 7 days deleted"
+
+touch "$BACKUPS_PATH/last-success.stamp"
