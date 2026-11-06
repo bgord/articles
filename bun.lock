@@ -5,7 +5,7 @@
     "": {
       "name": "koar",
       "dependencies": {
-        "@bgord/bun": "1.24.21",
+        "@bgord/bun": "1.24.22",
         "@bgord/design": "2.1.9",
         "@bgord/ui": "0.10.23",
         "@mozilla/readability": "0.6.0",
@@ -136,7 +136,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.3", "", {}, "sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg=="],
 
-    "@bgord/bun": ["@bgord/bun@1.24.21", "", { "dependencies": { "@bgord/tools": "1.6.18", "emittery": "2.2.0", "hono": "4.13.16", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.7.14", "nodemailer": "10.3.1" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-Lisr6myBd4XBCPpbgHpORwRjK8GXwy0xySqfrlF9/RNhz6TTHDVoxBieF1e0paQCbEtlF3vZBNaup0XSGNtKdg=="],
+    "@bgord/bun": ["@bgord/bun@1.24.22", "", { "dependencies": { "@bgord/tools": "1.6.18", "emittery": "2.2.0", "hono": "4.13.16", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.7.14", "nodemailer": "10.3.1" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-BCZyjvRVmj5PpsByDt5vhKxqS4S1TAxUv+/SqXML4cosa7E14T5ZOCsFt8msatT8+f3n3PQ/dZ7fnqHq3JUIIA=="],
 
     "@bgord/design": ["@bgord/design@2.1.9", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-FGBEFw1zud6Tw/Yyzhfrm4WnNqLhH+ZqKlQcntbKVMuFHbcPdXALG8zrPktVGFvn4TWjyPr1/o+b31PKmKTkIA=="],
 

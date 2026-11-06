@@ -1,7 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { FileTypeDetectorCompositeStrategy } from "+infra/adapters/sources/file-type-detector-composite.strategy";
 import { SourceIconReaderFileTypeAdapter } from "+infra/adapters/sources/source-icon-reader-file-type.adapter";
 import * as mocks from "./mocks";
 
@@ -9,7 +8,7 @@ describe("SourceIconReaderFileTypeAdapter", () => {
   const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 404 }));
   const adapter = new SourceIconReaderFileTypeAdapter({
     WebPageFetcher,
-    FileTypeDetector: new FileTypeDetectorCompositeStrategy([
+    FileTypeDetector: new bg.FileTypeDetectorCompositeStrategy([
       new bg.FileTypeDetectorMagicBytesStrategy(),
       new bg.FileTypeDetectorSvgStrategy(),
     ]),
