@@ -5,9 +5,9 @@ import * as Sources from "+sources";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("SourceIconScheduler", async () => {
+describe("SourceIconCheckScheduler", async () => {
   const di = await bootstrap();
-  const policy = new Sources.Policies.SourceIconScheduler({
+  const policy = new Sources.Policies.SourceIconCheckScheduler({
     ...di.Tools,
     ...di.Adapters.System,
     JobDispatcher: di.Tools.JobDispatcher,
@@ -36,7 +36,7 @@ describe("SourceIconScheduler", async () => {
     );
 
     expect(enqueue).toHaveBeenCalledTimes(1);
-    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceIconJob);
+    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceIconCheckJob);
   });
 
   test("onHourHasPassedEvent - checks sources last checked over 7 days ago", async () => {
@@ -60,6 +60,6 @@ describe("SourceIconScheduler", async () => {
       policy.onSourceAddedEvent(mocks.GenericSourceAddedEvent),
     );
 
-    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceIconJob);
+    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceIconCheckJob);
   });
 });

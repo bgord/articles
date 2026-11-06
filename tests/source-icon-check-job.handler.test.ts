@@ -3,9 +3,9 @@ import * as Sources from "+sources";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("SourceIconJobHandler", async () => {
+describe("SourceIconCheckJobHandler", async () => {
   const di = await bootstrap();
-  const handler = Sources.JobHandlers.SourceIconJobHandler({
+  const handler = Sources.JobHandlers.SourceIconCheckJobHandler({
     GetActiveSourceQuery: di.Adapters.Sources.GetActiveSourceQuery,
     SourceIconResolver: new Sources.Services.SourceIconResolver(di.Adapters.Sources),
     SourceIcons: di.Adapters.Sources.SourceIcons,
@@ -18,7 +18,7 @@ describe("SourceIconJobHandler", async () => {
     const found = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "found")).mockResolvedValue();
     const missed = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "missed")).mockResolvedValue();
 
-    await handler(mocks.GenericSourceIconJob);
+    await handler(mocks.GenericSourceIconCheckJob);
 
     expect(read).not.toHaveBeenCalled();
     expect(found).not.toHaveBeenCalled();
@@ -34,7 +34,7 @@ describe("SourceIconJobHandler", async () => {
     const found = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "found")).mockResolvedValue();
     const missed = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "missed")).mockResolvedValue();
 
-    await handler(mocks.GenericSourceIconJob);
+    await handler(mocks.GenericSourceIconCheckJob);
 
     expect(found).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceIconFile);
     expect(missed).not.toHaveBeenCalled();
@@ -49,7 +49,7 @@ describe("SourceIconJobHandler", async () => {
     const found = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "found")).mockResolvedValue();
     const missed = spies.use(spyOn(di.Adapters.Sources.SourceIcons, "missed")).mockResolvedValue();
 
-    await handler(mocks.GenericSourceIconJob);
+    await handler(mocks.GenericSourceIconCheckJob);
 
     expect(missed).toHaveBeenCalledWith(mocks.sourceId);
     expect(found).not.toHaveBeenCalled();

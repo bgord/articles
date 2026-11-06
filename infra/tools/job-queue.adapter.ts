@@ -66,7 +66,7 @@ type AcceptedJob =
   | Articles.Jobs.ArticleResurfaceJobType
   | Sources.Jobs.SourceCrawlJobType
   | Sources.Jobs.SourceFeedProbeJobType
-  | Sources.Jobs.SourceIconJobType
+  | Sources.Jobs.SourceIconCheckJobType
   | Newspapers.Jobs.NewspaperSendJobType
   | Assessments.Jobs.ArticleInterestPredictJobType
   | Assessments.Jobs.InterestModelTrainJobType
@@ -151,11 +151,11 @@ export async function createJobQueue(
         }),
       ),
     },
-    [Sources.Jobs.SOURCE_ICON_JOB]: {
-      schema: Sources.Jobs.SourceIconJobSchema,
+    [Sources.Jobs.SOURCE_ICON_CHECK_JOB]: {
+      schema: Sources.Jobs.SourceIconCheckJobSchema,
       retry: new bg.JobRetryPolicyNoopStrategy(),
       handler: JobHandler.handle(
-        Sources.JobHandlers.SourceIconJobHandler({
+        Sources.JobHandlers.SourceIconCheckJobHandler({
           ...deps,
           SourceIconResolver: new Sources.Services.SourceIconResolver(deps),
         }),

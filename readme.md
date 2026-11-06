@@ -370,17 +370,17 @@ modules/
 │   ├── job-handlers
 │   │   ├── source-crawl-job.handler.ts
 │   │   ├── source-feed-probe-job.handler.ts
-│   │   └── source-icon-job.handler.ts
+│   │   └── source-icon-check-job.handler.ts
 │   ├── jobs
 │   │   ├── SOURCE_CRAWL_JOB.ts
 │   │   ├── SOURCE_FEED_PROBE_JOB.ts
-│   │   └── SOURCE_ICON_JOB.ts
+│   │   └── SOURCE_ICON_CHECK_JOB.ts
 │   ├── open-host-queries
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
 │   │   ├── source-feed-probe-scheduler.ts
-│   │   └── source-icon-scheduler.ts
+│   │   └── source-icon-check-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts

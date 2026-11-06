@@ -7,9 +7,9 @@ type Dependencies = {
   SourceIcons: Sources.Ports.SourceIconsPort;
 };
 
-export const SourceIconJobHandler =
+export const SourceIconCheckJobHandler =
   (deps: Dependencies) =>
-  async (job: Sources.Jobs.SourceIconJobType): Promise<void> => {
+  async (job: Sources.Jobs.SourceIconCheckJobType): Promise<void> => {
     const source = await deps.GetActiveSourceQuery.execute(job.payload.sourceId);
 
     if (!source) return;

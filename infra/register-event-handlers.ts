@@ -38,7 +38,7 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ...deps,
     SourceFeedProbes: Adapters.Sources.SourceFeedProbes,
   });
-  new Sources.Policies.SourceIconScheduler({
+  new Sources.Policies.SourceIconCheckScheduler({
     ...deps,
     ListSourceIdsDueIconCheckQuery: Adapters.Sources.ListSourceIdsDueIconCheckQuery,
   });

@@ -1,11 +1,11 @@
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
 import { SOURCE_ADDED_EVENT } from "../events/SOURCE_ADDED_EVENT";
-import { SourceIconJobSchema } from "../jobs/SOURCE_ICON_JOB";
+import { SourceIconCheckJobSchema } from "../jobs/SOURCE_ICON_CHECK_JOB";
 import * as VO from "../value-objects";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType | Sources.Events.SourceAddedEventType;
-type AcceptedJob = Sources.Jobs.SourceIconJobType;
+type AcceptedJob = Sources.Jobs.SourceIconCheckJobType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -16,7 +16,7 @@ type Dependencies = {
   ListSourceIdsDueIconCheckQuery: Sources.Queries.ListSourceIdsDueIconCheck;
 };
 
-export class SourceIconScheduler {
+export class SourceIconCheckScheduler {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
@@ -32,14 +32,14 @@ export class SourceIconScheduler {
     const sourceIds = await this.deps.ListSourceIdsDueIconCheckQuery.execute(checkedBefore);
 
     for (const sourceId of sourceIds) {
-      const job = bg.job(SourceIconJobSchema, { sourceId }, this.deps);
+      const job = bg.job(SourceIconCheckJobSchema, { sourceId }, this.deps);
 
       await this.deps.JobDispatcher.enqueue(job);
     }
   }
 
   async onSourceAddedEvent(event: Sources.Events.SourceAddedEventType) {
-    const job = bg.job(SourceIconJobSchema, { sourceId: event.payload.sourceId }, this.deps);
+    const job = bg.job(SourceIconCheckJobSchema, { sourceId: event.payload.sourceId }, this.deps);
 
     await this.deps.JobDispatcher.enqueue(job);
   }
