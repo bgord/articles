@@ -29,7 +29,13 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
         {
           csrf: { origin },
           cors: { origin },
-          httpLogger: { skip: ["/api/translations", "/api/auth/get-session"] },
+          httpLogger: {
+            skip: [
+              "/api/translations",
+              "/api/auth/get-session",
+              new URLPattern({ pathname: "/api/sources/:sourceId/icon" }),
+            ],
+          },
           I18n: { languages, strategies: [new bg.LanguageDetectorCookieStrategy("language")] },
         },
         { ...Adapters.System, ...Tools, CacheResolver },

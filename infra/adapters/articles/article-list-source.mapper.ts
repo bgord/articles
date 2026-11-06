@@ -9,6 +9,7 @@ export type ArticleListSource =
       url: Sources.Services.SourceUrlPartsType;
       title: Sources.VO.SourceTitleType | null;
       status: Sources.VO.SourceStatusEnum;
+      iconUrl: string | null;
     };
 
 type RssSource = {
@@ -16,9 +17,15 @@ type RssSource = {
   url: Sources.VO.SourceUrlType;
   title: Sources.VO.SourceTitleType | null;
   status: Sources.VO.SourceStatusEnum;
+  icon: { contentType: string | null } | null;
 };
 
 export class ArticleListSourceMapper {
+  static readonly RSS_SOURCE = {
+    columns: { id: true, url: true, title: true, status: true },
+    with: { icon: { columns: { contentType: true } } },
+  } as const;
+
   static from(rssSource: RssSource | null): ArticleListSource {
     if (!rssSource) return { type: Articles.VO.ArticleSourceTypeEnum.web };
 
@@ -28,6 +35,7 @@ export class ArticleListSourceMapper {
       url: Sources.Services.SourceUrlParts.from(rssSource.url),
       title: rssSource.title,
       status: rssSource.status,
+      iconUrl: rssSource.icon?.contentType ? Sources.Services.SourceIconPath.of(rssSource.id) : null,
     };
   }
 }

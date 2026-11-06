@@ -212,6 +212,7 @@ export const articleListSourceRss = {
   url: sourceUrlParts,
   title: sourceFeedTitle,
   status: Sources.VO.SourceStatusEnum.active,
+  iconUrl: `/api/sources/${sourceId}/icon`,
 } satisfies ArticleListSource;
 
 export const articleUnreadListItemRss = {
