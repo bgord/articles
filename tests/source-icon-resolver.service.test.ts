@@ -54,6 +54,22 @@ describe("SourceIconResolver", async () => {
     expect(result).toEqual(mocks.sourceIconFile);
   });
 
+  test("happy path - next candidate after a rejected file", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.SourceIconLinkDiscoverer, "discover"))
+      .mockResolvedValue([mocks.sourceIconUrl]);
+    spies
+      .use(spyOn(di.Adapters.Sources.SourceIconReader, "read"))
+      .mockImplementation(async (url) =>
+        url === mocks.sourceIconFaviconUrl ? mocks.sourceIconFile : mocks.sourceIconFileOutsideAllowlist,
+      );
+
+    const result = await resolver.resolve(mocks.sourcePageUrl);
+
+    expect(result).toEqual(mocks.sourceIconFile);
+  });
+
   test("no candidate works", async () => {
     using spies = new DisposableStack();
     spies

@@ -564,7 +564,6 @@ infra/
 │   │   ├── feed-reader-fast-xml-parser.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
-│   │   ├── file-type-detector-composite.strategy.ts
 │   │   ├── get-active-source.adapter.ts
 │   │   ├── get-source-icon.adapter.ts
 │   │   ├── get-source-url-for-user-count.adapter.ts

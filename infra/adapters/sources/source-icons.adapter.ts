@@ -8,7 +8,7 @@ type Dependencies = { Clock: bg.ClockPort };
 class SourceIconsDrizzle implements Sources.Ports.SourceIconsPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async found(sourceId: Sources.VO.SourceIdType, icon: Sources.Ports.SourceIconFile): Promise<void> {
+  async found(sourceId: Sources.VO.SourceIdType, icon: Sources.VO.SourceIcon): Promise<void> {
     const bytes = Buffer.from(icon.bytes);
     const contentType = icon.contentType.toString();
     const checkedAt = this.deps.Clock.now().ms;

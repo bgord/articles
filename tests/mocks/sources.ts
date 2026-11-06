@@ -169,9 +169,22 @@ export const sourceIconJpegBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
 
 export const sourceIconSvgBytes = new TextEncoder().encode("<svg/>");
 
-export const sourceIconAtMaxSize = new Blob([sourceIconJpegBytes, new Uint8Array(262140)]);
+export const sourceIconFileAtMaxSize = {
+  bytes: new Uint8Array(262144),
+  contentType: tools.Mimes.png.mime,
+};
 
-export const sourceIconOverMaxSize = new Blob([sourceIconJpegBytes, new Uint8Array(262141)]);
+export const sourceIconFileOverMaxSize = {
+  bytes: new Uint8Array(262145),
+  contentType: tools.Mimes.png.mime,
+};
+
+export const sourceIconFileOutsideAllowlist = {
+  bytes: sourceIconPngBytes,
+  contentType: tools.Mimes.pdf.mime,
+};
+
+export const sourceIconFileUndetected = { bytes: sourceIconPngBytes, contentType: null };
 
 export const sourceIconPdf = "%PDF-1.7";
 

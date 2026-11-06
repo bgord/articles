@@ -11,12 +11,13 @@ type Dependencies = {
 export class SourceIconResolver {
   constructor(private readonly deps: Dependencies) {}
 
-  async resolve(url: VO.SourceUrlType): Promise<Ports.SourceIconFile | null> {
+  async resolve(url: VO.SourceUrlType): Promise<VO.SourceIcon | null> {
     const site = v.parse(VO.SourceUrl, new URL(url).origin);
     const discovered = await this.deps.SourceIconLinkDiscoverer.discover(site);
 
     for (const candidate of SourceIconCandidates.build(site, discovered)) {
-      const icon = await this.deps.SourceIconReader.read(candidate);
+      const file = await this.deps.SourceIconReader.read(candidate);
+      const icon = file && VO.SourceIcon.parse(file);
 
       if (icon) return icon;
     }

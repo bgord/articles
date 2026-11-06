@@ -56,52 +56,36 @@ describe("SourceIconReaderFileTypeAdapter", () => {
     expect(result?.contentType).toEqual(tools.Mimes.png.mime);
   });
 
-  test("happy path - exactly the maximum size", async () => {
-    using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(mocks.sourceIconAtMaxSize));
-
-    const result = await adapter.read(mocks.sourceIconUrl);
-
-    expect(result?.contentType).toEqual(tools.Mimes.jpg.mime);
-  });
-
-  test("over the maximum size", async () => {
-    using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(mocks.sourceIconOverMaxSize));
-
-    const result = await adapter.read(mocks.sourceIconUrl);
-
-    expect(result).toEqual(null);
-  });
-
-  test("detected type outside the allowlist", async () => {
+  test("happy path - pdf", async () => {
     using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(mocks.sourceIconPdf));
 
     const result = await adapter.read(mocks.sourceIconUrl);
 
-    expect(result).toEqual(null);
+    expect(result?.contentType).toEqual(tools.Mimes.pdf.mime);
   });
 
-  test("webp", async () => {
+  test("happy path - webp", async () => {
     using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(mocks.sourceIconWebp));
 
     const result = await adapter.read(mocks.sourceIconUrl);
 
-    expect(result).toEqual(null);
+    expect(result?.contentType).toEqual(tools.Mimes.webp.mime);
   });
 
-  test("html", async () => {
+  test("happy path - html", async () => {
     using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(mocks.sourceIconHtml));
 
     const result = await adapter.read(mocks.sourceIconUrl);
 
-    expect(result).toEqual(null);
+    expect(result?.contentType).toEqual(null);
   });
 
-  test("empty response", async () => {
+  test("happy path - empty response", async () => {
     using _ = spyOn(WebPageFetcher, "fetch").mockResolvedValue(new Response(null));
 
     const result = await adapter.read(mocks.sourceIconUrl);
 
-    expect(result).toEqual(null);
+    expect(result?.contentType).toEqual(null);
   });
 
   test("server error", async () => {

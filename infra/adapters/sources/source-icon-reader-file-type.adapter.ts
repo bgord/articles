@@ -1,6 +1,5 @@
 import type * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
-import * as Sources from "+sources";
+import type * as Sources from "+sources";
 
 type Dependencies = {
   WebPageFetcher: bg.WebPageFetcherPort;
@@ -17,12 +16,7 @@ export class SourceIconReaderFileTypeAdapter implements Sources.Ports.SourceIcon
       if (!response.ok) return null;
 
       const file = new File([await response.arrayBuffer()], "icon");
-
-      if (tools.Size.fromBytes(file.size).isGreaterThan(Sources.VO.SourceIcon.MaxSize)) return null;
-
       const contentType = await this.deps.FileTypeDetector.detect(file);
-
-      if (!(contentType && Sources.VO.SourceIcon.MimeRegistry.hasMime(contentType))) return null;
 
       return { bytes: new Uint8Array(await file.arrayBuffer()), contentType };
     } catch {

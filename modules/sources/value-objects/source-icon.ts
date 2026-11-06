@@ -1,4 +1,5 @@
 import * as tools from "@bgord/tools";
+import type { SourceIconFile } from "../ports/source-icon-reader";
 
 export class SourceIcon {
   static readonly MaxSize = tools.Size.fromKb(256);
@@ -9,4 +10,16 @@ export class SourceIcon {
     tools.Mimes.jpg,
     tools.Mimes.svg,
   ]);
+
+  private constructor(
+    readonly bytes: Uint8Array,
+    readonly contentType: tools.Mime,
+  ) {}
+
+  static parse(file: SourceIconFile): SourceIcon | null {
+    if (tools.Size.fromBytes(file.bytes.length).isGreaterThan(SourceIcon.MaxSize)) return null;
+    if (!(file.contentType && SourceIcon.MimeRegistry.hasMime(file.contentType))) return null;
+
+    return new SourceIcon(file.bytes, file.contentType);
+  }
 }
