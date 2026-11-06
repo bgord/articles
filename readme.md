@@ -379,7 +379,8 @@ modules/
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
-│   │   └── source-feed-probe-scheduler.ts
+│   │   ├── source-feed-probe-scheduler.ts
+│   │   └── source-icon-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
