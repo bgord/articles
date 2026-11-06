@@ -43,7 +43,11 @@ export function ArticleSource(props: ArticleListItem<ArticleListSource>) {
       to="/sources/$sourceId"
       {...ui.Gap.inline}
     >
-      <Rss data-size="xs" />
+      {props.source.iconUrl === null ? (
+        <Rss data-size="xs" />
+      ) : (
+        <ui.SourceIcon size={12} src={props.source.iconUrl} />
+      )}
       <span data-transform="truncate">{props.source.title ?? props.source.url.host}</span>
     </Link>
   );

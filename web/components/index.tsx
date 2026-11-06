@@ -27,6 +27,7 @@ export * from "./select";
 export * from "./source-avatar";
 export * from "./source-avatar-badge";
 export * from "./source-avatar-layer";
+export * from "./source-icon";
 export * from "./source-initial";
 export * from "./source-ring-danger";
 export * from "./source-ring-dotted";
