@@ -1,25 +1,34 @@
+import { createContext, useContext } from "react";
+import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
 
-const sizes = {
-  md: { outline: 2.5, initial: 2, fs: "xs" },
-  lg: { outline: 4, initial: 3, fs: "lg" },
-} as const;
+const SourceAvatarSizeContext = createContext<ui.SourceAvatarSize>("md");
 
 export function SourceAvatar(props: {
-  initial: string;
-  size?: keyof typeof sizes;
+  size?: ui.SourceAvatarSize;
   ring: React.ReactNode;
+  identity: React.ReactNode;
   markers: React.ReactNode;
 }) {
-  const size = sizes[props.size ?? "md"];
+  const size = props.size ?? "md";
 
   return (
-    <ui.SourceAvatar size={size.outline}>
-      {props.ring}
+    <SourceAvatarSizeContext value={size}>
+      <ui.SourceAvatar size={size}>
+        {props.ring}
 
-      <ui.SourceInitial fs={size.fs} initial={props.initial} size={size.initial} />
+        {props.identity}
 
-      {props.markers}
-    </ui.SourceAvatar>
+        {props.markers}
+      </ui.SourceAvatar>
+    </SourceAvatarSizeContext>
   );
+}
+
+export function SourceAvatarIdentity(props: SourceListItem) {
+  const size = useContext(SourceAvatarSizeContext);
+
+  if (props.iconUrl === null) return <ui.SourceInitial initial={props.url.initial} size={size} />;
+
+  return <ui.SourceAvatarIcon size={size} src={props.iconUrl} />;
 }

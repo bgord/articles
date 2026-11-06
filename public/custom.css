@@ -143,6 +143,16 @@ a {
   }
 }
 
+[data-source-icon] {
+  filter: drop-shadow(0 0 0.6px oklch(92% 0.01 265 / 0.85));
+}
+
+[data-source-avatar-icon] {
+  background:
+    linear-gradient(oklch(70% 0.01 265 / 0.18), oklch(70% 0.01 265 / 0.18)),
+    var(--color-neutral-900);
+}
+
 [data-fade="canvas"] {
   padding-top: 48px;
   background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-canvas) 70%, transparent) 48px);

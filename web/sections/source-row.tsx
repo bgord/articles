@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
-import { SourceAvatar } from "./source-avatar";
+import { SourceAvatar, SourceAvatarIdentity } from "./source-avatar";
 import { SourceAvatarMarkers } from "./source-avatar-markers";
 import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";
 import { SourceRemove } from "./source-remove";
@@ -34,7 +34,7 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
         {...ui.Gap.cluster}
       >
         <SourceAvatar
-          initial={props.url.initial}
+          identity={<SourceAvatarIdentity {...props} />}
           markers={props.alarms.map((alarm) => SourceAvatarMarkers[alarm.kind])}
           ring={<SourceRingQuality {...props.quality} />}
         />

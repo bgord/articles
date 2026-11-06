@@ -5,6 +5,7 @@ export function SourceIcon(props: { src: string; size: 12 | 14 | 20 }) {
       data-br="xs"
       data-object-fit="contain"
       data-shrink="0"
+      data-source-icon
       height={props.size}
       loading="lazy"
       src={props.src}

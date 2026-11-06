@@ -1,7 +1,11 @@
 import * as bg from "@bgord/ui";
 
-export function SourceAvatar(props: React.JSX.IntrinsicElements["span"] & { size?: number }) {
-  const { children, size = 2.5, ...rest } = props;
+export type SourceAvatarSize = "md" | "lg";
+
+const sizes = { md: 2.5, lg: 4 } as const;
+
+export function SourceAvatar(props: React.JSX.IntrinsicElements["span"] & { size: SourceAvatarSize }) {
+  const { children, size, ...rest } = props;
 
   return (
     <span
@@ -11,7 +15,7 @@ export function SourceAvatar(props: React.JSX.IntrinsicElements["span"] & { size
       data-shrink="0"
       data-stack="x"
       {...rest}
-      {...bg.Rhythm().times(size).style.square}
+      {...bg.Rhythm().times(sizes[size]).style.square}
     >
       {children}
     </span>

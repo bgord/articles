@@ -26,6 +26,7 @@ export * from "./search-input";
 export * from "./select";
 export * from "./source-avatar";
 export * from "./source-avatar-badge";
+export * from "./source-avatar-icon";
 export * from "./source-avatar-layer";
 export * from "./source-icon";
 export * from "./source-initial";
