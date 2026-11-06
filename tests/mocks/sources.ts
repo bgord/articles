@@ -435,6 +435,7 @@ export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
   title: sourceFeedTitle,
+  iconUrl: `/api/sources/${sourceId}/icon`,
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {

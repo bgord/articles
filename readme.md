@@ -421,6 +421,7 @@ modules/
 │   │   ├── source-crawl-selection.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-icon-candidates.ts
+│   │   ├── source-icon-path.ts
 │   │   ├── source-icon-resolver.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
