@@ -1,4 +1,5 @@
 import type * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Sources from "+sources";
 
@@ -17,7 +18,7 @@ export const SourceIconGet =
     return new Response(new Uint8Array(icon.bytes), {
       headers: {
         "Content-Type": icon.contentType,
-        "Cache-Control": "private, max-age=86400",
+        "Cache-Control": `private, max-age=${tools.Duration.Days(1).seconds}`,
         "Content-Security-Policy": "sandbox",
       },
     });
