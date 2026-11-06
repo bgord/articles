@@ -36,7 +36,7 @@ export class ArticleListSourceMapper {
       url: Sources.Services.SourceUrlParts.from(rssSource.url),
       title: rssSource.title,
       status: rssSource.status,
-      iconUrl: rssSource.icon?.contentType ? SourceIconPath.of(rssSource.id) : null,
+      iconUrl: SourceIconPath.of(rssSource.id, rssSource.icon?.contentType),
     };
   }
 }

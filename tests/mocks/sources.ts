@@ -449,7 +449,7 @@ export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
   title: sourceFeedTitle,
-  iconUrl: SourceIconPath.of(sourceId),
+  iconUrl: SourceIconPath.of(sourceId, "image/png"),
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {

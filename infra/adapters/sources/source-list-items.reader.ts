@@ -115,7 +115,7 @@ export class SourceListItemsReader {
         id: source.id,
         url: Sources.Services.SourceUrlParts.from(source.url),
         title: source.title,
-        iconUrl: source.iconContentType ? SourceIconPath.of(source.id) : null,
+        iconUrl: SourceIconPath.of(source.id, source.iconContentType),
         revision: source.revision,
         createdAt: source.createdAt,
         quality: quality.view(),
