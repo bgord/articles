@@ -17,7 +17,6 @@ export * from "./source-crawl-selection-newest.strategy";
 export * from "./source-crawl-selection-window.strategy";
 export * from "./source-crawl-summary";
 export * from "./source-icon-candidates";
-export * from "./source-icon-path";
 export * from "./source-icon-resolver";
 export * from "./source-quality";
 export * from "./source-rare-reader";

@@ -1,5 +1,6 @@
 import * as Articles from "+articles";
 import * as Sources from "+sources";
+import { SourceIconPath } from "../sources/source-icon-path";
 
 export type ArticleListSource =
   | { type: Articles.VO.ArticleSourceTypeEnum.web }
@@ -35,7 +36,7 @@ export class ArticleListSourceMapper {
       url: Sources.Services.SourceUrlParts.from(rssSource.url),
       title: rssSource.title,
       status: rssSource.status,
-      iconUrl: rssSource.icon?.contentType ? Sources.Services.SourceIconPath.of(rssSource.id) : null,
+      iconUrl: rssSource.icon?.contentType ? SourceIconPath.of(rssSource.id) : null,
     };
   }
 }

@@ -7,6 +7,7 @@ import type * as Auth from "+auth";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { SourceIconPath } from "./source-icon-path";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -114,7 +115,7 @@ export class SourceListItemsReader {
         id: source.id,
         url: Sources.Services.SourceUrlParts.from(source.url),
         title: source.title,
-        iconUrl: source.iconContentType ? Sources.Services.SourceIconPath.of(source.id) : null,
+        iconUrl: source.iconContentType ? SourceIconPath.of(source.id) : null,
         revision: source.revision,
         createdAt: source.createdAt,
         quality: quality.view(),

@@ -3,6 +3,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Sources from "+sources";
+import { SourceIconPath } from "+infra/adapters/sources/source-icon-path";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -435,7 +436,7 @@ export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
   title: sourceFeedTitle,
-  iconUrl: `/api/sources/${sourceId}/icon`,
+  iconUrl: SourceIconPath.of(sourceId),
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {

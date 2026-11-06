@@ -421,7 +421,6 @@ modules/
 │   │   ├── source-crawl-selection.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-icon-candidates.ts
-│   │   ├── source-icon-path.ts
 │   │   ├── source-icon-resolver.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
@@ -583,6 +582,7 @@ infra/
 │   │   ├── source-icon-link-discoverer-html-rewriter.adapter.ts
 │   │   ├── source-icon-link-discoverer-noop.adapter.ts
 │   │   ├── source-icon-link-discoverer.adapter.ts
+│   │   ├── source-icon-path.ts
 │   │   ├── source-icon-reader-file-type.adapter.ts
 │   │   ├── source-icon-reader-noop.adapter.ts
 │   │   ├── source-icon-reader.adapter.ts
