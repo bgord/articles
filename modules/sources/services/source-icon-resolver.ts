@@ -17,9 +17,12 @@ export class SourceIconResolver {
 
     for (const candidate of SourceIconCandidates.build(site, discovered)) {
       const file = await this.deps.SourceIconReader.read(candidate);
-      const icon = file && VO.SourceIcon.parse(file);
+      if (!file) continue;
 
-      if (icon) return icon;
+      const icon = VO.SourceIcon.parse(file);
+      if (!icon) continue;
+
+      return icon;
     }
 
     return null;

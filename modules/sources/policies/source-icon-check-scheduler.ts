@@ -30,8 +30,8 @@ export class SourceIconCheckScheduler {
   // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
-    const checkedBefore = this.deps.Clock.now().subtract(SourceIconCheckScheduler.REFRESH_AFTER).ms;
-    const sourceIds = await this.deps.ListSourceIdsDueIconCheckQuery.execute(checkedBefore);
+    const refreshCutoff = this.deps.Clock.now().subtract(SourceIconCheckScheduler.REFRESH_AFTER).ms;
+    const sourceIds = await this.deps.ListSourceIdsDueIconCheckQuery.execute(refreshCutoff);
 
     for (const sourceId of sourceIds) {
       const job = bg.job(SourceIconCheckJobSchema, { sourceId }, this.deps);
