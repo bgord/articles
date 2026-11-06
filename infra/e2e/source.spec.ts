@@ -32,6 +32,28 @@ test.describe("Source - reader", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
   });
 
+  test("shows the source icon", async ({ page }) => {
+    const main = page.getByRole("main");
+
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+
+    await expect(main.getByRole("presentation")).toHaveAttribute(
+      "src",
+      `/api/sources/${fixtures.reader.sources.mixed.id}/icon`,
+    );
+    await expect(main.getByRole("presentation")).toHaveJSProperty("naturalWidth", 16);
+    await expect(main.getByText("L", { exact: true })).toBeHidden();
+  });
+
+  test("shows the source initial without a source icon", async ({ page }) => {
+    const main = page.getByRole("main");
+
+    await page.goto(`/sources/${fixtures.reader.sources.healthy.id}`);
+
+    await expect(main.getByRole("presentation")).toHaveCount(0);
+    await expect(main.getByText("S", { exact: true })).toBeVisible();
+  });
+
   test("shows the source address", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.longUrl.id}`);
 

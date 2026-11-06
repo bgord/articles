@@ -292,6 +292,7 @@ test.describe("Inbox - procrastinator", () => {
       "href",
       `/sources/${fixtures.procrastinator.source.id}`,
     );
+    await expect(row.getByRole("presentation")).toHaveCount(0);
     await expect(row.getByRole("link", { name: "Open comments" })).toHaveAttribute(
       "href",
       "https://lobste.rs/s/x1y2z3/vector_search_in_sqlite",
@@ -770,6 +771,18 @@ test.describe("Inbox - reader", () => {
 
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Send", exact: true })).toBeHidden();
+  });
+
+  test("shows the source icon", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/81", exact: true });
+
+    await page.goto("/");
+
+    await expect(row.getByRole("presentation")).toHaveAttribute(
+      "src",
+      `/api/sources/${fixtures.reader.sources.mixed.id}/icon`,
+    );
+    await expect(row.getByRole("presentation")).toHaveJSProperty("naturalWidth", 16);
   });
 
   test("rejects adding an article from a blacklisted site", async ({ page }) => {

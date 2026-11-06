@@ -13,7 +13,7 @@ export function SourceAvatar(props: {
   const size = props.size ?? "md";
 
   return (
-    <SourceAvatarSizeContext value={size}>
+    <SourceAvatarSizeContext.Provider value={size}>
       <ui.SourceAvatar size={size}>
         {props.ring}
 
@@ -21,7 +21,7 @@ export function SourceAvatar(props: {
 
         {props.markers}
       </ui.SourceAvatar>
-    </SourceAvatarSizeContext>
+    </SourceAvatarSizeContext.Provider>
   );
 }
 
