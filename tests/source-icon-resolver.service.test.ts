@@ -29,7 +29,7 @@ describe("SourceIconResolver", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconLinkDiscoverer, "discover"))
-      .mockResolvedValue([mocks.sourceIconUrl]);
+      .mockResolvedValue(mocks.sourceIconLinksIcon);
     const read = spies
       .use(spyOn(di.Adapters.Sources.SourceIconReader, "read"))
       .mockResolvedValue(mocks.sourceIconFile);
@@ -44,7 +44,7 @@ describe("SourceIconResolver", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconLinkDiscoverer, "discover"))
-      .mockResolvedValue([mocks.sourceIconUrl]);
+      .mockResolvedValue(mocks.sourceIconLinksIcon);
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconReader, "read"))
       .mockImplementation(async (url) => (url === mocks.sourceIconFaviconUrl ? mocks.sourceIconFile : null));
@@ -58,7 +58,7 @@ describe("SourceIconResolver", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconLinkDiscoverer, "discover"))
-      .mockResolvedValue([mocks.sourceIconUrl]);
+      .mockResolvedValue(mocks.sourceIconLinksIcon);
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconReader, "read"))
       .mockImplementation(async (url) =>
@@ -74,7 +74,7 @@ describe("SourceIconResolver", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Sources.SourceIconLinkDiscoverer, "discover"))
-      .mockResolvedValue([mocks.sourceIconUrl]);
+      .mockResolvedValue(mocks.sourceIconLinksIcon);
     const read = spies.use(spyOn(di.Adapters.Sources.SourceIconReader, "read")).mockResolvedValue(null);
 
     const result = await resolver.resolve(mocks.sourcePageUrl);

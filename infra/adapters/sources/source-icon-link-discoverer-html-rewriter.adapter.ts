@@ -11,11 +11,13 @@ export class SourceIconLinkDiscovererHtmlRewriterAdapter
 
   constructor(private readonly deps: Dependencies) {}
 
-  async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
+  async discover(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.SourceIconLinks> {
     const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
 
-    if (!response?.ok) return [];
-    if (!response.headers.get("content-type")?.includes("text/html")) return [];
+    if (!response?.ok) return { icons: [], appleTouchIcons: [] };
+    if (!response.headers.get("content-type")?.includes("text/html")) {
+      return { icons: [], appleTouchIcons: [] };
+    }
 
     const icons: Array<string> = [];
     const appleTouchIcons: Array<string> = [];
@@ -29,7 +31,7 @@ export class SourceIconLinkDiscovererHtmlRewriterAdapter
       .transform(response)
       .arrayBuffer();
 
-    return [...icons, ...appleTouchIcons];
+    return { icons, appleTouchIcons };
   }
 
   private collect(

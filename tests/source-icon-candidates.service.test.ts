@@ -6,21 +6,25 @@ describe("SourceIconCandidates", () => {
   test("happy path", () => {
     expect(
       Sources.Services.SourceIconCandidates.build(mocks.sourcePageUrl, mocks.sourceIconPageLinks),
-    ).toEqual([...mocks.sourceIconPageLinks, mocks.sourceIconFaviconUrl]);
-  });
-
-  test("happy path - without discovered", () => {
-    expect(Sources.Services.SourceIconCandidates.build(mocks.sourcePageUrl, [])).toEqual([
+    ).toEqual([
+      ...mocks.sourceIconPageLinks.icons,
+      ...mocks.sourceIconPageLinks.appleTouchIcons,
       mocks.sourceIconFaviconUrl,
     ]);
   });
 
+  test("happy path - without discovered", () => {
+    expect(
+      Sources.Services.SourceIconCandidates.build(mocks.sourcePageUrl, mocks.sourceIconLinksEmpty),
+    ).toEqual([mocks.sourceIconFaviconUrl]);
+  });
+
   test("happy path - declared favicon tried once, in its declared position", () => {
     expect(
-      Sources.Services.SourceIconCandidates.build(mocks.sourcePageUrl, [
-        mocks.sourceIconFaviconUrl,
-        mocks.sourceIconUrl,
-      ]),
+      Sources.Services.SourceIconCandidates.build(mocks.sourcePageUrl, {
+        icons: [mocks.sourceIconFaviconUrl, mocks.sourceIconUrl],
+        appleTouchIcons: [],
+      }),
     ).toEqual([mocks.sourceIconFaviconUrl, mocks.sourceIconUrl]);
   });
 

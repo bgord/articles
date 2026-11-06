@@ -23,7 +23,7 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([mocks.sourceIconUrl]);
+    expect(result).toEqual(mocks.sourceIconLinksIcon);
   });
 
   test("happy path - invalid href skipped", async () => {
@@ -34,7 +34,7 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([mocks.sourceIconUrl]);
+    expect(result).toEqual(mocks.sourceIconLinksIcon);
   });
 
   test("happy path - without links", async () => {
@@ -45,7 +45,7 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual(mocks.sourceIconLinksEmpty);
   });
 
   test("not html", async () => {
@@ -56,7 +56,7 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual(mocks.sourceIconLinksEmpty);
   });
 
   test("server error", async () => {
@@ -67,7 +67,7 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual(mocks.sourceIconLinksEmpty);
   });
 
   test("fetch error", async () => {
@@ -77,6 +77,6 @@ describe("SourceIconLinkDiscovererHtmlRewriterAdapter", () => {
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual(mocks.sourceIconLinksEmpty);
   });
 });

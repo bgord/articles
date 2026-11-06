@@ -1,5 +1,6 @@
 import * as tools from "@bgord/tools";
-import type { SourceIconFile } from "../ports/source-icon-reader";
+
+export type SourceIconFile = { bytes: Uint8Array; contentType: tools.Mime | null };
 
 export class SourceIcon {
   static readonly MaxSize = tools.Size.fromKb(256);

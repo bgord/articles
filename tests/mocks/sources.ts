@@ -192,20 +192,21 @@ export const sourceIconWebp = new Blob(["RIFF", new Uint8Array(4), "WEBP"]);
 
 export const sourceIconHtml = "<!DOCTYPE html><svg/>";
 
-export const sourceIconLinksInvalid = [
-  "data:image/png;base64,AAAA",
-  "file:///etc/passwd",
-  "not a url",
-  `https://example.com/${"a".repeat(300)}`,
-];
+export const sourceIconLinksInvalid = {
+  icons: ["data:image/png;base64,AAAA", "file:///etc/passwd", "not a url"],
+  appleTouchIcons: [`https://example.com/${"a".repeat(300)}`],
+};
+
+export const sourceIconLinksEmpty = { icons: [], appleTouchIcons: [] };
+
+export const sourceIconLinksIcon = { icons: [sourceIconUrl], appleTouchIcons: [] };
 
 export const sourceIconPageHtml = `<html><head><link rel="apple-touch-icon" href="/apple.png"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/icon.png"><link rel="mask-icon" href="/mask.svg"><link rel="shortcut icon" href="https://cdn.example.com/favicon.ico"></head></html>`;
 
-export const sourceIconPageLinks = [
-  sourceIconUrl,
-  v.parse(Sources.VO.SourceIconUrl, "https://cdn.example.com/favicon.ico"),
-  v.parse(Sources.VO.SourceIconUrl, "https://example.com/apple.png"),
-];
+export const sourceIconPageLinks = {
+  icons: [sourceIconUrl, v.parse(Sources.VO.SourceIconUrl, "https://cdn.example.com/favicon.ico")],
+  appleTouchIcons: [v.parse(Sources.VO.SourceIconUrl, "https://example.com/apple.png")],
+};
 
 export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT ICON" href="/icon.png"></head></html>`;
 

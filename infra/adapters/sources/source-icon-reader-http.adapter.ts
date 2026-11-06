@@ -9,7 +9,7 @@ type Dependencies = {
 export class SourceIconReaderHttpAdapter implements Sources.Ports.SourceIconReaderPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async read(url: Sources.VO.SourceIconUrlType): Promise<Sources.Ports.SourceIconFile | null> {
+  async read(url: Sources.VO.SourceIconUrlType): Promise<Sources.VO.SourceIconFile | null> {
     try {
       const response = await this.deps.WebPageFetcher.fetch(url);
 
