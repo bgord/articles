@@ -13,6 +13,7 @@ import { createSourceCrawlFailures } from "./source-crawl-failures.adapter";
 import { createSourceCrawlRejections } from "./source-crawl-rejections.adapter";
 import { createSourceFeedProbes } from "./source-feed-probes.adapter";
 import { createSourceFeedTitles } from "./source-feed-titles.adapter";
+import { createSourceIcons } from "./source-icons.adapter";
 import { SourceListItemsReader } from "./source-list-items.reader";
 
 type Dependencies = {
@@ -39,6 +40,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     SourceCrawlRejections: createSourceCrawlRejections(Env),
     SourceFeedProbes: createSourceFeedProbes(deps),
     SourceFeedTitles: createSourceFeedTitles(),
+    SourceIcons: createSourceIcons(deps),
     SourceRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Sources.Aggregates.Source }, deps),
   };
 }

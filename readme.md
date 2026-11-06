@@ -385,6 +385,7 @@ modules/
 │   │   ├── source-crawl-rejections.ts
 │   │   ├── source-feed-probes.ts
 │   │   ├── source-feed-titles.ts
+│   │   ├── source-icons.ts
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
@@ -565,6 +566,7 @@ infra/
 │   │   ├── source-crawl-rejections.adapter.ts
 │   │   ├── source-feed-probes.adapter.ts
 │   │   ├── source-feed-titles.adapter.ts
+│   │   ├── source-icons.adapter.ts
 │   │   ├── source-list-items.reader.ts
 │   │   └── web-page-fetcher-with-conditional-cache.adapter.ts
 │   ├── statistics
