@@ -147,6 +147,20 @@ export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type
 
 export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";
 
+export const sourceIconUrl = "https://example.com/icon.png";
+
+export const sourceIconPageHtml = `<html><head><link rel="apple-touch-icon" href="/apple.png"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/icon.png"><link rel="mask-icon" href="/mask.svg"><link rel="shortcut icon" href="https://cdn.example.com/favicon.ico"></head></html>`;
+
+export const sourceIconPageLinks = [
+  sourceIconUrl,
+  "https://cdn.example.com/favicon.ico",
+  "https://example.com/apple.png",
+];
+
+export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT ICON" href="/icon.png"></head></html>`;
+
+export const sourceIconPageHtmlInvalidHref = `<html><head><link rel="icon" href="http://["><link rel="icon" href=""><link rel="icon" href="/icon.png"></head></html>`;
+
 export const sourcePageDiscoveredLinks = [sourceUrl, sourcePageAtomUrl];
 
 export const sourcePageDiscoveredLinksInvalid = ["not a url", `https://example.com/${"a".repeat(300)}`];
