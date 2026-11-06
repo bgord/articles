@@ -525,6 +525,15 @@ export const GenericSourceFeedProbeJob = {
   payload: { url: sourceOriginUrl },
 } satisfies Sources.Jobs.SourceFeedProbeJobType;
 
+export const GenericSourceIconJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "SOURCE_ICON_JOB",
+  revision: revision.value,
+  payload: { sourceId },
+} satisfies Sources.Jobs.SourceIconJobType;
+
 export const activeSource = {
   url: sourceUrl,
   userId,

@@ -369,10 +369,12 @@ modules/
 │   │   └── source-url-is-unique.ts
 │   ├── job-handlers
 │   │   ├── source-crawl-job.handler.ts
-│   │   └── source-feed-probe-job.handler.ts
+│   │   ├── source-feed-probe-job.handler.ts
+│   │   └── source-icon-job.handler.ts
 │   ├── jobs
 │   │   ├── SOURCE_CRAWL_JOB.ts
-│   │   └── SOURCE_FEED_PROBE_JOB.ts
+│   │   ├── SOURCE_FEED_PROBE_JOB.ts
+│   │   └── SOURCE_ICON_JOB.ts
 │   ├── open-host-queries
 │   │   └── source-rare-reader.ts
 │   ├── policies
