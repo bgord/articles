@@ -394,6 +394,7 @@ modules/
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
+│   │   ├── get-source-icon.ts
 │   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
@@ -483,6 +484,7 @@ app/
 │   ├── sources
 │   │   ├── source-add.ts
 │   │   ├── source-get.ts
+│   │   ├── source-icon-get.ts
 │   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
@@ -564,6 +566,7 @@ infra/
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── file-type-detector-composite.strategy.ts
 │   │   ├── get-active-source.adapter.ts
+│   │   ├── get-source-icon.adapter.ts
 │   │   ├── get-source-url-for-user-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
