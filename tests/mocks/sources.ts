@@ -148,9 +148,9 @@ export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type
 
 export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";
 
-export const sourceIconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/icon.png");
+export const sourceIconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/icon.png");
 
-export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/favicon.ico");
+export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/favicon.ico");
 
 export const sourceIconSiteUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
 
@@ -203,8 +203,8 @@ export const sourceIconPageHtml = `<html><head><link rel="apple-touch-icon" href
 
 export const sourceIconPageLinks = [
   sourceIconUrl,
-  v.parse(Sources.VO.SourceUrl, "https://cdn.example.com/favicon.ico"),
-  v.parse(Sources.VO.SourceUrl, "https://example.com/apple.png"),
+  v.parse(Sources.VO.SourceIconUrl, "https://cdn.example.com/favicon.ico"),
+  v.parse(Sources.VO.SourceIconUrl, "https://example.com/apple.png"),
 ];
 
 export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT ICON" href="/icon.png"></head></html>`;
