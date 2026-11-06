@@ -386,6 +386,7 @@ modules/
 │   │   ├── source-feed-probes.ts
 │   │   ├── source-feed-titles.ts
 │   │   ├── source-icon-link-discoverer.ts
+│   │   ├── source-icon-reader.ts
 │   │   ├── source-icons.ts
 │   │   └── source-repository.ts
 │   ├── queries
@@ -415,6 +416,7 @@ modules/
 │   │   ├── source-crawl-selection.ts
 │   │   ├── source-crawl-summary.ts
 │   │   ├── source-icon-candidates.ts
+│   │   ├── source-icon-resolver.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
 │   │   ├── source-stats-window.ts
@@ -569,6 +571,11 @@ infra/
 │   │   ├── source-feed-probes.adapter.ts
 │   │   ├── source-feed-titles.adapter.ts
 │   │   ├── source-icon-link-discoverer-html-rewriter.adapter.ts
+│   │   ├── source-icon-link-discoverer-noop.adapter.ts
+│   │   ├── source-icon-link-discoverer.adapter.ts
+│   │   ├── source-icon-reader-file-type.adapter.ts
+│   │   ├── source-icon-reader-noop.adapter.ts
+│   │   ├── source-icon-reader.adapter.ts
 │   │   ├── source-icons.adapter.ts
 │   │   ├── source-list-items.reader.ts
 │   │   └── web-page-fetcher-with-conditional-cache.adapter.ts
