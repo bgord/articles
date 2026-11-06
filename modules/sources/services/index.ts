@@ -16,6 +16,7 @@ export * from "./source-crawl-selection.strategy";
 export * from "./source-crawl-selection-newest.strategy";
 export * from "./source-crawl-selection-window.strategy";
 export * from "./source-crawl-summary";
+export * from "./source-icon-candidates";
 export * from "./source-quality";
 export * from "./source-rare-reader";
 export * from "./source-stats-window";

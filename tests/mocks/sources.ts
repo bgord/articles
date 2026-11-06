@@ -147,14 +147,23 @@ export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type
 
 export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";
 
-export const sourceIconUrl = "https://example.com/icon.png";
+export const sourceIconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/icon.png");
+
+export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/favicon.ico");
+
+export const sourceIconLinksInvalid = [
+  "data:image/png;base64,AAAA",
+  "file:///etc/passwd",
+  "not a url",
+  `https://example.com/${"a".repeat(300)}`,
+];
 
 export const sourceIconPageHtml = `<html><head><link rel="apple-touch-icon" href="/apple.png"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/icon.png"><link rel="mask-icon" href="/mask.svg"><link rel="shortcut icon" href="https://cdn.example.com/favicon.ico"></head></html>`;
 
 export const sourceIconPageLinks = [
   sourceIconUrl,
-  "https://cdn.example.com/favicon.ico",
-  "https://example.com/apple.png",
+  v.parse(Sources.VO.SourceUrl, "https://cdn.example.com/favicon.ico"),
+  v.parse(Sources.VO.SourceUrl, "https://example.com/apple.png"),
 ];
 
 export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT ICON" href="/icon.png"></head></html>`;
