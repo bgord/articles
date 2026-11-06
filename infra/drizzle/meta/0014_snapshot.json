@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "ee933c10-a9fc-4247-8430-d773d045d24b",
+  "id": "a4c52186-ff3a-42c8-94d5-02c09c1a0551",
   "prevId": "12f224a3-52fd-4cc9-afa1-745992c14349",
   "tables": {
     "accounts": {
@@ -842,13 +842,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "bytes": {
-          "name": "bytes",
-          "type": "blob",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "contentType": {
           "name": "contentType",
           "type": "text",
@@ -861,6 +854,13 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "blob",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         }
       },

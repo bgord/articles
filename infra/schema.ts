@@ -259,9 +259,9 @@ export const sourceIcons = sqliteTable("source_icons", {
     .primaryKey()
     .references(() => sources.id, { onDelete: "cascade" })
     .$type<SourceIdType>(),
-  bytes: blob("bytes", { mode: "buffer" }),
   contentType: text("contentType"),
   checkedAt: timestamp("checkedAt").notNull(),
+  bytes: blob("bytes", { mode: "buffer" }),
 });
 
 export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
