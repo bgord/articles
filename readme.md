@@ -397,6 +397,7 @@ modules/
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
 │   │   ├── list-source-cadences.ts
+│   │   ├── list-source-ids-due-icon-check.ts
 │   │   └── list-sources.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
@@ -566,6 +567,7 @@ infra/
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
 │   │   ├── list-source-cadences.adapter.ts
+│   │   ├── list-source-ids-due-icon-check.adapter.ts
 │   │   ├── list-sources.adapter.ts
 │   │   ├── source-crawl-failures.adapter.ts
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts
