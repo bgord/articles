@@ -1,8 +1,8 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import type * as Sources from "+sources";
 import { SOURCE_ADDED_EVENT } from "../events/SOURCE_ADDED_EVENT";
 import { SourceIconCheckJobSchema } from "../jobs/SOURCE_ICON_CHECK_JOB";
-import * as VO from "../value-objects";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType | Sources.Events.SourceAddedEventType;
 type AcceptedJob = Sources.Jobs.SourceIconCheckJobType;
@@ -17,6 +17,8 @@ type Dependencies = {
 };
 
 export class SourceIconCheckScheduler {
+  static readonly REFRESH_AFTER = tools.Duration.Days(7);
+
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
@@ -28,7 +30,7 @@ export class SourceIconCheckScheduler {
   // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
-    const checkedBefore = this.deps.Clock.now().subtract(VO.SourceIcon.RefreshAfter).ms;
+    const checkedBefore = this.deps.Clock.now().subtract(SourceIconCheckScheduler.REFRESH_AFTER).ms;
     const sourceIds = await this.deps.ListSourceIdsDueIconCheckQuery.execute(checkedBefore);
 
     for (const sourceId of sourceIds) {

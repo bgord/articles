@@ -7,7 +7,7 @@ export class SourceIconCandidates {
     const candidates = new Set([
       ...links.icons,
       ...links.appleTouchIcons,
-      `${new URL(site).origin}/favicon.ico`,
+      new URL("/favicon.ico", site).toString(),
     ]);
 
     return [...candidates].flatMap((candidate) => {
