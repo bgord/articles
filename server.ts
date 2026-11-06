@@ -256,6 +256,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       HTTP.Sources.SourceGet({ ...Adapters.Sources, ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader }),
     ),
   );
+  sources.get("/:sourceId/icon", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceIconGet(Adapters.Sources)));
   sources.post(
     "/add",
     Tools.ShieldCaptcha.handle(),

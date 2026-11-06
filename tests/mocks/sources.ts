@@ -157,6 +157,11 @@ export const sourceIconPngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 
 
 export const sourceIconFile = { bytes: sourceIconPngBytes, contentType: tools.Mimes.png.mime };
 
+export const storedSourceIcon = {
+  bytes: sourceIconPngBytes,
+  contentType: "image/png",
+} satisfies Sources.Queries.StoredSourceIcon;
+
 export const sourceIconIcoBytes = new Uint8Array([0x00, 0x00, 0x01, 0x00]);
 
 export const sourceIconJpegBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
