@@ -151,6 +151,28 @@ export const sourceIconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/
 
 export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/favicon.ico");
 
+export const sourceIconSiteUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
+
+export const sourceIconPngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+export const sourceIconFile = { bytes: sourceIconPngBytes, contentType: tools.Mimes.png.mime };
+
+export const sourceIconIcoBytes = new Uint8Array([0x00, 0x00, 0x01, 0x00]);
+
+export const sourceIconJpegBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+
+export const sourceIconSvgBytes = new TextEncoder().encode("<svg/>");
+
+export const sourceIconAtMaxSize = new Blob([sourceIconJpegBytes, new Uint8Array(262140)]);
+
+export const sourceIconOverMaxSize = new Blob([sourceIconJpegBytes, new Uint8Array(262141)]);
+
+export const sourceIconPdf = "%PDF-1.7";
+
+export const sourceIconWebp = new Blob(["RIFF", new Uint8Array(4), "WEBP"]);
+
+export const sourceIconHtml = "<!DOCTYPE html><svg/>";
+
 export const sourceIconLinksInvalid = [
   "data:image/png;base64,AAAA",
   "file:///etc/passwd",
