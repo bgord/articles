@@ -426,6 +426,7 @@ modules/
 │       ├── source-cadence.ts
 │       ├── source-host.ts
 │       ├── source-host.validation.ts
+│       ├── source-icon.ts
 │       ├── source-id.ts
 │       ├── source-status.ts
 │       ├── source-title.ts
