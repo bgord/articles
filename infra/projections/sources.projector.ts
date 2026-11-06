@@ -53,6 +53,8 @@ export class SourcesProjector {
           eq(Schema.sources.userId, event.payload.requesterId),
         ),
       );
+
+    await db.delete(Schema.sourceIcons).where(eq(Schema.sourceIcons.sourceId, event.payload.sourceId));
   }
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
