@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
 import type { EnvironmentResultType } from "+infra/env";
-import { SourceIconReaderFileTypeAdapter } from "./source-icon-reader-file-type.adapter";
+import { SourceIconReaderHttpAdapter } from "./source-icon-reader-http.adapter";
 import { SourceIconReaderNoopAdapter } from "./source-icon-reader-noop.adapter";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
@@ -14,7 +14,7 @@ export function createSourceIconReader(
     [bg.NodeEnvironmentEnum.local]: new SourceIconReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new SourceIconReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.staging]: new SourceIconReaderNoopAdapter(),
-    [bg.NodeEnvironmentEnum.production]: new SourceIconReaderFileTypeAdapter({
+    [bg.NodeEnvironmentEnum.production]: new SourceIconReaderHttpAdapter({
       WebPageFetcher: deps.WebPageFetcher,
       FileTypeDetector: new bg.FileTypeDetectorCompositeStrategy([
         new bg.FileTypeDetectorMagicBytesStrategy(),

@@ -582,7 +582,7 @@ infra/
 │   │   ├── source-icon-link-discoverer-noop.adapter.ts
 │   │   ├── source-icon-link-discoverer.adapter.ts
 │   │   ├── source-icon-path.ts
-│   │   ├── source-icon-reader-file-type.adapter.ts
+│   │   ├── source-icon-reader-http.adapter.ts
 │   │   ├── source-icon-reader-noop.adapter.ts
 │   │   ├── source-icon-reader.adapter.ts
 │   │   ├── source-icons.adapter.ts

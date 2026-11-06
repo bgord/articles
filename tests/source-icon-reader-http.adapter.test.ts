@@ -1,12 +1,12 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { SourceIconReaderFileTypeAdapter } from "+infra/adapters/sources/source-icon-reader-file-type.adapter";
+import { SourceIconReaderHttpAdapter } from "+infra/adapters/sources/source-icon-reader-http.adapter";
 import * as mocks from "./mocks";
 
-describe("SourceIconReaderFileTypeAdapter", () => {
+describe("SourceIconReaderHttpAdapter", () => {
   const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 404 }));
-  const adapter = new SourceIconReaderFileTypeAdapter({
+  const adapter = new SourceIconReaderHttpAdapter({
     WebPageFetcher,
     FileTypeDetector: new bg.FileTypeDetectorCompositeStrategy([
       new bg.FileTypeDetectorMagicBytesStrategy(),

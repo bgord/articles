@@ -6,7 +6,7 @@ type Dependencies = {
   FileTypeDetector: bg.FileTypeDetectorStrategy;
 };
 
-export class SourceIconReaderFileTypeAdapter implements Sources.Ports.SourceIconReaderPort {
+export class SourceIconReaderHttpAdapter implements Sources.Ports.SourceIconReaderPort {
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.SourceIconFile | null> {
