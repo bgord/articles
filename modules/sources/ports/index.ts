@@ -4,4 +4,7 @@ export * from "./source-crawl-failures";
 export * from "./source-crawl-rejections";
 export * from "./source-feed-probes";
 export * from "./source-feed-titles";
+export * from "./source-icon-link-discoverer";
+export * from "./source-icon-reader";
+export * from "./source-icons";
 export * from "./source-repository";

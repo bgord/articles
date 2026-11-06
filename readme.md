@@ -369,15 +369,18 @@ modules/
 │   │   └── source-url-is-unique.ts
 │   ├── job-handlers
 │   │   ├── source-crawl-job.handler.ts
-│   │   └── source-feed-probe-job.handler.ts
+│   │   ├── source-feed-probe-job.handler.ts
+│   │   └── source-icon-check-job.handler.ts
 │   ├── jobs
 │   │   ├── SOURCE_CRAWL_JOB.ts
-│   │   └── SOURCE_FEED_PROBE_JOB.ts
+│   │   ├── SOURCE_FEED_PROBE_JOB.ts
+│   │   └── SOURCE_ICON_CHECK_JOB.ts
 │   ├── open-host-queries
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
-│   │   └── source-feed-probe-scheduler.ts
+│   │   ├── source-feed-probe-scheduler.ts
+│   │   └── source-icon-check-scheduler.ts
 │   ├── ports
 │   │   ├── feed-link-discoverer.ts
 │   │   ├── feed-reader.ts
@@ -385,13 +388,18 @@ modules/
 │   │   ├── source-crawl-rejections.ts
 │   │   ├── source-feed-probes.ts
 │   │   ├── source-feed-titles.ts
+│   │   ├── source-icon-link-discoverer.ts
+│   │   ├── source-icon-reader.ts
+│   │   ├── source-icons.ts
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
+│   │   ├── get-source-icon.ts
 │   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
 │   │   ├── list-active-source-ids.ts
 │   │   ├── list-source-cadences.ts
+│   │   ├── list-source-ids-due-icon-check.ts
 │   │   └── list-sources.ts
 │   ├── services
 │   │   ├── feed-format-atom.strategy.ts
@@ -412,6 +420,8 @@ modules/
 │   │   ├── source-crawl-selection.strategy.ts
 │   │   ├── source-crawl-selection.ts
 │   │   ├── source-crawl-summary.ts
+│   │   ├── source-icon-candidates.ts
+│   │   ├── source-icon-resolver.ts
 │   │   ├── source-quality.ts
 │   │   ├── source-rare-reader.ts
 │   │   ├── source-stats-window.ts
@@ -426,6 +436,8 @@ modules/
 │       ├── source-cadence.ts
 │       ├── source-host.ts
 │       ├── source-host.validation.ts
+│       ├── source-icon-url.ts
+│       ├── source-icon.ts
 │       ├── source-id.ts
 │       ├── source-status.ts
 │       ├── source-title.ts
@@ -473,6 +485,7 @@ app/
 │   ├── sources
 │   │   ├── source-add.ts
 │   │   ├── source-get.ts
+│   │   ├── source-icon-get.ts
 │   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
@@ -553,10 +566,12 @@ infra/
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── get-active-source.adapter.ts
+│   │   ├── get-source-icon.adapter.ts
 │   │   ├── get-source-url-for-user-count.adapter.ts
 │   │   ├── get-source.adapter.ts
 │   │   ├── list-active-source-ids.adapter.ts
 │   │   ├── list-source-cadences.adapter.ts
+│   │   ├── list-source-ids-due-icon-check.adapter.ts
 │   │   ├── list-sources.adapter.ts
 │   │   ├── source-crawl-failures.adapter.ts
 │   │   ├── source-crawl-rejections-in-memory.adapter.ts
@@ -564,6 +579,14 @@ infra/
 │   │   ├── source-crawl-rejections.adapter.ts
 │   │   ├── source-feed-probes.adapter.ts
 │   │   ├── source-feed-titles.adapter.ts
+│   │   ├── source-icon-link-discoverer-html-rewriter.adapter.ts
+│   │   ├── source-icon-link-discoverer-noop.adapter.ts
+│   │   ├── source-icon-link-discoverer.adapter.ts
+│   │   ├── source-icon-path.ts
+│   │   ├── source-icon-reader-http.adapter.ts
+│   │   ├── source-icon-reader-noop.adapter.ts
+│   │   ├── source-icon-reader.adapter.ts
+│   │   ├── source-icons.adapter.ts
 │   │   ├── source-list-items.reader.ts
 │   │   └── web-page-fetcher-with-conditional-cache.adapter.ts
 │   ├── statistics

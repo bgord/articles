@@ -11,6 +11,7 @@ export type SourceListItem = {
   id: VO.SourceIdType;
   url: SourceUrlPartsType;
   title: VO.SourceTitleType | null;
+  iconUrl: string | null;
   revision: tools.RevisionValueType;
   createdAt: tools.TimestampValueType;
   quality: SourceQualityView;

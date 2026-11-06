@@ -3,7 +3,16 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { relations, sql } from "drizzle-orm";
-import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  blob,
+  index,
+  integer,
+  primaryKey,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
 import type { ArticleDescriptionType } from "../modules/articles/value-objects/article-description";
 import type { ArticleHostType } from "../modules/articles/value-objects/article-host";
 import type { ArticleIdType } from "../modules/articles/value-objects/article-id";
@@ -240,6 +249,20 @@ export const sources = sqliteTable(
     index("sources_userId_url_idx").on(table.userId, table.url),
   ],
 );
+
+export const sourcesRelations = relations(sources, ({ one }) => ({
+  icon: one(sourceIcons, { fields: [sources.id], references: [sourceIcons.sourceId] }),
+}));
+
+export const sourceIcons = sqliteTable("source_icons", {
+  sourceId: text("sourceId", { length: 36 })
+    .primaryKey()
+    .references(() => sources.id, { onDelete: "cascade" })
+    .$type<SourceIdType>(),
+  contentType: text("contentType"),
+  checkedAt: timestamp("checkedAt").notNull(),
+  bytes: blob("bytes", { mode: "buffer" }),
+});
 
 export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
   sourceId: text("sourceId", { length: 36 }).primaryKey().$type<SourceIdType>(),

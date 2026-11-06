@@ -41,7 +41,7 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
         revision: true,
         createdAt: true,
       },
-      with: { rssSource: { columns: { id: true, url: true, title: true, status: true } } },
+      with: { rssSource: ArticleListSourceMapper.RSS_SOURCE },
       where: and(
         where,
         config.cursor

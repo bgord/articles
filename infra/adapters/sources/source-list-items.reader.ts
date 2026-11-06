@@ -7,6 +7,7 @@ import type * as Auth from "+auth";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { SourceIconPath } from "./source-icon-path";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -39,6 +40,7 @@ export class SourceListItemsReader {
         id: Schema.sources.id,
         url: Schema.sources.url,
         title: Schema.sources.title,
+        iconContentType: Schema.sourceIcons.contentType,
         revision: Schema.sources.revision,
         createdAt: Schema.sources.createdAt,
         total: sql<number>`count(case when ${Schema.articles.createdAt} >= ${statsSince} then 1 end)`,
@@ -71,6 +73,7 @@ export class SourceListItemsReader {
       })
       .from(Schema.sources)
       .leftJoin(Schema.sourceCrawlFailures, eq(Schema.sourceCrawlFailures.sourceId, Schema.sources.id))
+      .leftJoin(Schema.sourceIcons, eq(Schema.sourceIcons.sourceId, Schema.sources.id))
       .leftJoin(
         Schema.articles,
         and(
@@ -112,6 +115,7 @@ export class SourceListItemsReader {
         id: source.id,
         url: Sources.Services.SourceUrlParts.from(source.url),
         title: source.title,
+        iconUrl: SourceIconPath.of(source.id, source.iconContentType),
         revision: source.revision,
         createdAt: source.createdAt,
         quality: quality.view(),

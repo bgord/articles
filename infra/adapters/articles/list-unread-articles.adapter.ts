@@ -39,7 +39,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
         createdAt: true,
         updatedAt: true,
       },
-      with: { rssSource: { columns: { id: true, url: true, title: true, status: true } } },
+      with: { rssSource: ArticleListSourceMapper.RSS_SOURCE },
       where: and(
         where,
         config.cursor

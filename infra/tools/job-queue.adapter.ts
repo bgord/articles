@@ -44,6 +44,9 @@ type Dependencies = {
   SourceFeedTitles: Sources.Ports.SourceFeedTitlesPort;
   FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
   SourceFeedProbes: Sources.Ports.SourceFeedProbesPort;
+  SourceIconLinkDiscoverer: Sources.Ports.SourceIconLinkDiscovererPort;
+  SourceIconReader: Sources.Ports.SourceIconReaderPort;
+  SourceIcons: Sources.Ports.SourceIconsPort;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
   GetNewspaperArticlesQuery: Newspapers.Queries.GetNewspaperArticles;
   NewspaperRepository: Newspapers.Ports.NewspaperRepositoryPort;
@@ -63,6 +66,7 @@ type AcceptedJob =
   | Articles.Jobs.ArticleResurfaceJobType
   | Sources.Jobs.SourceCrawlJobType
   | Sources.Jobs.SourceFeedProbeJobType
+  | Sources.Jobs.SourceIconCheckJobType
   | Newspapers.Jobs.NewspaperSendJobType
   | Assessments.Jobs.ArticleInterestPredictJobType
   | Assessments.Jobs.InterestModelTrainJobType
@@ -144,6 +148,16 @@ export async function createJobQueue(
         Sources.JobHandlers.SourceFeedProbeJobHandler({
           ...deps,
           SourceUrlResolver: new Sources.Services.SourceUrlResolver(deps),
+        }),
+      ),
+    },
+    [Sources.Jobs.SOURCE_ICON_CHECK_JOB]: {
+      schema: Sources.Jobs.SourceIconCheckJobSchema,
+      retry: new bg.JobRetryPolicyNoopStrategy(),
+      handler: JobHandler.handle(
+        Sources.JobHandlers.SourceIconCheckJobHandler({
+          ...deps,
+          SourceIconResolver: new Sources.Services.SourceIconResolver(deps),
         }),
       ),
     },

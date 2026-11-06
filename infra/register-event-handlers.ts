@@ -38,6 +38,10 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ...deps,
     SourceFeedProbes: Adapters.Sources.SourceFeedProbes,
   });
+  new Sources.Policies.SourceIconCheckScheduler({
+    ...deps,
+    ListSourceIdsDueIconCheckQuery: Adapters.Sources.ListSourceIdsDueIconCheckQuery,
+  });
   new Newspapers.Policies.NewspaperArticleDeliverer(deps);
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
   new Assessments.Policies.ArticleClickbaitAssessmentScheduler(deps);

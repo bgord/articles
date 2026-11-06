@@ -1,0 +1,26 @@
+import type * as bg from "@bgord/bun";
+import type * as Sources from "+sources";
+
+type Dependencies = {
+  WebPageFetcher: bg.WebPageFetcherPort;
+  FileTypeDetector: bg.FileTypeDetectorStrategy;
+};
+
+export class SourceIconReaderHttpAdapter implements Sources.Ports.SourceIconReaderPort {
+  constructor(private readonly deps: Dependencies) {}
+
+  async read(url: Sources.VO.SourceIconUrlType): Promise<Sources.VO.SourceIconFile | null> {
+    try {
+      const response = await this.deps.WebPageFetcher.fetch(url);
+
+      if (!response.ok) return null;
+
+      const file = new File([await response.arrayBuffer()], "icon");
+      const contentType = await this.deps.FileTypeDetector.detect(file);
+
+      return { bytes: new Uint8Array(await file.arrayBuffer()), contentType };
+    } catch {
+      return null;
+    }
+  }
+}

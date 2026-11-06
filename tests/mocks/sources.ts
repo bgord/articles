@@ -3,6 +3,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Sources from "+sources";
+import { SourceIconPath } from "+infra/adapters/sources/source-icon-path";
 import { userId } from "./auth";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -146,6 +147,70 @@ export const sourcePageHtml = `<html><head><link rel="stylesheet" href="/style.c
 export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type="application/rss+xml" href="http://["><link rel="alternate" type="application/rss+xml" href=""><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head></html>`;
 
 export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";
+
+export const sourceIconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/icon.png");
+
+export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/favicon.ico");
+
+export const sourceIconSiteUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
+
+export const sourceIconPngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+export const sourceIconFile = { bytes: sourceIconPngBytes, contentType: tools.Mimes.png.mime };
+
+export const storedSourceIcon = {
+  bytes: sourceIconPngBytes,
+  contentType: "image/png",
+} satisfies Sources.Queries.StoredSourceIcon;
+
+export const sourceIconIcoBytes = new Uint8Array([0x00, 0x00, 0x01, 0x00]);
+
+export const sourceIconJpegBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+
+export const sourceIconSvgBytes = new TextEncoder().encode("<svg/>");
+
+export const sourceIconFileAtMaxSize = {
+  bytes: new Uint8Array(262144),
+  contentType: tools.Mimes.png.mime,
+};
+
+export const sourceIconFileOverMaxSize = {
+  bytes: new Uint8Array(262145),
+  contentType: tools.Mimes.png.mime,
+};
+
+export const sourceIconFileOutsideAllowlist = {
+  bytes: sourceIconPngBytes,
+  contentType: tools.Mimes.pdf.mime,
+};
+
+export const sourceIconFileUndetected = { bytes: sourceIconPngBytes, contentType: null };
+
+export const sourceIconPdf = "%PDF-1.7";
+
+export const sourceIconWebp = new Blob(["RIFF", new Uint8Array(4), "WEBP"]);
+
+export const sourceIconHtml = "<!DOCTYPE html><svg/>";
+
+export const sourceIconLinksInvalid = {
+  icons: ["data:image/png;base64,AAAA", "file:///etc/passwd", "not a url"],
+  appleTouchIcons: [`https://example.com/${"a".repeat(300)}`],
+};
+
+export const sourceIconLinksEmpty = { icons: [], appleTouchIcons: [] };
+
+export const sourceIconLinksIcon = { icons: [sourceIconUrl], appleTouchIcons: [] };
+
+export const sourceIconPageHtml = `<html><head><link rel="apple-touch-icon" href="/apple.png"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/icon.png"><link rel="mask-icon" href="/mask.svg"><link rel="shortcut icon" href="https://cdn.example.com/favicon.ico"></head></html>`;
+
+export const sourceIconPageLinks = {
+  icons: [sourceIconUrl, v.parse(Sources.VO.SourceIconUrl, "https://cdn.example.com/favicon.ico")],
+  appleTouchIcons: [v.parse(Sources.VO.SourceIconUrl, "https://example.com/apple.png")],
+};
+
+export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT ICON" href="/icon.png"></head></html>`;
+
+export const sourceIconPageHtmlInvalidHref = `<html><head><link rel="icon" href="http://["><link rel="icon" href=""><link rel="icon" href="/icon.png"></head></html>`;
 
 export const sourcePageDiscoveredLinks = [sourceUrl, sourcePageAtomUrl];
 
@@ -385,6 +450,7 @@ export const sourceListItem = {
   id: sourceId,
   url: sourceUrlParts,
   title: sourceFeedTitle,
+  iconUrl: SourceIconPath.of(sourceId, "image/png"),
   revision: v.parse(tools.RevisionValue, 0),
   createdAt: T0.ms,
   quality: {
@@ -479,6 +545,15 @@ export const GenericSourceFeedProbeJob = {
   revision: revision.value,
   payload: { url: sourceOriginUrl },
 } satisfies Sources.Jobs.SourceFeedProbeJobType;
+
+export const GenericSourceIconCheckJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "SOURCE_ICON_CHECK_JOB",
+  revision: revision.value,
+  payload: { sourceId },
+} satisfies Sources.Jobs.SourceIconCheckJobType;
 
 export const activeSource = {
   url: sourceUrl,

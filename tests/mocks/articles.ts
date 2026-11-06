@@ -5,6 +5,7 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Sources from "+sources";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
+import { SourceIconPath } from "+infra/adapters/sources/source-icon-path";
 import { userId } from "./auth";
 import {
   actionAvailable,
@@ -212,6 +213,7 @@ export const articleListSourceRss = {
   url: sourceUrlParts,
   title: sourceFeedTitle,
   status: Sources.VO.SourceStatusEnum.active,
+  iconUrl: SourceIconPath.of(sourceId, "image/png"),
 } satisfies ArticleListSource;
 
 export const articleUnreadListItemRss = {
