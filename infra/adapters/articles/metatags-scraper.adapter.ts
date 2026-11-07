@@ -3,7 +3,7 @@ import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
 import { MetatagsScraperCompositeAdapter } from "./metatags-scraper-composite.adapter";
-import { MetatagsScraperHtmlRewriterAdapter } from "./metatags-scraper-html-rewriter.adapter";
+import { MetatagsScraperLinkedomAdapter } from "./metatags-scraper-linkedom.adapter";
 import { MetatagsScraperNoopAdapter } from "./metatags-scraper-noop.adapter";
 import { MetatagsScraperYoutubeAdapter } from "./metatags-scraper-youtube.adapter";
 
@@ -13,7 +13,7 @@ export function createMetatagsScraper(
   Env: EnvironmentResultType,
   deps: Dependencies,
 ): Articles.Ports.MetatagsScraperPort {
-  const HtmlRewriter = new MetatagsScraperHtmlRewriterAdapter(deps);
+  const Linkedom = new MetatagsScraperLinkedomAdapter(deps);
   const Youtube = new MetatagsScraperYoutubeAdapter(deps);
 
   return {
@@ -21,7 +21,7 @@ export function createMetatagsScraper(
     [bg.NodeEnvironmentEnum.test]: new MetatagsScraperNoopAdapter(),
     [bg.NodeEnvironmentEnum.staging]: new MetatagsScraperNoopAdapter(),
     [bg.NodeEnvironmentEnum.production]: new MetatagsScraperCompositeAdapter({
-      inner: [Youtube, HtmlRewriter],
+      inner: [Youtube, Linkedom],
     }),
   }[Env.type];
 }

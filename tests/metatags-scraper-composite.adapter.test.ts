@@ -3,7 +3,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import { MetatagsScraperCompositeAdapter } from "+infra/adapters/articles/metatags-scraper-composite.adapter";
-import { MetatagsScraperHtmlRewriterAdapter } from "+infra/adapters/articles/metatags-scraper-html-rewriter.adapter";
+import { MetatagsScraperLinkedomAdapter } from "+infra/adapters/articles/metatags-scraper-linkedom.adapter";
 import { MetatagsScraperYoutubeAdapter } from "+infra/adapters/articles/metatags-scraper-youtube.adapter";
 import * as mocks from "./mocks";
 
@@ -12,7 +12,7 @@ const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
 const adapter = new MetatagsScraperCompositeAdapter({
   inner: [
     new MetatagsScraperYoutubeAdapter({ WebPageFetcher }),
-    new MetatagsScraperHtmlRewriterAdapter({ WebPageFetcher }),
+    new MetatagsScraperLinkedomAdapter({ WebPageFetcher }),
   ],
 });
 

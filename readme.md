@@ -523,7 +523,7 @@ infra/
 │   │   ├── list-article-title-blacklist.adapter.ts
 │   │   ├── list-unread-articles.adapter.ts
 │   │   ├── metatags-scraper-composite.adapter.ts
-│   │   ├── metatags-scraper-html-rewriter.adapter.ts
+│   │   ├── metatags-scraper-linkedom.adapter.ts
 │   │   ├── metatags-scraper-noop.adapter.ts
 │   │   ├── metatags-scraper-youtube.adapter.ts
 │   │   ├── metatags-scraper.adapter.ts

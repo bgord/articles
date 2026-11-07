@@ -1,7 +1,6 @@
 /* cSpell:disable */
 import type * as bg from "@bgord/bun";
 import { Readability } from "@mozilla/readability";
-import { decodeHTMLAttribute } from "entities";
 import { parseHTML } from "linkedom";
 import * as v from "valibot";
 import * as Articles from "+articles";
@@ -10,7 +9,7 @@ import { ArticleTitleMax } from "+articles/value-objects/article-title.validatio
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
-export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.MetatagsScraperPort {
+export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsScraperPort {
   constructor(private readonly deps: Dependencies) {}
 
   async scrape(url: Articles.VO.ArticleUrl): Promise<Articles.Ports.MetatagsType> {
@@ -23,37 +22,26 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
       throw new Error(Articles.Ports.MetatagsScraperError.NotHtml);
     }
 
-    const html = await response.text();
-    const tags = new Map<string, string>();
+    const { document } = parseHTML(await response.text());
 
-    new HTMLRewriter()
-      .on('meta[property="og:title"], meta[property="og:description"], meta[property="og:type"]', {
-        element(element) {
-          const property = element.getAttribute("property");
-          const content = element.getAttribute("content");
-
-          if (property && content && !tags.has(property)) tags.set(property, content);
-        },
-      })
-      .transform(html);
+    const title = document.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? undefined;
+    const description =
+      document.querySelector('meta[property="og:description"]')?.getAttribute("content") ?? undefined;
+    const type = document.querySelector('meta[property="og:type"]')?.getAttribute("content") ?? undefined;
 
     let text: string | null | undefined;
 
     try {
-      text = new Readability(parseHTML(html).document).parse()?.textContent;
+      text = new Readability(document).parse()?.textContent;
     } catch {
       text = undefined;
     }
 
     return {
-      title: this.clip(Articles.VO.ArticleTitle, tags.get("og:title"), ArticleTitleMax),
-      description: this.clip(
-        Articles.VO.ArticleDescription,
-        tags.get("og:description"),
-        ArticleDescriptionMax,
-      ),
+      title: this.clip(Articles.VO.ArticleTitle, title, ArticleTitleMax),
+      description: this.clip(Articles.VO.ArticleDescription, description, ArticleDescriptionMax),
       readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
-      kind: tags.get("og:type")?.startsWith("video.")
+      kind: type?.startsWith("video.")
         ? Articles.VO.ArticleKindEnum.video
         : Articles.VO.ArticleKindEnum.article,
     };
@@ -62,7 +50,7 @@ export class MetatagsScraperHtmlRewriterAdapter implements Articles.Ports.Metata
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
     if (value === undefined) return undefined;
 
-    const result = v.safeParse(schema, decodeHTMLAttribute(value).trim().slice(0, max));
+    const result = v.safeParse(schema, value.trim().slice(0, max));
 
     return result.success ? result.output : undefined;
   }
