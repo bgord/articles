@@ -1,4 +1,4 @@
-// cSpell:ignore metatags
+// cSpell:ignore metatags linkedom
 import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";

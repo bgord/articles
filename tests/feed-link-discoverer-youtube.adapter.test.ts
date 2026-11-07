@@ -1,4 +1,4 @@
-// cSpell:ignore oembed
+// cSpell:ignore oembed linkedom
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererLinkedomAdapter } from "+infra/adapters/sources/feed-link-discoverer-linkedom.adapter";

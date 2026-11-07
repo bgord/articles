@@ -580,7 +580,7 @@ infra/
 │   │   ├── source-crawl-rejections.adapter.ts
 │   │   ├── source-feed-probes.adapter.ts
 │   │   ├── source-feed-titles.adapter.ts
-│   │   ├── source-icon-link-discoverer-html-rewriter.adapter.ts
+│   │   ├── source-icon-link-discoverer-linkedom.adapter.ts
 │   │   ├── source-icon-link-discoverer-noop.adapter.ts
 │   │   ├── source-icon-link-discoverer.adapter.ts
 │   │   ├── source-icon-path.ts
