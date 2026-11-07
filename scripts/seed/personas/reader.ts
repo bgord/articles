@@ -5,7 +5,7 @@ import { createAccount } from "../account";
 import { addHostBlacklistHost, addSourceArticles, addTitleBlacklistToken } from "../articles";
 import { now, withClock } from "../clock";
 import type * as fixtures from "../fixtures";
-import { addSource, addSourceCrawlFailure, addSourceTitle } from "../sources";
+import { addSource, addSourceCrawlFailure, addSourceIcon, addSourceTitle } from "../sources";
 
 export async function seedReader(
   di: BootstrapType,
@@ -24,6 +24,8 @@ export async function seedReader(
     );
 
     if (source.title !== null) await addSourceTitle(di, source.id, source.title);
+
+    if (source.icon !== null) await addSourceIcon(di, source.id, source.icon);
 
     await addSourceArticles(di, userId, source);
 

@@ -84,6 +84,22 @@ test.describe("Sources - reader", () => {
     ]);
   });
 
+  test("shows the source icon", async ({ page }) => {
+    const mixed = page.getByRole("listitem", { name: fixtures.reader.sources.mixed.url, exact: true });
+    const healthy = page.getByRole("listitem", { name: fixtures.reader.sources.healthy.url, exact: true });
+
+    await page.goto("/sources");
+
+    await expect(mixed.getByRole("presentation")).toHaveAttribute(
+      "src",
+      `/api/sources/${fixtures.reader.sources.mixed.id}/icon`,
+    );
+    await expect(mixed.getByRole("presentation")).toHaveJSProperty("naturalWidth", 16);
+    await expect(mixed.getByText("L", { exact: true })).toBeHidden();
+    await expect(healthy.getByRole("presentation")).toHaveCount(0);
+    await expect(healthy.getByText("S", { exact: true })).toBeVisible();
+  });
+
   test("shows the source quality", async ({ page }) => {
     const alarm = page.getByRole("listitem", { name: fixtures.reader.sources.alarm.url, exact: true });
     const longUrl = page.getByRole("listitem", { name: fixtures.reader.sources.longUrl.url, exact: true });

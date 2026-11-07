@@ -1,4 +1,5 @@
 /* cSpell:disable */
+import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
 test.describe("Archive - empty", () => {
@@ -282,6 +283,20 @@ test.describe("Archive - reader", () => {
 
     await expect(page.getByRole("dialog", { name: "Statistics" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Statistics" })).toBeVisible();
+  });
+
+  test("shows the source icon", async ({ page }) => {
+    const mixed = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+    const healthy = page.getByRole("listitem", { name: "https://simonwillison.net/posts/1", exact: true });
+
+    await page.goto("/archive");
+
+    await expect(mixed.getByRole("presentation")).toHaveAttribute(
+      "src",
+      `/api/sources/${fixtures.reader.sources.mixed.id}/icon`,
+    );
+    await expect(mixed.getByRole("presentation")).toHaveJSProperty("naturalWidth", 16);
+    await expect(healthy.getByRole("presentation")).toHaveCount(0);
   });
 
   test("closes the statistics with Escape", async ({ page }) => {

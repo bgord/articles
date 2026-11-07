@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Sources from "+sources";
@@ -39,6 +40,14 @@ export async function addSourceCrawlFailure(di: BootstrapType, sourceId: string,
     error,
     bg.CorrelationStorage.get(),
   );
+}
+
+export async function addSourceIcon(di: BootstrapType, sourceId: string, bytes: Uint8Array) {
+  const icon = Sources.VO.SourceIcon.parse({ bytes, contentType: tools.Mimes.png.mime });
+
+  if (!icon) throw new Error("seed.source.icon.invalid");
+
+  await di.Adapters.Sources.SourceIcons.found(v.parse(Sources.VO.SourceId, sourceId), icon);
 }
 
 export async function addSourceFeedProbeWithoutFeed(di: BootstrapType, host: string) {

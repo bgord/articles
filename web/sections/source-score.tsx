@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { sourceRoute } from "../router";
-import { SourceAvatar } from "./source-avatar";
+import { SourceAvatar, SourceAvatarIdentity } from "./source-avatar";
 import { SourceAvatarMarkers } from "./source-avatar-markers";
 import { SourceRingQuality } from "./source-ring-quality";
 
@@ -20,7 +20,7 @@ export function SourceScore() {
   return (
     <div data-cross="center" data-stack="x" {...ui.Gap.block}>
       <SourceAvatar
-        initial={source.data.url.initial}
+        identity={<SourceAvatarIdentity {...source.data} />}
         markers={source.data.alarms.map((alarm) => SourceAvatarMarkers[alarm.kind])}
         ring={<SourceRingQuality {...quality} />}
         size="lg"

@@ -7,6 +7,11 @@ const DAY = 24 * HOUR;
 
 export const password = "1234567890";
 
+const icon = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAGklEQVR42mN44OCAFYmISGBFDKMaRjUMXw0ApBvQAfLrebgAAAAASUVORK5CYII=",
+  "base64",
+);
+
 export const feeds = {
   fresh: {
     url: "https://overreacted.io/rss.xml",
@@ -16,6 +21,7 @@ export const feeds = {
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 0 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
+    icon: null,
   },
   silent: {
     url: "https://danluu.com/atom.xml",
@@ -25,6 +31,7 @@ export const feeds = {
     articles: { read: 3, delivered: 0, dismissed: 0, unread: 0 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: { failingAgo: 3 * DAY, error: "timeout.cancellable.exceeded" },
+    icon: null,
   },
   sparse: {
     url: "https://jvns.ca/atom.xml",
@@ -34,6 +41,7 @@ export const feeds = {
     articles: { read: 1, delivered: 0, dismissed: 0, unread: 0 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: { failingAgo: 1 * HOUR, error: "timeout.cancellable.exceeded" },
+    icon: null,
   },
   longUrl: {
     url: "https://engineering.example-company-with-a-very-long-domain-name.com/blog/category/distributed-systems/feed.xml",
@@ -43,6 +51,7 @@ export const feeds = {
     articles: { read: 1, delivered: 0, dismissed: 4, unread: 0 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
+    icon: null,
   },
   alarm: {
     url: "https://www.theverge.com/rss/index.xml",
@@ -52,6 +61,7 @@ export const feeds = {
     articles: { read: 0, delivered: 0, dismissed: 10, unread: 0 },
     clickbait: { assessed: 10, clickbait: 6 },
     failure: null,
+    icon: null,
   },
   mixed: {
     url: "https://lobste.rs/rss",
@@ -61,6 +71,7 @@ export const feeds = {
     articles: { read: 50, delivered: 10, dismissed: 20, unread: 10 },
     clickbait: { assessed: 1, clickbait: 1 },
     failure: null,
+    icon,
   },
   healthy: {
     url: "https://simonwillison.net/atom/everything/",
@@ -70,6 +81,7 @@ export const feeds = {
     articles: { read: 24, delivered: 0, dismissed: 8, unread: 0 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
+    icon: null,
   },
   backlog: {
     url: "https://martinfowler.com/feed.atom",
@@ -79,6 +91,7 @@ export const feeds = {
     articles: { read: 0, delivered: 0, dismissed: 0, unread: 25 },
     clickbait: { assessed: 0, clickbait: 0 },
     failure: null,
+    icon: null,
   },
 };
 
