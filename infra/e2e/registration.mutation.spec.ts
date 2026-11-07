@@ -26,7 +26,7 @@ test.describe("Registration", () => {
     await page.getByLabel("Password", { exact: true }).fill("initial-Password-1234");
     await page.getByRole("button", { name: "Register", exact: true }).click();
 
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeVisible();
+    await expect(page.getByText("Check your email", { exact: true })).toBeVisible();
     expect((await requested).postDataJSON()).toEqual({
       email: "registration@example.com",
       password: "initial-Password-1234",
@@ -44,7 +44,7 @@ test.describe("Registration", () => {
 
     await expect(page.getByText("Something went wrong", { exact: true })).toBeVisible();
     expect((await rejected).status()).toEqual(400);
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeHidden();
+    await expect(page.getByText("Check your email", { exact: true })).toBeHidden();
   });
 
   test("shows the error when creating the account fails", async ({ page }) => {
@@ -56,6 +56,6 @@ test.describe("Registration", () => {
     await page.getByRole("button", { name: "Register", exact: true }).click();
 
     await expect(page.getByText("Something went wrong", { exact: true })).toBeVisible();
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeHidden();
+    await expect(page.getByText("Check your email", { exact: true })).toBeHidden();
   });
 });

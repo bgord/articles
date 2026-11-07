@@ -31,7 +31,7 @@ test.describe("Sources - empty-mutation", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("This source is already added", { exact: true })).toBeVisible();
+    await expect(page.getByText("Source already added", { exact: true })).toBeVisible();
 
     await page.reload();
 

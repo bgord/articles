@@ -47,7 +47,7 @@ test.describe("Profile - reader", () => {
     );
     await page.goto("/profile");
 
-    await expect(page.getByText("Show the unread count on the app icon", { exact: true })).toBeVisible();
+    await expect(page.getByText("Unread count on the app icon", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeVisible();
   });
 
@@ -60,7 +60,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("button", { name: "Enable", exact: true }).click();
 
-    await expect(page.getByText("The unread count is shown on the app icon", { exact: true })).toBeVisible();
+    await expect(page.getByText("Shown on the app icon", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeHidden();
   });
 
@@ -73,7 +73,7 @@ test.describe("Profile - reader", () => {
     await page.getByRole("button", { name: "Enable", exact: true }).click();
 
     await expect(
-      page.getByText("Notifications are blocked, allow them for Articles in system settings", {
+      page.getByText("Notifications blocked in system settings", {
         exact: true,
       }),
     ).toBeVisible();
@@ -84,7 +84,7 @@ test.describe("Profile - reader", () => {
     await page.goto("/profile");
 
     await expect(
-      page.getByText("Notifications are blocked, allow them for Articles in system settings", {
+      page.getByText("Notifications blocked in system settings", {
         exact: true,
       }),
     ).toBeVisible();
@@ -382,7 +382,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("combobox", { name: "Weekly summary" }).selectOption("off");
 
-    await expect(page.getByText("Could not save the preference", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not save", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -395,7 +395,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("combobox", { name: "Unread reminder" }).selectOption("off");
 
-    await expect(page.getByText("Could not save the preference", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not save", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -410,7 +410,7 @@ test.describe("Profile - reader", () => {
 
     await page.getByRole("combobox", { name: "Article resurfacing" }).selectOption("off");
 
-    await expect(page.getByText("Could not save the preference", { exact: true })).toBeVisible();
+    await expect(page.getByText("Could not save", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -440,7 +440,7 @@ test.describe("Profile - reader", () => {
     await page.getByRole("button", { name: "Send reset link" }).click();
 
     await expect(page.getByText("Could not send the reset link", { exact: true })).toBeVisible();
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeHidden();
+    await expect(page.getByText("Check your email", { exact: true })).toBeHidden();
   });
 
   test("shows the error when deleting the account fails", async ({ page }) => {

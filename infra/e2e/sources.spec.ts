@@ -11,9 +11,7 @@ test.describe("Sources - empty", () => {
     await expect(page).toHaveTitle("Sources - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Sources", exact: true })).toBeVisible();
     await expect(page.getByText("No sources yet", { exact: true })).toBeVisible();
-    await expect(
-      page.getByText("Add an RSS or Atom feed and new articles land in your unread list", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Add an RSS or Atom feed", { exact: true })).toBeVisible();
     await expect(page.getByRole("searchbox", { name: "Search sources" })).toBeHidden();
     await expect(page.getByRole("combobox", { name: "Sort" })).toBeHidden();
   });
@@ -112,17 +110,13 @@ test.describe("Sources - reader", () => {
     await page.goto("/sources");
 
     await expect(alarm.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
-    await expect(
-      alarm.getByRole("img", { name: "You never keep articles from this source", exact: true }),
-    ).toBeVisible();
+    await expect(alarm.getByRole("img", { name: "Never kept", exact: true })).toBeVisible();
     await expect(longUrl.getByRole("img", { name: "20% of articles kept", exact: true })).toBeVisible();
     await expect(mixed.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(healthy.getByRole("img", { name: "75% of articles kept", exact: true })).toBeVisible();
     await expect(sparse.getByRole("img", { name: "100% of articles kept", exact: true })).toBeVisible();
     await expect(silent.getByRole("img", { name: "100% of articles kept", exact: true })).toBeVisible();
-    await expect(
-      fresh.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
-    ).toBeVisible();
+    await expect(fresh.getByRole("img", { name: "Too few articles to rate", exact: true })).toBeVisible();
   });
 
   test("shows the source cadence", async ({ page }) => {
@@ -342,7 +336,7 @@ test.describe("Sources - reader", () => {
     await page.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("This source is already added", { exact: true })).toBeVisible();
+    await expect(page.getByText("Source already added", { exact: true })).toBeVisible();
 
     await page.reload();
 
@@ -355,7 +349,7 @@ test.describe("Sources - reader", () => {
     await page.getByRole("button", { name: "Remove lobste.rs" }).click();
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toHaveAccessibleDescription(
-      "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
+      "Existing articles stay.",
     );
     await expect(
       page.getByRole("dialog", { name: "Remove source" }).getByText("Cannot be undone", { exact: true }),

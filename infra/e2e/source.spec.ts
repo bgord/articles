@@ -95,9 +95,7 @@ test.describe("Source - reader", () => {
     await expect(page.getByText("75%", { exact: true })).toBeVisible();
     await expect(page.getByText("60 of 80 articles kept in the last 90 days", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
-    await expect(
-      page.getByText("Most articles from this source are clickbait", { exact: true }),
-    ).toBeHidden();
+    await expect(page.getByText("Most articles are clickbait", { exact: true })).toBeHidden();
   });
 
   test("pluralizes the source quality for a single article", async ({ page }) => {
@@ -110,29 +108,27 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
     await expect(page.getByRole("img", { name: "0% of articles kept", exact: true })).toBeVisible();
-    await expect(
-      page.getByRole("img", { name: "You never keep articles from this source", exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("img", { name: "Never kept", exact: true })).toBeVisible();
     await expect(page.getByText("0%", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 10 articles kept in the last 90 days", { exact: true })).toBeVisible();
-    await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeVisible();
-    await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
+    await expect(page.getByRole("alert")).toHaveText([
+      "You never keep articles from this source",
+      "Most articles are clickbait",
+    ]);
   });
 
   test("shows the alarm for a clickbait-heavy source", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.alarm.id}`);
 
     await expect(page.getByRole("img", { name: "Mostly clickbait", exact: true })).toBeVisible();
-    await expect(
-      page.getByText("Most articles from this source are clickbait", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Most articles are clickbait", { exact: true })).toBeVisible();
   });
 
   test("shows the alarm for a failing source", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
-    await expect(page.getByRole("alert")).toContainText("The feed has been failing to load since");
-    await expect(page.getByRole("alert")).toContainText("timeout.cancellable.exceeded");
+    await expect(page.getByRole("alert")).toContainText("Feed failing since");
+    await expect(page.getByRole("alert").getByText("timeout.cancellable.exceeded", { exact: true })).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
     await expect(page.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
   });
@@ -140,17 +136,15 @@ test.describe("Source - reader", () => {
   test("hides the alarm for a source failing for less than a day", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
-    await expect(page.getByText("The feed has been failing to load since")).toBeHidden();
+    await expect(page.getByRole("alert")).toBeHidden();
   });
 
   test("shows a source that is not rated yet", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
+    await expect(page.getByRole("img", { name: "Too few articles to rate", exact: true })).toBeVisible();
     await expect(
-      page.getByRole("img", { name: "Not enough articles yet to rate this source", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByText("Not enough articles in the last 90 days to rate this source", { exact: true }),
+      page.getByText("Too few articles in the last 90 days to rate", { exact: true }),
     ).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
   });
@@ -177,7 +171,7 @@ test.describe("Source - reader", () => {
 
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
-    await expect(cadence.getByText("No articles yet", { exact: true })).toBeVisible();
+    await expect(cadence.getByText("Waiting for the first article", { exact: true })).toBeVisible();
     await expect(cadence.getByText("Waiting for the first article", { exact: true })).toBeVisible();
   });
 
@@ -304,7 +298,7 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.fresh.id}`);
 
     await expect(
-      page.getByText("New articles from this feed will show up here and in your unread list", {
+      page.getByText("New articles appear here", {
         exact: true,
       }),
     ).toBeVisible();
@@ -318,7 +312,7 @@ test.describe("Source - reader", () => {
     await page.getByRole("menuitem", { name: "Remove", exact: true }).click();
 
     await expect(page.getByRole("dialog", { name: "Remove source" })).toHaveAccessibleDescription(
-      "Removing lobste.rs stops fetching new articles. Articles already added are kept.",
+      "Existing articles stay.",
     );
 
     await page.getByRole("dialog", { name: "Remove source" }).getByRole("button", { name: "Cancel" }).click();
@@ -350,14 +344,14 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
     await expect(
-      page.getByText("Zachowano 3 z 3 artykułów w ciągu ostatnich 90 dni", { exact: true }),
+      page.getByText("Zachowano 3 z 3 artykułów w ostatnich 90 dni", { exact: true }),
     ).toBeVisible();
     await expect(cadence.getByText("Brak w 30 dni", { exact: true })).toBeVisible();
 
     await page.goto(`/sources/${fixtures.reader.sources.sparse.id}`);
 
     await expect(
-      page.getByText("Zachowano 1 z 1 artykułu w ciągu ostatnich 90 dni", { exact: true }),
+      page.getByText("Zachowano 1 z 1 artykułu w ostatnich 90 dni", { exact: true }),
     ).toBeVisible();
     await expect(cadence.getByText("1 w 30 dni", { exact: true })).toBeVisible();
   });

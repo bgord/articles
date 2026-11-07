@@ -11,9 +11,7 @@ test.describe("Archive - empty", () => {
     await expect(page).toHaveTitle("Archive - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Archive", exact: true })).toBeVisible();
     await expect(page.getByText("Nothing archived yet", { exact: true })).toBeVisible();
-    await expect(
-      page.getByText("Articles you read, dismiss or get in a newspaper end up here", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Read and dismissed articles go here", { exact: true })).toBeVisible();
     await expect(page.getByRole("searchbox", { name: "Search archive" })).toBeHidden();
     await expect(page.getByRole("combobox", { name: "Status" })).toBeHidden();
   });
@@ -139,13 +137,13 @@ test.describe("Archive - reader", () => {
 
     await row.getByRole("button", { name: "Favorite", pressed: false }).click();
 
-    await expect(row.getByText("Could not update the favorite", { exact: true })).toBeVisible();
+    await expect(row.getByText("Could not update favorites", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Favorite", pressed: false })).toBeVisible();
 
     await page.route("**/api/articles/*/favorite/*", (route) => route.fulfill({ status: 200 }));
     await row.getByRole("button", { name: "Favorite", pressed: false }).click();
 
-    await expect(row.getByText("Could not update the favorite", { exact: true })).toBeHidden();
+    await expect(row.getByText("Could not update favorites", { exact: true })).toBeHidden();
   });
 
   test("filters the archive by status", async ({ page }) => {

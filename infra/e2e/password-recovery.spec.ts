@@ -17,7 +17,7 @@ test.describe("Password recovery - forgot password", () => {
     await page.getByLabel("Email", { exact: true }).fill("nobody@example.com");
     await page.getByRole("button", { name: "Send link", exact: true }).click();
 
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeVisible();
+    await expect(page.getByText("Check your email", { exact: true })).toBeVisible();
     expect((await requested).postDataJSON()).toEqual({
       email: "nobody@example.com",
       redirectTo: `${baseURL}/public/reset-password.html`,
@@ -32,7 +32,7 @@ test.describe("Password recovery - forgot password", () => {
     await page.getByRole("button", { name: "Send link", exact: true }).click();
 
     await expect(page.getByText("Could not send the password reset link", { exact: true })).toBeVisible();
-    await expect(page.getByText("Check your inbox", { exact: true })).toBeHidden();
+    await expect(page.getByText("Check your email", { exact: true })).toBeHidden();
   });
 });
 

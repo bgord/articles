@@ -17,9 +17,7 @@ test.describe("Not found - reader", () => {
 
     await expect(page).toHaveTitle("Not found - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Source not found" })).toBeVisible();
-    await expect(
-      page.getByText("It may have been removed, or the link is wrong", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("It may have been removed", { exact: true })).toBeVisible();
 
     await page.getByRole("link", { name: "Go to sources" }).click();
 

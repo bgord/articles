@@ -10,10 +10,8 @@ test.describe("Inbox - empty", () => {
 
     await expect(page).toHaveTitle("Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Inbox");
-    await expect(page.getByText("Inbox zero", { exact: true })).toBeVisible();
-    await expect(
-      page.getByText("Paste a URL above, or add an RSS source and new articles land here", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Inbox is empty", { exact: true })).toBeVisible();
+    await expect(page.getByText("Paste a URL or add a source", { exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
   });
 
@@ -50,7 +48,7 @@ test.describe("Inbox - empty", () => {
 
     await page.reload();
 
-    await expect(page.getByText("Inbox zero", { exact: true })).toBeVisible();
+    await expect(page.getByText("Inbox is empty", { exact: true })).toBeVisible();
   });
 
   test("rejects adding an article that cannot be found", async ({ page }) => {
@@ -62,7 +60,7 @@ test.describe("Inbox - empty", () => {
     await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("This article could not be found", { exact: true })).toBeVisible();
+    await expect(page.getByText("Article not found", { exact: true })).toBeVisible();
   });
 
   test("rejects adding a link that is not an article", async ({ page }) => {
@@ -86,9 +84,7 @@ test.describe("Inbox - empty", () => {
     await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(
-      page.getByText("This article title contains a word from the title blacklist", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("The title contains a blacklisted word", { exact: true })).toBeVisible();
   });
 
   test("shows an error when the article cannot be added", async ({ page }) => {
@@ -110,7 +106,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(page).toHaveTitle("[10] Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
-    await expect(page.getByText("Inbox zero", { exact: true })).toBeHidden();
+    await expect(page.getByText("Inbox is empty", { exact: true })).toBeHidden();
   });
 
   test("refreshes the inbox when the app becomes visible", async ({ page }) => {
@@ -219,9 +215,9 @@ test.describe("Inbox - procrastinator", () => {
     await expect(likelyThreshold).toHaveAttribute("title", "Likely interesting (25%)");
     await expect(maybe).toHaveAttribute("title", "Maybe interesting (18%)");
     await expect(maybeThreshold).toHaveAttribute("title", "Maybe interesting (10%)");
-    await expect(unlikely).toHaveAttribute("title", "Unlikely interesting (4%)");
-    await expect(belowMaybe).toHaveAttribute("title", "Unlikely interesting (9%)");
-    await expect(unscored).toHaveAttribute("title", "Not scored yet");
+    await expect(unlikely).toHaveAttribute("title", "Likely not interesting (4%)");
+    await expect(belowMaybe).toHaveAttribute("title", "Likely not interesting (9%)");
+    await expect(unscored).toHaveAttribute("title", "Not scored");
   });
 
   test("shows the clickbait marker", async ({ page }) => {
@@ -793,7 +789,7 @@ test.describe("Inbox - reader", () => {
       .fill("https://www.nytimes.com/2026/10/20/article.html");
     await page.getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByText("This site is on the host blacklist", { exact: true })).toBeVisible();
+    await expect(page.getByText("This site is blacklisted", { exact: true })).toBeVisible();
   });
 });
 

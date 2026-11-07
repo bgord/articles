@@ -66,10 +66,10 @@ export const GenericUnreadReminderSentEvent = {
 } satisfies Notifications.Events.UnreadReminderSentEventType;
 
 export const unreadReminderNotificationContent: Notifications.Services.UnreadReminderNotificationContent = {
-  intro: "You have 10 unread articles waiting in Articles.",
+  intro: "You have 10 unread articles.",
   cta: "Open Articles",
   url: "http://localhost:3000",
-  note: "You get this in the morning when 10 or more articles are unread. Turn it off in your profile.",
+  note: "Sent at 10+ unread. Turn it off in your profile.",
 };
 
 export const GenericWeeklySummaryComposeJob = {
@@ -135,7 +135,7 @@ export const weeklySummaryNotificationContent: Notifications.Services.WeeklySumm
     { value: "0", label: "delivered" },
   ],
   footer: {
-    before: "You get this every Monday. Turn it off in your ",
+    before: "Sent every Monday. Turn it off in your ",
     link: "profile",
     after: ".",
     url: "http://localhost:3000/profile",

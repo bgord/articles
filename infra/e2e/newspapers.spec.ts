@@ -9,9 +9,7 @@ test.describe("Newspapers - empty", () => {
     await expect(page).toHaveTitle("Newspapers - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Newspapers", exact: true })).toBeVisible();
     await expect(page.getByText("No newspapers yet", { exact: true })).toBeVisible();
-    await expect(
-      page.getByText("Newspapers you send from the inbox show up here", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Send one from the inbox", { exact: true })).toBeVisible();
   });
 
   test("opens the newspapers from the navigation", async ({ page }) => {
