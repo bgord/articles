@@ -15,6 +15,7 @@ class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.Li
         title: Schema.articles.title,
         description: Schema.articles.description,
         status: Schema.articles.status,
+        sourceId: Schema.articles.sourceId,
         firstOpenedAt: Schema.articleOpens.firstOpenedAt,
       })
       .from(Schema.articles)
@@ -26,7 +27,13 @@ class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.Li
         ),
       );
 
-    return rows.map(({ firstOpenedAt, ...article }) => ({ ...article, opened: firstOpenedAt !== null }));
+    return rows.map(({ firstOpenedAt, sourceId, ...article }) => ({
+      ...article,
+      source: sourceId
+        ? { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId }
+        : { type: Articles.VO.ArticleSourceTypeEnum.web },
+      opened: firstOpenedAt !== null,
+    }));
   }
 }
 

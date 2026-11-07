@@ -2,9 +2,9 @@
 import { Database } from "bun:sqlite";
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
+import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import type * as Auth from "+auth";
-import type { ArticleAssessmentText } from "+assessments/services/article-assessment-text";
 
 export type InterestModelBagOfWordsAdapterConfig = { database: string };
 
@@ -64,10 +64,10 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     const rows: Array<{ features: InterestFeatures; positive: boolean; holdout: boolean }> = [];
 
     for (const [index, sample] of samples.entries()) {
-      const hash = (await this.HashContent.hash(sample.text.toString())).get();
+      const hash = (await this.HashContent.hash(sample.article.text.toString())).get();
 
       rows.push({
-        features: this.features(sample.text),
+        features: this.features(sample.article),
         positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
         holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
       });
@@ -118,7 +118,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
 
   async predict(
     userId: Auth.VO.UserIdType,
-    text: ArticleAssessmentText,
+    article: Assessments.Ports.InterestArticle,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     const model = this.db
       .query<InterestModelRow, [string]>(
@@ -129,7 +129,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     if (!model) return null;
 
     const weights = new Float32Array(model.weights.slice().buffer);
-    const score = this.score({ weights, bias: model.bias }, this.features(text));
+    const score = this.score({ weights, bias: model.bias }, this.features(article));
 
     return {
       version: v.parse(Assessments.VO.InterestModelVersion, model.version),
@@ -137,15 +137,19 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     };
   }
 
-  // Tokens: the host, lowercase headline words and adjacent word pairs, HTML tags stripped.
+  // Tokens: the host, the source (feed, or web), lowercase headline words and adjacent word pairs, HTML tags stripped.
   // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalized binary value.
-  private features(text: ArticleAssessmentText): InterestFeatures {
+  private features(article: Assessments.Ports.InterestArticle): InterestFeatures {
     const words =
-      text.headline
+      article.text.headline
         .replace(/<[^>]*>/g, " ")
         .toLowerCase()
         .match(/[\p{L}\p{N}]+/gu) ?? [];
-    const tokens = [`host:${text.host}`];
+    const source =
+      article.source.type === Articles.VO.ArticleSourceTypeEnum.rss
+        ? article.source.sourceId
+        : article.source.type;
+    const tokens = [`host:${article.text.host}`, `source:${source}`];
 
     for (const [index, word] of words.entries()) {
       tokens.push(`word:${word}`);

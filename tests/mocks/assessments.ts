@@ -11,6 +11,8 @@ import {
   articleArchiveItem,
   articleDescription,
   articleId,
+  articleSourceRss,
+  articleSourceWeb,
   articleTitle,
   articleUnreadListItem,
   articleUnreadListItemRss,
@@ -118,6 +120,11 @@ export const articleAssessmentText = new Assessments.Services.ArticleAssessmentT
   `Autumn comfort cat photos. ${articleDescription}`,
 );
 
+export const interestArticle = {
+  text: articleAssessmentText,
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
+
 export const articleInterestPrediction = {
   version: interestModelVersion,
   probability: articleInterest,
@@ -158,6 +165,7 @@ export const interestTrainingArticleRead = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
+  source: articleSourceRss,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
@@ -166,6 +174,7 @@ export const interestTrainingArticleDismissed = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.dismissed,
+  source: articleSourceRss,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
@@ -174,6 +183,7 @@ export const interestTrainingArticleUnread = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.unread,
+  source: articleSourceRss,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
@@ -182,6 +192,7 @@ export const interestTrainingArticleWithoutTitle = {
   title: null,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
+  source: articleSourceRss,
   opened: false,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
@@ -197,12 +208,12 @@ export const interestTrainingArticlesNotEnough = [
 ];
 
 export const interestTrainingSamplePositive = {
-  text: articleAssessmentText,
+  article: interestArticle,
   label: Assessments.VO.InterestLabelEnum.positive,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
 export const interestTrainingSampleNegative = {
-  text: articleAssessmentText,
+  article: interestArticle,
   label: Assessments.VO.InterestLabelEnum.negative,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
@@ -211,7 +222,7 @@ export const interestTrainingSamples = [
   ...Array(50).fill(interestTrainingSampleNegative),
 ];
 
-export const interestModelBagOfWords = {
+const interestModelBagOfWords = {
   weights: new Float32Array(0),
   bias: 0,
   positives: 50,
@@ -257,12 +268,18 @@ export const GenericHourHasPassedEventSundayThreeAM = {
 export const interestModelBagOfWordsConfig = { database: ":memory:" };
 
 const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: new Assessments.Services.ArticleAssessmentText("example.com", `positive ${index}`),
+  article: {
+    text: new Assessments.Services.ArticleAssessmentText("example.com", `positive ${index}`),
+    source: articleSourceRss,
+  },
   label: Assessments.VO.InterestLabelEnum.positive,
 }));
 
 const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: new Assessments.Services.ArticleAssessmentText("example.com", `negative ${index}`),
+  article: {
+    text: new Assessments.Services.ArticleAssessmentText("example.com", `negative ${index}`),
+    source: articleSourceWeb,
+  },
   label: Assessments.VO.InterestLabelEnum.negative,
 }));
 
@@ -281,15 +298,25 @@ export const interestModelSamplesHoldoutWithoutPositives = [
   ...interestModelNegativeSamples,
 ];
 
-export const articleAssessmentTextPositive = new Assessments.Services.ArticleAssessmentText(
-  "example.com",
-  "positive 100",
-);
+export const interestArticlePositive = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "positive 100"),
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
 
-export const articleAssessmentTextNegative = new Assessments.Services.ArticleAssessmentText(
-  "example.com",
-  "negative 100",
-);
+export const interestArticleNegative = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "negative 100"),
+  source: articleSourceWeb,
+} satisfies Assessments.Ports.InterestArticle;
+
+export const interestArticleUnseenRss = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "unseen"),
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
+
+export const interestArticleUnseenWeb = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "unseen"),
+  source: articleSourceWeb,
+} satisfies Assessments.Ports.InterestArticle;
 
 export const interestModelAuc = v.parse(Assessments.VO.Probability, 1);
 
