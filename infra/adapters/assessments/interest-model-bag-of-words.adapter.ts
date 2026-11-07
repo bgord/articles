@@ -9,6 +9,13 @@ export type InterestModelBagOfWordsAdapterConfig = { database: string };
 
 type Dependencies = { Clock: bg.ClockPort };
 
+export type InterestModelBagOfWords = {
+  weights: Float32Array;
+  bias: number;
+  positives: number;
+  negatives: number;
+};
+
 type InterestModelRow = { version: number; weights: Uint8Array; bias: number };
 
 type InterestFeatures = { indexes: Int32Array; value: number };
@@ -20,10 +27,10 @@ const EPOCHS = 200;
 const LEARNING_RATE = 1;
 const L2 = 0.00001;
 const EPSILON = 1e-8;
-const GATE = 0.65;
 const YIELD_EVERY = 2000;
 
-export class InterestModelBagOfWordsAdapter implements Assessments.Ports.InterestModelPort {
+export class InterestModelBagOfWordsAdapter implements Assessments.Ports
+  .InterestModelPort<InterestModelBagOfWords> {
   private readonly db: Database;
 
   private readonly HashContent = new bg.HashContentSha256Strategy();
@@ -51,10 +58,9 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
     `);
   }
 
-  async train(
-    userId: Auth.VO.UserIdType,
+  async fit(
     samples: ReadonlyArray<Assessments.Ports.InterestTrainingSample>,
-  ): Promise<Assessments.Ports.InterestModelTraining | null> {
+  ): Promise<Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>> {
     const rows: Array<{ features: InterestFeatures; positive: boolean; holdout: boolean }> = [];
 
     for (const [index, sample] of samples.entries()) {
@@ -69,7 +75,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
       if (index % YIELD_EVERY === 0) await Bun.sleep(0);
     }
 
-    const model = await this.fit(rows.filter((row) => !row.holdout));
+    const model = await this.descend(rows.filter((row) => !row.holdout));
     const auc = v.parse(
       Assessments.VO.Probability,
       this.auc(
@@ -79,10 +85,15 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
       ),
     );
 
-    if (auc < GATE) return { auc, activated: false };
-
     const positives = rows.filter((row) => row.positive).length;
 
+    return { auc, model: { ...model, positives, negatives: rows.length - positives } };
+  }
+
+  async activate(
+    userId: Auth.VO.UserIdType,
+    candidate: Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>,
+  ): Promise<void> {
     this.db.transaction(() => {
       const latest = this.db
         .query<{ version: number | null }, [string]>(
@@ -95,16 +106,14 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
         .run(
           userId,
           (latest?.version ?? 0) + 1,
-          new Uint8Array(model.weights.buffer),
-          model.bias,
-          auc,
-          positives,
-          rows.length - positives,
+          new Uint8Array(candidate.model.weights.buffer),
+          candidate.model.bias,
+          candidate.auc,
+          candidate.model.positives,
+          candidate.model.negatives,
           this.deps.Clock.now().ms,
         );
     })();
-
-    return { auc, activated: true };
   }
 
   async predict(
@@ -164,7 +173,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports.Interes
   // Logistic regression, full-batch gradient descent with Adagrad step sizes: each bucket's step shrinks with its
   // own gradient history, so rare tokens still move while frequent ones settle. Buckets no training row touches
   // keep a zero gradient and a zero weight, so only the touched ones are updated.
-  private async fit(
+  private async descend(
     rows: ReadonlyArray<{ features: InterestFeatures; positive: boolean }>,
   ): Promise<{ weights: Float32Array; bias: number }> {
     const weights = new Float64Array(BUCKETS);

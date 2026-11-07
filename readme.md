@@ -202,6 +202,7 @@ modules/
 ├── assessments
 │   ├── invariants
 │   │   ├── interest-model-has-enough-samples.ts
+│   │   ├── interest-model-is-accurate.ts
 │   │   └── interest-model-training-schedule.ts
 │   ├── job-handlers
 │   │   ├── article-clickbait-assess-job.handler.ts

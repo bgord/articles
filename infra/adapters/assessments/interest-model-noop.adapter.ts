@@ -1,13 +1,17 @@
 import type * as Assessments from "+assessments";
 import type * as Auth from "+auth";
 
-export class InterestModelNoopAdapter implements Assessments.Ports.InterestModelPort {
-  async train(
-    _userId: Auth.VO.UserIdType,
+export class InterestModelNoopAdapter<Model> implements Assessments.Ports.InterestModelPort<Model> {
+  async fit(
     _samples: ReadonlyArray<Assessments.Ports.InterestTrainingSample>,
-  ): Promise<Assessments.Ports.InterestModelTraining | null> {
+  ): Promise<Assessments.Ports.InterestModelCandidate<Model> | null> {
     return null;
   }
+
+  async activate(
+    _userId: Auth.VO.UserIdType,
+    _candidate: Assessments.Ports.InterestModelCandidate<Model>,
+  ): Promise<void> {}
 
   async predict(
     _userId: Auth.VO.UserIdType,

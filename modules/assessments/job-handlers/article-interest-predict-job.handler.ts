@@ -2,14 +2,14 @@ import type * as Articles from "+articles";
 import type * as Assessments from "+assessments";
 import { ArticleAssessmentText } from "../services/article-assessment-text";
 
-type Dependencies = {
+type Dependencies<Model> = {
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
-  InterestModel: Assessments.Ports.InterestModelPort;
+  InterestModel: Assessments.Ports.InterestModelPort<Model>;
   ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
 };
 
 export const ArticleInterestPredictJobHandler =
-  (deps: Dependencies) =>
+  <Model>(deps: Dependencies<Model>) =>
   async (job: Assessments.Jobs.ArticleInterestPredictJobType): Promise<void> => {
     const article = await deps.GetArticleContentOHQ.execute(job.payload.articleId);
     if (!article) return;

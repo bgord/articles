@@ -17,12 +17,12 @@ describe("InterestModelTrainJobHandler", async () => {
     spies
       .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticlesNotEnough);
-    const train = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "train"));
+    const fit = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "fit"));
     const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
 
     await handler(mocks.GenericInterestModelTrainJob);
 
-    expect(train).not.toHaveBeenCalled();
+    expect(fit).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Interest model training skipped: not enough samples",
@@ -38,7 +38,7 @@ describe("InterestModelTrainJobHandler", async () => {
     spies
       .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticles);
-    spies.use(spyOn(di.Adapters.Assessments.InterestModel, "train")).mockResolvedValue(null);
+    spies.use(spyOn(di.Adapters.Assessments.InterestModel, "fit")).mockResolvedValue(null);
     const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
 
     await handler(mocks.GenericInterestModelTrainJob);
@@ -53,25 +53,51 @@ describe("InterestModelTrainJobHandler", async () => {
     );
   });
 
-  test("happy path", async () => {
+  test("InterestModelIsAccurate", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
       .mockResolvedValue(mocks.interestTrainingArticles);
-    const train = spies
-      .use(spyOn(di.Adapters.Assessments.InterestModel, "train"))
-      .mockResolvedValue(mocks.interestModelTraining);
+    spies
+      .use(spyOn(di.Adapters.Assessments.InterestModel, "fit"))
+      .mockResolvedValue(mocks.interestModelCandidateInaccurate);
+    const activate = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "activate"));
     const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
 
     await handler(mocks.GenericInterestModelTrainJob);
 
-    expect(train).toHaveBeenCalledWith(mocks.userId, mocks.interestTrainingSamples);
+    expect(activate).not.toHaveBeenCalled();
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
         message: "Interest model trained",
         component: "assessments",
         operation: "interest_model_train_job_handler",
-        metadata: { userId: mocks.userId, positives: 50, negatives: 50, auc: 0.72, activated: true },
+        metadata: { userId: mocks.userId, positives: 50, negatives: 50, auc: 0.64, activated: false },
+      }),
+    );
+  });
+
+  test("happy path", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
+      .mockResolvedValue(mocks.interestTrainingArticles);
+    const fit = spies
+      .use(spyOn(di.Adapters.Assessments.InterestModel, "fit"))
+      .mockResolvedValue(mocks.interestModelCandidate);
+    const activate = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "activate"));
+    const loggerInfo = spies.use(spyOn(di.Adapters.System.Logger, "info"));
+
+    await handler(mocks.GenericInterestModelTrainJob);
+
+    expect(fit).toHaveBeenCalledWith(mocks.interestTrainingSamples);
+    expect(activate).toHaveBeenCalledWith(mocks.userId, mocks.interestModelCandidate);
+    expect(loggerInfo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Interest model trained",
+        component: "assessments",
+        operation: "interest_model_train_job_handler",
+        metadata: { userId: mocks.userId, positives: 50, negatives: 50, auc: 0.65, activated: true },
       }),
     );
   });

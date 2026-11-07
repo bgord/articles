@@ -5,6 +5,7 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { ArticleMarkerEnum } from "+app/services/article-cues";
+import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-bag-of-words.adapter";
 import {
   articleArchiveCursor,
   articleArchiveItem,
@@ -207,10 +208,22 @@ export const interestTrainingSamples = [
   ...Array(50).fill(interestTrainingSampleNegative),
 ];
 
-export const interestModelTraining = {
-  auc: v.parse(Assessments.VO.Probability, 0.72),
-  activated: true,
-} satisfies Assessments.Ports.InterestModelTraining;
+export const interestModelBagOfWords = {
+  weights: new Float32Array(0),
+  bias: 0,
+  positives: 50,
+  negatives: 50,
+} satisfies InterestModelBagOfWords;
+
+export const interestModelCandidate = {
+  auc: v.parse(Assessments.VO.Probability, 0.65),
+  model: interestModelBagOfWords,
+} satisfies Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>;
+
+export const interestModelCandidateInaccurate = {
+  auc: v.parse(Assessments.VO.Probability, 0.64),
+  model: interestModelBagOfWords,
+} satisfies Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>;
 
 export const GenericInterestModelTrainJob = {
   id: expectAnyId,
@@ -265,14 +278,8 @@ export const interestModelSamplesHoldoutWithoutPositives = [
   ...interestModelNegativeSamples,
 ];
 
-export const interestModelTrainingActivated = {
-  auc: v.parse(Assessments.VO.Probability, 1),
-  activated: true,
-} satisfies Assessments.Ports.InterestModelTraining;
+export const interestModelAuc = v.parse(Assessments.VO.Probability, 1);
 
-export const interestModelTrainingRejected = {
-  auc: v.parse(Assessments.VO.Probability, 0.5),
-  activated: false,
-} satisfies Assessments.Ports.InterestModelTraining;
+export const interestModelAucTied = v.parse(Assessments.VO.Probability, 0.5);
 
 export const interestModelVersionSecond = v.parse(Assessments.VO.InterestModelVersion, 2);

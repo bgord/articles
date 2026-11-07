@@ -6,28 +6,28 @@ import * as mocks from "./mocks";
 const deps = { Clock: new bg.ClockFixedAdapter(mocks.T0) };
 
 describe("InterestModelBagOfWordsAdapter", () => {
-  test("train - activated", async () => {
+  test("fit", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    const result = await adapter.train(mocks.userId, mocks.interestModelSamples);
+    const result = await adapter.fit(mocks.interestModelSamples);
 
-    expect(result).toEqual(mocks.interestModelTrainingActivated);
+    expect(result.auc).toEqual(mocks.interestModelAuc);
   });
 
-  test("train - rejected", async () => {
+  test("fit - tied", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    const result = await adapter.train(mocks.userId, mocks.interestModelSamplesTied);
+    const result = await adapter.fit(mocks.interestModelSamplesTied);
 
-    expect(result).toEqual(mocks.interestModelTrainingRejected);
+    expect(result.auc).toEqual(mocks.interestModelAucTied);
   });
 
-  test("train - holdout without positives", async () => {
+  test("fit - holdout without positives", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    expect(async () =>
-      adapter.train(mocks.userId, mocks.interestModelSamplesHoldoutWithoutPositives),
-    ).toThrow("Interest model holdout misses a label");
+    expect(async () => adapter.fit(mocks.interestModelSamplesHoldoutWithoutPositives)).toThrow(
+      "Interest model holdout misses a label",
+    );
   });
 
   test("predict - no active model", async () => {
@@ -40,7 +40,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
 
   test("predict - positive", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
-    await adapter.train(mocks.userId, mocks.interestModelSamples);
+    await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
     const result = await adapter.predict(mocks.userId, "example.com — positive 100");
 
@@ -50,7 +50,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
 
   test("predict - negative", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
-    await adapter.train(mocks.userId, mocks.interestModelSamples);
+    await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
     const result = await adapter.predict(mocks.userId, "example.com — negative 100");
 
@@ -59,17 +59,17 @@ describe("InterestModelBagOfWordsAdapter", () => {
 
   test("predict - latest version", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
-    await adapter.train(mocks.userId, mocks.interestModelSamples);
-    await adapter.train(mocks.userId, mocks.interestModelSamples);
+    await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
+    await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
     const result = await adapter.predict(mocks.userId, "example.com — positive 100");
 
     expect(result?.version).toEqual(mocks.interestModelVersionSecond);
   });
 
-  test("predict - rejected model", async () => {
+  test("predict - fitted but not activated", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
-    await adapter.train(mocks.userId, mocks.interestModelSamplesTied);
+    await adapter.fit(mocks.interestModelSamples);
 
     const result = await adapter.predict(mocks.userId, "example.com — positive 100");
 

@@ -1,16 +1,17 @@
 import type * as bg from "@bgord/bun";
 import type * as Assessments from "+assessments";
 import { InterestModelHasEnoughSamples } from "../invariants/interest-model-has-enough-samples";
+import { InterestModelIsAccurate } from "../invariants/interest-model-is-accurate";
 import { InterestTrainingSet } from "../services/interest-training-set";
 
-type Dependencies = {
+type Dependencies<Model> = {
   Logger: bg.LoggerPort;
   ListInterestTrainingArticlesQuery: Assessments.Queries.ListInterestTrainingArticles;
-  InterestModel: Assessments.Ports.InterestModelPort;
+  InterestModel: Assessments.Ports.InterestModelPort<Model>;
 };
 
 export const InterestModelTrainJobHandler =
-  (deps: Dependencies) =>
+  <Model>(deps: Dependencies<Model>) =>
   async (job: Assessments.Jobs.InterestModelTrainJobType): Promise<void> => {
     const userId = job.payload.userId;
     const set = new InterestTrainingSet(await deps.ListInterestTrainingArticlesQuery.execute(userId));
@@ -26,9 +27,9 @@ export const InterestModelTrainJobHandler =
       return;
     }
 
-    const training = await deps.InterestModel.train(userId, set.samples);
+    const candidate = await deps.InterestModel.fit(set.samples);
 
-    if (!training) {
+    if (!candidate) {
       deps.Logger.info({
         message: "Interest model training skipped: model unavailable",
         component: "assessments",
@@ -38,10 +39,14 @@ export const InterestModelTrainJobHandler =
       return;
     }
 
+    const activated = InterestModelIsAccurate.passes({ auc: candidate.auc });
+
+    if (activated) await deps.InterestModel.activate(userId, candidate);
+
     deps.Logger.info({
       message: "Interest model trained",
       component: "assessments",
       operation: "interest_model_train_job_handler",
-      metadata: { userId, ...counts, auc: training.auc, activated: training.activated },
+      metadata: { userId, ...counts, auc: candidate.auc, activated },
     });
   };

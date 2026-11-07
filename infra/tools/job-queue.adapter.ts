@@ -9,6 +9,7 @@ import type * as Preferences from "+preferences";
 import * as Sources from "+sources";
 import type * as Statistics from "+statistics";
 import type { SupportedLanguage } from "+supported-languages";
+import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-bag-of-words.adapter";
 import * as Emails from "+infra/emails";
 import type { EnvironmentResultType } from "+infra/env";
 
@@ -52,7 +53,7 @@ type Dependencies = {
   NewspaperRepository: Newspapers.Ports.NewspaperRepositoryPort;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
   GetArticleContentOHQ: Articles.OHQ.GetArticleContentOHQ;
-  InterestModel: Assessments.Ports.InterestModelPort;
+  InterestModel: Assessments.Ports.InterestModelPort<InterestModelBagOfWords>;
   ArticleInterestRepository: Assessments.Ports.ArticleInterestRepositoryPort;
   ListInterestTrainingArticlesQuery: Assessments.Queries.ListInterestTrainingArticles;
   ClickbaitAssessor: Assessments.Ports.ClickbaitAssessorPort;
