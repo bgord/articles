@@ -17,7 +17,7 @@ export const ArticleClickbaitAssessJobHandler =
     const text = ArticleAssessmentText.compose(article);
     if (text === null) return;
 
-    const clickbait = await deps.ClickbaitAssessor.assess(text);
+    const clickbait = await deps.ClickbaitAssessor.assess(text.toString());
     if (clickbait === null) return;
 
     await deps.ArticleClickbaitRepository.save({

@@ -3,12 +3,22 @@ import * as Articles from "+articles";
 type ArticleAssessmentTextInput = Pick<Articles.OHQ.ArticleContent, "url" | "title" | "description">;
 
 export class ArticleAssessmentText {
-  static compose(article: ArticleAssessmentTextInput): string | null {
+  constructor(
+    readonly host: string,
+    readonly headline: string,
+  ) {}
+
+  static compose(article: ArticleAssessmentTextInput): ArticleAssessmentText | null {
     if (article.title === null) return null;
 
     const host = Articles.VO.ArticleUrl.fromValue(article.url).host();
-    const text = `${host} — ${article.title}`;
+    const headline =
+      article.description === null ? article.title : `${article.title}. ${article.description}`;
 
-    return article.description === null ? text : `${text}. ${article.description}`;
+    return new ArticleAssessmentText(host, headline);
+  }
+
+  toString(): string {
+    return `${this.host} - ${this.headline}`;
   }
 }

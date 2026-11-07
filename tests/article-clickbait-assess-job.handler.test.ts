@@ -59,7 +59,7 @@ describe("ArticleClickbaitAssessJobHandler", async () => {
 
     await handler(mocks.GenericArticleClickbaitAssessJob);
 
-    expect(assess).toHaveBeenCalledWith(mocks.articleAssessmentText);
+    expect(assess).toHaveBeenCalledWith(mocks.articleAssessmentText.toString());
     expect(save).toHaveBeenCalledWith({ articleId: mocks.articleId, userId: mocks.userId, clickbait: true });
   });
 });

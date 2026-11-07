@@ -42,7 +42,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, "example.com — positive 100");
+    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
 
     expect(result?.version).toEqual(mocks.interestModelVersion);
     expect(result?.probability).toBeGreaterThan(0.5);
@@ -52,7 +52,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, "example.com — negative 100");
+    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextNegative);
 
     expect(result?.probability).toBeLessThan(0.5);
   });
@@ -62,7 +62,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, "example.com — positive 100");
+    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
 
     expect(result?.version).toEqual(mocks.interestModelVersionSecond);
   });
@@ -71,7 +71,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.fit(mocks.interestModelSamples);
 
-    const result = await adapter.predict(mocks.userId, "example.com — positive 100");
+    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
 
     expect(result).toEqual(null);
   });

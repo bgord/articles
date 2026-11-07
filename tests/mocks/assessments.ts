@@ -113,7 +113,10 @@ export const sourceGetInterestResponse = {
 
 export const interestModelVersion = v.parse(Assessments.VO.InterestModelVersion, 1);
 
-export const articleAssessmentText = `example.com — Autumn comfort cat photos. ${articleDescription}`;
+export const articleAssessmentText = new Assessments.Services.ArticleAssessmentText(
+  "example.com",
+  `Autumn comfort cat photos. ${articleDescription}`,
+);
 
 export const articleInterestPrediction = {
   version: interestModelVersion,
@@ -254,12 +257,12 @@ export const GenericHourHasPassedEventSundayThreeAM = {
 export const interestModelBagOfWordsConfig = { database: ":memory:" };
 
 const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: `example.com — positive ${index}`,
+  text: new Assessments.Services.ArticleAssessmentText("example.com", `positive ${index}`),
   label: Assessments.VO.InterestLabelEnum.positive,
 }));
 
 const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: `example.com — negative ${index}`,
+  text: new Assessments.Services.ArticleAssessmentText("example.com", `negative ${index}`),
   label: Assessments.VO.InterestLabelEnum.negative,
 }));
 
@@ -277,6 +280,16 @@ export const interestModelSamplesHoldoutWithoutPositives = [
   ...interestModelPositiveSamples.slice(0, 2),
   ...interestModelNegativeSamples,
 ];
+
+export const articleAssessmentTextPositive = new Assessments.Services.ArticleAssessmentText(
+  "example.com",
+  "positive 100",
+);
+
+export const articleAssessmentTextNegative = new Assessments.Services.ArticleAssessmentText(
+  "example.com",
+  "negative 100",
+);
 
 export const interestModelAuc = v.parse(Assessments.VO.Probability, 1);
 

@@ -4,6 +4,7 @@ import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Assessments from "+assessments";
 import type * as Auth from "+auth";
+import type { ArticleAssessmentText } from "+assessments/services/article-assessment-text";
 
 export type InterestModelBagOfWordsAdapterConfig = { database: string };
 
@@ -21,7 +22,6 @@ type InterestModelRow = { version: number; weights: Uint8Array; bias: number };
 type InterestFeatures = { indexes: Int32Array; value: number };
 
 const BUCKETS = 2 ** 18;
-const HOST_SEPARATOR = " — ";
 const HOLDOUT_EVERY = 5;
 const EPOCHS = 200;
 const LEARNING_RATE = 1;
@@ -64,7 +64,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     const rows: Array<{ features: InterestFeatures; positive: boolean; holdout: boolean }> = [];
 
     for (const [index, sample] of samples.entries()) {
-      const hash = (await this.HashContent.hash(sample.text)).get();
+      const hash = (await this.HashContent.hash(sample.text.toString())).get();
 
       rows.push({
         features: this.features(sample.text),
@@ -118,7 +118,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
 
   async predict(
     userId: Auth.VO.UserIdType,
-    text: string,
+    text: ArticleAssessmentText,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     const model = this.db
       .query<InterestModelRow, [string]>(
@@ -137,17 +137,15 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     };
   }
 
-  // Tokens: the host (text before the separator), lowercase words and adjacent word pairs, HTML tags stripped.
+  // Tokens: the host, lowercase headline words and adjacent word pairs, HTML tags stripped.
   // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalized binary value.
-  private features(text: string): InterestFeatures {
-    const separator = text.indexOf(HOST_SEPARATOR);
+  private features(text: ArticleAssessmentText): InterestFeatures {
     const words =
-      text
-        .slice(separator + 1)
+      text.headline
         .replace(/<[^>]*>/g, " ")
         .toLowerCase()
         .match(/[\p{L}\p{N}]+/gu) ?? [];
-    const tokens = separator === -1 ? [] : [`host:${text.slice(0, separator)}`];
+    const tokens = [`host:${text.host}`];
 
     for (const [index, word] of words.entries()) {
       tokens.push(`word:${word}`);

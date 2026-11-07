@@ -13,7 +13,10 @@ describe("ArticleAssessmentText", () => {
     };
 
     expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
-      `example.com — Autumn comfort cat photos. ${mocks.articleDescription}`,
+      new Assessments.Services.ArticleAssessmentText(
+        "example.com",
+        `Autumn comfort cat photos. ${mocks.articleDescription}`,
+      ),
     );
   });
 
@@ -21,7 +24,7 @@ describe("ArticleAssessmentText", () => {
     const article = { url: mocks.articleUrl.get(), title: mocks.articleTitle, description: null };
 
     expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
-      "example.com — Autumn comfort cat photos",
+      new Assessments.Services.ArticleAssessmentText("example.com", "Autumn comfort cat photos"),
     );
   });
 
@@ -36,7 +39,7 @@ describe("ArticleAssessmentText", () => {
     const article = { url, title: mocks.articleTitle, description: null };
 
     expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
-      "example.com — Autumn comfort cat photos",
+      new Assessments.Services.ArticleAssessmentText("example.com", "Autumn comfort cat photos"),
     );
   });
 
@@ -48,7 +51,15 @@ describe("ArticleAssessmentText", () => {
     const article = { url, title: mocks.articleTitle, description: null };
 
     expect(Assessments.Services.ArticleAssessmentText.compose(article)).toEqual(
-      "blog.www.example.com — Autumn comfort cat photos",
+      new Assessments.Services.ArticleAssessmentText("blog.www.example.com", "Autumn comfort cat photos"),
     );
+  });
+
+  test("toString", () => {
+    const text = new Assessments.Services.ArticleAssessmentText("example.com", "Autumn comfort cat photos");
+
+    const result = text.toString();
+
+    expect(result).toEqual("example.com - Autumn comfort cat photos");
   });
 });
