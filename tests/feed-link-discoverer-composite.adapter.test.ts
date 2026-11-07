@@ -1,18 +1,15 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererCompositeAdapter } from "+infra/adapters/sources/feed-link-discoverer-composite.adapter";
-import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";
+import { FeedLinkDiscovererLinkedomAdapter } from "+infra/adapters/sources/feed-link-discoverer-linkedom.adapter";
 import { FeedLinkDiscovererYoutubeAdapter } from "+infra/adapters/sources/feed-link-discoverer-youtube.adapter";
 import * as mocks from "./mocks";
 
 const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
-const HtmlRewriter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+const Linkedom = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
 const adapter = new FeedLinkDiscovererCompositeAdapter({
-  inner: [
-    new FeedLinkDiscovererYoutubeAdapter({ WebPageFetcher, FeedLinkDiscoverer: HtmlRewriter }),
-    HtmlRewriter,
-  ],
+  inner: [new FeedLinkDiscovererYoutubeAdapter({ WebPageFetcher, FeedLinkDiscoverer: Linkedom }), Linkedom],
 });
 
 describe("FeedLinkDiscovererCompositeAdapter", () => {

@@ -1,9 +1,10 @@
 import type * as bg from "@bgord/bun";
+import { parseHTML } from "linkedom";
 import type * as Sources from "+sources";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
-export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.FeedLinkDiscovererPort {
+export class FeedLinkDiscovererLinkedomAdapter implements Sources.Ports.FeedLinkDiscovererPort {
   static readonly SELECTOR = [
     'link[rel="alternate"][type="application/rss+xml"]',
     'link[rel="alternate"][type="application/atom+xml"]',
@@ -17,18 +18,15 @@ export class FeedLinkDiscovererHtmlRewriterAdapter implements Sources.Ports.Feed
     if (!response?.ok) return [];
     if (!response.headers.get("content-type")?.includes("text/html")) return [];
 
+    const { document } = parseHTML(await response.text());
+
     const links: Array<string> = [];
 
-    await new HTMLRewriter()
-      .on(FeedLinkDiscovererHtmlRewriterAdapter.SELECTOR, {
-        element(element) {
-          const href = element.getAttribute("href");
+    for (const element of document.querySelectorAll(FeedLinkDiscovererLinkedomAdapter.SELECTOR)) {
+      const href = element.getAttribute("href");
 
-          if (href && URL.canParse(href, url)) links.push(new URL(href, url).toString());
-        },
-      })
-      .transform(response)
-      .arrayBuffer();
+      if (href && URL.canParse(href, url)) links.push(new URL(href, url).toString());
+    }
 
     return links;
   }

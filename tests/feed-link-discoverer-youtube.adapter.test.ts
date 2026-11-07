@@ -1,7 +1,7 @@
 // cSpell:ignore oembed
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";
+import { FeedLinkDiscovererLinkedomAdapter } from "+infra/adapters/sources/feed-link-discoverer-linkedom.adapter";
 import { FeedLinkDiscovererYoutubeAdapter } from "+infra/adapters/sources/feed-link-discoverer-youtube.adapter";
 import * as mocks from "./mocks";
 
@@ -9,7 +9,7 @@ const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
 
 const adapter = new FeedLinkDiscovererYoutubeAdapter({
   WebPageFetcher,
-  FeedLinkDiscoverer: new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher }),
+  FeedLinkDiscoverer: new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher }),
 });
 
 describe("FeedLinkDiscovererYoutubeAdapter", () => {

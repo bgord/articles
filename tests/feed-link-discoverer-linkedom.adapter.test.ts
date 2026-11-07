@@ -1,14 +1,14 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import { FeedLinkDiscovererHtmlRewriterAdapter } from "+infra/adapters/sources/feed-link-discoverer-html-rewriter.adapter";
+import { FeedLinkDiscovererLinkedomAdapter } from "+infra/adapters/sources/feed-link-discoverer-linkedom.adapter";
 import * as mocks from "./mocks";
 
-describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {
+describe("FeedLinkDiscovererLinkedomAdapter", () => {
   test("happy path", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.sourcePageHtml, { headers: mocks.htmlHeaders }),
     );
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
@@ -19,18 +19,29 @@ describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.sourcePageHtmlInvalidHref, { headers: mocks.htmlHeaders }),
     );
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
     expect(result).toEqual([mocks.sourcePageAtomUrl]);
   });
 
+  test("happy path - encoded href", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.sourcePageHtmlEncodedHref, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
+
+    const result = await adapter.discover(mocks.sourcePageUrl);
+
+    expect(result).toEqual([mocks.sourcePageAtomUrlWithQuery]);
+  });
+
   test("happy path - without links", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.sourcePageHtmlWithoutLinks, { headers: mocks.htmlHeaders }),
     );
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
@@ -41,7 +52,7 @@ describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.sourceFeedRss, { headers: { "content-type": "application/rss+xml" } }),
     );
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
@@ -50,7 +61,7 @@ describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {
 
   test("server error", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 }));
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
 
     const result = await adapter.discover(mocks.sourcePageUrl);
 
@@ -59,7 +70,7 @@ describe("FeedLinkDiscovererHtmlRewriterAdapter", () => {
 
   test("fetch error", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 }));
-    const adapter = new FeedLinkDiscovererHtmlRewriterAdapter({ WebPageFetcher });
+    const adapter = new FeedLinkDiscovererLinkedomAdapter({ WebPageFetcher });
     using _ = spyOn(WebPageFetcher, "fetch").mockRejectedValue(new Error("network"));
 
     const result = await adapter.discover(mocks.sourcePageUrl);

@@ -559,7 +559,7 @@ infra/
 │   │   └── user-language-query.adapter.ts
 │   ├── sources
 │   │   ├── feed-link-discoverer-composite.adapter.ts
-│   │   ├── feed-link-discoverer-html-rewriter.adapter.ts
+│   │   ├── feed-link-discoverer-linkedom.adapter.ts
 │   │   ├── feed-link-discoverer-noop.adapter.ts
 │   │   ├── feed-link-discoverer-youtube.adapter.ts
 │   │   ├── feed-link-discoverer.adapter.ts

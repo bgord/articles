@@ -146,6 +146,13 @@ export const sourcePageHtml = `<html><head><link rel="stylesheet" href="/style.c
 
 export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type="application/rss+xml" href="http://["><link rel="alternate" type="application/rss+xml" href=""><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head></html>`;
 
+export const sourcePageHtmlEncodedHref = `<html><head><link rel="alternate" type="application/atom+xml" href="/atom.xml?format=atom&amp;tag=news"></head></html>`;
+
+export const sourcePageAtomUrlWithQuery = v.parse(
+  Sources.VO.SourceUrl,
+  "https://example.com/atom.xml?format=atom&tag=news",
+);
+
 export const sourcePageHtmlWithoutLinks = "<html><head><title>Example</title></head><body></body></html>";
 
 export const sourceIconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/icon.png");
