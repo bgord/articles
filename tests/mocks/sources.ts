@@ -219,6 +219,13 @@ export const sourceIconPageHtmlUppercaseRel = `<html><head><link rel="SHORTCUT I
 
 export const sourceIconPageHtmlInvalidHref = `<html><head><link rel="icon" href="http://["><link rel="icon" href=""><link rel="icon" href="/icon.png"></head></html>`;
 
+export const sourceIconPageHtmlEncodedHref = `<html><head><link rel="icon" href="/icon.png?v=1&amp;s=32"></head></html>`;
+
+export const sourceIconLinksIconWithQuery = {
+  icons: [v.parse(Sources.VO.SourceIconUrl, "https://example.com/icon.png?v=1&s=32")],
+  appleTouchIcons: [],
+};
+
 export const sourcePageDiscoveredLinks = [sourceUrl, sourcePageAtomUrl];
 
 export const sourcePageDiscoveredLinksInvalid = ["not a url", `https://example.com/${"a".repeat(300)}`];

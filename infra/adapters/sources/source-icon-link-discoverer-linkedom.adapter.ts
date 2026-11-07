@@ -1,11 +1,10 @@
 import type * as bg from "@bgord/bun";
+import { parseHTML } from "linkedom";
 import type * as Sources from "+sources";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
-export class SourceIconLinkDiscovererHtmlRewriterAdapter
-  implements Sources.Ports.SourceIconLinkDiscovererPort
-{
+export class SourceIconLinkDiscovererLinkedomAdapter implements Sources.Ports.SourceIconLinkDiscovererPort {
   static readonly ICON_SELECTOR = 'link[rel~="icon" i]';
   static readonly APPLE_TOUCH_ICON_SELECTOR = 'link[rel~="apple-touch-icon" i]';
 
@@ -19,31 +18,23 @@ export class SourceIconLinkDiscovererHtmlRewriterAdapter
       return { icons: [], appleTouchIcons: [] };
     }
 
-    const icons: Array<string> = [];
-    const appleTouchIcons: Array<string> = [];
+    const { document } = parseHTML(await response.text());
 
-    await new HTMLRewriter()
-      .on(SourceIconLinkDiscovererHtmlRewriterAdapter.ICON_SELECTOR, this.collect(icons, url))
-      .on(
-        SourceIconLinkDiscovererHtmlRewriterAdapter.APPLE_TOUCH_ICON_SELECTOR,
-        this.collect(appleTouchIcons, url),
-      )
-      .transform(response)
-      .arrayBuffer();
+    const collect = (selector: string) => {
+      const links: Array<string> = [];
 
-    return { icons, appleTouchIcons };
-  }
-
-  private collect(
-    links: Array<string>,
-    url: Sources.VO.SourceUrlType,
-  ): HTMLRewriterTypes.HTMLRewriterElementContentHandlers {
-    return {
-      element(element) {
+      for (const element of document.querySelectorAll(selector)) {
         const href = element.getAttribute("href");
 
         if (href && URL.canParse(href, url)) links.push(new URL(href, url).toString());
-      },
+      }
+
+      return links;
+    };
+
+    return {
+      icons: collect(SourceIconLinkDiscovererLinkedomAdapter.ICON_SELECTOR),
+      appleTouchIcons: collect(SourceIconLinkDiscovererLinkedomAdapter.APPLE_TOUCH_ICON_SELECTOR),
     };
   }
 }
