@@ -20,12 +20,22 @@ describe("ArticleHost", () => {
     expect(() => v.parse(Articles.VO.ArticleHost, `${"a".repeat(250)}.com`)).toThrow("article.host.invalid");
   });
 
-  test("rejects uppercase", () => {
-    expect(() => v.parse(Articles.VO.ArticleHost, "NYTimes.com")).toThrow("article.host.invalid");
+  test("happy path - lowercased", () => {
+    expect(v.parse(Articles.VO.ArticleHost, "NYTimes.com")).toEqual(
+      v.parse(Articles.VO.ArticleHost, "nytimes.com"),
+    );
   });
 
-  test("rejects www prefix", () => {
-    expect(() => v.parse(Articles.VO.ArticleHost, "www.nytimes.com")).toThrow("article.host.invalid");
+  test("happy path - www stripped", () => {
+    expect(v.parse(Articles.VO.ArticleHost, "www.nytimes.com")).toEqual(
+      v.parse(Articles.VO.ArticleHost, "nytimes.com"),
+    );
+  });
+
+  test("happy path - inner www kept", () => {
+    expect(v.parse(Articles.VO.ArticleHost, "blog.www.nytimes.com")).toEqual(
+      "blog.www.nytimes.com" as Articles.VO.ArticleHostType,
+    );
   });
 
   test("rejects no dot", () => {

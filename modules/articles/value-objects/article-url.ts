@@ -24,7 +24,7 @@ export class ArticleUrl {
   }
 
   host(): ArticleHostType {
-    return v.parse(ArticleHost, new URL(this.value).hostname.replace(/^www\./, ""));
+    return v.parse(ArticleHost, new URL(this.value).hostname);
   }
 
   path(): string {

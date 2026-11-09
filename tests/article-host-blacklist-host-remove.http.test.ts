@@ -34,7 +34,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", body: JSON.stringify({ host: "www.example.com" }) },
+      { method: "POST", body: JSON.stringify({ host: "localhost" }) },
       mocks.ip,
     );
 

@@ -20,7 +20,7 @@ export class FeedLinkDiscovererYoutubeAdapter implements Sources.Ports.FeedLinkD
   async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
     const { hostname, pathname } = new URL(url);
 
-    if (hostname.replace(/^www\./, "") !== "youtube.com") return [];
+    if (v.parse(Sources.VO.SourceHost, hostname) !== "youtube.com") return [];
 
     const channel = pathname.match(/^\/channel\/(UC[\w-]{22})(?:\/|$)/)?.[1];
 
