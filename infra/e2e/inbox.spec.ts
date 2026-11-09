@@ -673,7 +673,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
 
-    await page.clock.fastForward(6000);
+    await page.clock.fastForward(5000);
 
     await expect(undo).toBeHidden();
   });
@@ -705,12 +705,12 @@ test.describe("Inbox - procrastinator", () => {
 
     await row.getByRole("button", { name: "Dismiss" }).click();
     await undo.hover();
-    await page.clock.fastForward(6000);
+    await page.clock.fastForward(5000);
 
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
 
     await page.mouse.move(0, 0);
-    await page.clock.fastForward(6000);
+    await page.clock.fastForward(5000);
 
     await expect(undo).toBeHidden();
   });

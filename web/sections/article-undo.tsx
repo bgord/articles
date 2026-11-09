@@ -8,7 +8,7 @@ import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-const ArticleUndoTimeoutMs = 6000;
+const ArticleUndoTimeoutMs = 5000;
 
 const labels = {
   [ArticleUndoKind.read]: "article.undo.read",
