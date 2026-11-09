@@ -41,14 +41,15 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   }),
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
+  beforeLoad: async ({ context }) => {
+    if (context.request) await Statistics.appOpen(context.request);
+  },
   loader: async ({ context }) => {
     const [session, i18n] = await Promise.all([Session.get(context.request), I18N.get(context.request)]);
     const timeZone = bg.TimeZone.get(context.request);
 
     /* v8 ignore next */
     if (!(session && i18n)) throw redirect({ href: "/public/login.html", reloadDocument: true });
-
-    if (context.request) void Statistics.appOpen(context.request).catch(() => {});
 
     return { session, i18n, timeZone };
   },
