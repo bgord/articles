@@ -17,11 +17,13 @@ test.describe("Archive - empty", () => {
   });
 
   test("shows empty statistics", async ({ page }) => {
-    await page.goto("/archive");
+    await page.goto("/");
+    await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
 
     await page.getByRole("button", { name: "Statistics" }).click();
 
     await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("definition")).toHaveText([
+      "~1 per day1",
       "0",
       "0",
       "0",
@@ -249,11 +251,13 @@ test.describe("Archive - reader", () => {
   });
 
   test("shows the statistics", async ({ page }) => {
-    await page.goto("/archive");
+    await page.goto("/");
+    await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
 
     await page.getByRole("button", { name: "Statistics" }).click();
 
     await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("term")).toHaveText([
+      "Visits today",
       "Added",
       "Delivered",
       "Unread",
@@ -263,6 +267,7 @@ test.describe("Archive - reader", () => {
       "Favorites",
     ]);
     await expect(page.getByRole("dialog", { name: "Statistics" }).getByRole("definition")).toHaveText([
+      "~1 per day1",
       "~2 per day141",
       "10",
       "10",

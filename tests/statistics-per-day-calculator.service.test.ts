@@ -3,9 +3,9 @@ import * as tools from "@bgord/tools";
 import * as Statistics from "+statistics";
 import * as mocks from "./mocks";
 
-describe("StatisticsAddedPerDayCalculator", () => {
+describe("StatisticsPerDayCalculator", () => {
   test("happy path", () => {
-    const calculator = new Statistics.Services.StatisticsAddedPerDayCalculator(
+    const calculator = new Statistics.Services.StatisticsPerDayCalculator(
       tools.Int.nonNegative(310),
       mocks.statisticsFirstDay,
       mocks.T0,
@@ -15,7 +15,7 @@ describe("StatisticsAddedPerDayCalculator", () => {
   });
 
   test("happy path - rounded", () => {
-    const calculator = new Statistics.Services.StatisticsAddedPerDayCalculator(
+    const calculator = new Statistics.Services.StatisticsPerDayCalculator(
       tools.Int.nonNegative(326),
       mocks.statisticsFirstDay,
       mocks.T0,
@@ -25,7 +25,7 @@ describe("StatisticsAddedPerDayCalculator", () => {
   });
 
   test("happy path - first day is today", () => {
-    const calculator = new Statistics.Services.StatisticsAddedPerDayCalculator(
+    const calculator = new Statistics.Services.StatisticsPerDayCalculator(
       tools.Int.nonNegative(7),
       tools.Day.fromTimestamp(mocks.T0).toIsoId(),
       mocks.T0,
@@ -35,7 +35,7 @@ describe("StatisticsAddedPerDayCalculator", () => {
   });
 
   test("no first day", () => {
-    const calculator = new Statistics.Services.StatisticsAddedPerDayCalculator(
+    const calculator = new Statistics.Services.StatisticsPerDayCalculator(
       tools.Int.nonNegative(0),
       null,
       mocks.T0,

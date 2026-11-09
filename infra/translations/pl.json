@@ -33,6 +33,8 @@
   "archive.statistics.read": "Przeczytane",
   "archive.statistics.title": "Statystyki",
   "archive.statistics.unread": "Nieprzeczytane",
+  "archive.statistics.visits": "Wizyty dzisiaj",
+  "archive.statistics.visits_per_day": "~{{count}} dziennie",
   "archive.status.all": "Wszystkie statusy",
   "archive.status.label": "Status",
   "article.add.error": "Nie udało się dodać artykułu",

@@ -310,6 +310,21 @@ export const statisticsDaily = sqliteTable(
   (table) => [uniqueIndex("statistics_daily_userId_day_uidx").on(table.userId, table.day)],
 );
 
+export const statisticsDailyVisits = sqliteTable(
+  "statistics_daily_visits",
+  {
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    day: text("day").notNull().$type<tools.DayIsoIdType>(),
+    visits: integer("visits").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.day] })],
+);
+
+export const statisticsLastAppOpen = sqliteTable("statistics_last_app_open", {
+  userId: text("userId", { length: 36 }).primaryKey().$type<UserIdType>(),
+  lastAppOpenedAt: timestamp("lastAppOpenedAt").notNull(),
+});
+
 export const weeklySummaries = sqliteTable(
   "weekly_summaries",
   {

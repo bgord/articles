@@ -446,14 +446,23 @@ modules/
 │       ├── source-url.ts
 │       └── source-url.validation.ts
 ├── statistics
+│   ├── command-handlers
+│   │   ├── handleAppOpenCommand.ts
+│   ├── commands
+│   │   ├── APP_OPEN_COMMAND.ts
+│   ├── events
+│   │   ├── APP_OPENED_EVENT.ts
 │   ├── open-host-queries
 │   ├── queries
 │   │   ├── get-statistics.ts
 │   │   ├── get-week-statistics.ts
 │   ├── services
-│   │   └── statistics-added-per-day-calculator.ts
+│   │   ├── statistics-per-day-calculator.ts
+│   │   └── statistics-visit-detector.ts
 │   └── value-objects
+│       ├── app-open-stream.ts
 │       ├── article-counters.ts
+│       └── visit-counters.ts
 └── supported-languages.ts
 ```
 
@@ -489,6 +498,7 @@ app/
 │   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
+│       ├── statistics-app-open.ts
 │       └── statistics-get.ts
 └── services
     ├── article-add-form.ts

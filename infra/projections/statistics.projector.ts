@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import { eq, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import * as Auth from "+auth";
+import * as Statistics from "+statistics";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -14,6 +15,7 @@ type Dependencies = {
     | Articles.Events.ArticleDismissedEventType
     | Articles.Events.ArticleDeliveredEventType
     | Auth.Events.AccountDeletedEventType
+    | Statistics.Events.AppOpenedEventType
   >;
   EventHandler: bg.EventHandlerStrategy;
 };
@@ -39,6 +41,10 @@ export class StatisticsProjector {
     deps.EventBus.on(
       Articles.Events.ARTICLE_DELIVERED_EVENT,
       deps.EventHandler.handle(this.onArticleDeliveredEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Statistics.Events.APP_OPENED_EVENT,
+      deps.EventHandler.handle(this.onAppOpenedEvent.bind(this)),
     );
     deps.EventBus.on(
       Auth.Events.ACCOUNT_DELETED_EVENT,
@@ -116,7 +122,50 @@ export class StatisticsProjector {
       });
   }
 
+  async onAppOpenedEvent(event: Statistics.Events.AppOpenedEventType) {
+    await db.transaction(async (tx) => {
+      const last = await tx
+        .select({ lastAppOpenedAt: Schema.statisticsLastAppOpen.lastAppOpenedAt })
+        .from(Schema.statisticsLastAppOpen)
+        .where(eq(Schema.statisticsLastAppOpen.userId, event.payload.userId))
+        .get();
+
+      const detector = new Statistics.Services.StatisticsVisitDetector(
+        last ? tools.Timestamp.fromValueSafe(last.lastAppOpenedAt) : null,
+        tools.Timestamp.fromValueSafe(event.createdAt),
+      );
+
+      if (detector.startsVisit()) {
+        await tx
+          .insert(Schema.statisticsDailyVisits)
+          .values({
+            userId: event.payload.userId,
+            day: tools.Day.fromTimestampValue(event.createdAt).toIsoId(),
+            visits: 1,
+          })
+          .onConflictDoUpdate({
+            target: [Schema.statisticsDailyVisits.userId, Schema.statisticsDailyVisits.day],
+            set: { visits: sql`${Schema.statisticsDailyVisits.visits} + 1` },
+          });
+      }
+
+      await tx
+        .insert(Schema.statisticsLastAppOpen)
+        .values({ userId: event.payload.userId, lastAppOpenedAt: detector.nextLastAppOpenedAt().ms })
+        .onConflictDoUpdate({
+          target: Schema.statisticsLastAppOpen.userId,
+          set: { lastAppOpenedAt: detector.nextLastAppOpenedAt().ms },
+        });
+    });
+  }
+
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     await db.delete(Schema.statisticsDaily).where(eq(Schema.statisticsDaily.userId, event.payload.userId));
+    await db
+      .delete(Schema.statisticsDailyVisits)
+      .where(eq(Schema.statisticsDailyVisits.userId, event.payload.userId));
+    await db
+      .delete(Schema.statisticsLastAppOpen)
+      .where(eq(Schema.statisticsLastAppOpen.userId, event.payload.userId));
   }
 }

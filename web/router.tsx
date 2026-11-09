@@ -42,7 +42,11 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ context }) => {
-    const [session, i18n] = await Promise.all([Session.get(context.request), I18N.get(context.request)]);
+    const [session, i18n] = await Promise.all([
+      Session.get(context.request),
+      I18N.get(context.request),
+      context.request && Statistics.appOpen(context.request),
+    ]);
     const timeZone = bg.TimeZone.get(context.request);
 
     /* v8 ignore next */

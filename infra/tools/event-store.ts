@@ -26,6 +26,7 @@ import type {
   WeeklySummarySkippedEventType,
 } from "+notifications/events";
 import type { SourceEventType } from "+sources/aggregates";
+import type { AppOpenedEventType } from "+statistics/events";
 import { EventUpcaster } from "./event-upcaster";
 
 type Dependencies = {
@@ -55,7 +56,8 @@ export type AcceptedEventType =
   | NewspaperFailedEventType
   | WeeklySummarySentEventType
   | WeeklySummarySkippedEventType
-  | UnreadReminderSentEventType;
+  | UnreadReminderSentEventType
+  | AppOpenedEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,

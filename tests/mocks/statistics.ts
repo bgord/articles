@@ -1,6 +1,9 @@
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Statistics from "+statistics";
+import { userId } from "./auth";
+import { commit, correlationId, expectAnyId, T0 } from "./shared";
 
 export const statisticsFirstDay = v.parse(tools.DayIsoId, "2024-12-02");
 
@@ -13,6 +16,7 @@ export const statistics = {
   unread: tools.Int.nonNegative(20),
   favorites: tools.Int.nonNegative(3),
   addedPerDay: tools.Int.nonNegative(10),
+  visits: { today: tools.Int.nonNegative(4), perDay: tools.Int.nonNegative(3) },
 } satisfies Statistics.Queries.Statistics;
 
 export const statisticsEmpty = {
@@ -24,4 +28,18 @@ export const statisticsEmpty = {
   unread: tools.Int.nonNegative(0),
   favorites: tools.Int.nonNegative(0),
   addedPerDay: null,
+  visits: { today: tools.Int.nonNegative(0), perDay: null },
 } satisfies Statistics.Queries.Statistics;
+
+const appOpenStream = v.parse(bg.EventStream, `app_open_${userId}`);
+
+export const GenericAppOpenedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: appOpenStream,
+  version: 1,
+  commit,
+  name: "APP_OPENED_EVENT",
+  payload: { userId },
+} satisfies Statistics.Events.AppOpenedEventType;
