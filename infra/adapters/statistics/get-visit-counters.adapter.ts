@@ -26,7 +26,7 @@ class GetVisitCountersQueryDrizzle implements Statistics.Queries.GetVisitCounter
 
     return {
       today: tools.Int.nonNegative(totals?.today ?? 0),
-      perDay: new Statistics.Services.StatisticsAddedPerDayCalculator(
+      perDay: new Statistics.Services.StatisticsPerDayCalculator(
         tools.Int.nonNegative(totals?.visits ?? 0),
         totals?.firstDay ?? null,
         now,

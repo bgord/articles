@@ -45,7 +45,7 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
       delivered: tools.Int.nonNegative(totals?.delivered ?? 0),
       unread,
       favorites,
-      addedPerDay: new Statistics.Services.StatisticsAddedPerDayCalculator(
+      addedPerDay: new Statistics.Services.StatisticsPerDayCalculator(
         added,
         totals?.firstDay ?? null,
         this.deps.Clock.now(),

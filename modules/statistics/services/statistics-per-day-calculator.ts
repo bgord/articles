@@ -1,8 +1,8 @@
 import * as tools from "@bgord/tools";
 
-export class StatisticsAddedPerDayCalculator {
+export class StatisticsPerDayCalculator {
   constructor(
-    private readonly added: tools.IntegerNonNegativeType,
+    private readonly total: tools.IntegerNonNegativeType,
     private readonly firstDay: tools.DayIsoIdType | null,
     private readonly now: tools.Timestamp,
   ) {}
@@ -13,6 +13,6 @@ export class StatisticsAddedPerDayCalculator {
     const today = tools.Day.fromTimestamp(this.now);
     const days = today.getStart().difference(tools.Day.fromIsoId(this.firstDay).getStart()).days + 1;
 
-    return tools.Int.nonNegative(Math.round(this.added / days));
+    return tools.Int.nonNegative(Math.round(this.total / days));
   }
 }

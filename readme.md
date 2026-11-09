@@ -458,7 +458,7 @@ modules/
 │   │   ├── get-visit-counters.ts
 │   │   ├── get-week-statistics.ts
 │   ├── services
-│   │   ├── statistics-added-per-day-calculator.ts
+│   │   ├── statistics-per-day-calculator.ts
 │   │   └── statistics-visit-detector.ts
 │   └── value-objects
 │       ├── app-open-stream.ts
