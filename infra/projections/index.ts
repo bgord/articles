@@ -2,7 +2,7 @@ export * from "./article-host-blacklist.projector";
 export * from "./article-title-blacklist.projector";
 export * from "./articles.projector";
 export * from "./assessments.projector";
-export * from "./newspapers.projector";
+export * from "./newspaper-reservations.projector";
 export * from "./preferences.projector";
 export * from "./sources.projector";
 export * from "./statistics.projector";

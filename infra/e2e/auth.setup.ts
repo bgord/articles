@@ -13,7 +13,6 @@ const personas = {
   "procrastinator-mutation": fixtures.procrastinatorMutation,
   polyglot: fixtures.polyglot,
   "polyglot-mutation": fixtures.polyglotMutation,
-  subscriber: fixtures.subscriber,
   disposable: fixtures.disposable,
 };
 

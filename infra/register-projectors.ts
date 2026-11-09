@@ -9,7 +9,7 @@ export function registerProjectors({ Adapters, Tools }: Pick<BootstrapType, "Ada
   new Projections.ArticleTitleBlacklistProjector(deps);
   new Projections.ArticleHostBlacklistProjector(deps);
   new Projections.SourcesProjector(deps);
-  new Projections.NewspapersProjector(deps);
+  new Projections.NewspaperReservationsProjector(deps);
   new Projections.StatisticsProjector(deps);
   new Projections.WeeklySummariesProjector(deps);
   new Projections.AssessmentsProjector(deps);
