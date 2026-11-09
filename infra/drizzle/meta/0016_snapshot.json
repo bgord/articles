@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "832d076d-aa0c-4e22-bd0a-01bddeb63ac5",
+  "id": "c0bdb738-2338-4952-8c7c-5b00e032ed2f",
   "prevId": "8ee5b5c3-dff2-4904-848b-1b5f37644bac",
   "tables": {
     "accounts": {
@@ -921,14 +921,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
-        },
-        "visits": {
-          "name": "visits",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
         }
       },
       "indexes": {
@@ -940,6 +932,43 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "statistics_daily_visits": {
+      "name": "statistics_daily_visits",
+      "columns": {
+        "userId": {
+          "name": "userId",
+          "type": "text(36)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "visits": {
+          "name": "visits",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "statistics_daily_visits_userId_day_pk": {
+          "columns": ["userId", "day"],
+          "name": "statistics_daily_visits_userId_day_pk"
+        }
+      },
       "uniqueConstraints": {},
       "checkConstraints": {}
     },

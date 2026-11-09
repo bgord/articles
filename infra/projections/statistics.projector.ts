@@ -137,15 +137,15 @@ export class StatisticsProjector {
 
       if (detector.startsVisit()) {
         await tx
-          .insert(Schema.statisticsDaily)
+          .insert(Schema.statisticsDailyVisits)
           .values({
             userId: event.payload.userId,
             day: tools.Day.fromTimestampValue(event.createdAt).toIsoId(),
             visits: 1,
           })
           .onConflictDoUpdate({
-            target: [Schema.statisticsDaily.userId, Schema.statisticsDaily.day],
-            set: { visits: sql`${Schema.statisticsDaily.visits} + 1` },
+            target: [Schema.statisticsDailyVisits.userId, Schema.statisticsDailyVisits.day],
+            set: { visits: sql`${Schema.statisticsDailyVisits.visits} + 1` },
           });
       }
 
@@ -161,6 +161,9 @@ export class StatisticsProjector {
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     await db.delete(Schema.statisticsDaily).where(eq(Schema.statisticsDaily.userId, event.payload.userId));
+    await db
+      .delete(Schema.statisticsDailyVisits)
+      .where(eq(Schema.statisticsDailyVisits.userId, event.payload.userId));
     await db
       .delete(Schema.statisticsLastAppOpen)
       .where(eq(Schema.statisticsLastAppOpen.userId, event.payload.userId));
