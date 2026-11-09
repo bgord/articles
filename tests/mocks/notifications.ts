@@ -65,7 +65,7 @@ export const GenericUnreadReminderSentEvent = {
   payload: { userId, day: unreadReminderDay, count: unreadArticleCount },
 } satisfies Notifications.Events.UnreadReminderSentEventType;
 
-export const unreadReminderNotificationContent: Notifications.Services.UnreadReminderNotificationContent = {
+export const unreadReminderNotificationContent: Auth.Services.CallToActionNotificationContent = {
   intro: "You have 10 unread articles.",
   cta: "Open Articles",
   url: "http://localhost:3000",

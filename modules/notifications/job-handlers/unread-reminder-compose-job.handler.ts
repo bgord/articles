@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import * as v from "valibot";
 import type * as Articles from "+articles";
 import type * as Auth from "+auth";
 import type * as Notifications from "+notifications";
@@ -8,6 +7,7 @@ import * as Preferences from "+preferences";
 import type { SupportedLanguage } from "+supported-languages";
 import { UnreadReminderSentEvent } from "../events/UNREAD_REMINDER_SENT_EVENT";
 import { UnreadReminderThreshold } from "../invariants/unread-reminder-threshold";
+import { UnreadReminderNotificationComposer } from "../services/unread-reminder-notification-composer";
 import { UnreadReminderStream } from "../value-objects/unread-reminder-stream";
 
 type Config = { EMAIL_FROM: tools.EmailType; BETTER_AUTH_URL: tools.UrlWithoutSlashType };
@@ -42,21 +42,13 @@ export const UnreadReminderComposeJobHandler =
     const translations = await deps.TranslationsProvider.getTranslationsFor(language);
     const t = bg.TranslatorService.use(translations, language);
 
-    const html = await deps.UnreadReminderEmailRenderer.render({
-      intro: t("notifications.unread_reminder.intro", { count }),
-      cta: t("notifications.unread_reminder.cta"),
-      url: config.BETTER_AUTH_URL,
-      note: t("notifications.unread_reminder.note"),
-    });
+    const notification = new UnreadReminderNotificationComposer(config.BETTER_AUTH_URL, t).compose(count);
+
+    const html = await deps.UnreadReminderEmailRenderer.render(notification.content);
 
     const email = bg.job(
       bg.System.Jobs.SendEmailJobSchema,
-      {
-        from: config.EMAIL_FROM,
-        to: contact.address,
-        subject: v.parse(bg.MailerSubject, t("notifications.unread_reminder.subject", { count })),
-        html,
-      },
+      { from: config.EMAIL_FROM, to: contact.address, subject: notification.subject, html },
       deps,
     );
 
