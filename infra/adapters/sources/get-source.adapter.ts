@@ -54,12 +54,17 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
     });
 
     const entries = articles.map(
-      ({ rssSource, ...article }): Sources.Queries.SourceArticle<ArticleListSource> => {
+      ({ rssSource, commentsUrl, ...article }): Sources.Queries.SourceArticle<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
 
         return {
           ...article,
           url: url.parts(),
+          open: {
+            article: Articles.Services.ArticleUrlMirror.for(url),
+            homepage: new URL(article.url).origin,
+            comments: commentsUrl,
+          },
           source: ArticleListSourceMapper.from(rssSource),
         };
       },

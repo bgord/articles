@@ -6,8 +6,8 @@ import type * as VO from "+articles/value-objects";
 export type ArticleListItem<Source> = {
   id: VO.ArticleIdType;
   url: VO.ArticleUrlPartsType;
+  open: { article: VO.ArticleUrlValueType; homepage: string; comments: VO.ArticleUrlValueType | null };
   kind: VO.ArticleKindEnum;
-  commentsUrl: VO.ArticleUrlValueType | null;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
   readingTime: tools.IntegerPositiveType | null;
@@ -18,7 +18,6 @@ export type ArticleListItem<Source> = {
 
 export type ArticleUnreadListItem<Source> = ArticleListItem<Source> & {
   updatedAt: tools.TimestampValueType;
-  homepage: { url: string };
   actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 
