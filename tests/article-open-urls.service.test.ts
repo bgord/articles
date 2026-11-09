@@ -12,7 +12,7 @@ describe("ArticleOpenUrls", () => {
     const result = Articles.Services.ArticleOpenUrls.for(url, mocks.articleCommentsUrl);
 
     expect(result).toEqual({
-      article: v.parse(Articles.VO.ArticleUrlValue, "https://xcancel.com/user/status/1"),
+      article: v.parse(Articles.VO.ArticleUrlValue, "https://xxcancel.com/user/status/1"),
       homepage: v.parse(Articles.VO.ArticleUrlValue, "https://x.com"),
       comments: mocks.articleCommentsUrl,
     });

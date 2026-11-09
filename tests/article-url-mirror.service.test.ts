@@ -10,7 +10,7 @@ describe("ArticleUrlMirror", () => {
 
     const result = Articles.Services.ArticleUrlMirror.for(url);
 
-    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xcancel.com/user/status/1?s=20"));
+    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xxcancel.com/user/status/1?s=20"));
   });
 
   test("www.x.com", () => {
@@ -20,7 +20,7 @@ describe("ArticleUrlMirror", () => {
 
     const result = Articles.Services.ArticleUrlMirror.for(url);
 
-    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xcancel.com/user/status/1"));
+    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xxcancel.com/user/status/1"));
   });
 
   test("twitter.com", () => {
@@ -30,7 +30,7 @@ describe("ArticleUrlMirror", () => {
 
     const result = Articles.Services.ArticleUrlMirror.for(url);
 
-    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xcancel.com/user/status/1"));
+    expect(result).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://xxcancel.com/user/status/1"));
   });
 
   test("no mirror", () => {

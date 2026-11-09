@@ -1,12 +1,12 @@
-// cSpell:ignore xcancel
+// cSpell:ignore xxcancel
 import * as v from "valibot";
 import type { ArticleUrl } from "../value-objects/article-url";
 import { ArticleUrlValue, type ArticleUrlValueType } from "../value-objects/article-url-value";
 
 export class ArticleUrlMirror {
   static readonly MIRRORS: ReadonlyMap<string, string> = new Map([
-    ["x.com", "xcancel.com"],
-    ["twitter.com", "xcancel.com"],
+    ["x.com", "xxcancel.com"],
+    ["twitter.com", "xxcancel.com"],
   ]);
 
   static for(url: ArticleUrl): ArticleUrlValueType {
