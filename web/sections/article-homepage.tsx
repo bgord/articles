@@ -20,7 +20,7 @@ export function ArticleHomepage(props: ArticleUnreadItem) {
       {...(!props.title && { "data-mt": "0-5" })}
       data-shrink="0"
       data-stack="x"
-      href={props.homepage.url}
+      href={props.open.homepage}
       open={ArticleOpenTargetOptions.homepage}
       ref={shortcut.ref}
       title={t("article.homepage.cta")}

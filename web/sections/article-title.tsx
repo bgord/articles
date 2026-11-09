@@ -27,7 +27,7 @@ export function ArticleTitle(props: ArticleListItem<ArticleListSource> & { varia
       data-minw="0"
       {...variants[props.variant ?? ArticleTitleVariant.full]}
       {...(!props.title && { "data-transform": "truncate" })}
-      href={props.url.full}
+      href={props.open.article}
       open={ArticleOpenTargetOptions.article}
       ref={shortcut.ref}
       title={props.title ?? props.url.full}
