@@ -8,6 +8,7 @@ export class SourceCrawlExclusions {
   ];
 
   static excludes(item: Ports.FeedItemType): boolean {
+    // Stryker disable next-line MethodExpression: some and every are indistinguishable with a single strategy
     return SourceCrawlExclusions.strategies.some((strategy) => strategy.excludes(item));
   }
 }

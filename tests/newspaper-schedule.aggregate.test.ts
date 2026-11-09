@@ -45,7 +45,12 @@ describe("Newspaper.schedule", async () => {
         deps,
       );
 
-      expect(newspaper.pullEvents()).toEqual([mocks.GenericNewspaperScheduledEvent]);
+      newspaper.send([mocks.articleId, mocks.anotherArticleId]);
+
+      expect(newspaper.pullEvents()).toEqual([
+        mocks.GenericNewspaperScheduledEvent,
+        mocks.GenericNewspaperSentEvent,
+      ]);
     });
   });
 });

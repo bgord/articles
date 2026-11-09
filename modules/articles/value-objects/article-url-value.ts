@@ -12,6 +12,7 @@ export const ArticleUrlValue = v.pipe(
   v.check((url) => {
     const parsed = URL.parse(url);
 
+    // Stryker disable next-line BooleanLiteral: v.url rejects unparsable input before this check
     if (!parsed) return false;
 
     return ArticleUrlProtocols.includes(parsed.protocol);
