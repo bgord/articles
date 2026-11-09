@@ -33,6 +33,8 @@
   "archive.statistics.read": "Read",
   "archive.statistics.title": "Statistics",
   "archive.statistics.unread": "Unread",
+  "archive.statistics.visits": "Visits today",
+  "archive.statistics.visits_per_day": "~{{count}} per day",
   "archive.status.all": "All statuses",
   "archive.status.label": "Status",
   "article.add.error": "Could not add the article",

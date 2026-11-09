@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { ChartNoAxesColumn, Check, ExternalLink, Inbox, Mail, Plus, Star, X } from "lucide-react";
+import { ChartNoAxesColumn, Check, ExternalLink, Eye, Inbox, Mail, Plus, Star, X } from "lucide-react";
 import * as ui from "../components";
 import { archiveRoute } from "../router";
 
@@ -76,6 +76,27 @@ export function ArchiveStatistics() {
 
       <ui.Dialog {...archiveStatistics}>
         <ui.DialogHeader>{t("archive.statistics.title")}</ui.DialogHeader>
+
+        <dl data-stack="y" {...ui.Gap.inline}>
+          <div data-cross="baseline" data-main="between" data-py="2" data-stack="x" {...ui.Gap.cluster}>
+            <dt data-color="neutral-300" data-cross="center" data-fs="sm" data-stack="x" {...ui.Gap.cluster}>
+              <Eye data-color="neutral-400" {...bg.Rhythm(14).times(1).style.square} />
+              {t("archive.statistics.visits")}
+            </dt>
+
+            <dd data-cross="baseline" data-stack="x" {...ui.Gap.cluster}>
+              {statistics.visits.perDay !== null && (
+                <small data-color="neutral-500" data-fs="xs">
+                  {t("archive.statistics.visits_per_day", { count: statistics.visits.perDay })}
+                </small>
+              )}
+
+              <span data-color="neutral-100" data-fw="semibold" data-transform="font-variant-numeric">
+                {statistics.visits.today}
+              </span>
+            </dd>
+          </div>
+        </dl>
 
         <dl data-stack="y" {...ui.Gap.inline}>
           {rows.map((row) => (
