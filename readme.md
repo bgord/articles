@@ -60,6 +60,7 @@ graph LR
   newspapers --> preferences
   notifications --> articles
   notifications --> auth
+  notifications --> newspapers
   notifications --> preferences
   notifications --> statistics
   sources --> articles
@@ -318,11 +319,14 @@ modules/
 │   │   ├── UNREAD_REMINDER_COMPOSE_JOB.ts
 │   │   └── WEEKLY_SUMMARY_COMPOSE_JOB.ts
 │   ├── policies
+│   │   ├── newspaper-failure-notifier.ts
 │   │   ├── unread-reminder-scheduler.ts
 │   │   └── weekly-summary-scheduler.ts
 │   ├── queries
 │   │   ├── get-weekly-summary-status.ts
 │   ├── services
+│   │   ├── newspaper-failure-notification-composer.ts
+│   │   ├── newspaper-failure-notification.ts
 │   │   ├── unread-reminder-notification.ts
 │   │   ├── weekly-summary-locales.ts
 │   │   ├── weekly-summary-notification.ts
