@@ -159,6 +159,7 @@ modules/
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
 │   │   ├── article-list-archive-actions.ts
+│   │   ├── article-open-urls.ts
 │   │   ├── article-resurface-selection-oldest.strategy.ts
 │   │   ├── article-resurface-selection-random.strategy.ts
 │   │   ├── article-resurface-selection.strategy.ts

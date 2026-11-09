@@ -60,11 +60,7 @@ class GetSourceQueryDrizzle implements Sources.Queries.GetSource<ArticleListSour
         return {
           ...article,
           url: url.parts(),
-          open: {
-            article: Articles.Services.ArticleUrlMirror.for(url),
-            homepage: new URL(article.url).origin,
-            comments: commentsUrl,
-          },
+          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
           source: ArticleListSourceMapper.from(rssSource),
         };
       },

@@ -1,12 +1,13 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
+import type { ArticleOpenUrlsType } from "+articles/services/article-open-urls";
 import type * as VO from "+articles/value-objects";
 
 export type ArticleListItem<Source> = {
   id: VO.ArticleIdType;
   url: VO.ArticleUrlPartsType;
-  open: { article: VO.ArticleUrlValueType; homepage: string; comments: VO.ArticleUrlValueType | null };
+  open: ArticleOpenUrlsType;
   kind: VO.ArticleKindEnum;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;

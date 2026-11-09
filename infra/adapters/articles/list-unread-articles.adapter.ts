@@ -77,11 +77,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
         return {
           ...article,
           url: url.parts(),
-          open: {
-            article: Articles.Services.ArticleUrlMirror.for(url),
-            homepage: new URL(article.url).origin,
-            comments: commentsUrl,
-          },
+          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
           source: ArticleListSourceMapper.from(rssSource),
           actions: {
             sourceAdd: new Sources.Services.SourceAddAvailability({

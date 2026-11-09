@@ -33,6 +33,10 @@ export class ArticleUrl {
     return pathname + search;
   }
 
+  origin(): string {
+    return new URL(this.value).origin;
+  }
+
   parts(): ArticleUrlPartsType {
     return { full: this.get(), host: this.host(), path: this.path() };
   }

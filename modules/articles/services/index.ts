@@ -1,6 +1,7 @@
 export * from "./article-add-rejections";
 export * from "./article-archive-search-reveal";
 export * from "./article-list-archive-actions";
+export * from "./article-open-urls";
 export * from "./article-resurface-selection.strategy";
 export * from "./article-resurface-selection-oldest.strategy";
 export * from "./article-resurface-selection-random.strategy";

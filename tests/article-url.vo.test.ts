@@ -65,6 +65,14 @@ describe("ArticleUrl", () => {
     ).toEqual("/article?id=1");
   });
 
+  test("origin", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article?id=1"),
+      ).origin(),
+    ).toEqual("https://www.example.com");
+  });
+
   test("parts", () => {
     expect(
       Articles.VO.ArticleUrl.fromValue(
