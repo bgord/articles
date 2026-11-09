@@ -455,6 +455,7 @@ modules/
 │   ├── open-host-queries
 │   ├── queries
 │   │   ├── get-statistics.ts
+│   │   ├── get-visit-counters.ts
 │   │   ├── get-week-statistics.ts
 │   ├── services
 │   │   ├── statistics-added-per-day-calculator.ts
@@ -462,6 +463,7 @@ modules/
 │   └── value-objects
 │       ├── app-open-stream.ts
 │       ├── article-counters.ts
+│       └── visit-counters.ts
 └── supported-languages.ts
 ```
 
@@ -599,6 +601,7 @@ infra/
 │   │   └── web-page-fetcher-with-conditional-cache.adapter.ts
 │   ├── statistics
 │   │   ├── get-statistics.adapter.ts
+│   │   ├── get-visit-counters.adapter.ts
 │   │   ├── get-week-statistics.adapter.ts
 │   └── system
 │       ├── certificate-inspector.adapter.ts

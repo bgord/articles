@@ -16,6 +16,7 @@ export const statistics = {
   unread: tools.Int.nonNegative(20),
   favorites: tools.Int.nonNegative(3),
   addedPerDay: tools.Int.nonNegative(10),
+  visits: { today: tools.Int.nonNegative(4), perDay: tools.Int.nonNegative(3) },
 } satisfies Statistics.Queries.Statistics;
 
 export const statisticsEmpty = {
@@ -27,6 +28,7 @@ export const statisticsEmpty = {
   unread: tools.Int.nonNegative(0),
   favorites: tools.Int.nonNegative(0),
   addedPerDay: null,
+  visits: { today: tools.Int.nonNegative(0), perDay: null },
 } satisfies Statistics.Queries.Statistics;
 
 const appOpenStream = v.parse(bg.EventStream, `app_open_${userId}`);
