@@ -8,7 +8,7 @@ import * as Schema from "+infra/schema";
 class GetSourceUrlForUserCountQueryDrizzle implements Sources.Queries.GetSourceUrlForUserCount {
   async execute(
     userId: Auth.VO.UserIdType,
-    url: Sources.VO.SourceUrlType,
+    url: Sources.VO.SourceUrlValueType,
   ): Promise<tools.IntegerNonNegativeType> {
     const count = await db.$count(
       Schema.sources,

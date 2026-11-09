@@ -9,14 +9,14 @@ type Dependencies = {
   FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
 };
 
-const Oembed = v.object({ author_url: Sources.VO.SourceUrl });
+const Oembed = v.object({ author_url: Sources.VO.SourceUrlValue });
 
 export class FeedLinkDiscovererYoutubeAdapter implements Sources.Ports.FeedLinkDiscovererPort {
   static readonly FEED = "https://www.youtube.com/feeds/videos.xml";
 
   constructor(private readonly deps: Dependencies) {}
 
-  async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
+  async discover(url: Sources.VO.SourceUrlValueType): Promise<ReadonlyArray<string>> {
     const { hostname, pathname } = new URL(url);
 
     if (v.parse(Sources.VO.SourceHost, hostname) !== "youtube.com") return [];

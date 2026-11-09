@@ -1,26 +1,42 @@
 import * as v from "valibot";
-import { SourceHost } from "./source-host";
-import { SourceUrlMax } from "./source-url.validation";
+import { SourceHost, type SourceHostType } from "./source-host";
+import { SourceUrlValue, type SourceUrlValueType } from "./source-url-value";
 
-export const SourceUrlError = { Type: "source.url.type", Invalid: "source.url.invalid" };
+export type SourceUrlPartsType = {
+  full: SourceUrlValueType;
+  host: SourceHostType;
+  path: string;
+  initial: string;
+};
 
-const SourceUrlProtocols = ["http:", "https:"];
+export class SourceUrl {
+  private constructor(private readonly value: SourceUrlValueType) {}
 
-export const SourceUrl = v.pipe(
-  v.string(SourceUrlError.Type),
-  v.trim(),
-  v.url(SourceUrlError.Invalid),
-  v.check((url) => {
-    const parsed = URL.parse(url);
+  static fromValue(value: SourceUrlValueType): SourceUrl {
+    return new SourceUrl(value);
+  }
 
-    // Stryker disable next-line BooleanLiteral: v.url rejects unparsable input before this check
-    if (!parsed) return false;
+  get(): SourceUrlValueType {
+    return this.value;
+  }
 
-    return SourceUrlProtocols.includes(parsed.protocol) && v.is(SourceHost, parsed.hostname);
-  }, SourceUrlError.Invalid),
-  v.maxLength(SourceUrlMax, SourceUrlError.Invalid),
-  // Stryker disable next-line StringLiteral
-  v.brand("SourceUrl"),
-);
+  host(): SourceHostType {
+    return v.parse(SourceHost, new URL(this.value).hostname);
+  }
 
-export type SourceUrlType = v.InferOutput<typeof SourceUrl>;
+  path(): string {
+    const { pathname, search } = new URL(this.value);
+
+    return pathname + search;
+  }
+
+  origin(): SourceUrlValueType {
+    return v.parse(SourceUrlValue, new URL(this.value).origin);
+  }
+
+  parts(): SourceUrlPartsType {
+    const host = this.host();
+
+    return { full: this.get(), host, path: this.path(), initial: host.charAt(0).toUpperCase() };
+  }
+}

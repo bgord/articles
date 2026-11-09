@@ -15,7 +15,10 @@ class SourceFeedProbesDrizzle implements Sources.Ports.SourceFeedProbesPort {
     return count > 0;
   }
 
-  async record(host: Sources.VO.SourceHostType, feedUrl: Sources.VO.SourceUrlType | null): Promise<void> {
+  async record(
+    host: Sources.VO.SourceHostType,
+    feedUrl: Sources.VO.SourceUrlValueType | null,
+  ): Promise<void> {
     const checkedAt = this.deps.Clock.now().ms;
 
     await db

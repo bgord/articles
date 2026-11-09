@@ -39,7 +39,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   Preferences.VO.WeeklySummaryError,
   Sources.VO.SourceArticleCursorError,
   Sources.VO.SourceHostError,
-  Sources.VO.SourceUrlError,
+  Sources.VO.SourceUrlValueError,
   bg.HashValueError,
   bg.UUIDError,
   tools.DayIsoIdError,

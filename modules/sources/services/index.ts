@@ -22,5 +22,4 @@ export * from "./source-quality";
 export * from "./source-rare-reader";
 export * from "./source-stats-window";
 export * from "./source-url-candidates";
-export * from "./source-url-parts";
 export * from "./source-url-resolver";

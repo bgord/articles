@@ -1,4 +1,4 @@
-import type { SourceUrlPartsType } from "../../modules/sources/services/source-url-parts";
+import type { SourceUrlPartsType } from "../../modules/sources/value-objects/source-url";
 
 export function SourceUrl(props: SourceUrlPartsType) {
   return (

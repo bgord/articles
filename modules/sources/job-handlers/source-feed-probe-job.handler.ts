@@ -1,6 +1,6 @@
 import type * as Sources from "+sources";
-import { SourceUrlParts } from "../services/source-url-parts";
 import type { SourceUrlResolver } from "../services/source-url-resolver";
+import { SourceUrl } from "../value-objects/source-url";
 
 type Dependencies = {
   SourceFeedProbes: Sources.Ports.SourceFeedProbesPort;
@@ -10,7 +10,7 @@ type Dependencies = {
 export const SourceFeedProbeJobHandler =
   (deps: Dependencies) =>
   async (job: Sources.Jobs.SourceFeedProbeJobType): Promise<void> => {
-    const { host } = SourceUrlParts.from(job.payload.url);
+    const host = SourceUrl.fromValue(job.payload.url).host();
 
     if (await deps.SourceFeedProbes.exists(host)) return;
 

@@ -17,7 +17,7 @@ export const SourceAdd =
 
     const userId = context.identity.authenticatedUserId();
     const sourceId = v.parse(Sources.VO.SourceId, deps.IdProvider.generate());
-    const url = v.parse(Sources.VO.SourceUrl, body["url"]);
+    const url = v.parse(Sources.VO.SourceUrlValue, body["url"]);
 
     const command = bg.command(
       Sources.Commands.SourceAddCommand,

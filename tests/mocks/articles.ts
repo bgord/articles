@@ -227,7 +227,7 @@ export const articleUnreadListItemRss = {
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,
   url: {
-    full: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+    full: v.parse(Sources.VO.SourceUrlValue, "https://feeds.example.org/rss.xml"),
     host: v.parse(Sources.VO.SourceHost, "feeds.example.org"),
     path: "/rss.xml",
     initial: "F",

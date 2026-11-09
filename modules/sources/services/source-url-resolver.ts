@@ -12,7 +12,7 @@ type Dependencies = {
 export class SourceUrlResolver {
   constructor(private readonly deps: Dependencies) {}
 
-  async resolve(url: VO.SourceUrlType): Promise<VO.SourceUrlType> {
+  async resolve(url: VO.SourceUrlValueType): Promise<VO.SourceUrlValueType> {
     const discovered = await this.deps.FeedLinkDiscoverer.discover(url);
     const candidates = SourceUrlCandidates.build(url, discovered);
 

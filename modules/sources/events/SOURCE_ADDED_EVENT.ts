@@ -8,7 +8,7 @@ export const SOURCE_ADDED_EVENT = "SOURCE_ADDED_EVENT";
 export const SourceAddedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(SOURCE_ADDED_EVENT),
-  payload: v.object({ sourceId: VO.SourceId, url: VO.SourceUrl, userId: Auth.VO.UserId }),
+  payload: v.object({ sourceId: VO.SourceId, url: VO.SourceUrlValue, userId: Auth.VO.UserId }),
 });
 
 export type SourceAddedEventType = v.InferOutput<typeof SourceAddedEvent>;
