@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
-import { Clock, Video } from "lucide-react";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
 import * as ui from "../components";
+import { Clock, Video } from "../icons";
 
 export function ArticleReadingTime(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();

@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { Plus, Rss } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { Plus, Rss } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: bg.UseMutationReturnType }) {

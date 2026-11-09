@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw } from "../icons";
 import { sourceRoute } from "../router";
 
 export function SourceRefresh() {

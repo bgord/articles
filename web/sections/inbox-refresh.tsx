@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { RefreshCw } from "lucide-react";
 import * as ui from "../components";
+import { RefreshCw } from "../icons";
 import { inboxRoute } from "../router";
 
 export function InboxRefresh(props: React.JSX.IntrinsicElements["button"]) {

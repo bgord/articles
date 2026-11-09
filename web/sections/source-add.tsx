@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
-import { Plus } from "lucide-react";
 import { useRef } from "react";
 import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
+import { Plus } from "../icons";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

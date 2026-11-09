@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
 import * as ui from "../components";
+import { Plus } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

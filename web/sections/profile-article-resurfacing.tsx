@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { History } from "lucide-react";
 import { ArticleResurfacingOptions } from "../../modules/preferences/value-objects/article-resurfacing-options";
 import * as ui from "../components";
+import { History } from "../icons";
 import { profileRoute } from "../router";
 
 const options = [ArticleResurfacingOptions.on, ArticleResurfacingOptions.off];

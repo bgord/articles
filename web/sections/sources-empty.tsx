@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import { Rss } from "lucide-react";
 import * as ui from "../components";
+import { Rss } from "../icons";
 import { sourcesRoute } from "../router";
 
 export function SourcesEmpty() {

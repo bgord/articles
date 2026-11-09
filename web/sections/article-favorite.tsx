@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Star } from "lucide-react";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import * as ui from "../components";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { Star } from "../icons";
 import { archiveRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import { Hourglass } from "lucide-react";
 import * as ui from "../components";
+import { Hourglass } from "../icons";
 import { sourceRoute } from "../router";
 
 export function SourceArticlesEmpty() {

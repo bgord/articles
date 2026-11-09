@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Clock } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
+import { Clock } from "../icons";
 import { SourceAvatar, SourceAvatarIdentity } from "./source-avatar";
 import { SourceAvatarMarkers } from "./source-avatar-markers";
 import { SourceCadence, useSourceCadenceTitle } from "./source-cadence";

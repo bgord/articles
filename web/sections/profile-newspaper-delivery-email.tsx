@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Newspaper } from "lucide-react";
 import { Form } from "../../app/services/newspaper-delivery-email-form";
 import * as ui from "../components";
+import { Newspaper } from "../icons";
 import { profileRoute } from "../router";
 
 export function ProfileNewspaperDeliveryEmail() {

@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { createLink, type LinkComponent } from "@tanstack/react-router";
-import { Archive, CircleUser, Inbox, Rss } from "lucide-react";
 import * as ui from "../components";
+import { Archive, CircleUser, Inbox, Rss } from "../icons";
 
 const link = {
   "data-color": "neutral-300",

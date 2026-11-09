@@ -1,11 +1,11 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import type { ArticleReadResponse } from "../../app/http/articles/article-read";
 import * as ui from "../components";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
+import { Check } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

@@ -1,10 +1,10 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Undo2, X } from "lucide-react";
 import { useContext, useEffect } from "react";
 import * as ui from "../components";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
 import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
+import { Undo2, X } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

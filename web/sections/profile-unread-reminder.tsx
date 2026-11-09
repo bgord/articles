@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { BellRing } from "lucide-react";
 import { UnreadReminderOptions } from "../../modules/preferences/value-objects/unread-reminder-options";
 import * as ui from "../components";
+import { BellRing } from "../icons";
 import { profileRoute } from "../router";
 
 const options = [UnreadReminderOptions.on, UnreadReminderOptions.off];

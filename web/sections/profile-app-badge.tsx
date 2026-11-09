@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { BellDot } from "lucide-react";
 import { useEffect, useState } from "react";
 import * as ui from "../components";
+import { BellDot } from "../icons";
 
 export function ProfileAppBadge() {
   const t = bg.useTranslations();

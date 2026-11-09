@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { Gem } from "lucide-react";
+import { Gem } from "../icons";
 
 export function ArticleMarkerRareSource() {
   const t = bg.useTranslations();

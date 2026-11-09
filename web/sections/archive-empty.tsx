@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { Archive } from "lucide-react";
 import * as ArticleArchiveFiltersForm from "../../app/services/article-archive-filters-form";
 import * as ui from "../components";
+import { Archive } from "../icons";
 import { archiveRoute } from "../router";
 
 export function ArchiveEmpty() {

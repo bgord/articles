@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Globe, Plus } from "lucide-react";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-host-blacklist-host-add-form";
 import * as ui from "../components";
+import { Globe, Plus } from "../icons";
 import { profileRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ProfileHostBlacklistHostRemove } from "./profile-host-blacklist-host-remove";

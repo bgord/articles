@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { ChevronsDown } from "lucide-react";
+import { ChevronsDown } from "../icons";
 
 type LoadMoreProps = { list: Pick<bg.UseLoadMoreReturnType<unknown, unknown>, "next" | "state" | "more"> };
 

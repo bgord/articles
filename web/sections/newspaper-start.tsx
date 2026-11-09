@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { Newspaper } from "lucide-react";
 import { useArticleUndo } from "../hooks/use-article-undo";
 import { useNewspaper } from "../hooks/use-newspaper";
+import { Newspaper } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 

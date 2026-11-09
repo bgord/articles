@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Send, X } from "lucide-react";
 import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects/newspaper-article-count";
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
+import { Send, X } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { NewspaperDownload } from "./newspaper-download";

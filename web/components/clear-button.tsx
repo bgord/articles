@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { X } from "lucide-react";
+import { X } from "../icons";
 import { IconButton } from "./icon-button";
 
 export function ClearButton(props: React.JSX.IntrinsicElements["button"]) {

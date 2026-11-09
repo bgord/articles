@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "../icons";
 import { Gap } from "./gap";
 import { Spacing } from "./spacing";
 

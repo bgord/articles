@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Trash2 } from "lucide-react";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
 import * as ui from "../components";
+import { Trash2 } from "../icons";
 import { sourcesRoute } from "../router";
 
 type SourceRemoveProps = SourceListItem & { onRemoved?: () => Promise<void> };

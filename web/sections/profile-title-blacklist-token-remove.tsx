@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { X } from "lucide-react";
 import type { ArticleTitleBlacklistItem } from "../../modules/articles/queries/list-article-title-blacklist";
+import { X } from "../icons";
 import { profileRoute } from "../router";
 
 export function ProfileTitleBlacklistTokenRemove(props: ArticleTitleBlacklistItem & bg.UseToggleReturnType) {

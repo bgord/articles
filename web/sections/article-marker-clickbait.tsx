@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { FishingHook } from "lucide-react";
+import { FishingHook } from "../icons";
 
 export function ArticleMarkerClickbait() {
   const t = bg.useTranslations();

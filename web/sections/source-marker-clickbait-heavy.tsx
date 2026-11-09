@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import { FishingHook } from "lucide-react";
 import * as ui from "../components";
+import { FishingHook } from "../icons";
 
 export function SourceMarkerClickbaitHeavy() {
   const t = bg.useTranslations();

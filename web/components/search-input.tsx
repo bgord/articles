@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { Search } from "lucide-react";
+import { Search } from "../icons";
 import { FieldWidth } from "./field-width";
 
 export function SearchInput(props: React.JSX.IntrinsicElements["input"]) {

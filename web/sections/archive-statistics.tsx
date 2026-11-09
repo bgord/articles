@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import { ChartNoAxesColumn, Check, ExternalLink, Eye, Inbox, Mail, Plus, Star, X } from "lucide-react";
 import * as ui from "../components";
+import { ChartNoAxesColumn, Check, ExternalLink, Eye, Inbox, Mail, Plus, Star, X } from "../icons";
 import { archiveRoute } from "../router";
 
 export function ArchiveStatistics() {

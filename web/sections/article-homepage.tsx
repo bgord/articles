@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
-import { House } from "lucide-react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { House } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleOpenLink } from "./article-open-link";
 

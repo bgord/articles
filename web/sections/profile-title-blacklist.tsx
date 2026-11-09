@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Ban, Plus } from "lucide-react";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-title-blacklist-token-add-form";
 import * as ui from "../components";
+import { Ban, Plus } from "../icons";
 import { profileRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ProfileTitleBlacklistTokenRemove } from "./profile-title-blacklist-token-remove";

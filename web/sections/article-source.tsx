@@ -1,12 +1,12 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
-import { Globe, Rss } from "lucide-react";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import { SourceStatusEnum } from "../../modules/sources/value-objects/source-status";
 import * as ui from "../components";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { Globe, Rss } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 export function ArticleSource(props: ArticleListItem<ArticleListSource>) {

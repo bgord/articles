@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import { Inbox } from "lucide-react";
 import * as ui from "../components";
+import { Inbox } from "../icons";
 import { inboxRoute } from "../router";
 
 export function InboxEmpty() {

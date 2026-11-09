@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { Download } from "lucide-react";
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
+import { Download } from "../icons";
 import { inboxRoute } from "../router";
 
 export function NewspaperDownload() {
