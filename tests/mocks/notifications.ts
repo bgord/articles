@@ -72,6 +72,13 @@ export const unreadReminderNotificationContent: Notifications.Services.UnreadRem
   note: "Sent at 10+ unread. Turn it off in your profile.",
 };
 
+export const newspaperFailureNotificationContent: Auth.Services.CallToActionNotificationContent = {
+  intro: "Your newspaper couldn't be sent.",
+  cta: "Open Articles",
+  url: "http://localhost:3000",
+  note: "Sent when a newspaper fails.",
+};
+
 export const GenericWeeklySummaryComposeJob = {
   id: expectAnyId,
   correlationId,
