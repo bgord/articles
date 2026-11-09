@@ -446,6 +446,10 @@ modules/
 │       ├── source-url.ts
 │       └── source-url.validation.ts
 ├── statistics
+│   ├── command-handlers
+│   │   ├── handleAppOpenCommand.ts
+│   ├── commands
+│   │   ├── APP_OPEN_COMMAND.ts
 │   ├── events
 │   │   ├── APP_OPENED_EVENT.ts
 │   ├── open-host-queries

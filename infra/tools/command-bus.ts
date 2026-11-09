@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as ArticlesCommands from "+articles/commands";
 import type * as NewspapersCommands from "+newspapers/commands";
 import type * as SourcesCommands from "+sources/commands";
+import type * as StatisticsCommands from "+statistics/commands";
 
 type Dependencies = { Logger: bg.LoggerPort; Clock: bg.ClockPort };
 
@@ -22,7 +23,8 @@ type AcceptedCommand =
   | ArticlesCommands.ArticleHostBlacklistHostRemoveCommandType
   | SourcesCommands.SourceAddCommandType
   | SourcesCommands.SourceRemoveCommandType
-  | NewspapersCommands.NewspaperSendCommandType;
+  | NewspapersCommands.NewspaperSendCommandType
+  | StatisticsCommands.AppOpenCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {
   const inMemory = new bg.CommandBusInMemoryAdapter<AcceptedCommand>();

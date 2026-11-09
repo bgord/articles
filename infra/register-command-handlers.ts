@@ -11,6 +11,8 @@ import * as NewspapersCommands from "+newspapers/commands";
 import * as SourcesCommandHandlers from "+sources/command-handlers";
 import * as SourcesCommands from "+sources/commands";
 import * as SourcesServices from "+sources/services";
+import * as StatisticsCommandHandlers from "+statistics/command-handlers";
+import * as StatisticsCommands from "+statistics/commands";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
@@ -158,5 +160,11 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
       repo: Adapters.Newspapers.NewspaperRepository,
     }),
+  );
+
+  // Statistics =============================================================
+  Tools.CommandBus.on(
+    StatisticsCommands.APP_OPEN_COMMAND,
+    StatisticsCommandHandlers.handleAppOpenCommand(deps),
   );
 }
