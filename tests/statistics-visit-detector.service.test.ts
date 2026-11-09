@@ -36,4 +36,19 @@ describe("StatisticsVisitDetector", () => {
 
     expect(detector.startsVisit()).toEqual(false);
   });
+
+  test("next last app opened at - first app open", () => {
+    const detector = new Statistics.Services.StatisticsVisitDetector(null, mocks.T0);
+
+    expect(detector.nextLastAppOpenedAt().ms).toEqual(mocks.T0.ms);
+  });
+
+  test("next last app opened at - within window", () => {
+    const detector = new Statistics.Services.StatisticsVisitDetector(
+      mocks.T0,
+      mocks.T0.add(tools.Duration.Minutes(14)),
+    );
+
+    expect(detector.nextLastAppOpenedAt().ms).toEqual(mocks.T0.add(tools.Duration.Minutes(14)).ms);
+  });
 });

@@ -13,4 +13,8 @@ export class StatisticsVisitDetector {
 
     return this.appOpenedAt.isAfterOrEqual(this.lastAppOpenedAt.add(StatisticsVisitDetector.WINDOW));
   }
+
+  nextLastAppOpenedAt(): tools.Timestamp {
+    return this.appOpenedAt;
+  }
 }

@@ -151,10 +151,10 @@ export class StatisticsProjector {
 
       await tx
         .insert(Schema.statisticsLastAppOpen)
-        .values({ userId: event.payload.userId, lastAppOpenedAt: event.createdAt })
+        .values({ userId: event.payload.userId, lastAppOpenedAt: detector.nextLastAppOpenedAt().ms })
         .onConflictDoUpdate({
           target: Schema.statisticsLastAppOpen.userId,
-          set: { lastAppOpenedAt: event.createdAt },
+          set: { lastAppOpenedAt: detector.nextLastAppOpenedAt().ms },
         });
     });
   }
