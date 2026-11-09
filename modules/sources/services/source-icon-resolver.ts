@@ -1,4 +1,3 @@
-import * as v from "valibot";
 import type * as Ports from "+sources/ports";
 import * as VO from "+sources/value-objects";
 import { SourceIconCandidates } from "./source-icon-candidates";
@@ -11,8 +10,8 @@ type Dependencies = {
 export class SourceIconResolver {
   constructor(private readonly deps: Dependencies) {}
 
-  async resolve(url: VO.SourceUrlType): Promise<VO.SourceIcon | null> {
-    const site = v.parse(VO.SourceUrl, new URL(url).origin);
+  async resolve(url: VO.SourceUrlValueType): Promise<VO.SourceIcon | null> {
+    const site = VO.SourceUrl.fromValue(url).origin();
     const discovered = await this.deps.SourceIconLinkDiscoverer.discover(site);
 
     for (const candidate of SourceIconCandidates.build(site, discovered)) {

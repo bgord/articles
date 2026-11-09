@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
 import { SourceFeedProbeJobSchema } from "../jobs/SOURCE_FEED_PROBE_JOB";
-import { SourceUrlParts } from "../services/source-url-parts";
 import * as VO from "../value-objects";
 
 type AcceptedEvent = Articles.Events.ArticleAddedEventType;
@@ -29,9 +28,9 @@ export class SourceFeedProbeScheduler {
   // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
-    const url = v.parse(VO.SourceUrl, new URL(event.payload.url).origin);
+    const url = v.parse(VO.SourceUrlValue, Articles.VO.ArticleUrl.fromValue(event.payload.url).origin());
 
-    if (await this.deps.SourceFeedProbes.exists(SourceUrlParts.from(url).host)) return;
+    if (await this.deps.SourceFeedProbes.exists(VO.SourceUrl.fromValue(url).host())) return;
 
     const job = bg.job(SourceFeedProbeJobSchema, { url }, this.deps);
 

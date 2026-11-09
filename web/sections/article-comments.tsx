@@ -11,7 +11,7 @@ export function ArticleComments(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();
   const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenComments, props.id);
 
-  if (!props.commentsUrl) return null;
+  if (!props.open.comments) return null;
 
   return (
     <ArticleOpenLink
@@ -21,7 +21,7 @@ export function ArticleComments(props: ArticleListItem<ArticleListSource>) {
       data-cross="center"
       data-hover-color="neutral-100"
       data-stack="x"
-      href={props.commentsUrl}
+      href={props.open.comments}
       open={ArticleOpenTargetOptions.comments}
       ref={shortcut.ref}
       title={t("article.comments.cta")}

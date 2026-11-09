@@ -71,14 +71,13 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     const hostsWithoutFeed = probes.map((probe) => probe.host);
 
     const entries = articles.map(
-      ({ rssSource, ...article }): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
-        const { origin } = new URL(article.url);
+      ({ rssSource, commentsUrl, ...article }): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
 
         return {
           ...article,
           url: url.parts(),
-          homepage: { url: origin },
+          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
           source: ArticleListSourceMapper.from(rssSource),
           actions: {
             sourceAdd: new Sources.Services.SourceAddAvailability({

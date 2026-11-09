@@ -20,7 +20,7 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
 
   constructor(private readonly deps: Dependencies) {}
 
-  async read(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.FeedType> {
+  async read(url: Sources.VO.SourceUrlValueType): Promise<Sources.Ports.FeedType> {
     const response = await this.deps.WebPageFetcher.fetch(url).catch((error) => {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
     });

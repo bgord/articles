@@ -190,8 +190,12 @@ export const GenericArticleRestoredEvent = {
 const articleListItem = {
   id: articleId,
   url: { full: articleUrl.get(), host: articleUrl.host(), path: articleUrl.path() },
+  open: {
+    article: articleUrl.get(),
+    homepage: v.parse(Articles.VO.ArticleUrlValue, "https://example.com"),
+    comments: null,
+  },
   kind: Articles.VO.ArticleKindEnum.article,
-  commentsUrl: null,
   title: articleTitle,
   description: articleDescription,
   readingTime: articleReadingTime,
@@ -203,7 +207,6 @@ const articleListItem = {
 export const articleUnreadListItem = {
   ...articleListItem,
   updatedAt: T0.ms,
-  homepage: { url: "https://example.com" },
   actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
 
@@ -224,7 +227,7 @@ export const articleUnreadListItemRss = {
 export const articleListSourceRssAnotherHost = {
   ...articleListSourceRss,
   url: {
-    full: v.parse(Sources.VO.SourceUrl, "https://feeds.example.org/rss.xml"),
+    full: v.parse(Sources.VO.SourceUrlValue, "https://feeds.example.org/rss.xml"),
     host: v.parse(Sources.VO.SourceHost, "feeds.example.org"),
     path: "/rss.xml",
     initial: "F",

@@ -2,25 +2,24 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Sources from "+sources";
+import { YoutubeOembed } from "+infra/adapters/system/youtube-oembed";
 
 type Dependencies = {
   WebPageFetcher: bg.WebPageFetcherPort;
   FeedLinkDiscoverer: Sources.Ports.FeedLinkDiscovererPort;
 };
 
-const Oembed = v.object({ author_url: Sources.VO.SourceUrl });
+const Oembed = v.object({ author_url: Sources.VO.SourceUrlValue });
 
 export class FeedLinkDiscovererYoutubeAdapter implements Sources.Ports.FeedLinkDiscovererPort {
   static readonly FEED = "https://www.youtube.com/feeds/videos.xml";
 
-  static readonly OEMBED = "https://www.youtube.com/oembed";
-
   constructor(private readonly deps: Dependencies) {}
 
-  async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
+  async discover(url: Sources.VO.SourceUrlValueType): Promise<ReadonlyArray<string>> {
     const { hostname, pathname } = new URL(url);
 
-    if (hostname.replace(/^www\./, "") !== "youtube.com") return [];
+    if (v.parse(Sources.VO.SourceHost, hostname) !== "youtube.com") return [];
 
     const channel = pathname.match(/^\/channel\/(UC[\w-]{22})(?:\/|$)/)?.[1];
 
@@ -28,16 +27,10 @@ export class FeedLinkDiscovererYoutubeAdapter implements Sources.Ports.FeedLinkD
 
     if (pathname !== "/watch") return [];
 
-    const response = await this.deps.WebPageFetcher.fetch(
-      `${FeedLinkDiscovererYoutubeAdapter.OEMBED}?url=${encodeURIComponent(url)}&format=json`,
-    ).catch(() => null);
+    const oembed = await YoutubeOembed.read(this.deps.WebPageFetcher, url, Oembed);
 
-    if (!response?.ok) return [];
+    if (!oembed) return [];
 
-    const oembed = v.safeParse(Oembed, await response.json().catch(() => null));
-
-    if (!oembed.success) return [];
-
-    return this.deps.FeedLinkDiscoverer.discover(oembed.output.author_url);
+    return this.deps.FeedLinkDiscoverer.discover(oembed.author_url);
   }
 }

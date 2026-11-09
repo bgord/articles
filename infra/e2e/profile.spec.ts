@@ -267,16 +267,6 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("button", { name: "Add site", exact: true })).toBeEnabled();
   });
 
-  test("rejects a host blacklist site with www", async ({ page }) => {
-    await page.goto("/profile");
-
-    await page.getByRole("textbox", { name: "Host blacklist" }).fill("www.ft.com");
-
-    await expect(
-      page.getByRole("textbox", { name: "Host blacklist" }).and(page.locator(":invalid")),
-    ).toHaveCount(1);
-  });
-
   test("rejects a host blacklist site without a dot", async ({ page }) => {
     await page.goto("/profile");
 

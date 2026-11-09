@@ -159,11 +159,12 @@ modules/
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
 │   │   ├── article-list-archive-actions.ts
+│   │   ├── article-open-urls.ts
 │   │   ├── article-resurface-selection-oldest.strategy.ts
 │   │   ├── article-resurface-selection-random.strategy.ts
 │   │   ├── article-resurface-selection.strategy.ts
 │   │   ├── article-title-tokenizer.ts
-│   │   ├── article-url-normalizer-all-params.strategy.ts
+│   │   ├── article-url-mirror.ts
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
 │   │   └── reading-time.ts
@@ -443,7 +444,7 @@ modules/
 │       ├── source-status.ts
 │       ├── source-title.ts
 │       ├── source-title.validation.ts
-│       ├── source-url.ts
+│       ├── source-url-value.ts
 │       └── source-url.validation.ts
 ├── statistics
 │   ├── command-handlers
@@ -621,7 +622,8 @@ infra/
 │       ├── timeout-runner.adapter.ts
 │       ├── tmp
 │       │   └── c027e3cd-28d8-4bb6-a3a1-b6f3ca9da563.webp
-│       └── web-page-fetcher.adapter.ts
+│       ├── web-page-fetcher.adapter.ts
+│       └── youtube-oembed.ts
 ├── bootstrap.ts
 ├── config.ts
 ├── db.ts

@@ -6,5 +6,5 @@ export type SourceIconLinks = {
 };
 
 export interface SourceIconLinkDiscovererPort {
-  discover(url: VO.SourceUrlType): Promise<SourceIconLinks>;
+  discover(url: VO.SourceUrlValueType): Promise<SourceIconLinks>;
 }

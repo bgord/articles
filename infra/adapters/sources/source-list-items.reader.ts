@@ -113,7 +113,7 @@ export class SourceListItemsReader {
 
       return {
         id: source.id,
-        url: Sources.Services.SourceUrlParts.from(source.url),
+        url: Sources.VO.SourceUrl.fromValue(source.url).parts(),
         title: source.title,
         iconUrl: SourceIconPath.of(source.id, source.iconContentType),
         revision: source.revision,

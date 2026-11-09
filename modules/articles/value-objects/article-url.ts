@@ -24,13 +24,17 @@ export class ArticleUrl {
   }
 
   host(): ArticleHostType {
-    return v.parse(ArticleHost, new URL(this.value).hostname.replace(/^www\./, ""));
+    return v.parse(ArticleHost, new URL(this.value).hostname);
   }
 
   path(): string {
     const { pathname, search } = new URL(this.value);
 
     return pathname + search;
+  }
+
+  origin(): ArticleUrlValueType {
+    return v.parse(ArticleUrlValue, new URL(this.value).origin);
   }
 
   parts(): ArticleUrlPartsType {

@@ -31,7 +31,7 @@ import type { SourceHostType } from "../modules/sources/value-objects/source-hos
 import type { SourceIdType } from "../modules/sources/value-objects/source-id";
 import { SourceStatusEnum } from "../modules/sources/value-objects/source-status";
 import type { SourceTitleType } from "../modules/sources/value-objects/source-title";
-import type { SourceUrlType } from "../modules/sources/value-objects/source-url";
+import type { SourceUrlValueType } from "../modules/sources/value-objects/source-url-value";
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -233,7 +233,7 @@ export const sources = sqliteTable(
   "sources",
   {
     id: identifier<SourceIdType>(),
-    url: text("url").notNull().$type<SourceUrlType>(),
+    url: text("url").notNull().$type<SourceUrlValueType>(),
     title: text("title").$type<SourceTitleType>(),
     status: text("status", toEnumList(SourceStatusEnum)).notNull().$type<SourceStatusEnum>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
@@ -271,7 +271,7 @@ export const sourceCrawlFailures = sqliteTable("source_crawl_failures", {
 
 export const sourceFeedProbes = sqliteTable("source_feed_probes", {
   host: text("host").primaryKey().$type<SourceHostType>(),
-  feedUrl: text("feedUrl").$type<SourceUrlType>(),
+  feedUrl: text("feedUrl").$type<SourceUrlValueType>(),
   checkedAt: timestamp("checkedAt").notNull(),
 });
 

@@ -13,8 +13,11 @@ export class SourceUrlCandidates {
     "/blog/rss.xml",
   ];
 
-  static build(url: VO.SourceUrlType, discovered: ReadonlyArray<string>): ReadonlyArray<VO.SourceUrlType> {
-    const origin = new URL(url).origin;
+  static build(
+    url: VO.SourceUrlValueType,
+    discovered: ReadonlyArray<string>,
+  ): ReadonlyArray<VO.SourceUrlValueType> {
+    const origin = VO.SourceUrl.fromValue(url).origin();
 
     const candidates = new Set([
       url,
@@ -23,7 +26,7 @@ export class SourceUrlCandidates {
     ]);
 
     return [...candidates].flatMap((candidate) => {
-      const result = v.safeParse(VO.SourceUrl, candidate);
+      const result = v.safeParse(VO.SourceUrlValue, candidate);
 
       return result.success ? [result.output] : [];
     });

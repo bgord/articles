@@ -48,7 +48,7 @@ export class Source {
 
   static add(
     sourceId: VO.SourceIdType,
-    url: VO.SourceUrlType,
+    url: VO.SourceUrlValueType,
     userId: Auth.VO.UserIdType,
     deps: Dependencies,
   ): Source {

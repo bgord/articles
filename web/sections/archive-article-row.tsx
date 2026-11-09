@@ -45,7 +45,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
             data-hover-color="neutral-200"
             data-minw="0"
             data-transform="truncate"
-            href={props.url.full}
+            href={props.open.article}
             title={props.url.full}
           >
             {props.url.full}

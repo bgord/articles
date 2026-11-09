@@ -1,10 +1,10 @@
 import * as v from "valibot";
-import { SourceUrl, SourceUrlError } from "./source-url";
+import { SourceUrlValue, SourceUrlValueError } from "./source-url-value";
 
 export const SourceIconUrl = v.pipe(
-  v.string(SourceUrlError.Type),
+  v.string(SourceUrlValueError.Type),
   v.trim(),
-  v.check((url) => v.is(SourceUrl, url), SourceUrlError.Invalid),
+  v.check((url) => v.is(SourceUrlValue, url), SourceUrlValueError.Invalid),
   // Stryker disable next-line StringLiteral
   v.brand("SourceIconUrl"),
 );

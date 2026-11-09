@@ -1,4 +1,4 @@
-// cSpell:ignore simonwillison jvns theverge danluu
+// cSpell:ignore simonwillison jvns theverge danluu xcancel
 import { expect, test } from "./test";
 
 test.describe("Inbox - procrastinator-mutation", () => {
@@ -272,5 +272,20 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(undo).toBeHidden();
     await expect(row).toHaveAttribute("aria-current", "true");
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+  });
+
+  test("adds an article with a mirrored link", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://x.com/jack/status/20", exact: true });
+
+    await page.goto("/");
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://x.com/jack/status/20");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(row.getByRole("link", { name: "x.com/jack/status/20", exact: true })).toHaveAttribute(
+      "href",
+      "https://xcancel.com/jack/status/20",
+    );
+    await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute("href", "https://x.com");
   });
 });

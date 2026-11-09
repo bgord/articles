@@ -13,7 +13,7 @@ export class FeedLinkDiscovererLinkedomAdapter implements Sources.Ports.FeedLink
 
   constructor(private readonly deps: Dependencies) {}
 
-  async discover(url: Sources.VO.SourceUrlType): Promise<ReadonlyArray<string>> {
+  async discover(url: Sources.VO.SourceUrlValueType): Promise<ReadonlyArray<string>> {
     const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
 
     if (!response?.ok) return [];

@@ -17,7 +17,7 @@ describe("SourceIconUrl", () => {
     expect(() => v.parse(Sources.VO.SourceIconUrl, null)).toThrow("source.url.type");
   });
 
-  test("rejects what SourceUrl rejects", () => {
+  test("rejects what SourceUrlValue rejects", () => {
     expect(() => v.parse(Sources.VO.SourceIconUrl, "file:///etc/hosts")).toThrow("source.url.invalid");
   });
 });

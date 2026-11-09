@@ -17,7 +17,7 @@ export async function addSource(
     {
       payload: {
         sourceId: v.parse(Sources.VO.SourceId, source.id),
-        url: v.parse(Sources.VO.SourceUrl, source.url),
+        url: v.parse(Sources.VO.SourceUrlValue, source.url),
         userId,
       },
     },

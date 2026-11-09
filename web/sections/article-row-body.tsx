@@ -37,7 +37,7 @@ export function ArticleRowBody(
       fetch("/api/sources/add", {
         method: "POST",
         credentials: "include",
-        body: JSON.stringify({ url: article.homepage.url }),
+        body: JSON.stringify({ url: article.open.homepage }),
       }),
     autoResetDelayMs: 5000,
     onSuccess: bg.exec([sourceAddFailure.disable, sourceAdded.enable]),
@@ -72,7 +72,7 @@ export function ArticleRowBody(
                 data-hover-color="neutral-200"
                 data-minw="0"
                 data-transform="truncate"
-                href={article.url.full}
+                href={article.open.article}
                 title={article.url.full}
               >
                 {article.url.full}

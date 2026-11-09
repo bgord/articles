@@ -11,7 +11,7 @@ export class SourceIconLinkDiscovererLinkedomAdapter implements Sources.Ports.So
 
   constructor(private readonly deps: Dependencies) {}
 
-  async discover(url: Sources.VO.SourceUrlType): Promise<Sources.Ports.SourceIconLinks> {
+  async discover(url: Sources.VO.SourceUrlValueType): Promise<Sources.Ports.SourceIconLinks> {
     const response = await this.deps.WebPageFetcher.fetch(url).catch(() => null);
 
     if (!response?.ok) return { icons: [], appleTouchIcons: [] };

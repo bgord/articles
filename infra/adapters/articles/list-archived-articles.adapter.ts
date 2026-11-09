@@ -79,7 +79,12 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
       );
 
     const entries = articles.map(
-      ({ rssSource, favorite, ...article }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
+      ({
+        rssSource,
+        favorite,
+        commentsUrl,
+        ...article
+      }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
         const facts = {
           status: article.status,
@@ -89,6 +94,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         return {
           ...article,
           url: url.parts(),
+          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
           source: ArticleListSourceMapper.from(rssSource),
           favorite: favorite !== null,
           searchReveal: Articles.Services.ArticleArchiveSearchReveal.from(

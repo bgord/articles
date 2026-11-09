@@ -7,7 +7,7 @@ export type ArticleListSource =
   | {
       type: Articles.VO.ArticleSourceTypeEnum.rss;
       sourceId: Sources.VO.SourceIdType;
-      url: Sources.Services.SourceUrlPartsType;
+      url: Sources.VO.SourceUrlPartsType;
       title: Sources.VO.SourceTitleType | null;
       status: Sources.VO.SourceStatusEnum;
       iconUrl: string | null;
@@ -15,7 +15,7 @@ export type ArticleListSource =
 
 type RssSource = {
   id: Sources.VO.SourceIdType;
-  url: Sources.VO.SourceUrlType;
+  url: Sources.VO.SourceUrlValueType;
   title: Sources.VO.SourceTitleType | null;
   status: Sources.VO.SourceStatusEnum;
   icon: { contentType: string | null } | null;
@@ -33,7 +33,7 @@ export class ArticleListSourceMapper {
     return {
       type: Articles.VO.ArticleSourceTypeEnum.rss,
       sourceId: rssSource.id,
-      url: Sources.Services.SourceUrlParts.from(rssSource.url),
+      url: Sources.VO.SourceUrl.fromValue(rssSource.url).parts(),
       title: rssSource.title,
       status: rssSource.status,
       iconUrl: SourceIconPath.of(rssSource.id, rssSource.icon?.contentType),

@@ -11,7 +11,7 @@ export const sourceId = v.parse(Sources.VO.SourceId, "8c2d4f1a-6b3e-4a7c-9d5f-1e
 
 const sourceStream = v.parse(bg.EventStream, `source_${sourceId}`);
 
-export const sourceUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/feed.xml");
+export const sourceUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com/feed.xml");
 
 export const GenericSourceAddedEvent = {
   id: expectAnyId,
@@ -138,9 +138,9 @@ export const sourceFeedEtag = '"5f2a-1727776800"';
 
 export const sourceFeedLastModified = "Tue, 01 Oct 2024 10:00:00 GMT";
 
-export const sourcePageUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/blog");
+export const sourcePageUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com/blog");
 
-export const sourcePageAtomUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/atom.xml");
+export const sourcePageAtomUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com/atom.xml");
 
 export const sourcePageHtml = `<html><head><link rel="stylesheet" href="/style.css"><link rel="alternate" hreflang="pl" href="https://example.com/pl"><link rel="alternate" type="application/rss+xml" href="${sourceUrl}"><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head><body></body></html>`;
 
@@ -149,7 +149,7 @@ export const sourcePageHtmlInvalidHref = `<html><head><link rel="alternate" type
 export const sourcePageHtmlEncodedHref = `<html><head><link rel="alternate" type="application/atom+xml" href="/atom.xml?format=atom&amp;tag=news"></head></html>`;
 
 export const sourcePageAtomUrlWithQuery = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://example.com/atom.xml?format=atom&tag=news",
 );
 
@@ -159,7 +159,7 @@ export const sourceIconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.
 
 export const sourceIconFaviconUrl = v.parse(Sources.VO.SourceIconUrl, "https://example.com/favicon.ico");
 
-export const sourceIconSiteUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
+export const sourceIconSiteUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com");
 
 export const sourceIconPngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
@@ -231,39 +231,42 @@ export const sourcePageDiscoveredLinks = [sourceUrl, sourcePageAtomUrl];
 export const sourcePageDiscoveredLinksInvalid = ["not a url", `https://example.com/${"a".repeat(300)}`];
 
 export const sourceYoutubeChannelUrl = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
 );
 
 export const sourceYoutubeChannelVideosUrl = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA/videos",
 );
 
 export const sourceYoutubeChannelUrlWithoutWww = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
 );
 
 export const sourceYoutubeChannelUrlInvalidId = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXAx",
 );
 
 export const sourceYoutubeChannelUrlOtherHost = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://example.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
 );
 
-export const sourceYoutubeHandleUrl = v.parse(Sources.VO.SourceUrl, "https://www.youtube.com/@veritasium");
+export const sourceYoutubeHandleUrl = v.parse(
+  Sources.VO.SourceUrlValue,
+  "https://www.youtube.com/@veritasium",
+);
 
 export const sourceYoutubeFeedUrl = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
 );
 
 export const sourceYoutubeVideoUrl = v.parse(
-  Sources.VO.SourceUrl,
+  Sources.VO.SourceUrlValue,
   "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 );
 
@@ -273,9 +276,9 @@ export const sourceYoutubeOembedInvalid = { title: "Video" };
 
 export const sourceYoutubeChannelHtml = `<html><head><link rel="alternate" type="application/rss+xml" title="RSS" href="${sourceYoutubeFeedUrl}"></head><body></body></html>`;
 
-export const sourcePageRssUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss");
+export const sourcePageRssUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com/rss");
 
-const sourcePageRssXmlUrl = v.parse(Sources.VO.SourceUrl, "https://example.com/rss.xml");
+const sourcePageRssXmlUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com/rss.xml");
 
 export const sourcePageCandidates = [
   sourcePageUrl,
@@ -283,22 +286,22 @@ export const sourcePageCandidates = [
   sourcePageAtomUrl,
   sourcePageRssUrl,
   sourcePageRssXmlUrl,
-  v.parse(Sources.VO.SourceUrl, "https://example.com/feed"),
-  v.parse(Sources.VO.SourceUrl, "https://example.com/index.xml"),
-  v.parse(Sources.VO.SourceUrl, "https://example.com/feeds.xml"),
-  v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/feed"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/index.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/feeds.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/blog/rss.xml"),
 ];
 
 export const sourcePageCandidatesWithoutDiscovered = [
   sourcePageUrl,
   sourcePageRssUrl,
   sourcePageRssXmlUrl,
-  v.parse(Sources.VO.SourceUrl, "https://example.com/feed"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/feed"),
   sourceUrl,
-  v.parse(Sources.VO.SourceUrl, "https://example.com/index.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/index.xml"),
   sourcePageAtomUrl,
-  v.parse(Sources.VO.SourceUrl, "https://example.com/feeds.xml"),
-  v.parse(Sources.VO.SourceUrl, "https://example.com/blog/rss.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/feeds.xml"),
+  v.parse(Sources.VO.SourceUrlValue, "https://example.com/blog/rss.xml"),
 ];
 
 export const sourceCrawlFailure = {
@@ -427,25 +430,28 @@ export const sourceUrlParts = {
   host: v.parse(Sources.VO.SourceHost, "example.com"),
   path: "/feed.xml",
   initial: "E",
-} satisfies Sources.Services.SourceUrlPartsType;
+} satisfies Sources.VO.SourceUrlPartsType;
 
-export const sourceUrlWithWww = v.parse(Sources.VO.SourceUrl, "https://www.example.com/feed.xml?format=atom");
+export const sourceUrlWithWww = v.parse(
+  Sources.VO.SourceUrlValue,
+  "https://www.example.com/feed.xml?format=atom",
+);
 
 export const sourceUrlWithWwwParts = {
   full: sourceUrlWithWww,
   host: v.parse(Sources.VO.SourceHost, "example.com"),
   path: "/feed.xml?format=atom",
   initial: "E",
-} satisfies Sources.Services.SourceUrlPartsType;
+} satisfies Sources.VO.SourceUrlPartsType;
 
-export const sourceUrlRoot = v.parse(Sources.VO.SourceUrl, "https://blog.www.example.com");
+export const sourceUrlRoot = v.parse(Sources.VO.SourceUrlValue, "https://blog.www.example.com");
 
 export const sourceUrlRootParts = {
   full: sourceUrlRoot,
   host: v.parse(Sources.VO.SourceHost, "blog.www.example.com"),
   path: "/",
   initial: "B",
-} satisfies Sources.Services.SourceUrlPartsType;
+} satisfies Sources.VO.SourceUrlPartsType;
 
 export const sourceRecent = {
   none: tools.Int.nonNegative(0),
@@ -549,7 +555,7 @@ export const GenericSourceCrawlJob = {
   payload: { sourceId },
 } satisfies Sources.Jobs.SourceCrawlJobType;
 
-const sourceOriginUrl = v.parse(Sources.VO.SourceUrl, "https://example.com");
+const sourceOriginUrl = v.parse(Sources.VO.SourceUrlValue, "https://example.com");
 
 export const GenericSourceFeedProbeJob = {
   id: expectAnyId,
