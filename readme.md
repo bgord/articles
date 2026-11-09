@@ -428,7 +428,6 @@ modules/
 │   │   ├── source-rare-reader.ts
 │   │   ├── source-stats-window.ts
 │   │   ├── source-url-candidates.ts
-│   │   ├── source-url-parts.ts
 │   │   └── source-url-resolver.ts
 │   └── value-objects
 │       ├── feed-item-published-at.ts
@@ -445,6 +444,7 @@ modules/
 │       ├── source-title.ts
 │       ├── source-title.validation.ts
 │       ├── source-url-value.ts
+│       ├── source-url.ts
 │       └── source-url.validation.ts
 ├── statistics
 │   ├── command-handlers

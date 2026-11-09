@@ -4,8 +4,8 @@ import type { SourceAlarm } from "+sources/services/source-alarms";
 import type { SourceCadenceView } from "+sources/services/source-cadence";
 import type { SourceClickbaitView } from "+sources/services/source-clickbait";
 import type { SourceQualityView } from "+sources/services/source-quality";
-import type { SourceUrlPartsType } from "+sources/value-objects/source-url";
 import type * as VO from "+sources/value-objects";
+import type { SourceUrlPartsType } from "+sources/value-objects/source-url";
 
 export type SourceListItem = {
   id: VO.SourceIdType;
