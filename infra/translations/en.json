@@ -99,6 +99,7 @@
   "inbox.newspaper.select": "Add to newspaper: {{title}}",
   "inbox.newspaper.send.cta": "Send",
   "inbox.newspaper.send.error": "Could not send the newspaper",
+  "inbox.refresh.cta": "Refresh inbox",
   "inbox.shortcuts.add": "Add article",
   "inbox.shortcuts.newspaper": "Start newspaper",
   "inbox.shortcuts.newspaper_close": "Close newspaper",

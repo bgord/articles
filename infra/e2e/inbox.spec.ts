@@ -122,6 +122,20 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
   });
 
+  test("refreshes the inbox on refresh click", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    // here
+    await page.getByRole("button", { name: "Refresh inbox" }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+  });
+
   test("sets the app badge to the unread count", async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(Notification, "permission", { get: () => "granted" });

@@ -3,6 +3,7 @@ import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects
 import * as ui from "../components";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
+import { InboxRefresh } from "./inbox-refresh";
 import { NewspaperStart } from "./newspaper-start";
 
 export function InboxHeader() {
@@ -12,13 +13,14 @@ export function InboxHeader() {
 
   return (
     <div data-stack="y" {...ui.Gap.inline}>
-      <div data-cross="center" data-stack="x" {...ui.Gap.related}>
+      <div data-cross="center" data-stack="x">
         <h1 data-cross="center" data-stack="x">
           {t("app.inbox")}
 
           {articles.count > 0 && <ui.HeadingCount count={articles.count} />}
         </h1>
 
+        <InboxRefresh data-ml="auto" />
         <NewspaperStart />
       </div>
 

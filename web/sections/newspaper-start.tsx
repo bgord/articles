@@ -28,7 +28,6 @@ export function NewspaperStart() {
   return (
     <button
       className="c-button"
-      data-ml="auto"
       data-variant="ghost"
       onClick={bg.exec([undo.clear, newspaper.open])}
       type="button"
