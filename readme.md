@@ -446,6 +446,8 @@ modules/
 │       ├── source-url.ts
 │       └── source-url.validation.ts
 ├── statistics
+│   ├── events
+│   │   ├── APP_OPENED_EVENT.ts
 │   ├── open-host-queries
 │   ├── queries
 │   │   ├── get-statistics.ts
@@ -453,6 +455,7 @@ modules/
 │   ├── services
 │   │   └── statistics-added-per-day-calculator.ts
 │   └── value-objects
+│       ├── app-open-stream.ts
 │       ├── article-counters.ts
 └── supported-languages.ts
 ```
