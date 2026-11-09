@@ -285,7 +285,6 @@ modules/
 │   ├── queries
 │   │   ├── get-newspaper-articles.ts
 │   │   ├── get-reserved-article-count.ts
-│   │   ├── list-newspapers.ts
 │   │   └── newspaper-article.ts
 │   ├── services
 │   │   ├── newspaper-composer.ts
@@ -295,11 +294,9 @@ modules/
 │       ├── newspaper-article-count.ts
 │       ├── newspaper-article-inclusion-options.ts
 │       ├── newspaper-article-inclusion.ts
-│       ├── newspaper-cursor.ts
 │       ├── newspaper-failure-reason-options.ts
 │       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
-│       ├── newspaper-page-limit.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
 ├── notifications
@@ -486,7 +483,6 @@ app/
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   ├── newspaper-download.ts
-│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── sources
 │   │   ├── source-add.ts
@@ -554,7 +550,6 @@ infra/
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-articles.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
-│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
@@ -632,7 +627,6 @@ infra/
 │   ├── inbox.mobile.spec.ts
 │   ├── inbox.mutation.spec.ts
 │   ├── inbox.spec.ts
-│   ├── newspapers.spec.ts
 │   ├── not-found.spec.ts
 │   ├── password-recovery.spec.ts
 │   ├── playwright.config.ts
