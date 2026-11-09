@@ -315,7 +315,7 @@ export const statisticsDailyVisits = sqliteTable(
   {
     userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
     day: text("day").notNull().$type<tools.DayIsoIdType>(),
-    visits: integer("visits").notNull().default(0),
+    visits: integer("visits").notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.day] })],
 );

@@ -1,7 +1,7 @@
 CREATE TABLE `statistics_daily_visits` (
 	`userId` text(36) NOT NULL,
 	`day` text NOT NULL,
-	`visits` integer DEFAULT 0 NOT NULL,
+	`visits` integer NOT NULL,
 	PRIMARY KEY(`userId`, `day`)
 );
 --> statement-breakpoint
