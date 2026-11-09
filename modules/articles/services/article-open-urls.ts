@@ -4,7 +4,7 @@ import { ArticleUrlMirror } from "./article-url-mirror";
 
 export type ArticleOpenUrlsType = {
   article: ArticleUrlValueType;
-  homepage: string;
+  homepage: ArticleUrlValueType;
   comments: ArticleUrlValueType | null;
 };
 

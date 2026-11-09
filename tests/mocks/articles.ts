@@ -190,7 +190,11 @@ export const GenericArticleRestoredEvent = {
 const articleListItem = {
   id: articleId,
   url: { full: articleUrl.get(), host: articleUrl.host(), path: articleUrl.path() },
-  open: { article: articleUrl.get(), homepage: "https://example.com", comments: null },
+  open: {
+    article: articleUrl.get(),
+    homepage: v.parse(Articles.VO.ArticleUrlValue, "https://example.com"),
+    comments: null,
+  },
   kind: Articles.VO.ArticleKindEnum.article,
   title: articleTitle,
   description: articleDescription,

@@ -33,8 +33,8 @@ export class ArticleUrl {
     return pathname + search;
   }
 
-  origin(): string {
-    return new URL(this.value).origin;
+  origin(): ArticleUrlValueType {
+    return v.parse(ArticleUrlValue, new URL(this.value).origin);
   }
 
   parts(): ArticleUrlPartsType {

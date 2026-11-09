@@ -13,7 +13,7 @@ describe("ArticleOpenUrls", () => {
 
     expect(result).toEqual({
       article: v.parse(Articles.VO.ArticleUrlValue, "https://xcancel.com/user/status/1"),
-      homepage: "https://x.com",
+      homepage: v.parse(Articles.VO.ArticleUrlValue, "https://x.com"),
       comments: mocks.articleCommentsUrl,
     });
   });
@@ -27,7 +27,7 @@ describe("ArticleOpenUrls", () => {
 
     expect(result).toEqual({
       article: v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article"),
-      homepage: "https://example.com",
+      homepage: v.parse(Articles.VO.ArticleUrlValue, "https://example.com"),
       comments: null,
     });
   });
