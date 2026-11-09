@@ -17,16 +17,6 @@ export const Metatags: Articles.Ports.MetatagsScraperPort = {
         kind: Articles.VO.ArticleKindEnum.article,
       };
 
-    const delivered = fixtures.subscriber.newspapers
-      .flatMap((newspaper) => newspaper.articles)
-      .find((article) => article.url === url.get());
-
-    if (delivered)
-      return {
-        title: delivered.title ? v.parse(Articles.VO.ArticleTitle, delivered.title) : undefined,
-        kind: Articles.VO.ArticleKindEnum.article,
-      };
-
     const article = fixtures.procrastinator.inbox.find((article) => article.url === url.get());
 
     if (!article) return { kind: Articles.VO.ArticleKindEnum.article };
