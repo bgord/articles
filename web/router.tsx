@@ -48,6 +48,8 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
     /* v8 ignore next */
     if (!(session && i18n)) throw redirect({ href: "/public/login.html", reloadDocument: true });
 
+    if (context.request) void Statistics.appOpen(context.request).catch(() => {});
+
     return { session, i18n, timeZone };
   },
   notFoundComponent: NotFound,
