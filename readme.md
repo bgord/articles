@@ -496,6 +496,7 @@ app/
 │   │   ├── source-list.ts
 │   │   └── source-remove.ts
 │   └── statistics
+│       ├── statistics-app-open.ts
 │       └── statistics-get.ts
 └── services
     ├── article-add-form.ts
