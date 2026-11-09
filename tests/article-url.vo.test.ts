@@ -12,20 +12,11 @@ describe("ArticleUrl", () => {
     ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article?id=1"));
   });
 
-  test("happy path - all params", () => {
-    expect(
-      Articles.VO.ArticleUrl.fromString(
-        "https://example.com/article?id=1&utm_source=a",
-        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
-      ).get(),
-    ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article"));
-  });
-
   test("happy path - trimmed", () => {
     expect(
       Articles.VO.ArticleUrl.fromString(
         "  https://example.com/article\n",
-        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+        new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
       ).get(),
     ).toEqual(v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article"));
   });
@@ -43,7 +34,7 @@ describe("ArticleUrl", () => {
     expect(
       Articles.VO.ArticleUrl.fromString(
         "https://www.example.com/article",
-        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+        new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
       ).host(),
     ).toEqual(v.parse(Articles.VO.ArticleHost, "example.com"));
   });
@@ -52,7 +43,7 @@ describe("ArticleUrl", () => {
     expect(
       Articles.VO.ArticleUrl.fromString(
         "https://blog.www.example.com/article",
-        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+        new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
       ).host(),
     ).toEqual(v.parse(Articles.VO.ArticleHost, "blog.www.example.com"));
   });
@@ -89,7 +80,7 @@ describe("ArticleUrl", () => {
     expect(() =>
       Articles.VO.ArticleUrl.fromString(
         "example",
-        new Articles.Services.ArticleUrlNormalizerAllParamsStrategy(),
+        new Articles.Services.ArticleUrlNormalizerMarketingParamsStrategy(),
       ),
     ).toThrow("article.url.invalid");
   });
