@@ -11,14 +11,16 @@ type Dependencies = {
   Clock: bg.ClockPort;
   GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
   GetFavoriteArticleCountOHQ: Articles.OHQ.GetFavoriteArticleCountOHQ;
-  GetVisitCountersQuery: Statistics.Queries.GetVisitCounters;
 };
 
 class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
   constructor(private readonly deps: Dependencies) {}
 
   async execute(userId: Auth.VO.UserIdType): Promise<Statistics.Queries.Statistics> {
-    const [[totals], unread, favorites, visits] = await Promise.all([
+    const now = this.deps.Clock.now();
+    const today = tools.Day.fromTimestamp(now).toIsoId();
+
+    const [[totals], unread, favorites, [visits]] = await Promise.all([
       db
         .select({
           added: sql<number>`coalesce(sum(${Schema.statisticsDaily.added}), 0)`,
@@ -32,7 +34,14 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
         .where(eq(Schema.statisticsDaily.userId, userId)),
       this.deps.GetUnreadArticleCountOHQ.execute(userId),
       this.deps.GetFavoriteArticleCountOHQ.execute(userId),
-      this.deps.GetVisitCountersQuery.execute(userId),
+      db
+        .select({
+          total: sql<number>`coalesce(sum(${Schema.statisticsDailyVisits.visits}), 0)`,
+          today: sql<number>`coalesce(sum(case when ${Schema.statisticsDailyVisits.day} = ${today} then ${Schema.statisticsDailyVisits.visits} end), 0)`,
+          firstDay: sql<tools.DayIsoIdType | null>`min(${Schema.statisticsDailyVisits.day})`,
+        })
+        .from(Schema.statisticsDailyVisits)
+        .where(eq(Schema.statisticsDailyVisits.userId, userId)),
     ]);
 
     const added = tools.Int.nonNegative(totals?.added ?? 0);
@@ -48,9 +57,16 @@ class GetStatisticsQueryDrizzle implements Statistics.Queries.GetStatistics {
       addedPerDay: new Statistics.Services.StatisticsPerDayCalculator(
         added,
         totals?.firstDay ?? null,
-        this.deps.Clock.now(),
+        now,
       ).calculate(),
-      visits,
+      visits: {
+        today: tools.Int.nonNegative(visits?.today ?? 0),
+        perDay: new Statistics.Services.StatisticsPerDayCalculator(
+          tools.Int.nonNegative(visits?.total ?? 0),
+          visits?.firstDay ?? null,
+          now,
+        ).calculate(),
+      },
     };
   }
 }
