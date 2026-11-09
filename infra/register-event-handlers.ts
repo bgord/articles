@@ -6,10 +6,11 @@ import * as Newspapers from "+newspapers";
 import * as Notifications from "+notifications";
 import * as Sources from "+sources";
 import type { BootstrapType } from "+infra/bootstrap";
+import * as Emails from "+infra/emails";
 import type { EnvironmentResultType } from "+infra/env";
 import { registerProjectors } from "+infra/register-projectors";
 
-export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
+export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
   // Projections
@@ -43,6 +44,17 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
     ListSourceIdsDueIconCheckQuery: Adapters.Sources.ListSourceIdsDueIconCheckQuery,
   });
   new Newspapers.Policies.NewspaperArticleDeliverer(deps);
+  new Notifications.Policies.NewspaperFailureNotifier(
+    { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
+    {
+      ...deps,
+      UserContactOHQ: Adapters.Auth.UserContactOHQ,
+      UserLanguageOHQ: Adapters.Preferences.UserLanguageOHQ,
+      NewspaperFailureEmailRenderer: {
+        render: (content) => Emails.renderEmail(Emails.CallToActionEmail, content),
+      },
+    },
+  );
   new Assessments.Policies.ArticleInterestPredictionScheduler(deps);
   new Assessments.Policies.ArticleClickbaitAssessmentScheduler(deps);
   new Assessments.Policies.InterestModelTrainingScheduler({

@@ -21,6 +21,10 @@ describe("SourceCrawlExclusionYoutubeShortStrategy", () => {
     expect(strategy.excludes(mocks.sourceCrawlItemNonYoutubeShort)).toEqual(false);
   });
 
+  test("happy path - youtube short embedded in another url", () => {
+    expect(strategy.excludes(mocks.sourceCrawlItemYoutubeShortEmbedded)).toEqual(false);
+  });
+
   test("happy path - invalid url", () => {
     expect(strategy.excludes(mocks.sourceCrawlItemInvalidUrl)).toEqual(false);
   });

@@ -610,6 +610,11 @@ export const sourceCrawlItemNonYoutubeShort = {
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
 
+export const sourceCrawlItemYoutubeShortEmbedded = {
+  url: "https://example.com/redirect?url=https://youtube.com/shorts/dQw4w9WgXcQ",
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
 export const sourceCrawlItemInvalidCommentsUrl = {
   url: sourceFeedItemUrl,
   commentsUrl: "not a url",

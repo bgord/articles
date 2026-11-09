@@ -4,7 +4,6 @@ import type { EnvironmentResultType } from "+infra/env";
 import { createArticleContentReader } from "./article-content-reader.adapter";
 import { GetNewspaperArticlesQuery } from "./get-newspaper-articles.adapter";
 import { GetReservedArticleCountQuery } from "./get-reserved-article-count.adapter";
-import { ListNewspapersQuery } from "./list-newspapers.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -19,7 +18,6 @@ export function createNewspapersAdapters(Env: EnvironmentResultType, deps: Depen
     ArticleContentReader: createArticleContentReader(Env, deps),
     GetNewspaperArticlesQuery,
     GetReservedArticleCountQuery,
-    ListNewspapersQuery,
     NewspaperRepository: new bg.EventSourcedRepositoryAdapter(
       { aggregate: Newspapers.Aggregates.Newspaper },
       deps,

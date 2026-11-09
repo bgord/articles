@@ -60,6 +60,7 @@ graph LR
   newspapers --> preferences
   notifications --> articles
   notifications --> auth
+  notifications --> newspapers
   notifications --> preferences
   notifications --> statistics
   sources --> articles
@@ -284,7 +285,6 @@ modules/
 │   ├── queries
 │   │   ├── get-newspaper-articles.ts
 │   │   ├── get-reserved-article-count.ts
-│   │   ├── list-newspapers.ts
 │   │   └── newspaper-article.ts
 │   ├── services
 │   │   ├── newspaper-composer.ts
@@ -292,13 +292,9 @@ modules/
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
-│       ├── newspaper-article-inclusion-options.ts
-│       ├── newspaper-article-inclusion.ts
-│       ├── newspaper-cursor.ts
 │       ├── newspaper-failure-reason-options.ts
 │       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
-│       ├── newspaper-page-limit.ts
 │       ├── newspaper-status.ts
 │       └── newspaper-stream.ts
 ├── notifications
@@ -318,11 +314,15 @@ modules/
 │   │   ├── UNREAD_REMINDER_COMPOSE_JOB.ts
 │   │   └── WEEKLY_SUMMARY_COMPOSE_JOB.ts
 │   ├── policies
+│   │   ├── newspaper-failure-notifier.ts
 │   │   ├── unread-reminder-scheduler.ts
 │   │   └── weekly-summary-scheduler.ts
 │   ├── queries
 │   │   ├── get-weekly-summary-status.ts
 │   ├── services
+│   │   ├── newspaper-failure-notification-composer.ts
+│   │   ├── newspaper-failure-notification.ts
+│   │   ├── unread-reminder-notification-composer.ts
 │   │   ├── unread-reminder-notification.ts
 │   │   ├── weekly-summary-locales.ts
 │   │   ├── weekly-summary-notification.ts
@@ -481,7 +481,6 @@ app/
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   ├── newspaper-download.ts
-│   │   ├── newspaper-list.ts
 │   │   └── newspaper-send.ts
 │   ├── sources
 │   │   ├── source-add.ts
@@ -549,7 +548,6 @@ infra/
 │   │   ├── article-content-reader.adapter.ts
 │   │   ├── get-newspaper-articles.adapter.ts
 │   │   ├── get-reserved-article-count.adapter.ts
-│   │   └── list-newspapers.adapter.ts
 │   ├── notifications
 │   │   ├── get-weekly-summary-status.adapter.ts
 │   ├── preferences
@@ -627,7 +625,6 @@ infra/
 │   ├── inbox.mobile.spec.ts
 │   ├── inbox.mutation.spec.ts
 │   ├── inbox.spec.ts
-│   ├── newspapers.spec.ts
 │   ├── not-found.spec.ts
 │   ├── password-recovery.spec.ts
 │   ├── playwright.config.ts
@@ -664,7 +661,7 @@ infra/
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
 │   ├── assessments.projector.ts
-│   ├── newspapers.projector.ts
+│   ├── newspaper-reservations.projector.ts
 │   ├── preferences.projector.ts
 │   ├── sources.projector.ts
 │   ├── statistics.projector.ts
