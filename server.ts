@@ -310,9 +310,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   server.post(
     "/statistics/app-open",
-    Tools.ShieldRateLimit.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
+    Tools.ShieldRateLimit.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsAppOpen(deps)),
   );
   // =============================
