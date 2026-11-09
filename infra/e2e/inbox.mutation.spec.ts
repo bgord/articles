@@ -1,4 +1,4 @@
-// cSpell:ignore simonwillison jvns theverge danluu xcancel
+// cSpell:ignore simonwillison jvns theverge danluu xxcancel
 import { expect, test } from "./test";
 
 test.describe("Inbox - procrastinator-mutation", () => {
@@ -284,7 +284,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row.getByRole("link", { name: "x.com/jack/status/20", exact: true })).toHaveAttribute(
       "href",
-      "https://xcancel.com/jack/status/20",
+      "https://xxcancel.com/jack/status/20",
     );
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute("href", "https://x.com");
   });
