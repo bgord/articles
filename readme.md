@@ -292,8 +292,6 @@ modules/
 │   │   └── newspaper-reservation-window.ts
 │   └── value-objects
 │       ├── newspaper-article-count.ts
-│       ├── newspaper-article-inclusion-options.ts
-│       ├── newspaper-article-inclusion.ts
 │       ├── newspaper-failure-reason-options.ts
 │       ├── newspaper-failure-reason.ts
 │       ├── newspaper-id.ts
@@ -663,7 +661,7 @@ infra/
 │   ├── article-title-blacklist.projector.ts
 │   ├── articles.projector.ts
 │   ├── assessments.projector.ts
-│   ├── newspapers.projector.ts
+│   ├── newspaper-reservations.projector.ts
 │   ├── preferences.projector.ts
 │   ├── sources.projector.ts
 │   ├── statistics.projector.ts
