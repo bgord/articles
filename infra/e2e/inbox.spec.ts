@@ -130,10 +130,11 @@ test.describe("Inbox - procrastinator", () => {
       await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
     });
 
-    // here
-    await page.getByRole("button", { name: "Refresh inbox" }).click();
+    await page.getByRole("button", { name: "Refresh inbox", exact: true }).click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Inbox refreshed", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Refresh inbox", exact: true })).toBeVisible();
   });
 
   test("sets the app badge to the unread count", async ({ page }) => {

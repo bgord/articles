@@ -101,6 +101,7 @@
   "inbox.newspaper.send.cta": "Send",
   "inbox.newspaper.send.error": "Could not send the newspaper",
   "inbox.refresh.cta": "Refresh inbox",
+  "inbox.refresh.done": "Inbox refreshed",
   "inbox.shortcuts.add": "Add article",
   "inbox.shortcuts.newspaper": "Start newspaper",
   "inbox.shortcuts.newspaper_close": "Close newspaper",
