@@ -1,6 +1,7 @@
 export type { LucideIcon } from "lucide-react";
 export { default as Archive } from "lucide-react/icons/archive";
 export { default as ArchiveRestore } from "lucide-react/icons/archive-restore";
+export { default as ArrowLeftRight } from "lucide-react/icons/arrow-left-right";
 export { default as ArrowRight } from "lucide-react/icons/arrow-right";
 export { default as Ban } from "lucide-react/icons/ban";
 export { default as BellDot } from "lucide-react/icons/bell-dot";

@@ -105,6 +105,8 @@
   "inbox.shortcuts.add": "Dodaj artykuł",
   "inbox.shortcuts.newspaper": "Rozpocznij gazetę",
   "inbox.shortcuts.newspaper_close": "Zamknij gazetę",
+  "inbox.swipe_hint": "Przesuń w prawo, by przeczytać, w lewo, by odrzucić",
+  "inbox.swipe_hint.dismiss": "Rozumiem",
   "list.more.cta": "Wczytaj więcej",
   "list.more.error": "Nie udało się wczytać więcej",
   "notifications.newspaper_failure.cta": "Otwórz Articles",

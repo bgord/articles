@@ -105,6 +105,8 @@
   "inbox.shortcuts.add": "Add article",
   "inbox.shortcuts.newspaper": "Start newspaper",
   "inbox.shortcuts.newspaper_close": "Close newspaper",
+  "inbox.swipe_hint": "Swipe right to read, left to dismiss",
+  "inbox.swipe_hint.dismiss": "Got it",
   "list.more.cta": "Load more",
   "list.more.error": "Could not load more",
   "notifications.newspaper_failure.cta": "Open Articles",
