@@ -1,18 +1,26 @@
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
+import { useArticleDismiss } from "../hooks/use-article-dismiss";
+import { useArticleRead } from "../hooks/use-article-read";
 import { ArticleDismiss } from "./article-dismiss";
 import { ArticleRead } from "./article-read";
 import { ArticleRowBody, ArticleRowBodyVariant } from "./article-row-body";
 import { ArticleRowItem } from "./article-row-item";
+import { ArticleSwipe } from "./article-swipe";
 
 export function ArticleRow(props: ArticleUnreadItem) {
+  const read = useArticleRead(props);
+  const dismiss = useArticleDismiss(props);
+
   return (
     <ArticleRowItem article={props} data-cross="stretch" {...ui.Spacing.row}>
-      <ArticleRowBody {...props} variant={ArticleRowBodyVariant.interactive} />
+      <ArticleSwipe dismiss={dismiss} read={read}>
+        <ArticleRowBody {...props} variant={ArticleRowBodyVariant.interactive} />
+      </ArticleSwipe>
 
-      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x">
-        <ArticleRead {...props} />
-        <ArticleDismiss {...props} />
+      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x" data-visible="hover">
+        <ArticleRead {...props} mutation={read} />
+        <ArticleDismiss {...props} mutation={dismiss} />
       </div>
     </ArticleRowItem>
   );
