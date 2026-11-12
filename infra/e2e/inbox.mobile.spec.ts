@@ -14,7 +14,59 @@ test.describe("Inbox - procrastinator", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test("keeps the article actions within the viewport", async ({ page }) => {
+  test("shows the swipe hint", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByText("Swipe right to read, left to dismiss", { exact: true })).toBeVisible();
+  });
+
+  test("hides the swipe hint once dismissed", async ({ page }) => {
+    const hint = page.getByText("Swipe right to read, left to dismiss", { exact: true });
+
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "OK", exact: true }).tap();
+
+    await expect(hint).toBeHidden();
+
+    await page.reload();
+
+    await expect(hint).toBeHidden();
+  });
+
+  test("marks an article as read on swipe right", async ({ page, swipe }) => {
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await swipe(row, { x: 150 });
+
+    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+  });
+
+  test("dismisses an article on swipe left", async ({ page, swipe }) => {
+    await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ json: { revision: 2 } }));
+
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+
+    await swipe(row, { x: -150 });
+
+    await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
+  });
+
+  test("keeps the article when the swipe turns into a scroll", async ({ page, swipe }) => {
     const row = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",
       exact: true,
@@ -22,8 +74,24 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(row.getByRole("button", { name: "Mark as read" })).toBeInViewport({ ratio: 1 });
-    await expect(row.getByRole("button", { name: "Dismiss" })).toBeInViewport({ ratio: 1 });
+    await swipe(row, { x: 20, y: -200 });
+
+    await expect(row).toBeVisible();
+    await expect(page.getByRole("region", { name: "Undo" })).toBeHidden();
+  });
+
+  test("keeps the article on a short swipe", async ({ page, swipe }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+
+    await page.goto("/");
+
+    await swipe(row, { x: 50 });
+
+    await expect(row).toBeVisible();
+    await expect(page.getByRole("region", { name: "Undo" })).toBeHidden();
   });
 
   test("reveals the full description on the first tap", async ({ page }) => {
@@ -46,7 +114,7 @@ test.describe("Inbox - procrastinator", () => {
     expect(await description.evaluate((element) => element.clientHeight)).toBeGreaterThan(clamped);
   });
 
-  test("keeps the undo within the viewport", async ({ page }) => {
+  test("keeps the undo within the viewport", async ({ page, swipe }) => {
     await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
 
     const row = page.getByRole("listitem", {
@@ -57,7 +125,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await row.getByRole("button", { name: "Mark as read" }).click();
+    await swipe(row, { x: 150 });
 
     await expect(undo.getByRole("button", { name: "Undo" })).toBeInViewport({ ratio: 1 });
     await expect(undo.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });

@@ -185,3 +185,31 @@ a {
     color: var(--color-danger-400);
   }
 }
+
+[data-article-swipe-surface] {
+  transition: translate var(--motion-fast) ease-out;
+}
+[data-article-swipe-surface="swiping"] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-article-swipe-surface] {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  [data-visible="hover"]:not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (hover: hover) {
+  [data-visible="touch"] {
+    display: none;
+  }
+}

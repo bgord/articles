@@ -12,6 +12,7 @@ import { inboxRoute } from "../router";
 import { ArticleRow } from "./article-row";
 import { ArticleRowSelect } from "./article-row-select";
 import { ArticleUndo } from "./article-undo";
+import { InboxSwipeHint } from "./inbox-swipe-hint";
 
 export function InboxArticles() {
   const { articles } = inboxRoute.useLoaderData();
@@ -32,6 +33,8 @@ export function InboxArticles() {
     <ArticleCursorContext.Provider value={newspaper.active ? undefined : cursor}>
       {list.entries.length > 0 && (
         <>
+          {!newspaper.active && <InboxSwipeHint />}
+
           <ui.HairlineList>
             {list.entries.map((article) =>
               newspaper.active ? (
