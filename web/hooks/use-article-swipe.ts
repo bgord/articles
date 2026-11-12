@@ -14,104 +14,86 @@ enum ArticleSwipeStateKind {
   idle = "idle",
   pressed = "pressed",
   swiping = "swiping",
-}
-
-enum ArticleSwipeEventKind {
-  press = "press",
-  move = "move",
-  release = "release",
-  cancel = "cancel",
+  committed = "committed",
 }
 
 type ArticleSwipeState =
   | { kind: ArticleSwipeStateKind.idle }
-  | { kind: ArticleSwipeStateKind.pressed; start: number }
-  | { kind: ArticleSwipeStateKind.swiping; start: number; offset: number };
-
-type ArticleSwipeEvent =
-  | { kind: ArticleSwipeEventKind.press; x: number }
-  | { kind: ArticleSwipeEventKind.move; x: number }
-  | { kind: ArticleSwipeEventKind.release }
-  | { kind: ArticleSwipeEventKind.cancel };
+  | { kind: ArticleSwipeStateKind.pressed; start: number; at: number }
+  | { kind: ArticleSwipeStateKind.swiping; start: number; at: number; offset: number }
+  | { kind: ArticleSwipeStateKind.committed; offset: number };
 
 const SLOP = 8;
 const COMMIT = 96;
 const LIMIT = 160;
+const FLICK = 40;
+const FLICK_MS = 200;
 
 const idle: ArticleSwipeState = { kind: ArticleSwipeStateKind.idle };
 
-function transition(state: ArticleSwipeState, event: ArticleSwipeEvent): ArticleSwipeState {
-  switch (event.kind) {
-    case ArticleSwipeEventKind.press:
-      return { kind: ArticleSwipeStateKind.pressed, start: event.x };
-    case ArticleSwipeEventKind.release:
-    case ArticleSwipeEventKind.cancel:
-      return idle;
-    case ArticleSwipeEventKind.move: {
-      if (state.kind === ArticleSwipeStateKind.idle) return state;
-
-      const offset = Math.max(-LIMIT, Math.min(LIMIT, event.x - state.start));
-
-      if (state.kind === ArticleSwipeStateKind.pressed && Math.abs(offset) <= SLOP) return state;
-
-      return { kind: ArticleSwipeStateKind.swiping, start: state.start, offset };
-    }
-  }
-}
-
-function intentOf(offset: number) {
-  if (offset > SLOP) return ArticleSwipeIntent.read;
-  if (offset < -SLOP) return ArticleSwipeIntent.dismiss;
-  return null;
-}
-
-function phaseOf(offset: number) {
-  return Math.abs(offset) >= COMMIT ? ArticleSwipePhase.armed : ArticleSwipePhase.pulling;
-}
-
-export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => void }) {
+export function useArticleSwipe(config: {
+  onRead: () => Promise<Response | undefined>;
+  onDismiss: () => Promise<Response | undefined>;
+}) {
   const current = useRef<ArticleSwipeState>(idle);
   const [state, setState] = useState<ArticleSwipeState>(idle);
 
-  function send(event: ArticleSwipeEvent) {
-    const previous = current.current;
-    const next = transition(previous, event);
-
+  function set(next: ArticleSwipeState) {
     current.current = next;
     setState(next);
-
-    return { previous, next };
   }
 
-  const offset = state.kind === ArticleSwipeStateKind.swiping ? state.offset : 0;
+  const committed = state.kind === ArticleSwipeStateKind.committed;
+  const offset = state.kind === ArticleSwipeStateKind.swiping || committed ? state.offset : 0;
 
   return {
     kind: state.kind,
-    intent: intentOf(offset),
-    phase: phaseOf(offset),
-    offset,
+    intent:
+      Math.abs(offset) > SLOP ? (offset > 0 ? ArticleSwipeIntent.read : ArticleSwipeIntent.dismiss) : null,
+    phase: committed || Math.abs(offset) >= COMMIT ? ArticleSwipePhase.armed : ArticleSwipePhase.pulling,
+    translate: committed ? `${Math.sign(offset) * 100}%` : `${offset}px`,
     handlers: {
       onPointerDown(event: React.PointerEvent<HTMLElement>) {
         if (!(event.isPrimary && event.pointerType === "touch")) return;
-        send({ kind: ArticleSwipeEventKind.press, x: event.clientX });
+
+        set({ kind: ArticleSwipeStateKind.pressed, start: event.clientX, at: event.timeStamp });
       },
       onPointerMove(event: React.PointerEvent<HTMLElement>) {
-        const { previous, next } = send({ kind: ArticleSwipeEventKind.move, x: event.clientX });
+        const previous = current.current;
 
-        if (previous.kind === ArticleSwipeStateKind.pressed && next.kind === ArticleSwipeStateKind.swiping) {
-          event.currentTarget.setPointerCapture(event.pointerId);
+        if (
+          previous.kind !== ArticleSwipeStateKind.pressed &&
+          previous.kind !== ArticleSwipeStateKind.swiping
+        ) {
+          return;
         }
+
+        const offset = Math.max(-LIMIT, Math.min(LIMIT, event.clientX - previous.start));
+
+        if (previous.kind === ArticleSwipeStateKind.pressed && Math.abs(offset) <= SLOP) return;
+
+        set({ kind: ArticleSwipeStateKind.swiping, start: previous.start, at: previous.at, offset });
+
+        if (previous.kind === ArticleSwipeStateKind.pressed)
+          event.currentTarget.setPointerCapture(event.pointerId);
       },
-      onPointerUp() {
-        const { previous } = send({ kind: ArticleSwipeEventKind.release });
+      async onPointerUp(event: React.PointerEvent<HTMLElement>) {
+        const previous = current.current;
 
-        if (previous.kind !== ArticleSwipeStateKind.swiping) return;
-        if (phaseOf(previous.offset) !== ArticleSwipePhase.armed) return;
+        if (previous.kind !== ArticleSwipeStateKind.swiping) return set(idle);
 
-        intentOf(previous.offset) === ArticleSwipeIntent.read ? config.onRead() : config.onDismiss();
+        const flick = event.timeStamp - previous.at <= FLICK_MS && Math.abs(previous.offset) >= FLICK;
+
+        if (!(flick || Math.abs(previous.offset) >= COMMIT)) return set(idle);
+
+        set({ kind: ArticleSwipeStateKind.committed, offset: previous.offset });
+
+        const response = await (previous.offset > 0 ? config.onRead() : config.onDismiss());
+
+        if (!response) set(idle);
       },
       onPointerCancel() {
-        send({ kind: ArticleSwipeEventKind.cancel });
+        set(idle);
       },
     },
   };

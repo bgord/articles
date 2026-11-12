@@ -66,7 +66,7 @@ export function ArticleSwipe(props: {
         data-position="relative"
         data-stack="x"
         style={{
-          translate: `${swipe.offset}px 0`,
+          translate: `${swipe.translate} 0`,
           ...(swipe.intent && { backgroundColor: "var(--color-canvas)" }),
         }}
       >

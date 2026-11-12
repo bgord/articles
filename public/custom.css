@@ -192,9 +192,33 @@ a {
 [data-article-swipe-surface="swiping"] {
   transition: none;
 }
+[data-article-swipe-surface="committed"] {
+  transition-duration: var(--motion-medium);
+}
+li:has([data-article-swipe-surface="committed"]) {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  grid-auto-flow: column;
+  overflow: clip;
+  animation: article-swipe-collapse var(--motion-medium) ease-out var(--motion-medium) forwards;
+}
+li:has([data-article-swipe-surface="committed"]) > * {
+  min-height: 0;
+}
+@keyframes article-swipe-collapse {
+  to {
+    grid-template-rows: 0fr;
+    padding-block: 0;
+    border-bottom-width: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-article-swipe-surface] {
     transition: none;
+  }
+  li:has([data-article-swipe-surface="committed"]) {
+    animation-delay: 0s;
   }
 }
 
