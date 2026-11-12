@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
-import { ArrowLeftRight, X } from "../icons";
+import { ArrowLeftRight } from "../icons";
 
 export function InboxSwipeHint() {
   const t = bg.useTranslations();
@@ -25,13 +25,9 @@ export function InboxSwipeHint() {
 
       <span data-grow="1">{t("inbox.swipe_hint")}</span>
 
-      <ui.IconButton
-        aria-label={t("inbox.swipe_hint.dismiss")}
-        onClick={hint.disable}
-        title={t("inbox.swipe_hint.dismiss")}
-      >
-        <X data-size="sm" />
-      </ui.IconButton>
+      <button className="c-button" data-variant="ghost" onClick={hint.disable} type="button">
+        {t("inbox.swipe_hint.dismiss")}
+      </button>
     </div>
   );
 }

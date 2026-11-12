@@ -25,7 +25,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await page.getByRole("button", { name: "Got it", exact: true }).tap();
+    await page.getByRole("button", { name: "OK", exact: true }).tap();
 
     await expect(hint).toBeHidden();
 
