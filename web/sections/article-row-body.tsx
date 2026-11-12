@@ -23,10 +23,8 @@ const variants = {
   [ArticleRowBodyVariant.locked]: { inert: true, "data-opacity": "low", "data-pointer-events": "none" },
 } as const;
 
-export function ArticleRowBody(
-  props: ArticleUnreadItem & { variant: ArticleRowBodyVariant; controls?: React.ReactNode },
-) {
-  const { variant, controls, ...article } = props;
+export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowBodyVariant }) {
+  const { variant, ...article } = props;
   const t = bg.useTranslations();
 
   const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
@@ -50,40 +48,36 @@ export function ArticleRowBody(
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
       {...variants[variant]}
     >
-      <div data-stack="x" {...ui.Gap.cluster}>
-        <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-            {!article.title && <ArticleHomepage {...article} />}
+      <div data-minw="0" data-stack="y" {...ui.Gap.inline}>
+        <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+          {!article.title && <ArticleHomepage {...article} />}
 
-            <ArticleTitle {...article} />
+          <ArticleTitle {...article} />
 
-            {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
-          </div>
-
-          {article.description && <ArticleDescription description={article.description} />}
-
-          {article.title && (
-            <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-              <ArticleHomepage {...article} />
-
-              <ui.ExternalLink
-                data-color="neutral-600"
-                data-fs="xs"
-                data-hover-color="neutral-200"
-                data-minw="0"
-                data-transform="truncate"
-                href={article.open.article}
-                title={article.url.full}
-              >
-                {article.url.full}
-              </ui.ExternalLink>
-
-              {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
-            </div>
-          )}
+          {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
         </div>
 
-        {controls}
+        {article.description && <ArticleDescription description={article.description} />}
+
+        {article.title && (
+          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
+            <ArticleHomepage {...article} />
+
+            <ui.ExternalLink
+              data-color="neutral-600"
+              data-fs="xs"
+              data-hover-color="neutral-200"
+              data-minw="0"
+              data-transform="truncate"
+              href={article.open.article}
+              title={article.url.full}
+            >
+              {article.url.full}
+            </ui.ExternalLink>
+
+            {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+          </div>
+        )}
       </div>
 
       <div
