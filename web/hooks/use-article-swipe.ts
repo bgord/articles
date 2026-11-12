@@ -5,6 +5,11 @@ export enum ArticleSwipeIntent {
   dismiss = "dismiss",
 }
 
+export enum ArticleSwipePhase {
+  pulling = "pulling",
+  armed = "armed",
+}
+
 const SLOP = 8;
 const COMMIT = 96;
 const LIMIT = 160;
@@ -15,6 +20,7 @@ export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => v
   const swiped = useRef(false);
 
   const intent = offset > SLOP ? ArticleSwipeIntent.read : offset < -SLOP ? ArticleSwipeIntent.dismiss : null;
+  const phase = Math.abs(offset) >= COMMIT ? ArticleSwipePhase.armed : ArticleSwipePhase.pulling;
 
   function stop() {
     start.current = null;
@@ -23,6 +29,7 @@ export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => v
 
   return {
     intent,
+    phase,
     offset,
     handlers: {
       onPointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -43,8 +50,9 @@ export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => v
       },
       onPointerUp() {
         if (start.current === null) return;
-        if (offset >= COMMIT) config.onRead();
-        if (offset <= -COMMIT) config.onDismiss();
+        if (phase === ArticleSwipePhase.armed) {
+          intent === ArticleSwipeIntent.read ? config.onRead() : config.onDismiss();
+        }
         stop();
       },
       onPointerCancel: stop,

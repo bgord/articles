@@ -1,15 +1,16 @@
-import * as bg from "@bgord/ui";
-import * as ui from "../components";
-import { ArticleSwipeIntent, useArticleSwipe } from "../hooks/use-article-swipe";
+import type * as bg from "@bgord/ui";
+import { ArticleSwipeIntent, ArticleSwipePhase, useArticleSwipe } from "../hooks/use-article-swipe";
 import { Check, X } from "../icons";
 
 const intents = {
   [ArticleSwipeIntent.read]: {
-    "data-bg": "positive-900",
-    "data-color": "positive-400",
-    "data-main": "start",
+    [ArticleSwipePhase.pulling]: { "data-bg": "neutral-900", "data-color": "neutral-500", "data-main": "start" },
+    [ArticleSwipePhase.armed]: { "data-bg": "positive-900", "data-color": "positive-400", "data-main": "start" },
   },
-  [ArticleSwipeIntent.dismiss]: { "data-bg": "danger-900", "data-color": "danger-400", "data-main": "end" },
+  [ArticleSwipeIntent.dismiss]: {
+    [ArticleSwipePhase.pulling]: { "data-bg": "neutral-900", "data-color": "neutral-500", "data-main": "end" },
+    [ArticleSwipePhase.armed]: { "data-bg": "danger-900", "data-color": "danger-400", "data-main": "end" },
+  },
 } as const;
 
 export function ArticleSwipe(props: {
@@ -17,7 +18,6 @@ export function ArticleSwipe(props: {
   dismiss: bg.UseMutationReturnType;
   children: React.ReactNode;
 }) {
-  const t = bg.useTranslations();
   const swipe = useArticleSwipe({
     onRead: () => props.read.mutate(),
     onDismiss: () => props.dismiss.mutate(),
@@ -37,23 +37,11 @@ export function ArticleSwipe(props: {
           aria-hidden="true"
           data-article-swipe-underlay
           data-cross="center"
-          data-fs="sm"
           data-px="3"
           data-stack="x"
-          {...intents[swipe.intent]}
-          {...ui.Gap.cluster}
+          {...intents[swipe.intent][swipe.phase]}
         >
-          {swipe.intent === ArticleSwipeIntent.read ? (
-            <>
-              <Check data-size="sm" />
-              {t("article.read.cta")}
-            </>
-          ) : (
-            <>
-              {t("article.dismiss.cta")}
-              <X data-size="sm" />
-            </>
-          )}
+          {swipe.intent === ArticleSwipeIntent.read ? <Check data-size="sm" /> : <X data-size="sm" />}
         </div>
       )}
 
