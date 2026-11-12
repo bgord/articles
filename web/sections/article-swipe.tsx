@@ -4,11 +4,23 @@ import { Check, X } from "../icons";
 
 const intents = {
   [ArticleSwipeIntent.read]: {
-    [ArticleSwipePhase.pulling]: { "data-bg": "neutral-900", "data-color": "neutral-500", "data-main": "start" },
-    [ArticleSwipePhase.armed]: { "data-bg": "positive-900", "data-color": "positive-400", "data-main": "start" },
+    [ArticleSwipePhase.pulling]: {
+      "data-bg": "neutral-900",
+      "data-color": "neutral-500",
+      "data-main": "start",
+    },
+    [ArticleSwipePhase.armed]: {
+      "data-bg": "positive-900",
+      "data-color": "positive-400",
+      "data-main": "start",
+    },
   },
   [ArticleSwipeIntent.dismiss]: {
-    [ArticleSwipePhase.pulling]: { "data-bg": "neutral-900", "data-color": "neutral-500", "data-main": "end" },
+    [ArticleSwipePhase.pulling]: {
+      "data-bg": "neutral-900",
+      "data-color": "neutral-500",
+      "data-main": "end",
+    },
     [ArticleSwipePhase.armed]: { "data-bg": "danger-900", "data-color": "danger-400", "data-main": "end" },
   },
 } as const;
@@ -25,20 +37,21 @@ export function ArticleSwipe(props: {
 
   return (
     <div
-      data-article-swipe
       data-grow="1"
       data-minw="0"
       data-position="relative"
       data-stack="x"
+      style={{ touchAction: "pan-y" }}
       {...swipe.handlers}
     >
       {swipe.intent && (
         <div
           aria-hidden="true"
-          data-article-swipe-underlay
           data-cross="center"
+          data-position="absolute"
           data-px="3"
           data-stack="x"
+          style={{ inset: "calc(-1 * var(--spacing-4)) 0" }}
           {...intents[swipe.intent][swipe.phase]}
         >
           {swipe.intent === ArticleSwipeIntent.read ? <Check data-size="sm" /> : <X data-size="sm" />}
@@ -49,8 +62,12 @@ export function ArticleSwipe(props: {
         data-article-swipe-surface={swipe.intent ? "dragging" : "idle"}
         data-grow="1"
         data-minw="0"
+        data-position="relative"
         data-stack="x"
-        style={{ translate: `${swipe.offset}px 0` }}
+        style={{
+          translate: `${swipe.offset}px 0`,
+          ...(swipe.intent && { backgroundColor: "var(--color-canvas)" }),
+        }}
       >
         {props.children}
       </div>

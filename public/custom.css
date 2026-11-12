@@ -186,19 +186,10 @@ a {
   }
 }
 
-[data-article-swipe] {
-  touch-action: pan-y;
-}
-[data-article-swipe-underlay] {
-  position: absolute;
-  inset: calc(-1 * var(--spacing-4)) 0;
-}
 [data-article-swipe-surface] {
-  position: relative;
   transition: translate var(--motion-fast) ease-out;
 }
 [data-article-swipe-surface="dragging"] {
-  background-color: var(--color-canvas);
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
