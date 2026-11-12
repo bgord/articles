@@ -86,6 +86,7 @@ export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => v
   const offset = state.kind === ArticleSwipeStateKind.swiping ? state.offset : 0;
 
   return {
+    kind: state.kind,
     intent: intentOf(offset),
     phase: phaseOf(offset),
     offset,

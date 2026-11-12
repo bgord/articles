@@ -30,6 +30,7 @@ export function ArticleSwipe(props: {
   dismiss: bg.UseMutationReturnType;
   children: React.ReactNode;
 }) {
+  const pending = props.read.isLoading || props.dismiss.isLoading;
   const swipe = useArticleSwipe({
     onRead: () => props.read.mutate(),
     onDismiss: () => props.dismiss.mutate(),
@@ -42,7 +43,7 @@ export function ArticleSwipe(props: {
       data-position="relative"
       data-stack="x"
       style={{ touchAction: "pan-y" }}
-      {...swipe.handlers}
+      {...(pending ? {} : swipe.handlers)}
     >
       {swipe.intent && (
         <div
@@ -59,7 +60,7 @@ export function ArticleSwipe(props: {
       )}
 
       <div
-        data-article-swipe-surface={swipe.intent ? "dragging" : "idle"}
+        data-article-swipe-surface={swipe.kind}
         data-grow="1"
         data-minw="0"
         data-position="relative"

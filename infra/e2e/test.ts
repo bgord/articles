@@ -4,7 +4,7 @@ import { e2eCoverageFixture } from "../../bgord-scripts/e2e-coverage-fixture";
 export const test = base.extend<{
   pageErrors: void;
   coverage: void;
-  swipe: (locator: Locator, distance: number) => Promise<void>;
+  swipe: (locator: Locator, delta: { x?: number; y?: number }) => Promise<void>;
 }>({
   permissions: async ({ browserName }, use) => {
     await use(
@@ -38,7 +38,7 @@ export const test = base.extend<{
   swipe: async ({ page }, use) => {
     const cdp = await page.context().newCDPSession(page);
 
-    await use(async (locator, distance) => {
+    await use(async (locator, delta) => {
       const box = await locator.boundingBox();
 
       if (!box) throw new Error("Swipe target is not visible");
@@ -51,7 +51,7 @@ export const test = base.extend<{
       for (let step = 1; step <= 10; step++) {
         await cdp.send("Input.dispatchTouchEvent", {
           type: "touchMove",
-          touchPoints: [{ x: x + (distance * step) / 10, y }],
+          touchPoints: [{ x: x + ((delta.x ?? 0) * step) / 10, y: y + ((delta.y ?? 0) * step) / 10 }],
         });
       }
 

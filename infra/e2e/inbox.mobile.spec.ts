@@ -45,7 +45,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await swipe(row, 150);
+    await swipe(row, { x: 150 });
 
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
   });
@@ -61,9 +61,23 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await swipe(row, -150);
+    await swipe(row, { x: -150 });
 
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
+  });
+
+  test("keeps the article when the swipe turns into a scroll", async ({ page, swipe }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+
+    await page.goto("/");
+
+    await swipe(row, { x: 20, y: -200 });
+
+    await expect(row).toBeVisible();
+    await expect(page.getByRole("region", { name: "Undo" })).toBeHidden();
   });
 
   test("keeps the article on a short swipe", async ({ page, swipe }) => {
@@ -74,7 +88,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await swipe(row, 50);
+    await swipe(row, { x: 50 });
 
     await expect(row).toBeVisible();
     await expect(page.getByRole("region", { name: "Undo" })).toBeHidden();
@@ -111,7 +125,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await swipe(row, 150);
+    await swipe(row, { x: 150 });
 
     await expect(undo.getByRole("button", { name: "Undo" })).toBeInViewport({ ratio: 1 });
     await expect(undo.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
