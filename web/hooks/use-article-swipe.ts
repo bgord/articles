@@ -48,12 +48,6 @@ export function useArticleSwipe(config: { onRead: () => void; onDismiss: () => v
         stop();
       },
       onPointerCancel: stop,
-      onClickCapture(event: React.MouseEvent<HTMLElement>) {
-        if (!swiped.current) return;
-        swiped.current = false;
-        event.preventDefault();
-        event.stopPropagation();
-      },
     },
   };
 }

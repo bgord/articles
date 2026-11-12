@@ -1,7 +1,11 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Locator } from "@playwright/test";
 import { e2eCoverageFixture } from "../../bgord-scripts/e2e-coverage-fixture";
 
-export const test = base.extend<{ pageErrors: void; coverage: void }>({
+export const test = base.extend<{
+  pageErrors: void;
+  coverage: void;
+  swipe: (locator: Locator, distance: number) => Promise<void>;
+}>({
   permissions: async ({ browserName }, use) => {
     await use(
       { chromium: ["clipboard-read", "clipboard-write"], firefox: [], webkit: ["clipboard-read"] }[
@@ -30,6 +34,29 @@ export const test = base.extend<{ pageErrors: void; coverage: void }>({
     };
 
     await use(page);
+  },
+  swipe: async ({ page }, use) => {
+    const cdp = await page.context().newCDPSession(page);
+
+    await use(async (locator, distance) => {
+      const box = await locator.boundingBox();
+
+      if (!box) throw new Error("Swipe target is not visible");
+
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+
+      for (let step = 1; step <= 10; step++) {
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x + (distance * step) / 10, y }],
+        });
+      }
+
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    });
   },
   pageErrors: [
     async ({ page }, use) => {
