@@ -193,7 +193,7 @@ a {
   transition: none;
 }
 [data-article-swipe-surface="committed"] {
-  transition-duration: var(--motion-medium);
+  transition-duration: var(--motion-slow);
 }
 li:has([data-article-swipe-surface="committed"]) {
   display: grid;
@@ -201,7 +201,7 @@ li:has([data-article-swipe-surface="committed"]) {
   grid-template-columns: 1fr;
   grid-auto-flow: column;
   overflow: clip;
-  animation: article-swipe-collapse var(--motion-medium) ease-out var(--motion-medium) forwards;
+  animation: article-swipe-collapse var(--motion-slow) ease-out var(--motion-slow) forwards;
 }
 li:has([data-article-swipe-surface="committed"]) > * {
   min-height: 0;
