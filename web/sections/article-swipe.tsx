@@ -67,7 +67,10 @@ export function ArticleSwipe(props: {
         data-stack="x"
         style={{
           translate: `${swipe.translate} 0`,
-          ...(swipe.intent && { backgroundColor: "var(--color-canvas)" }),
+          ...(swipe.intent && {
+            backgroundColor: "var(--color-canvas)",
+            boxShadow: "0 0 0 var(--spacing-4) var(--color-canvas)",
+          }),
         }}
       >
         {props.children}

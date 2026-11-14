@@ -27,7 +27,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   const { variant, ...article } = props;
   const t = bg.useTranslations();
 
-  const expanded = bg.useToggle({ name: "article-description" });
+  const expanded = bg.useToggle({ name: `article-expanded-${article.id}` });
   const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
