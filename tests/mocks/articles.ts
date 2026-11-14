@@ -7,14 +7,7 @@ import * as Sources from "+sources";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
 import { SourceIconPath } from "+infra/adapters/sources/source-icon-path";
 import { userId } from "./auth";
-import {
-  actionAvailable,
-  actionUnavailable,
-  commit,
-  correlationId,
-  expectAnyId,
-  T0,
-} from "./shared";
+import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
 import { sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
@@ -200,7 +193,6 @@ const articleListItem = {
 
 export const articleUnreadListItem = {
   ...articleListItem,
-  updatedAt: T0.ms,
   actions: { sourceAdd: actionAvailable, newspaperAdd: actionAvailable },
 } satisfies Articles.Queries.ArticleUnreadListItem<ArticleListSource>;
 
@@ -273,7 +265,7 @@ export const articleArchiveCursor = v.parse(Articles.VO.ArticleArchiveCursor, {
 });
 
 export const articleUnreadCursor = v.parse(Articles.VO.ArticleUnreadCursor, {
-  updatedAt: T0.ms,
+  createdAt: T0.ms,
   id: articleId,
 });
 

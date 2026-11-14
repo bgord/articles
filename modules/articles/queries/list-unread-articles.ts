@@ -18,7 +18,6 @@ export type ArticleListItem<Source> = {
 };
 
 export type ArticleUnreadListItem<Source> = ArticleListItem<Source> & {
-  updatedAt: tools.TimestampValueType;
   actions: { sourceAdd: bg.ActionState; newspaperAdd: bg.ActionState };
 };
 
