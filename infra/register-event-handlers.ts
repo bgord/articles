@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { languages } from "+languages";
 import * as Newspapers from "+newspapers";
@@ -24,10 +23,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
   });
   new Notifications.Policies.UnreadReminderScheduler({
-    ...deps,
-    UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
-  });
-  new Articles.Policies.ArticleResurfaceScheduler({
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
   });

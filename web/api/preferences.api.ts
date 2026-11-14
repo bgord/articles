@@ -1,6 +1,4 @@
 import * as bg from "@bgord/ui";
-import type { ArticleResurfacingType } from "../../modules/preferences/value-objects/article-resurfacing";
-import { ArticleResurfacingDefault } from "../../modules/preferences/value-objects/article-resurfacing.validation";
 import type { NewspaperDeliveryEmailType } from "../../modules/preferences/value-objects/newspaper-delivery-email";
 import type { UnreadReminderType } from "../../modules/preferences/value-objects/unread-reminder";
 import { UnreadReminderDefault } from "../../modules/preferences/value-objects/unread-reminder.validation";
@@ -9,7 +7,6 @@ import { WeeklySummaryDefault } from "../../modules/preferences/value-objects/we
 
 type WeeklySummaryResponse = { weeklySummary: WeeklySummaryType };
 type UnreadReminderResponse = { unreadReminder: UnreadReminderType };
-type ArticleResurfacingResponse = { articleResurfacing: ArticleResurfacingType };
 type NewspaperDeliveryEmailResponse = { newspaperDeliveryEmail: NewspaperDeliveryEmailType | null };
 
 export class Preferences {
@@ -23,16 +20,6 @@ export class Preferences {
     return bg.ApiClient.json<UnreadReminderResponse>("/api/preferences/unread-reminder/get", request, {
       unreadReminder: UnreadReminderDefault,
     });
-  }
-
-  static async getArticleResurfacing(request: Request | null): Promise<ArticleResurfacingResponse> {
-    return bg.ApiClient.json<ArticleResurfacingResponse>(
-      "/api/preferences/article-resurfacing/get",
-      request,
-      {
-        articleResurfacing: ArticleResurfacingDefault,
-      },
-    );
   }
 
   static async getNewspaperDeliveryEmail(request: Request | null): Promise<NewspaperDeliveryEmailResponse> {

@@ -7,6 +7,5 @@ export * from "./get-favorite-article-count";
 export * from "./get-unread-article-count";
 export * from "./list-archived-articles";
 export * from "./list-article-host-blacklist";
-export * from "./list-article-resurface-candidates";
 export * from "./list-article-title-blacklist";
 export * from "./list-unread-articles";

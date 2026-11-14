@@ -1,4 +1,3 @@
-import { ArticleResurfacingPreference } from "./article-resurfacing";
 import { NewspaperDeliveryEmailPreference } from "./newspaper-delivery-email";
 import { UnreadReminderPreference } from "./unread-reminder";
 import { WeeklySummaryPreference } from "./weekly-summary";
@@ -7,7 +6,6 @@ import { WeeklySummaryPreference } from "./weekly-summary";
 export const PreferenceDefinitions = [
   WeeklySummaryPreference,
   UnreadReminderPreference,
-  ArticleResurfacingPreference,
   NewspaperDeliveryEmailPreference,
 ];
 // Stryker restore ArrayDeclaration

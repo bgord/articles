@@ -89,7 +89,6 @@ export const userPreferences = sqliteTable(
         "language",
         "weekly_summary",
         "unread_reminder",
-        "article_resurfacing",
         "newspaper_delivery_email",
       ],
     }).notNull(),

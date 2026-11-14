@@ -2,7 +2,6 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";
-import { createArticleResurfaceSelection } from "./article-resurface-selection.strategy";
 import { GetArticleContentQuery } from "./get-article-content.adapter";
 import { GetArticleFactsQuery } from "./get-article-facts.adapter";
 import { GetArticleHostBlacklistHostCountQuery } from "./get-article-host-blacklist-host-count.adapter";
@@ -12,7 +11,6 @@ import { GetFavoriteArticleCountQuery } from "./get-favorite-article-count.adapt
 import { GetUnreadArticleCountQuery } from "./get-unread-article-count.adapter";
 import { ListArchivedArticlesQuery } from "./list-archived-articles.adapter";
 import { ListArticleHostBlacklistQuery } from "./list-article-host-blacklist.adapter";
-import { ListArticleResurfaceCandidatesQuery } from "./list-article-resurface-candidates.adapter";
 import { ListArticleTitleBlacklistQuery } from "./list-article-title-blacklist.adapter";
 import { createListUnreadArticlesQuery } from "./list-unread-articles.adapter";
 import { createMetatagsScraper } from "./metatags-scraper.adapter";
@@ -36,8 +34,6 @@ export function createArticlesAdapters(Env: EnvironmentResultType, deps: Depende
     GetUnreadArticleCountQuery,
     ListArchivedArticlesQuery,
     ListArticleHostBlacklistQuery,
-    ListArticleResurfaceCandidatesQuery,
-    ArticleResurfaceSelection: createArticleResurfaceSelection(Env),
     ListArticleTitleBlacklistQuery,
     ListUnreadArticlesQuery: createListUnreadArticlesQuery(deps),
     MetatagsScraper: createMetatagsScraper(Env, deps),

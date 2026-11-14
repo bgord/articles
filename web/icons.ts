@@ -21,7 +21,6 @@ export { default as Eye } from "lucide-react/icons/eye";
 export { default as FishingHook } from "lucide-react/icons/fishing-hook";
 export { default as Gem } from "lucide-react/icons/gem";
 export { default as Globe } from "lucide-react/icons/globe";
-export { default as History } from "lucide-react/icons/history";
 export { default as Hourglass } from "lucide-react/icons/hourglass";
 export { default as House } from "lucide-react/icons/house";
 export { default as Inbox } from "lucide-react/icons/inbox";

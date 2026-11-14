@@ -102,14 +102,12 @@ export const profileRoute = createRoute({
     const [
       { weeklySummary },
       { unreadReminder },
-      { articleResurfacing },
       { newspaperDeliveryEmail },
       titleBlacklist,
       hostBlacklist,
     ] = await Promise.all([
       Preferences.getWeeklySummary(context.request),
       Preferences.getUnreadReminder(context.request),
-      Preferences.getArticleResurfacing(context.request),
       Preferences.getNewspaperDeliveryEmail(context.request),
       Articles.listTitleBlacklist(context.request),
       Articles.listHostBlacklist(context.request),
@@ -118,7 +116,6 @@ export const profileRoute = createRoute({
     return {
       weeklySummary,
       unreadReminder,
-      articleResurfacing,
       newspaperDeliveryEmail,
       titleBlacklist,
       hostBlacklist,

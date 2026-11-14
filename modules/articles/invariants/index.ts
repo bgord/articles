@@ -9,7 +9,6 @@ export * from "./article-is-favorite";
 export * from "./article-is-not-favorite";
 export * from "./article-is-restorable";
 export * from "./article-is-unread";
-export * from "./article-resurface-schedule";
 export * from "./article-title-blacklist-token-exists";
 export * from "./article-title-blacklist-token-is-unique";
 export * from "./article-title-not-blacklisted";
