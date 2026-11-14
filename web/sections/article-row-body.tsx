@@ -9,7 +9,7 @@ import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleSource } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
-import { ArticleTitle } from "./article-title";
+import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
 export enum ArticleRowBodyVariant {
   interactive = "interactive",
@@ -27,6 +27,7 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
   const { variant, ...article } = props;
   const t = bg.useTranslations();
 
+  const expanded = bg.useToggle({ name: "article-description" });
   const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
@@ -52,12 +53,15 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
         <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
           {!article.title && <ArticleHomepage {...article} />}
 
-          <ArticleTitle {...article} />
+          <ArticleTitle
+            {...article}
+            variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
+          />
 
           {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
         </div>
 
-        {article.description && <ArticleDescription description={article.description} />}
+        {article.description && <ArticleDescription description={article.description} {...expanded} />}
 
         {article.title && (
           <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>

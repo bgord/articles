@@ -313,7 +313,7 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
   });
 
-  test("toggles the full description of an article", async ({ page }) => {
+  test("toggles the full title and description of an article", async ({ page }) => {
     const row = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",
       exact: true,
@@ -323,21 +323,28 @@ test.describe("Inbox - procrastinator", () => {
       exact: true,
     });
     const clamp = description.locator('[data-transform="line-clamp"]');
+    const title = row.getByRole("link", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
 
     await page.goto("/");
 
     await expect(description).toHaveAttribute("aria-expanded", "false");
     await expect(clamp).toHaveCount(1);
+    await expect(title).toHaveAttribute("data-transform", "line-clamp");
 
     await description.click();
 
     await expect(description).toHaveAttribute("aria-expanded", "true");
     await expect(clamp).toHaveCount(0);
+    await expect(title).not.toHaveAttribute("data-transform");
 
     await description.click();
 
     await expect(description).toHaveAttribute("aria-expanded", "false");
     await expect(clamp).toHaveCount(1);
+    await expect(title).toHaveAttribute("data-transform", "line-clamp");
   });
 
   test("shows an article without metadata", async ({ page }) => {

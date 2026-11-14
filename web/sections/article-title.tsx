@@ -8,11 +8,13 @@ import { ArticleOpenLink } from "./article-open-link";
 export enum ArticleTitleVariant {
   full = "full",
   compact = "compact",
+  expanded = "expanded",
 }
 
 const variants = {
   [ArticleTitleVariant.full]: { "data-transform": "line-clamp" },
   [ArticleTitleVariant.compact]: { "data-fs": "sm", "data-transform": "truncate" },
+  [ArticleTitleVariant.expanded]: {},
 } as const;
 
 export function ArticleTitle(props: ArticleListItem<ArticleListSource> & { variant?: ArticleTitleVariant }) {
