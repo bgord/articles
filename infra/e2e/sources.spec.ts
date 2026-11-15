@@ -97,18 +97,18 @@ test.describe("Sources - empty", () => {
 test.describe("Sources - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
-  test("lists the sources by the lowest quality first", async ({ page }) => {
+  test("lists the failing sources first, then by the lowest quality", async ({ page }) => {
     await page.goto("/sources");
 
     await expect(page.getByRole("combobox", { name: "Sort" })).toHaveValue("quality_lowest");
     await expect(page.getByRole("heading", { level: 1, name: "Sources 7", exact: true })).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
+      /danluu\.com/,
       /theverge\.com/,
       /example-company-with-a-very-long-domain-name\.com/,
       /lobste\.rs/,
       /simonwillison\.net/,
       /jvns\.ca/,
-      /danluu\.com/,
       /overreacted\.io/,
     ]);
   });
