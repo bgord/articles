@@ -11,13 +11,15 @@ export function Sources() {
 
   return (
     <ui.Main>
-      <h1 data-cross="center" data-stack="x">
-        {t("source.list.header")}
+      <div data-cross="center" data-main="between" data-stack="x" {...ui.Gap.cluster}>
+        <h1 data-cross="center" data-stack="x">
+          {t("source.list.header")}
 
-        {sources.data.length > 0 && <ui.HeadingCount count={sources.data.length} />}
-      </h1>
+          {sources.data.length > 0 && <ui.HeadingCount count={sources.data.length} />}
+        </h1>
 
-      <SourceAdd />
+        <SourceAdd />
+      </div>
 
       <SourcesEmpty />
 

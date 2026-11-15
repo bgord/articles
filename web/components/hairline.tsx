@@ -1,26 +1,9 @@
 const tones = { soft: "alpha-soft", subtle: "alpha-subtle" } as const;
 
-type HairlineProps = { tone?: keyof typeof tones; first?: boolean; last?: boolean };
+export function HairlineRow(props: React.JSX.IntrinsicElements["li"] & { tone?: keyof typeof tones }) {
+  const { tone = "soft", ...rest } = props;
 
-function hairline(props: HairlineProps) {
-  const { tone = "soft", first } = props;
-
-  if (first) return {};
-
-  return { "data-bct": tones[tone], "data-bst": "solid", "data-bwt": "hairline" } as const;
-}
-
-function edges(props: HairlineProps) {
-  return {
-    ...(props.first ? { "data-pt": "0" as const } : {}),
-    ...(props.last ? { "data-pb": "0" as const } : {}),
-  };
-}
-
-export function HairlineRow(props: React.JSX.IntrinsicElements["li"] & HairlineProps) {
-  const { tone, first, last, ...rest } = props;
-
-  return <li {...hairline({ tone, first })} {...rest} {...edges({ first, last })} />;
+  return <li data-bct={tones[tone]} data-bst="solid" data-bwt="hairline" {...rest} />;
 }
 
 export function HairlineList(props: React.JSX.IntrinsicElements["ul"]) {

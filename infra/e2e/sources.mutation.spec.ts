@@ -7,11 +7,13 @@ test.describe("Sources - empty-mutation", () => {
 
   test("adds the first source", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "https://example.com/feed.xml", exact: true });
+    const dialog = page.getByRole("dialog", { name: "Add source" });
 
     await page.goto("/sources");
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page).toHaveTitle("example.com - Articles");
     await expect(
@@ -26,10 +28,13 @@ test.describe("Sources - empty-mutation", () => {
   });
 
   test("rejects adding the same source again", async ({ page }) => {
-    await page.goto("/sources");
+    const dialog = page.getByRole("dialog", { name: "Add source" });
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await page.goto("/sources");
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
+
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page.getByText("Source already added", { exact: true })).toBeVisible();
 

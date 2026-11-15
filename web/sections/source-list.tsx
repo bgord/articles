@@ -46,8 +46,8 @@ export function SourceList() {
       <SourceListFilters />
 
       <ul data-stack="y">
-        {matching.map((source, index) => (
-          <SourceRow first={index === 0} key={source.id} {...source} />
+        {matching.map((source) => (
+          <SourceRow key={source.id} {...source} />
         ))}
       </ul>
     </div>

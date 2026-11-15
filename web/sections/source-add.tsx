@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import { Form } from "../../app/services/source-add-form";
 import * as ui from "../components";
@@ -16,15 +16,10 @@ export function SourceAdd() {
   const t = bg.useTranslations();
   const navigate = sourcesRoute.useNavigate();
 
-  const input = useRef<HTMLInputElement>(null);
-  const url = bg.useTextField(Form.url.field);
+  const sourceAdd = bg.useToggle({ name: "source-add" });
 
-  bg.useShortcuts({
-    [ShortcutDefinitions.FocusSourceAdd.trigger]: (event) => {
-      event.preventDefault();
-      input.current?.focus();
-    },
-  });
+  const url = bg.useTextField(Form.url.field);
+  const input = useRef<HTMLInputElement>(null);
 
   const mutation = bg.useMutation({
     perform: async () => {
@@ -44,44 +39,82 @@ export function SourceAdd() {
     },
   });
 
+  const open = bg.exec([url.clear, mutation.reset, sourceAdd.enable]);
+
+  useEffect(() => {
+    if (sourceAdd.on) input.current?.focus();
+  }, [sourceAdd.on]);
+
+  bg.useShortcuts({
+    [ShortcutDefinitions.FocusSourceAdd.trigger]: (event) => {
+      event.preventDefault();
+      open();
+    },
+  });
+
   return (
-    <form aria-busy={mutation.isLoading} data-stack="y" onSubmit={mutation.handleSubmit} {...ui.Gap.cluster}>
-      <div data-stack="x" {...ui.Gap.cluster} data-md-gap="1">
-        <input
-          aria-label={t("source.add.url.label")}
-          className="c-input"
-          data-grow="1"
-          data-minw="0"
-          maxLength={Form.url.pattern.max}
-          placeholder={t("source.add.url.placeholder")}
-          ref={input}
-          required
-          type="url"
-          {...bg.Autocomplete.off}
-          {...url.input.props}
-        />
+    <>
+      <button
+        className="c-button"
+        data-shrink="0"
+        data-variant="ghost"
+        onClick={open}
+        type="button"
+        {...sourceAdd.props.controller}
+      >
+        <Plus data-size="sm" />
+        {t("source.add.cta")}
+      </button>
 
-        <button
-          className="c-button"
-          data-variant="primary"
-          disabled={url.empty || mutation.isLoading}
-          type="submit"
+      <ui.Dialog {...sourceAdd}>
+        <ui.DialogHeader>{t("source.add.header")}</ui.DialogHeader>
+
+        <ui.DialogBody>
+          <ui.DialogInfo>{t("source.add.info")}</ui.DialogInfo>
+        </ui.DialogBody>
+
+        <form
+          aria-busy={mutation.isLoading}
+          data-stack="y"
+          onSubmit={mutation.handleSubmit}
+          {...ui.Gap.stack}
         >
-          <Plus data-size="sm" />
-          {t("source.add.submit.cta")}
-        </button>
+          <div data-stack="y" {...ui.Gap.field}>
+            <label {...url.label.props}>{t("source.add.url.label")}</label>
+            <input
+              className="c-input"
+              maxLength={Form.url.pattern.max}
+              placeholder={t("source.add.url.placeholder")}
+              ref={input}
+              required
+              type="url"
+              {...bg.Autocomplete.off}
+              {...url.input.props}
+            />
+          </div>
 
-        <ui.ClearButton disabled={url.unchanged} onClick={bg.exec([url.clear, mutation.reset])} />
-      </div>
-
-      {mutation.isError && (
-        <output aria-live="assertive" data-tone="danger">
-          {t(
-            (mutation.error instanceof Error && SourceAddRejections[mutation.error.message]) ||
-              "source.add.error",
+          {mutation.isError && (
+            <ui.DialogError>
+              {t(
+                (mutation.error instanceof Error && SourceAddRejections[mutation.error.message]) ||
+                  "source.add.error",
+              )}
+            </ui.DialogError>
           )}
-        </output>
-      )}
-    </form>
+
+          <ui.DialogFooter disabled={mutation.isLoading} onCancel={sourceAdd.disable}>
+            <button
+              className="c-button"
+              data-variant="primary"
+              disabled={url.empty || mutation.isLoading}
+              type="submit"
+            >
+              <Plus data-size="sm" />
+              {t("source.add.submit.cta")}
+            </button>
+          </ui.DialogFooter>
+        </form>
+      </ui.Dialog>
+    </>
   );
 }

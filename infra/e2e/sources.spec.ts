@@ -17,21 +17,27 @@ test.describe("Sources - empty", () => {
   });
 
   test("disables adding a source until the feed url is typed", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add source" });
+
     await page.goto("/sources");
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
 
-    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+    await expect(dialog.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
 
-    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
+    await expect(dialog.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
   });
 
   test("rejects an invalid feed url", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add source" });
+
     await page.goto("/sources");
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("not-a-url");
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("not-a-url");
 
-    await expect(page.getByRole("textbox", { name: "Feed URL" }).and(page.locator(":invalid"))).toHaveCount(
+    await expect(dialog.getByRole("textbox", { name: "Feed URL" }).and(page.locator(":invalid"))).toHaveCount(
       1,
     );
 
@@ -41,25 +47,50 @@ test.describe("Sources - empty", () => {
   });
 
   test("rejects adding a url without a feed", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add source" });
+
     await page.goto("/sources");
     await page.route("**/api/sources/add", (route) =>
       route.fulfill({ status: 400, json: { message: "source.url.unresolvable" } }),
     );
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com");
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page.getByText("No feed found at this URL", { exact: true })).toBeVisible();
   });
 
   test("shows an error when the source cannot be added", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add source" });
+
     await page.goto("/sources");
     await page.route("**/api/sources/add", (route) => route.fulfill({ status: 500 }));
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page.getByText("Could not add the source", { exact: true })).toBeVisible();
+  });
+
+  test("clears the add source dialog when cancelled and reopened", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add source" });
+
+    await page.goto("/sources");
+    await page.route("**/api/sources/add", (route) => route.fulfill({ status: 500 }));
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://example.com/feed.xml");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
+
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(dialog).toBeHidden();
+
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(dialog.getByRole("textbox", { name: "Feed URL" })).toHaveValue("");
+    await expect(dialog.getByText("Could not add the source", { exact: true })).toBeHidden();
   });
 });
 
@@ -331,10 +362,13 @@ test.describe("Sources - reader", () => {
   });
 
   test("rejects adding an already added source", async ({ page }) => {
-    await page.goto("/sources");
+    const dialog = page.getByRole("dialog", { name: "Add source" });
 
-    await page.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await page.goto("/sources");
+    await page.getByRole("main").getByRole("button", { name: "Add", exact: true }).click();
+
+    await dialog.getByRole("textbox", { name: "Feed URL" }).fill("https://lobste.rs/rss");
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page.getByText("Source already added", { exact: true })).toBeVisible();
 

@@ -10,7 +10,7 @@ import { SourceRemove } from "./source-remove";
 import { SourceRingQuality } from "./source-ring-quality";
 import { SourceUrl } from "./source-url";
 
-export function SourceRow(props: SourceListItem & { first: boolean }) {
+export function SourceRow(props: SourceListItem) {
   const cadenceTitle = useSourceCadenceTitle(props.cadence);
 
   return (
@@ -19,7 +19,6 @@ export function SourceRow(props: SourceListItem & { first: boolean }) {
       data-cross="center"
       data-fs="sm"
       data-stack="x"
-      first={props.first}
       tone="subtle"
       {...ui.Spacing.row}
     >
