@@ -4,8 +4,6 @@ import { RefreshCw } from "../icons";
 export function PullToRefresh(props: { onRefresh: () => Promise<unknown>; children: React.ReactNode }) {
   const pull = usePullToRefresh(props.onRefresh);
 
-  const distance = "distance" in pull.state ? pull.state.distance : 0;
-
   return (
     <div {...pull.handlers}>
       <div
@@ -15,9 +13,9 @@ export function PullToRefresh(props: { onRefresh: () => Promise<unknown>; childr
         data-main="center"
         data-overflow="hidden"
         data-stack="x"
-        style={{ height: pull.state.kind === PullToRefreshStateKind.refreshing ? 64 : distance }}
+        style={{ height: pull.state.distance }}
       >
-        <RefreshCw data-size="sm" style={{ rotate: `${distance * 4}deg` }} />
+        <RefreshCw data-size="sm" style={{ rotate: `${pull.state.distance * 4}deg` }} />
       </div>
 
       {props.children}

@@ -8,15 +8,12 @@ export enum PullToRefreshStateKind {
 }
 
 type PullToRefreshState =
-  | { kind: PullToRefreshStateKind.idle }
+  | { kind: PullToRefreshStateKind.idle; distance: 0 }
   | { kind: PullToRefreshStateKind.pulling | PullToRefreshStateKind.armed; start: number; distance: number }
-  | { kind: PullToRefreshStateKind.refreshing };
+  | { kind: PullToRefreshStateKind.refreshing; distance: number };
 
 type PullToRefreshEvent =
-  | { type: "press"; y: number }
-  | { type: "move"; y: number }
-  | { type: "release" }
-  | { type: "settle" };
+  { type: "press"; y: number } | { type: "move"; y: number } | { type: "release" } | { type: "settle" };
 
 function transition(state: PullToRefreshState, event: PullToRefreshEvent): PullToRefreshState {
   switch (state.kind) {
@@ -28,26 +25,26 @@ function transition(state: PullToRefreshState, event: PullToRefreshEvent): PullT
     case PullToRefreshStateKind.pulling:
     case PullToRefreshStateKind.armed: {
       if (event.type === "move") {
-        const distance = Math.max(0, (event.y - state.start) / 2);
+        const distance = Math.min(64, Math.max(0, (event.y - state.start) / 2));
         const kind = distance >= 64 ? PullToRefreshStateKind.armed : PullToRefreshStateKind.pulling;
 
         return { kind, start: state.start, distance };
       }
       if (event.type === "release") {
         return state.kind === PullToRefreshStateKind.armed
-          ? { kind: PullToRefreshStateKind.refreshing }
-          : { kind: PullToRefreshStateKind.idle };
+          ? { kind: PullToRefreshStateKind.refreshing, distance: state.distance }
+          : { kind: PullToRefreshStateKind.idle, distance: 0 };
       }
       return state;
     }
     case PullToRefreshStateKind.refreshing:
-      if (event.type === "settle") return { kind: PullToRefreshStateKind.idle };
+      if (event.type === "settle") return { kind: PullToRefreshStateKind.idle, distance: 0 };
       return state;
   }
 }
 
 export function usePullToRefresh(onRefresh: () => Promise<unknown>) {
-  const [state, send] = useReducer(transition, { kind: PullToRefreshStateKind.idle });
+  const [state, send] = useReducer(transition, { kind: PullToRefreshStateKind.idle, distance: 0 });
 
   return {
     state,
