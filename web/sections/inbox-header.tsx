@@ -14,13 +14,13 @@ export function InboxHeader() {
   return (
     <div data-stack="y" {...ui.Gap.inline}>
       <div data-cross="center" data-stack="x">
-        <h1 data-cross="center" data-stack="x">
+        <h1 data-cross="center" data-grow="1" data-stack="x">
           {t("app.inbox")}
 
           {articles.count > 0 && <ui.HeadingCount count={articles.count} />}
         </h1>
 
-        <InboxRefresh data-ml="auto" />
+        <InboxRefresh data-visible="hover" />
         <NewspaperStart />
       </div>
 
