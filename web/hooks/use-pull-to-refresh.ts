@@ -13,7 +13,11 @@ type PullToRefreshState =
   | { kind: PullToRefreshStateKind.refreshing; distance: number };
 
 type PullToRefreshEvent =
-  { type: "press"; y: number } | { type: "move"; y: number } | { type: "release" } | { type: "settle" };
+  | { type: "press"; y: number }
+  | { type: "move"; y: number }
+  | { type: "release" }
+  | { type: "cancel" }
+  | { type: "settle" };
 
 function transition(state: PullToRefreshState, event: PullToRefreshEvent): PullToRefreshState {
   switch (state.kind) {
@@ -35,6 +39,7 @@ function transition(state: PullToRefreshState, event: PullToRefreshEvent): PullT
           ? { kind: PullToRefreshStateKind.refreshing, distance: state.distance }
           : { kind: PullToRefreshStateKind.idle, distance: 0 };
       }
+      if (event.type === "cancel") return { kind: PullToRefreshStateKind.idle, distance: 0 };
       return state;
     }
     case PullToRefreshStateKind.refreshing:
@@ -62,6 +67,9 @@ export function usePullToRefresh(onRefresh: () => Promise<unknown>) {
         if (state.kind !== PullToRefreshStateKind.armed) return;
 
         await onRefresh().finally(() => send({ type: "settle" }));
+      },
+      onTouchCancel() {
+        send({ type: "cancel" });
       },
     },
   };

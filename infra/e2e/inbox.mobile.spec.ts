@@ -110,6 +110,32 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("region", { name: "Undo" })).toBeHidden();
   });
 
+  test("refreshes the inbox on pull down", async ({ page, swipe }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+  });
+
+  test("keeps the inbox on a short pull", async ({ page, swipe }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 60 });
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+  });
+
   test("reveals the full description on the first tap", async ({ page }) => {
     const row = page.getByRole("listitem", {
       name: "Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
