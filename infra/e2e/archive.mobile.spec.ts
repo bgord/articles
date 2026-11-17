@@ -45,4 +45,15 @@ test.describe("Archive - reader", () => {
       page.getByRole("dialog", { name: "Statistics" }).getByRole("button", { name: "Close" }),
     ).toBeInViewport({ ratio: 1 });
   });
+
+  test("scrolls to the top keeping the filters when tapping the current page", async ({ page }) => {
+    await page.goto("/archive?status=delivered");
+    await page.evaluate(() => window.scrollTo(0, 1000));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
+
+    await expect(page).toHaveURL("/archive?status=delivered");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
 });
