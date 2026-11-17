@@ -22,6 +22,7 @@ export * from "./logout";
 export * from "./main";
 export * from "./menu";
 export * from "./navigation-progress";
+export * from "./pull-to-refresh";
 export * from "./search-input";
 export * from "./select";
 export * from "./source-avatar";

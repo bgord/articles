@@ -28,17 +28,23 @@ export function Inbox() {
   return (
     <NewspaperContext.Provider value={newspaper}>
       <ArticleUndoContext.Provider value={undo}>
-        <ui.Main>
-          <InboxHeader />
+        <ui.PullToRefresh
+          onRefresh={() =>
+            router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true })
+          }
+        >
+          <ui.Main>
+            <InboxHeader />
 
-          {!newspaper.active && <ArticleAdd />}
+            {!newspaper.active && <ArticleAdd />}
 
-          <InboxEmpty />
+            <InboxEmpty />
 
-          <InboxArticles />
+            <InboxArticles />
 
-          <NewspaperFooter />
-        </ui.Main>
+            <NewspaperFooter />
+          </ui.Main>
+        </ui.PullToRefresh>
       </ArticleUndoContext.Provider>
     </NewspaperContext.Provider>
   );

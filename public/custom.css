@@ -237,3 +237,7 @@ li:has([data-article-swipe-surface="committed"]) > * {
     display: none;
   }
 }
+
+html {
+  overscroll-behavior-y: none;
+}
