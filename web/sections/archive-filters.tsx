@@ -32,14 +32,16 @@ export function ArchiveFilters() {
       <ui.SearchInput
         aria-label={t("archive.search.label")}
         name={ArticleArchiveFiltersForm.Form.query.field.name}
-        onChange={(event) =>
+        onChange={(event) => {
+          const value = event.currentTarget.value || undefined;
+
           navigate({
             replace: true,
             resetScroll: false,
-            search: (prev) => ({ ...prev, query: event.currentTarget.value || undefined }),
+            search: (prev) => ({ ...prev, query: value }),
             to: "/archive",
-          })
-        }
+          });
+        }}
         placeholder={t("archive.search.placeholder")}
         ref={searchInput}
         value={query ?? ""}
