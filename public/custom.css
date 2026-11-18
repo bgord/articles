@@ -162,30 +162,6 @@ a {
   pointer-events: auto;
 }
 
-@media (hover: none) {
-  [data-hover-bg]:hover {
-    background-color: transparent;
-  }
-  [data-color="neutral-200"][data-hover-color]:hover {
-    color: var(--color-neutral-200);
-  }
-  [data-color="neutral-300"][data-hover-color]:hover {
-    color: var(--color-neutral-300);
-  }
-  [data-color="neutral-400"][data-hover-color]:hover {
-    color: var(--color-neutral-400);
-  }
-  [data-color="neutral-500"][data-hover-color]:hover {
-    color: var(--color-neutral-500);
-  }
-  [data-color="neutral-600"][data-hover-color]:hover {
-    color: var(--color-neutral-600);
-  }
-  [data-color="danger-400"][data-hover-color]:hover {
-    color: var(--color-danger-400);
-  }
-}
-
 [data-article-swipe-surface] {
   transition: translate var(--motion-fast) ease-out;
 }
