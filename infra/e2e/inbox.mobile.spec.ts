@@ -1,4 +1,4 @@
-// cSpell:ignore upcasting internetdisconnected
+// cSpell:ignore upcasting internetdisconnected requestfailed
 import { expect, test } from "./test";
 
 test.describe("Inbox - procrastinator", () => {
@@ -121,6 +121,18 @@ test.describe("Inbox - procrastinator", () => {
     await page.getByRole("button", { name: "Try again", exact: true }).tap();
 
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+  });
+
+  test("keeps the page error when the retry fails offline", async ({ page, swipe }) => {
+    await page.goto("/");
+    await page.route("**/api/**", (route) => route.abort("internetdisconnected"));
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+    const retry = page.waitForEvent("requestfailed");
+
+    await page.getByRole("button", { name: "Try again", exact: true }).tap();
+    await retry;
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Could not load this page");
   });
 
   test("keeps the inbox on a short pull", async ({ page, swipe }) => {

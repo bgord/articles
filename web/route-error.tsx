@@ -21,7 +21,7 @@ export function RouteError() {
             className="c-button"
             data-mt="4"
             data-variant="secondary"
-            onClick={() => router.invalidate()}
+            onClick={() => router.invalidate({ filter: (match) => match.status === "error" })}
             type="button"
           >
             <RefreshCw data-size="sm" />
