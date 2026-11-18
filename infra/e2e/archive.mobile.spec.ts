@@ -1,4 +1,3 @@
-// cSpell:ignore theverge
 import { expect, test } from "./test";
 
 test.describe("Archive - reader", () => {

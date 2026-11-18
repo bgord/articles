@@ -1,4 +1,3 @@
-// cSpell:ignore metatags
 import type * as tools from "@bgord/tools";
 import type * as VO from "+articles/value-objects";
 

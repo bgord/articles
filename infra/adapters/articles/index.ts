@@ -1,4 +1,3 @@
-// cSpell:ignore metatags
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
 import type { EnvironmentResultType } from "+infra/env";

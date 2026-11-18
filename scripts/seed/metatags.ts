@@ -1,4 +1,3 @@
-// cSpell:ignore metatags
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";

@@ -1,4 +1,3 @@
-// cSpell:ignore linkedom
 import * as bg from "@bgord/bun";
 import type * as Sources from "+sources";
 import type { EnvironmentResultType } from "+infra/env";

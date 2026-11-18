@@ -1,4 +1,3 @@
-// cSpell:ignore clickbaits
 import type * as Articles from "+articles";
 import type * as VO from "+assessments/value-objects";
 import { InterestBand } from "./interest-band";

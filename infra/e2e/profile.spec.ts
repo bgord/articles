@@ -1,4 +1,3 @@
-// cSpell:ignore nytimes Profil Język Tygodniowe podsumowanie Przypomnienie nieprzeczytanych dostawy gazet delet Zapisz Anuluj
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 

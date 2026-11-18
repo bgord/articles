@@ -1,4 +1,3 @@
-// cSpell:ignore unscored
 import { describe, expect, test } from "bun:test";
 import * as Assessments from "+assessments";
 import * as mocks from "./mocks";

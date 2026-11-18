@@ -1,4 +1,3 @@
-// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import type { EnvironmentResultType } from "+infra/env";
 import { createArticleClickbaitRepository } from "./article-clickbait-repository.adapter";

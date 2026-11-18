@@ -1,4 +1,3 @@
-// cSpell:ignore unscored
 import * as VO from "+assessments/value-objects";
 
 export class InterestBand {

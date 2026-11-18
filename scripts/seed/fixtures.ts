@@ -1,4 +1,3 @@
-/* cSpell:disable */
 import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
 
 const MINUTE = 60_000;

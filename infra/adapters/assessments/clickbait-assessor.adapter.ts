@@ -1,4 +1,3 @@
-// cSpell:ignore groq
 import * as bg from "@bgord/bun";
 import type * as Assessments from "+assessments";
 import type { EnvironmentResultType } from "+infra/env";

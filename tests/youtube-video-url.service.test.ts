@@ -1,4 +1,3 @@
-// cSpell:ignore youtu
 import { describe, expect, test } from "bun:test";
 import { YoutubeVideoUrl } from "+infra/adapters/articles/youtube-video-url";
 import * as mocks from "./mocks";

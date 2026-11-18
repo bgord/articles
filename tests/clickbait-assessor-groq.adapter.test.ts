@@ -1,4 +1,3 @@
-// cSpell:ignore groq
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { ClickbaitAssessorGroqAdapter } from "+infra/adapters/assessments/clickbait-assessor-groq.adapter";

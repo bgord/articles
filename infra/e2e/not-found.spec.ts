@@ -1,4 +1,3 @@
-// cSpell:ignore jvns
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 

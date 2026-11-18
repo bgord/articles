@@ -1,4 +1,3 @@
-// cSpell:ignore metatags
 import * as Articles from "+articles";
 
 type Dependencies = { inner: ReadonlyArray<Articles.Ports.MetatagsScraperPort> };

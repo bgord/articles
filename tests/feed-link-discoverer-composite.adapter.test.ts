@@ -1,4 +1,3 @@
-// cSpell:ignore linkedom
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { FeedLinkDiscovererCompositeAdapter } from "+infra/adapters/sources/feed-link-discoverer-composite.adapter";

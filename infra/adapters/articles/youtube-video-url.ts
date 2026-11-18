@@ -1,4 +1,3 @@
-// cSpell:ignore youtu
 import type * as Articles from "+articles";
 
 export class YoutubeVideoUrl {

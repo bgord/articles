@@ -1,4 +1,3 @@
-// cSpell:ignore linkedom
 import type * as bg from "@bgord/bun";
 import { parseHTML } from "linkedom";
 import type * as Sources from "+sources";

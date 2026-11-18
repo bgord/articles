@@ -1,4 +1,3 @@
-// cSpell:ignore simonwillison jvns theverge danluu xxcancel
 import { expect, test } from "./test";
 
 test.describe("Inbox - procrastinator-mutation", () => {

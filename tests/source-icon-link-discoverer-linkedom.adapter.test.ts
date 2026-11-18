@@ -1,4 +1,3 @@
-// cSpell:ignore linkedom
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import { SourceIconLinkDiscovererLinkedomAdapter } from "+infra/adapters/sources/source-icon-link-discoverer-linkedom.adapter";

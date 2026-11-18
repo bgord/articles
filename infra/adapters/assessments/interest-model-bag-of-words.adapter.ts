@@ -1,4 +1,3 @@
-// cSpell:ignore adagrad
 import { Database } from "bun:sqlite";
 import * as bg from "@bgord/bun";
 import * as v from "valibot";

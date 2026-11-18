@@ -1,4 +1,3 @@
-/* cSpell:disable */
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 
@@ -128,7 +127,9 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.silent.id}`);
 
     await expect(page.getByRole("alert")).toContainText("Feed failing since");
-    await expect(page.getByRole("alert").getByText("timeout.cancellable.exceeded", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("alert").getByText("timeout.cancellable.exceeded", { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("You never keep articles from this source", { exact: true })).toBeHidden();
     await expect(page.getByRole("img", { name: "Feed failing", exact: true })).toBeVisible();
   });

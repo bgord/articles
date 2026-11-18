@@ -1,4 +1,3 @@
-// cSpell:ignore xxcancel
 import * as v from "valibot";
 import type { ArticleUrl } from "../value-objects/article-url";
 import { ArticleUrlValue, type ArticleUrlValueType } from "../value-objects/article-url-value";

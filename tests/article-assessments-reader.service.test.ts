@@ -1,4 +1,3 @@
-// cSpell:ignore unscored clickbaits
 import { describe, expect, spyOn, test } from "bun:test";
 import * as Assessments from "+assessments";
 import { bootstrap } from "+infra/bootstrap";

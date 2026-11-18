@@ -1,4 +1,3 @@
-// cSpell:ignore metatags oembed
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Articles from "+articles";

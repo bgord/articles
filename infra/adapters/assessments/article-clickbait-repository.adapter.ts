@@ -1,4 +1,3 @@
-// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import type * as Assessments from "+assessments";
 import { db } from "+infra/db";

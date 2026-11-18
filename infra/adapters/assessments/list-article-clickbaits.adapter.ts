@@ -1,4 +1,3 @@
-// cSpell:ignore clickbaits
 import { and, eq, inArray } from "drizzle-orm";
 import type * as Articles from "+articles";
 import type * as Assessments from "+assessments";

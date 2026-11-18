@@ -1,4 +1,3 @@
-// cSpell:ignore clickbaits
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, desc, eq, type SQL, sql } from "drizzle-orm";

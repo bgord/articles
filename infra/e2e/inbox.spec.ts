@@ -1,4 +1,3 @@
-// cSpell:ignore simonwillison jvns theverge martinfowler danluu lobste overreacted kasia nowak unscored pgvector nytimes
 import * as fixtures from "../../scripts/seed/fixtures";
 import { expect, test } from "./test";
 

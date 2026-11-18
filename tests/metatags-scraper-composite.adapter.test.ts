@@ -1,4 +1,3 @@
-// cSpell:ignore Oembed linkedom
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";

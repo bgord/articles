@@ -1,4 +1,3 @@
-// cSpell:ignore unscored
 import { InterestBandEnum } from "../../modules/assessments/value-objects/interest-band";
 
 export const InterestRail = {
