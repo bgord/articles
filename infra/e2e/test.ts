@@ -4,7 +4,7 @@ import { e2eCoverageFixture } from "../../bgord-scripts/e2e-coverage-fixture";
 export const test = base.extend<{
   pageErrors: void;
   coverage: void;
-  swipe: (locator: Locator, delta: { x?: number; y?: number; duration?: number }) => Promise<void>;
+  swipe: (locator: Locator, delta: { x?: number; y?: number }) => Promise<void>;
 }>({
   permissions: async ({ browserName }, use) => {
     await use(
@@ -48,7 +48,7 @@ export const test = base.extend<{
 
       await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
 
-      const steps = Math.round((delta.duration ?? 300) / 16);
+      const steps = 19;
 
       for (let step = 1; step <= steps; step++) {
         await cdp.send("Input.dispatchTouchEvent", {

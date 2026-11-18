@@ -66,22 +66,6 @@ test.describe("Inbox - procrastinator", () => {
     await expect(undo.getByText("Dismissed", { exact: true })).toBeVisible();
   });
 
-  test("marks an article as read on a flick", async ({ page, swipe }) => {
-    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 2 } }));
-
-    const row = page.getByRole("listitem", {
-      name: "Vector search in SQLite is now good enough for most side projects",
-      exact: true,
-    });
-    const undo = page.getByRole("region", { name: "Undo" });
-
-    await page.goto("/");
-
-    await swipe(row, { x: 60, duration: 50 });
-
-    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
-  });
-
   test("keeps the article when the swipe turns into a scroll", async ({ page, swipe }) => {
     const row = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",

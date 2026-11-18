@@ -1,14 +1,14 @@
-import { PullToRefreshStateKind, usePullToRefresh } from "../hooks/use-pull-to-refresh";
+import * as bg from "@bgord/ui";
 import { RefreshCw } from "../icons";
 
 export function PullToRefresh(props: { onRefresh: () => Promise<unknown>; children: React.ReactNode }) {
-  const pull = usePullToRefresh(props.onRefresh);
+  const pull = bg.usePullToRefresh({ onRefresh: props.onRefresh });
 
   return (
     <div {...pull.handlers}>
       <div
         aria-hidden="true"
-        data-color={pull.state.kind === PullToRefreshStateKind.armed ? "brand-400" : "neutral-500"}
+        data-color={pull.state.kind === bg.PullToRefreshStateKind.armed ? "brand-400" : "neutral-500"}
         data-cross="end"
         data-main="center"
         data-overflow="hidden"

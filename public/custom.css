@@ -189,7 +189,8 @@ a {
 [data-article-swipe-surface] {
   transition: translate var(--motion-fast) ease-out;
 }
-[data-article-swipe-surface="swiping"] {
+[data-article-swipe-surface="pulling"],
+[data-article-swipe-surface="armed"] {
   transition: none;
 }
 [data-article-swipe-surface="committed"] {
