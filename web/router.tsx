@@ -11,6 +11,7 @@ import { Inbox as InboxPage } from "./pages/inbox";
 import { Profile as ProfilePage } from "./pages/profile";
 import { Source as SourcePage } from "./pages/source";
 import { Sources as SourcesPage } from "./pages/sources";
+import { RouteError } from "./route-error";
 import { SourceNotFound } from "./sections/source-not-found";
 import { Shell } from "./shell";
 
@@ -99,19 +100,14 @@ export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ProfilePage,
   loader: async ({ context }) => {
-    const [
-      { weeklySummary },
-      { unreadReminder },
-      { newspaperDeliveryEmail },
-      titleBlacklist,
-      hostBlacklist,
-    ] = await Promise.all([
-      Preferences.getWeeklySummary(context.request),
-      Preferences.getUnreadReminder(context.request),
-      Preferences.getNewspaperDeliveryEmail(context.request),
-      Articles.listTitleBlacklist(context.request),
-      Articles.listHostBlacklist(context.request),
-    ]);
+    const [{ weeklySummary }, { unreadReminder }, { newspaperDeliveryEmail }, titleBlacklist, hostBlacklist] =
+      await Promise.all([
+        Preferences.getWeeklySummary(context.request),
+        Preferences.getUnreadReminder(context.request),
+        Preferences.getNewspaperDeliveryEmail(context.request),
+        Articles.listTitleBlacklist(context.request),
+        Articles.listHostBlacklist(context.request),
+      ]);
 
     return {
       weeklySummary,
@@ -162,6 +158,7 @@ export function createRouter(context: RouterContext) {
   return new Router({
     routeTree,
     context,
+    defaultErrorComponent: RouteError,
     defaultPreload: "intent",
     defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? [] : false) },
     scrollRestoration: true,

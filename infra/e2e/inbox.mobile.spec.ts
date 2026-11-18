@@ -1,4 +1,4 @@
-// cSpell:ignore upcasting
+// cSpell:ignore upcasting internetdisconnected
 import { expect, test } from "./test";
 
 test.describe("Inbox - procrastinator", () => {
@@ -105,6 +105,22 @@ test.describe("Inbox - procrastinator", () => {
     await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
 
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+  });
+
+  test("shows the page error when the refresh fails offline", async ({ page, swipe }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/unread", (route) => route.abort("internetdisconnected"));
+
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Could not load this page", exact: true }),
+    ).toBeVisible();
+
+    await page.unroute("**/api/articles/unread");
+    await page.getByRole("button", { name: "Try again", exact: true }).tap();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
   });
 
   test("keeps the inbox on a short pull", async ({ page, swipe }) => {
