@@ -16,10 +16,15 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       items: [
         {
           url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
           commentsUrl: mocks.sourceFeedItemCommentsUrl,
           publishedAt: mocks.sourceFeedItemPublishedAt,
         },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
+        {
+          url: mocks.sourceFeedItemAnotherUrl,
+          title: mocks.sourceFeedItemAnotherTitle,
+          publishedAt: undefined,
+        },
       ],
     });
   });
@@ -44,8 +49,16 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     expect(result).toEqual({
       title: mocks.sourceFeedTitle,
       items: [
-        { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
+        {
+          url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+        {
+          url: mocks.sourceFeedItemAnotherUrl,
+          title: mocks.sourceFeedItemAnotherTitle,
+          publishedAt: mocks.sourceFeedItemUpdatedAt,
+        },
       ],
     });
   });

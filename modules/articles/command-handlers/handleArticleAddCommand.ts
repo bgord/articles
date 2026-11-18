@@ -55,10 +55,11 @@ export const handleArticleAddCommand =
     });
 
     const metatags = await deps.MetatagsScraper.scrape(url);
+    const title = command.payload.title ?? metatags.title;
     const blacklist = await deps.ListArticleTitleBlacklistQuery.execute(command.payload.userId);
 
     ArticleTitleNotBlacklisted.enforce({
-      tokens: ArticleTitleTokenizer.tokenize(metatags.title),
+      tokens: ArticleTitleTokenizer.tokenize(title),
       blacklist: blacklist.data.map((item) => item.token),
     });
 
@@ -66,7 +67,7 @@ export const handleArticleAddCommand =
       command.payload.articleId,
       url,
       command.payload.commentsUrl,
-      metatags.title,
+      title,
       metatags.description,
       metatags.readingTime,
       metatags.kind,

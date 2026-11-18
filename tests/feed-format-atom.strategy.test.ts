@@ -9,8 +9,16 @@ describe("FeedFormatAtomStrategy", () => {
     expect(strategy.read(mocks.sourceFeedAtomDocument)).toEqual({
       title: mocks.sourceFeedTitle,
       items: [
-        { url: mocks.sourceFeedItemUrl, publishedAt: mocks.sourceFeedItemPublishedAt },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: mocks.sourceFeedItemUpdatedAt },
+        {
+          url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+        {
+          url: mocks.sourceFeedItemAnotherUrl,
+          title: mocks.sourceFeedItemAnotherTitle,
+          publishedAt: mocks.sourceFeedItemUpdatedAt,
+        },
       ],
     });
   });
@@ -19,6 +27,13 @@ describe("FeedFormatAtomStrategy", () => {
     expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidEntries)).toEqual({
       title: mocks.sourceFeedTitle,
       items: [{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }],
+    });
+  });
+
+  test("happy path - invalid entry title", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidEntryTitle)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [{ url: mocks.sourceFeedItemUrl, title: undefined, publishedAt: undefined }],
     });
   });
 

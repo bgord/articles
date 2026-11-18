@@ -11,10 +11,15 @@ describe("FeedFormatRssStrategy", () => {
       items: [
         {
           url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
           commentsUrl: mocks.sourceFeedItemCommentsUrl,
           publishedAt: mocks.sourceFeedItemPublishedAt,
         },
-        { url: mocks.sourceFeedItemAnotherUrl, publishedAt: undefined },
+        {
+          url: mocks.sourceFeedItemAnotherUrl,
+          title: mocks.sourceFeedItemAnotherTitle,
+          publishedAt: undefined,
+        },
       ],
     });
   });
@@ -23,6 +28,13 @@ describe("FeedFormatRssStrategy", () => {
     expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItems)).toEqual({
       title: mocks.sourceFeedTitle,
       items: [{ url: mocks.sourceFeedItemUrl, publishedAt: undefined }],
+    });
+  });
+
+  test("happy path - invalid item title", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItemTitle)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [{ url: mocks.sourceFeedItemUrl, title: undefined, publishedAt: undefined }],
     });
   });
 

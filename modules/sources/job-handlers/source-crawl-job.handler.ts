@@ -73,6 +73,7 @@ export const SourceCrawlJobHandler =
         continue;
       }
 
+      const title = v.safeParse(Articles.VO.ArticleTitle, item.title);
       const commentsUrl = v.safeParse(Articles.VO.ArticleUrlValue, item.commentsUrl);
 
       const command = bg.command(
@@ -81,6 +82,7 @@ export const SourceCrawlJobHandler =
           payload: {
             articleId: v.parse(Articles.VO.ArticleId, deps.IdProvider.generate()),
             url: articleUrl.output,
+            title: title.success ? title.output : undefined,
             commentsUrl: commentsUrl.success ? commentsUrl.output : undefined,
             source: { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: job.payload.sourceId },
             userId: source.userId,

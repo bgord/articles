@@ -7,7 +7,7 @@ import type { ArticleListSource } from "+infra/adapters/articles/article-list-so
 import { SourceIconPath } from "+infra/adapters/sources/source-icon-path";
 import { userId } from "./auth";
 import { actionAvailable, actionUnavailable, commit, correlationId, expectAnyId, T0 } from "./shared";
-import { sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
+import { sourceFeedItemTitle, sourceFeedTitle, sourceId, sourceListItem, sourceUrlParts } from "./sources";
 
 export const articleId = v.parse(Articles.VO.ArticleId, "3b0f6a8e-2c71-4d5a-9e14-7f8a1c2d3e4b");
 
@@ -26,6 +26,8 @@ export const articleUrl = Articles.VO.ArticleUrl.fromString(
 export const articleCommentsUrl = v.parse(Articles.VO.ArticleUrlValue, "https://news.example.com/item?id=1");
 
 export const articleTitle = v.parse(Articles.VO.ArticleTitle, "Autumn comfort cat photos");
+
+const articleFeedItemTitle = v.parse(Articles.VO.ArticleTitle, sourceFeedItemTitle);
 
 export const articleDescription = v.parse(
   Articles.VO.ArticleDescription,
@@ -76,6 +78,27 @@ export const GenericArticleAddedFromRssEvent = {
     url: articleUrl.get(),
     commentsUrl: articleCommentsUrl,
     title: articleTitle,
+    description: articleDescription,
+    readingTime: articleReadingTime,
+    kind: Articles.VO.ArticleKindEnum.article,
+    source: articleSourceRss,
+    userId,
+  },
+} satisfies Articles.Events.ArticleAddedEventType;
+
+export const GenericArticleAddedFromRssWithFeedTitleEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: articleStream,
+  version: 2,
+  commit,
+  name: "ARTICLE_ADDED_EVENT",
+  payload: {
+    articleId,
+    url: articleUrl.get(),
+    commentsUrl: articleCommentsUrl,
+    title: articleFeedItemTitle,
     description: articleDescription,
     readingTime: articleReadingTime,
     kind: Articles.VO.ArticleKindEnum.article,

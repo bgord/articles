@@ -21,6 +21,7 @@ const AtomDocument = v.object({
 
 const AtomEntry = v.object({
   link: v.array(v.object({ href: v.string(), rel: v.optional(v.string()) })),
+  title: v.fallback(v.optional(AtomTitle), undefined),
   published: v.fallback(v.optional(VO.FeedItemPublishedAt), undefined),
   updated: v.fallback(v.optional(VO.FeedItemPublishedAt), undefined),
 });
@@ -46,6 +47,12 @@ export class FeedFormatAtomStrategy implements FeedFormatStrategy {
 
     if (!link) return [];
 
-    return [{ url: link.href, publishedAt: entry.output.published ?? entry.output.updated }];
+    return [
+      {
+        url: link.href,
+        title: entry.output.title,
+        publishedAt: entry.output.published ?? entry.output.updated,
+      },
+    ];
   }
 }

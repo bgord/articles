@@ -4,6 +4,7 @@ export const FeedReaderError = { Unreadable: "source.feed.unreadable" };
 
 export type FeedItemType = {
   url: string;
+  title?: string;
   commentsUrl?: string;
   publishedAt?: VO.FeedItemPublishedAtType;
 };

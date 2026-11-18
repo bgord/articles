@@ -40,15 +40,19 @@ export const sourceFeedItemUrl = "https://example.com/autumn-comfort-cat-photos"
 
 export const sourceFeedItemAnotherUrl = "https://example.com/winter-comfort-cat-photos";
 
+export const sourceFeedItemTitle = "Autumn cat walks";
+
+export const sourceFeedItemAnotherTitle = "Winter";
+
 export const sourceFeedItemCommentsUrl = "https://news.example.com/item?id=1";
 
 export const sourceFeedItemPublishedAt = v.parse(tools.TimestampValue, 1727776800000);
 
 export const sourceFeedItemUpdatedAt = v.parse(tools.TimestampValue, 1727863200000);
 
-export const sourceFeedRss = `<?xml version="1.0"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Example</title><link>https://example.com</link><atom:link href="${sourceUrl}" rel="self"/><item><title>Autumn</title><link>${sourceFeedItemUrl}</link><comments>${sourceFeedItemCommentsUrl}</comments><pubDate>Tue, 01 Oct 2024 10:00:00 GMT</pubDate></item><item><title>Winter</title><link> ${sourceFeedItemAnotherUrl} </link></item></channel></rss>`;
+export const sourceFeedRss = `<?xml version="1.0"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Example</title><link>https://example.com</link><atom:link href="${sourceUrl}" rel="self"/><item><title>${sourceFeedItemTitle}</title><link>${sourceFeedItemUrl}</link><comments>${sourceFeedItemCommentsUrl}</comments><pubDate>Tue, 01 Oct 2024 10:00:00 GMT</pubDate></item><item><title>${sourceFeedItemAnotherTitle}</title><link> ${sourceFeedItemAnotherUrl} </link></item></channel></rss>`;
 
-export const sourceFeedAtom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Example</title><link href="https://example.com/"/><entry><link rel="replies" href="${sourceFeedItemUrl}#comments"/><link rel="alternate" href="${sourceFeedItemUrl}"/><published>2024-10-01T10:00:00Z</published><updated>2024-10-02T10:00:00Z</updated></entry><entry><link href="${sourceFeedItemAnotherUrl}"/><updated>2024-10-02T10:00:00Z</updated></entry></feed>`;
+export const sourceFeedAtom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Example</title><link href="https://example.com/"/><entry><title>${sourceFeedItemTitle}</title><link rel="replies" href="${sourceFeedItemUrl}#comments"/><link rel="alternate" href="${sourceFeedItemUrl}"/><published>2024-10-01T10:00:00Z</published><updated>2024-10-02T10:00:00Z</updated></entry><entry><title type="html">${sourceFeedItemAnotherTitle}</title><link href="${sourceFeedItemAnotherUrl}"/><updated>2024-10-02T10:00:00Z</updated></entry></feed>`;
 
 export const sourceFeedTitleEncoded = v.parse(Sources.VO.SourceTitle, "Example's </> blog");
 
@@ -60,12 +64,12 @@ export const sourceFeedRssDocument = {
       title: "Example",
       item: [
         {
-          title: "Autumn",
+          title: sourceFeedItemTitle,
           link: [sourceFeedItemUrl],
           comments: sourceFeedItemCommentsUrl,
           pubDate: "Tue, 01 Oct 2024 10:00:00 GMT",
         },
-        { title: "Winter", link: [sourceFeedItemAnotherUrl] },
+        { title: sourceFeedItemAnotherTitle, link: [sourceFeedItemAnotherUrl] },
       ],
     },
   },
@@ -85,6 +89,10 @@ export const sourceFeedRssDocumentInvalidItems = {
   },
 };
 
+export const sourceFeedRssDocumentInvalidItemTitle = {
+  rss: { channel: { title: "Example", item: [{ title: { "#text": "" }, link: [sourceFeedItemUrl] }] } },
+};
+
 export const sourceFeedRssDocumentEmpty = { rss: { channel: { title: "Example" } } };
 
 export const sourceFeedRssDocumentUntitled = { rss: { channel: {} } };
@@ -96,6 +104,7 @@ export const sourceFeedAtomDocument = {
     title: "Example",
     entry: [
       {
+        title: sourceFeedItemTitle,
         link: [
           { rel: "replies", href: `${sourceFeedItemUrl}#comments` },
           { rel: "alternate", href: sourceFeedItemUrl },
@@ -103,7 +112,11 @@ export const sourceFeedAtomDocument = {
         published: "2024-10-01T10:00:00Z",
         updated: "2024-10-02T10:00:00Z",
       },
-      { link: [{ href: sourceFeedItemAnotherUrl }], updated: "2024-10-02T10:00:00Z" },
+      {
+        title: { "#text": sourceFeedItemAnotherTitle, type: "html" },
+        link: [{ href: sourceFeedItemAnotherUrl }],
+        updated: "2024-10-02T10:00:00Z",
+      },
     ],
   },
 };
@@ -117,6 +130,10 @@ export const sourceFeedAtomDocumentInvalidEntries = {
       { link: [{ href: sourceFeedItemUrl }], published: "yesterday" },
     ],
   },
+};
+
+export const sourceFeedAtomDocumentInvalidEntryTitle = {
+  feed: { title: "Example", entry: [{ title: { type: "html" }, link: [{ href: sourceFeedItemUrl }] }] },
 };
 
 export const sourceFeedAtomDocumentEmpty = { feed: { title: "Example" } };
@@ -495,6 +512,20 @@ export const sourceListItem = {
 
 export const sourceCrawlItem = {
   url: sourceFeedItemUrl,
+  commentsUrl: sourceFeedItemCommentsUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlItemTitled = {
+  url: sourceFeedItemUrl,
+  title: sourceFeedItemTitle,
+  commentsUrl: sourceFeedItemCommentsUrl,
+  publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
+} satisfies Sources.Ports.FeedItemType;
+
+export const sourceCrawlItemInvalidTitle = {
+  url: sourceFeedItemUrl,
+  title: " ",
   commentsUrl: sourceFeedItemCommentsUrl,
   publishedAt: T0.subtract(tools.Duration.Days(1)).ms,
 } satisfies Sources.Ports.FeedItemType;
