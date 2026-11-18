@@ -17,7 +17,7 @@ export const ArticleInterestPredictJobHandler =
     const text = ArticleAssessmentText.compose(article);
     if (text === null) return;
 
-    const prediction = await deps.InterestModel.predict(article.userId, { text, source: article.source });
+    const prediction = await deps.InterestModel.predict(article.userId, text);
     if (!prediction) return;
 
     await deps.ArticleInterestRepository.save({

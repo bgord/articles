@@ -6,7 +6,6 @@ export type ArticleContent = {
   url: VO.ArticleUrlValueType;
   title: VO.ArticleTitleType | null;
   description: VO.ArticleDescriptionType | null;
-  source: VO.ArticleSourceType;
 };
 
 export interface GetArticleContent {

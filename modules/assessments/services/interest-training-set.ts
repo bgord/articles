@@ -17,7 +17,7 @@ export class InterestTrainingSet {
       const label = InterestLabeler.label(article);
       const text = ArticleAssessmentText.compose(article);
 
-      return label === null || text === null ? [] : [{ article: { text, source: article.source }, label }];
+      return label === null || text === null ? [] : [{ text, label }];
     });
   }
 

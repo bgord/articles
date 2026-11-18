@@ -1,5 +1,6 @@
 import type * as Assessments from "+assessments";
 import type * as Auth from "+auth";
+import type { ArticleAssessmentText } from "+assessments/services/article-assessment-text";
 
 export class InterestModelNoopAdapter<Model> implements Assessments.Ports.InterestModelPort<Model> {
   async fit(
@@ -15,7 +16,7 @@ export class InterestModelNoopAdapter<Model> implements Assessments.Ports.Intere
 
   async predict(
     _userId: Auth.VO.UserIdType,
-    _article: Assessments.Ports.InterestArticle,
+    _text: ArticleAssessmentText,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     return null;
   }
