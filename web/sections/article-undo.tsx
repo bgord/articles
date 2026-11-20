@@ -35,6 +35,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
       undo.clear();
     },
+    onError: () => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true }),
   });
 
   bg.useShortcuts({ [ShortcutDefinitions.UndoArticle.trigger]: () => mutation.mutate() });

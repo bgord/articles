@@ -130,6 +130,23 @@ test.describe("Archive - reader", () => {
     await expect(row.getByText("Could not restore the article", { exact: true })).toBeHidden();
   });
 
+  test("refreshes the archive when the article cannot be restored", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+
+    await page.goto("/archive");
+    await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 412 }));
+    await page.route("**/api/articles/archive", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 132 } });
+    });
+
+    await row.getByRole("button", { name: "Restore to inbox" }).click();
+
+    await expect(row.getByText("Could not restore the article", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 132", exact: true })).toBeVisible();
+  });
+
   test("shows an error when the favorite cannot be updated", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
 

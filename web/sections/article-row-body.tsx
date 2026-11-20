@@ -23,8 +23,10 @@ const variants = {
   [ArticleRowBodyVariant.locked]: { inert: true, "data-opacity": "low", "data-pointer-events": "none" },
 } as const;
 
-export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowBodyVariant }) {
-  const { variant, ...article } = props;
+export function ArticleRowBody(
+  props: ArticleUnreadItem & { variant: ArticleRowBodyVariant; children?: React.ReactNode },
+) {
+  const { variant, children, ...article } = props;
   const t = bg.useTranslations();
 
   const expanded = bg.useToggle({ name: `article-expanded-${article.id}` });
@@ -111,6 +113,8 @@ export function ArticleRowBody(props: ArticleUnreadItem & { variant: ArticleRowB
           {t("article.source_add.error", { host: article.url.host })}
         </output>
       )}
+
+      {children}
     </ArticleRail>
   );
 }
