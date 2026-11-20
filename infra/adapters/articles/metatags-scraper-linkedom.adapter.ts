@@ -23,9 +23,23 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
 
     const { document } = parseHTML(await response.text());
 
-    const title = document.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? undefined;
+    const title =
+      this.clip(
+        Articles.VO.ArticleTitle,
+        document.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? undefined,
+        ArticleTitleMax,
+      ) ?? this.clip(Articles.VO.ArticleTitle, document.title, ArticleTitleMax);
     const description =
-      document.querySelector('meta[property="og:description"]')?.getAttribute("content") ?? undefined;
+      this.clip(
+        Articles.VO.ArticleDescription,
+        document.querySelector('meta[property="og:description"]')?.getAttribute("content") ?? undefined,
+        ArticleDescriptionMax,
+      ) ??
+      this.clip(
+        Articles.VO.ArticleDescription,
+        document.querySelector('meta[name="description"]')?.getAttribute("content") ?? undefined,
+        ArticleDescriptionMax,
+      );
     const type = document.querySelector('meta[property="og:type"]')?.getAttribute("content") ?? undefined;
 
     let text: string | null | undefined;
@@ -37,8 +51,8 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
     }
 
     return {
-      title: this.clip(Articles.VO.ArticleTitle, title, ArticleTitleMax),
-      description: this.clip(Articles.VO.ArticleDescription, description, ArticleDescriptionMax),
+      title,
+      description,
       readingTime: text ? Articles.Services.ReadingTime.minutes(text) : undefined,
       kind: type?.startsWith("video.")
         ? Articles.VO.ArticleKindEnum.video
@@ -49,7 +63,7 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
     if (value === undefined) return undefined;
 
-    const result = v.safeParse(schema, value.trim().slice(0, max));
+    const result = v.safeParse(schema, value.replace(/\s+/g, " ").trim().slice(0, max));
 
     return result.success ? result.output : undefined;
   }
