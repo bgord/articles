@@ -41,7 +41,7 @@ export const handleArticleAddCommand =
 
     const count = await deps.GetArticleUrlForUserCountQuery.execute(
       command.payload.userId,
-      url.get(),
+      url.equivalents(),
       status,
     );
 

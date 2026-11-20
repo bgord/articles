@@ -5,7 +5,7 @@ import type * as VO from "+articles/value-objects";
 export interface GetArticleUrlForUserCount {
   execute(
     userId: Auth.VO.UserIdType,
-    url: VO.ArticleUrlValueType,
+    urls: Array<VO.ArticleUrlValueType>,
     status?: VO.ArticleStatusEnum,
   ): Promise<tools.IntegerNonNegativeType>;
 }

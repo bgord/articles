@@ -73,7 +73,7 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
           eq(Schema.articles.status, Articles.VO.ArticleStatusEnum.unread),
           inArray(
             Schema.articles.url,
-            articles.map((article) => article.url),
+            articles.flatMap((article) => Articles.VO.ArticleUrl.fromValue(article.url).equivalents()),
           ),
         ),
       );
@@ -86,9 +86,12 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         ...article
       }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
         const url = Articles.VO.ArticleUrl.fromValue(article.url);
+        const equivalents = url.equivalents();
         const facts = {
           status: article.status,
-          unreadUrlCount: tools.Int.nonNegative(unread.filter((entry) => entry.url === article.url).length),
+          unreadUrlCount: tools.Int.nonNegative(
+            unread.filter((entry) => equivalents.includes(entry.url)).length,
+          ),
         };
 
         return {
