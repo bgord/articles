@@ -16,6 +16,13 @@ export class ArticleContentReaderReadabilityAdapter implements Newspapers.Ports.
     if (!response.headers.get("content-type")?.includes("text/html")) return null;
 
     const { document } = parseHTML(await response.text());
+    const location = response.url || url;
+    const base = document.querySelector("base[href]") ?? document.createElement("base");
+
+    base.setAttribute("href", URL.parse(base.getAttribute("href") ?? "", location)?.href ?? location);
+    if (!base.parentNode) document.head.prepend(base);
+    Object.defineProperty(document, "documentURI", { value: location });
+
     const article = new Readability(document).parse();
 
     if (!(article?.content && article.textContent)) return null;

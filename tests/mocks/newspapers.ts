@@ -120,6 +120,12 @@ export const articlePageHtmlWithoutTitle = `<!doctype html><html><head></head><b
 export const articlePageHtmlEmpty =
   "<!doctype html><html><head><title>Empty</title></head><body></body></html>";
 
+const articlePageBodyRelativeLinks = `<article><h1>Autumn cats</h1><p>${articlePageParagraph}<img src="/cat.jpg"></p><p>${articlePageParagraph}<a href="more-cats">More</a><a href="#note">1</a></p><p id="note">${articlePageParagraph}</p></article>`;
+
+export const articlePageHtmlRelativeLinks = `<!doctype html><html><head><title>Autumn cats | Example</title></head><body>${articlePageBodyRelativeLinks}</body></html>`;
+
+export const articlePageHtmlRelativeLinksWithBase = `<!doctype html><html><head><title>Autumn cats | Example</title><base href="/gallery/"></head><body>${articlePageBodyRelativeLinks}</body></html>`;
+
 export const articlePageReadable = {
   title: "Autumn cats | Example",
   html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}</p><p>${articlePageParagraph}</p></article></DIV>`,
@@ -255,3 +261,13 @@ export const GenericNewspaperScheduledEventExpired = {
   ...GenericNewspaperScheduledEvent,
   createdAt: newspaperReservationWindowStart.ms,
 } satisfies Newspapers.Events.NewspaperScheduledEventType;
+
+export const articlePageReadableAbsoluteLinks = {
+  title: "Autumn cats | Example",
+  html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}<img src="https://example.com/cat.jpg"></p><p>${articlePageParagraph}<a href="https://example.com/more-cats">More</a><a href="#note">1</a></p><p id="note">${articlePageParagraph}</p></article></DIV>`,
+} satisfies Newspapers.Ports.ReadableArticle;
+
+export const articlePageReadableAbsoluteLinksWithBase = {
+  title: "Autumn cats | Example",
+  html: `<DIV class="page" id="readability-page-1"><article><p>${articlePageParagraph}<img src="https://example.com/cat.jpg"></p><p>${articlePageParagraph}<a href="https://example.com/gallery/more-cats">More</a><a href="https://example.com/gallery/#note">1</a></p><p id="note">${articlePageParagraph}</p></article></DIV>`,
+} satisfies Newspapers.Ports.ReadableArticle;
