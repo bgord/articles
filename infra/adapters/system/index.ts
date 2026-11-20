@@ -1,3 +1,4 @@
+import * as tools from "@bgord/tools";
 import type { EnvironmentResultType } from "+infra/env";
 import { createCertificateInspector } from "./certificate-inspector.adapter";
 import { createClock } from "./clock.adapter";
@@ -46,7 +47,7 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
     Sleeper,
     TimeoutRunner,
     TimeoutCancellableRunner,
-    WebPageFetcher: createWebPageFetcher({ TimeoutCancellableRunner }),
+    WebPageFetcher: createWebPageFetcher({ max: tools.Size.fromMB(5) }, { TimeoutCancellableRunner }),
     SecureKeyGenerator: createSecureKeyGenerator(Env),
     FileInspection,
   };

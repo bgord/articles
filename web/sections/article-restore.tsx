@@ -24,7 +24,10 @@ export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnTy
       failure.disable();
       await router.invalidate({ filter: (match) => match.routeId === archiveRoute.id, sync: true });
     },
-    onError: failure.enable,
+    onError: async () => {
+      failure.enable();
+      await router.invalidate({ filter: (match) => match.routeId === archiveRoute.id, sync: true });
+    },
   });
 
   if (!article.actions.restore.available) return null;

@@ -307,14 +307,26 @@ export const articleHtml = `<html><head><meta property="og:type" content="articl
 
 export const articleHtmlVideo = `<html><head><meta property="og:type" content="video.other"><meta property="og:title" content="${articleTitle}"></head><body></body></html>`;
 
-export const articleHtmlWithoutMetatags = "<html><head><title>Untitled</title></head><body></body></html>";
+export const articleHtmlWithoutMetatags = "<html><head></head><body></body></html>";
+
+export const articleHtmlWithoutOpenGraph = `<html><head><title>${articleTitle}</title><meta name="description" content="${articleDescription}"></head><body></body></html>`;
+
+export const articleHtmlWithoutOpenGraphMultilineTitle = `<html><head><title>
+  Autumn comfort
+  cat photos
+</title></head><body></body></html>`;
+
+export const articleHtmlWithoutOpenGraphSvgTitle =
+  "<html><head></head><body><svg><title>Menu</title></svg></body></html>";
+
+export const articleHtmlOpenGraphAndFallbacks = `<html><head><title>Untitled</title><meta name="description" content="Undescribed"><meta property="og:title" content="${articleTitle}"><meta property="og:description" content="${articleDescription}"></head><body></body></html>`;
 
 export const articleHtmlBlankMetatags =
   '<html><head><meta property="og:title" content="   "><meta property="og:description" content=" "></head></html>';
 
 export const articleHtmlLongMetatags = `<html><head><meta property="og:title" content="${"a".repeat(300)}"><meta property="og:description" content="${"b".repeat(1100)}"></head></html>`;
 
-export const articleHtmlWithoutBody = `<html><title>Untitled</title><div>${`<p>${"This is an example".repeat(10)}</p>`.repeat(3)}</div></html>`;
+export const articleHtmlWithoutBody = `<html><div>${`<p>${"This is an example".repeat(10)}</p>`.repeat(3)}</div></html>`;
 
 export const htmlHeaders = { "content-type": "text/html; charset=utf-8" };
 

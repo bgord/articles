@@ -47,6 +47,63 @@ describe("MetatagsScraperLinkedomAdapter", () => {
     });
   });
 
+  test("happy path - without open graph", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlWithoutOpenGraph, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
+  });
+
+  test("happy path - without open graph - multiline title", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlWithoutOpenGraphMultilineTitle, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({ title: mocks.articleTitle, kind: Articles.VO.ArticleKindEnum.article });
+  });
+
+  test("happy path - without open graph - svg title", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlWithoutOpenGraphSvgTitle, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: undefined,
+      description: undefined,
+      readingTime: mocks.articleReadingTime,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
+  });
+
+  test("happy path - open graph precedence", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articleHtmlOpenGraphAndFallbacks, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
+
+    const result = await adapter.scrape(mocks.articleUrl);
+
+    expect(result).toEqual({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
+  });
+
   test("happy path - blank metatags", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articleHtmlBlankMetatags, { headers: mocks.htmlHeaders }),
@@ -71,7 +128,7 @@ describe("MetatagsScraperLinkedomAdapter", () => {
     const result = await adapter.scrape(mocks.articleUrl);
 
     expect(result).toEqual({
-      title: undefined,
+      title: v.parse(Articles.VO.ArticleTitle, "Autumn cats | Example"),
       description: undefined,
       readingTime: mocks.articleReadingTime,
       kind: Articles.VO.ArticleKindEnum.article,

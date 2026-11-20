@@ -426,6 +426,74 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeVisible();
   });
 
+  test("shows an error when an article cannot be marked as read", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+
+    await page.goto("/");
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ status: 412 }));
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(row.getByText("Could not mark the article as read", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Mark as read" })).toBeVisible();
+  });
+
+  test("shows an error when an article cannot be dismissed", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+
+    await page.goto("/");
+    await page.route("**/api/articles/*/dismiss", (route) => route.fulfill({ status: 412 }));
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+
+    await row.getByRole("button", { name: "Dismiss" }).click();
+
+    await expect(row.getByText("Could not dismiss the article", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
+  });
+
+  test("shows an error when undoing fails", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Apple cuts the Vision Pro price again as sales stall",
+      exact: true,
+    });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await page.goto("/");
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ json: { revision: 1 } }));
+
+    await row.getByRole("button", { name: "Mark as read" }).click();
+
+    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+
+    await page.route("**/api/articles/*/restore", (route) => route.fulfill({ status: 412 }));
+    await page.route("**/api/articles/unread", async (route) => {
+      const response = await route.fetch();
+
+      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+    });
+    await undo.getByRole("button", { name: "Undo" }).click();
+
+    await expect(undo.getByText("Could not restore the article", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+  });
+
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
 

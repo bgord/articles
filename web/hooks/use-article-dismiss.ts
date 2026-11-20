@@ -27,5 +27,6 @@ export function useArticleDismiss(article: ArticleUnreadItem) {
       });
       await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
     },
+    onError: () => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true }),
   });
 }

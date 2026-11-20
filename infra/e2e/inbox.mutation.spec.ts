@@ -82,6 +82,21 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
   });
 
+  test("rejects adding an equivalent of an article already in the inbox", async ({ page }) => {
+    await page.goto("/");
+
+    await page
+      .getByRole("textbox", { name: "Article URL" })
+      .fill("http://economist.com/finance-and-economics/2026/10/20/the-euro-zones-quiet-recovery/");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+
+    await expect(page.getByText("Already in the inbox", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
+  });
+
   test("adds the site of an article to sources", async ({ page }) => {
     await page.clock.install();
 

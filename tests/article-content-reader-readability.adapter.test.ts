@@ -15,6 +15,28 @@ describe("ArticleContentReaderReadabilityAdapter", () => {
     expect(result).toEqual(mocks.articlePageReadable);
   });
 
+  test("happy path - relative links", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articlePageHtmlRelativeLinks, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
+
+    const result = await adapter.read(mocks.articleUrl.get());
+
+    expect(result).toEqual(mocks.articlePageReadableAbsoluteLinks);
+  });
+
+  test("happy path - relative links with base", async () => {
+    const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
+      new Response(mocks.articlePageHtmlRelativeLinksWithBase, { headers: mocks.htmlHeaders }),
+    );
+    const adapter = new ArticleContentReaderReadabilityAdapter({ WebPageFetcher });
+
+    const result = await adapter.read(mocks.articleUrl.get());
+
+    expect(result).toEqual(mocks.articlePageReadableAbsoluteLinksWithBase);
+  });
+
   test("happy path - without title", async () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(
       new Response(mocks.articlePageHtmlWithoutTitle, { headers: mocks.htmlHeaders }),

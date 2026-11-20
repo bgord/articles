@@ -1,3 +1,4 @@
+import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
 import { useArticleDismiss } from "../hooks/use-article-dismiss";
@@ -9,13 +10,26 @@ import { ArticleRowItem } from "./article-row-item";
 import { ArticleSwipe } from "./article-swipe";
 
 export function ArticleRow(props: ArticleUnreadItem) {
+  const t = bg.useTranslations();
   const read = useArticleRead(props);
   const dismiss = useArticleDismiss(props);
 
   return (
     <ArticleRowItem article={props} data-cross="stretch" {...ui.Spacing.row}>
       <ArticleSwipe dismiss={dismiss} read={read}>
-        <ArticleRowBody {...props} variant={ArticleRowBodyVariant.interactive} />
+        <ArticleRowBody {...props} variant={ArticleRowBodyVariant.interactive}>
+          {read.isError && (
+            <output aria-live="assertive" data-fs="xs" data-tone="danger">
+              {t("article.read.error")}
+            </output>
+          )}
+
+          {dismiss.isError && (
+            <output aria-live="assertive" data-fs="xs" data-tone="danger">
+              {t("article.dismiss.error")}
+            </output>
+          )}
+        </ArticleRowBody>
       </ArticleSwipe>
 
       <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x" data-visible="hover">

@@ -26,6 +26,7 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Sources.Aggregates.SourceEventType>;
   WebPageFetcher: bg.WebPageFetcherPort;
+  TimeoutCancellableRunner: bg.TimeoutCancellableRunnerPort;
 };
 
 export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependencies) {

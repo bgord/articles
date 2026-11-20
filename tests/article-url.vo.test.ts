@@ -76,6 +76,48 @@ describe("ArticleUrl", () => {
     });
   });
 
+  test("equivalents", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article/?id=1"),
+      ).equivalents(),
+    ).toEqual([
+      v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "https://example.com/article/?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/article/?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://example.com/article?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://example.com/article/?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://www.example.com/article?id=1"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://www.example.com/article/?id=1"),
+    ]);
+  });
+
+  test("equivalents - root", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, "http://example.com"),
+      ).equivalents(),
+    ).toEqual([
+      v.parse(Articles.VO.ArticleUrlValue, "https://example.com/"),
+      v.parse(Articles.VO.ArticleUrlValue, "https://www.example.com/"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://example.com/"),
+      v.parse(Articles.VO.ArticleUrlValue, "http://www.example.com/"),
+    ]);
+  });
+
+  test("equivalents - too long", () => {
+    expect(
+      Articles.VO.ArticleUrl.fromValue(
+        v.parse(Articles.VO.ArticleUrlValue, `https://example.com/${"a".repeat(492)}`),
+      ).equivalents(),
+    ).toEqual([
+      v.parse(Articles.VO.ArticleUrlValue, `https://example.com/${"a".repeat(492)}`),
+      v.parse(Articles.VO.ArticleUrlValue, `http://example.com/${"a".repeat(492)}`),
+      v.parse(Articles.VO.ArticleUrlValue, `http://example.com/${"a".repeat(492)}/`),
+    ]);
+  });
+
   test("rejects invalid", () => {
     expect(() =>
       Articles.VO.ArticleUrl.fromString(

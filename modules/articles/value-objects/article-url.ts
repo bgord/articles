@@ -37,6 +37,28 @@ export class ArticleUrl {
     return v.parse(ArticleUrlValue, new URL(this.value).origin);
   }
 
+  equivalents(): Array<ArticleUrlValueType> {
+    const { pathname } = new URL(this.value);
+    const bare = pathname.replace(/\/$/, "");
+    const pathnames = pathname === "/" ? [pathname] : [bare, `${bare}/`];
+
+    return ["https:", "http:"].flatMap((protocol) =>
+      [this.host(), `www.${this.host()}`].flatMap((hostname) =>
+        pathnames.flatMap((pathname) => {
+          const candidate = new URL(this.value);
+
+          candidate.protocol = protocol;
+          candidate.hostname = hostname;
+          candidate.pathname = pathname;
+
+          const result = v.safeParse(ArticleUrlValue, candidate.toString());
+
+          return result.success ? [result.output] : [];
+        }),
+      ),
+    );
+  }
+
   parts(): ArticleUrlPartsType {
     return { full: this.get(), host: this.host(), path: this.path() };
   }

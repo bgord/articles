@@ -264,7 +264,7 @@ describe("SourceCrawlJobHandler", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
 
-    expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.get(), undefined);
+    expect(count).toHaveBeenCalledWith(mocks.userId, mocks.articleUrl.equivalents(), undefined);
     expect(scrape).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
     expect(add).toHaveBeenCalledWith(mocks.sourceId, mocks.sourceCrawlItem.url, "article.url.is.unique");
