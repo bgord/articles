@@ -111,10 +111,12 @@ export function ArticleRowBody(
 
       {addedSourceId !== null && sourceAdd.isDone && (
         <output aria-live="polite" data-fs="xs" data-tone="positive">
-          {t("article.source_add.success")}{" "}
-          <Link params={{ sourceId: addedSourceId }} to="/sources/$sourceId">
-            {article.url.host}
-          </Link>
+          <span>
+            {t("article.source_add.success")}{" "}
+            <Link params={{ sourceId: addedSourceId }} to="/sources/$sourceId">
+              {article.url.host}
+            </Link>
+          </span>
         </output>
       )}
 
