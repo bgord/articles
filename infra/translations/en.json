@@ -76,7 +76,7 @@
   "article.source.web": "Manual",
   "article.source_add.cta": "Add {{host}} to sources",
   "article.source_add.error": "Could not add {{host}} to sources",
-  "article.source_add.success": "{{host}} added to sources",
+  "article.source_add.success": "Added to sources:",
   "article.status.delivered": "Delivered",
   "article.status.dismissed": "Dismissed",
   "article.status.read": "Read",

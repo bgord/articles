@@ -109,12 +109,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await row.getByRole("button", { name: "Add theverge.com to sources" }).click();
 
-    await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeVisible();
+    await expect(row.getByText("Added to sources: theverge.com", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeHidden();
 
     await page.clock.fastForward(5000);
 
-    await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeHidden();
+    await expect(row.getByText("Added to sources: theverge.com", { exact: true })).toBeHidden();
     await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeHidden();
 
     await page.goto("/sources");
@@ -192,8 +192,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.keyboard.press("j");
     await page.keyboard.press("Shift+F");
 
-    await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeVisible();
+    await expect(row.getByText("Added to sources: theverge.com", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeHidden();
+
+    await row.getByRole("link", { name: "theverge.com", exact: true }).click();
+
+    await expect(page).toHaveTitle("theverge.com - Articles");
   });
 
   test("marks an article as read with the keyboard", async ({ page }) => {

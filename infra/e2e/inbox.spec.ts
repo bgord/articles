@@ -419,11 +419,13 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByText("Could not add theverge.com to sources", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeVisible();
 
-    await page.route("**/api/sources/add", (route) => route.fulfill({ status: 200 }));
+    await page.route("**/api/sources/add", (route) =>
+      route.fulfill({ json: { id: fixtures.procrastinator.source.id } }),
+    );
     await row.getByRole("button", { name: "Add theverge.com to sources" }).click();
 
     await expect(row.getByText("Could not add theverge.com to sources", { exact: true })).toBeHidden();
-    await expect(row.getByText("theverge.com added to sources", { exact: true })).toBeVisible();
+    await expect(row.getByText("Added to sources: theverge.com", { exact: true })).toBeVisible();
   });
 
   test("shows an error when an article cannot be marked as read", async ({ page }) => {

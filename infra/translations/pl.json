@@ -76,7 +76,7 @@
   "article.source.web": "Ręcznie",
   "article.source_add.cta": "Dodaj {{host}} do źródeł",
   "article.source_add.error": "Nie udało się dodać {{host}} do źródeł",
-  "article.source_add.success": "Dodano {{host}} do źródeł",
+  "article.source_add.success": "Dodano do źródeł:",
   "article.status.delivered": "Dostarczony",
   "article.status.dismissed": "Odrzucony",
   "article.status.read": "Przeczytany",

@@ -1,5 +1,8 @@
 import * as bg from "@bgord/ui";
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
+import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleDescription } from "./article-description";
@@ -30,7 +33,7 @@ export function ArticleRowBody(
   const t = bg.useTranslations();
 
   const expanded = bg.useToggle({ name: `article-expanded-${article.id}` });
-  const sourceAdded = bg.useToggle({ name: `article-source-added-${article.id}` });
+  const [addedSourceId, setAddedSourceId] = useState<SourceAddResponse["id"] | null>(null);
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
   const sourceAdd = bg.useMutation({
@@ -41,7 +44,11 @@ export function ArticleRowBody(
         body: JSON.stringify({ url: article.open.homepage }),
       }),
     autoResetDelayMs: 5000,
-    onSuccess: bg.exec([sourceAddFailure.disable, sourceAdded.enable]),
+    onSuccess: async (response) => {
+      const { id }: SourceAddResponse = await response.json();
+      sourceAddFailure.disable();
+      setAddedSourceId(id);
+    },
     onError: sourceAddFailure.enable,
   });
 
@@ -60,7 +67,7 @@ export function ArticleRowBody(
             variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
           />
 
-          {!article.title && sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+          {!article.title && addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
         </div>
 
         {article.description && <ArticleDescription description={article.description} {...expanded} />}
@@ -81,7 +88,7 @@ export function ArticleRowBody(
               {article.url.full}
             </ui.ExternalLink>
 
-            {sourceAdded.off && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
+            {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
           </div>
         )}
       </div>
@@ -102,9 +109,12 @@ export function ArticleRowBody(
         <bg.DateTime data-transform="font-variant-numeric" format="ago" value={article.createdAt} />
       </div>
 
-      {sourceAdded.on && sourceAdd.isDone && (
+      {addedSourceId !== null && sourceAdd.isDone && (
         <output aria-live="polite" data-fs="xs" data-tone="positive">
-          {t("article.source_add.success", { host: article.url.host })}
+          {t("article.source_add.success")}{" "}
+          <Link params={{ sourceId: addedSourceId }} to="/sources/$sourceId">
+            {article.url.host}
+          </Link>
         </output>
       )}
 
