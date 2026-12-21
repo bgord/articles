@@ -35,4 +35,17 @@ describe("SourceFeedProbeScheduler", async () => {
     expect(exists).toHaveBeenCalledWith(mocks.sourceUrlParts.host);
     expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceFeedProbeJob);
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Sources.Policies.SourceFeedProbeScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      SourceFeedProbes: di.Adapters.Sources.SourceFeedProbes,
+    });
+
+    expect(on).toHaveBeenCalledWith("ARTICLE_ADDED_EVENT", expect.any(Function));
+  });
 });

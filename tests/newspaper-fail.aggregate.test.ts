@@ -16,7 +16,7 @@ describe("Newspaper.fail", async () => {
     );
 
     expect(() => newspaper.fail(Newspapers.VO.NewspaperFailureReasonOptions.unspecified)).toThrow(
-      Newspapers.Invariants.NewspaperIsScheduled.error,
+      "newspaper.is.scheduled",
     );
   });
 
@@ -28,7 +28,7 @@ describe("Newspaper.fail", async () => {
     );
 
     expect(() => newspaper.fail(Newspapers.VO.NewspaperFailureReasonOptions.unspecified)).toThrow(
-      Newspapers.Invariants.NewspaperIsScheduled.error,
+      "newspaper.is.scheduled",
     );
   });
 

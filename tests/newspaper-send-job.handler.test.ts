@@ -23,9 +23,7 @@ describe("NewspaperSendJobHandler", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
-    await expect(() => handler(mocks.GenericNewspaperSendJob)).toThrow(
-      Newspapers.Invariants.NewspaperExists.error,
-    );
+    await expect(() => handler(mocks.GenericNewspaperSendJob)).toThrow("newspaper.exists");
 
     expect(eventStoreSave).not.toHaveBeenCalled();
   });

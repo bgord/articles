@@ -15,7 +15,7 @@ describe("Newspaper.send", async () => {
       deps,
     );
 
-    expect(() => newspaper.send([mocks.articleId])).toThrow(Newspapers.Invariants.NewspaperIsScheduled.error);
+    expect(() => newspaper.send([mocks.articleId])).toThrow("newspaper.is.scheduled");
   });
 
   test("NewspaperIsScheduled - failed", () => {
@@ -25,7 +25,7 @@ describe("Newspaper.send", async () => {
       deps,
     );
 
-    expect(() => newspaper.send([mocks.articleId])).toThrow(Newspapers.Invariants.NewspaperIsScheduled.error);
+    expect(() => newspaper.send([mocks.articleId])).toThrow("newspaper.is.scheduled");
   });
 
   test("happy path", async () => {

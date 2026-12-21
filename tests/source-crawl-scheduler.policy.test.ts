@@ -52,4 +52,18 @@ describe("SourceCrawlScheduler", async () => {
 
     expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceCrawlJob);
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Sources.Policies.SourceCrawlScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      ListActiveSourceIdsQuery: di.Adapters.Sources.ListActiveSourceIdsQuery,
+    });
+
+    expect(on).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+    expect(on).toHaveBeenCalledWith("SOURCE_ADDED_EVENT", expect.any(Function));
+  });
 });

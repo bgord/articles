@@ -70,4 +70,17 @@ describe("InterestModelTrainingScheduler", async () => {
       payload: { userId: mocks.anotherUserId },
     });
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Assessments.Policies.InterestModelTrainingScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      UserDirectoryOHQ: di.Adapters.Auth.UserDirectoryOHQ,
+    });
+
+    expect(on).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

@@ -23,10 +23,12 @@ describe(`POST ${url}`, async () => {
 
   test("validation - host - missing", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(url, { method: "POST", body: JSON.stringify({}) }, mocks.ip);
 
     await testcases.assertErrorResponse(response, 400, "article.host.type");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "validation" }));
   });
 
   test("validation - host - invalid", async () => {
@@ -44,6 +46,7 @@ describe(`POST ${url}`, async () => {
   test("ArticleHostBlacklistHostExists", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Articles.GetArticleHostBlacklistHostCountQuery, "execute"))
@@ -60,6 +63,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertErrorResponse(response, 404, "article.host.blacklist.host.exists");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "domain_error" }));
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 

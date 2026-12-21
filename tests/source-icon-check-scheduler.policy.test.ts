@@ -62,4 +62,18 @@ describe("SourceIconCheckScheduler", async () => {
 
     expect(enqueue).toHaveBeenCalledWith(mocks.GenericSourceIconCheckJob);
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Sources.Policies.SourceIconCheckScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      ListSourceIdsDueIconCheckQuery: di.Adapters.Sources.ListSourceIdsDueIconCheckQuery,
+    });
+
+    expect(on).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+    expect(on).toHaveBeenCalledWith("SOURCE_ADDED_EVENT", expect.any(Function));
+  });
 });

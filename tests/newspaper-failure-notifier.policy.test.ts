@@ -63,4 +63,21 @@ describe("NewspaperFailureNotifier", async () => {
       },
     });
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Notifications.Policies.NewspaperFailureNotifier(
+      { EMAIL_FROM: di.Env.EMAIL_FROM, BETTER_AUTH_URL: di.Env.BETTER_AUTH_URL },
+      {
+        ...di.Adapters.System,
+        ...di.Tools,
+        UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
+        UserLanguageOHQ: di.Adapters.Preferences.UserLanguageOHQ,
+        NewspaperFailureEmailRenderer,
+      },
+    );
+
+    expect(on).toHaveBeenCalledWith("NEWSPAPER_FAILED_EVENT", expect.any(Function));
+  });
 });

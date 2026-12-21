@@ -9,7 +9,7 @@ describe("Newspaper.build", async () => {
 
   test("NewspaperExists", () => {
     expect(() => Newspapers.Aggregates.Newspaper.build(mocks.newspaperId, [], deps)).toThrow(
-      Newspapers.Invariants.NewspaperExists.error,
+      "newspaper.exists",
     );
   });
 

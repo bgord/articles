@@ -20,4 +20,15 @@ describe("ArticleClickbaitAssessmentScheduler", async () => {
 
     expect(enqueue).toHaveBeenCalledWith(mocks.GenericArticleClickbaitAssessJob);
   });
+
+  test("constructor - subscribes to events", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Assessments.Policies.ArticleClickbaitAssessmentScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+    });
+
+    expect(on).toHaveBeenCalledWith("ARTICLE_ADDED_EVENT", expect.any(Function));
+  });
 });
