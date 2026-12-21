@@ -11,7 +11,6 @@ class UnreadReminderThresholdFactory extends bg.Invariant<UnreadReminderThreshol
     return config.count >= UNREAD_REMINDER_THRESHOLD;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "unread.reminder.threshold";
   error = UnreadReminderThresholdError;
   kind = bg.InvariantFailureKind.forbidden;

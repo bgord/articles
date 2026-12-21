@@ -7,7 +7,6 @@ const RssDocument = v.object({
   rss: v.object({
     channel: v.object({
       title: v.fallback(v.optional(VO.SourceTitle), undefined),
-      // Stryker disable next-line ArrayDeclaration: non-object items are dropped by RssItem, so the default is unobservable
       item: v.optional(v.array(v.unknown()), []),
     }),
   }),

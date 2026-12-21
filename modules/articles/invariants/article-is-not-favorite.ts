@@ -9,7 +9,6 @@ class ArticleIsNotFavoriteFactory extends bg.Invariant<ArticleIsNotFavoriteConfi
     return !config.favorite;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.is.not.favorite";
   error = ArticleIsNotFavoriteError;
   kind = bg.InvariantFailureKind.forbidden;

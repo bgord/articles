@@ -13,7 +13,6 @@ class ArticleTitleNotBlacklistedFactory extends bg.Invariant<ArticleTitleNotBlac
     return !config.tokens.some((token) => config.blacklist.includes(token));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.title.not.blacklisted";
   error = ArticleTitleNotBlacklistedError;
   kind = bg.InvariantFailureKind.forbidden;

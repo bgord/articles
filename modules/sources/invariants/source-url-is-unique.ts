@@ -10,7 +10,6 @@ class SourceUrlIsUniqueFactory extends bg.Invariant<SourceUrlIsUniqueConfigType>
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "source.url.is.unique";
   error = SourceUrlIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;

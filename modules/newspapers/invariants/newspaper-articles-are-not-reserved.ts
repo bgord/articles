@@ -10,7 +10,6 @@ class NewspaperArticlesAreNotReservedFactory extends bg.Invariant<NewspaperArtic
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.articles.are.not.reserved";
   error = NewspaperArticlesAreNotReservedError;
   kind = bg.InvariantFailureKind.forbidden;

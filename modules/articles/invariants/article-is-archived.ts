@@ -10,7 +10,6 @@ class ArticleIsArchivedFactory extends bg.Invariant<ArticleIsArchivedConfigType>
     return VO.ArticleArchiveStatusOptions.some((status) => status === config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.is.archived";
   error = ArticleIsArchivedError;
   kind = bg.InvariantFailureKind.forbidden;

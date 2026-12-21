@@ -11,7 +11,6 @@ export const NewspaperDeliveryEmail = v.pipe(
   v.string(NewspaperDeliveryEmailError.Type),
   v.maxLength(NewspaperDeliveryEmailMax, NewspaperDeliveryEmailError.Invalid),
   v.email(NewspaperDeliveryEmailError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("NewspaperDeliveryEmail"),
 );
 

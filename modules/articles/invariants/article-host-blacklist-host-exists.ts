@@ -10,7 +10,6 @@ class ArticleHostBlacklistHostExistsFactory extends bg.Invariant<ArticleHostBlac
     return config.count > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.host.blacklist.host.exists";
   error = ArticleHostBlacklistHostExistsError;
   kind = bg.InvariantFailureKind.not_found;

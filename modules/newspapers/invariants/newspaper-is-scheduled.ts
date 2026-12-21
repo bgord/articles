@@ -10,7 +10,6 @@ class NewspaperIsScheduledFactory extends bg.Invariant<NewspaperIsScheduledConfi
     return config.status === VO.NewspaperStatusEnum.scheduled;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.is.scheduled";
   error = NewspaperIsScheduledError;
   kind = bg.InvariantFailureKind.forbidden;

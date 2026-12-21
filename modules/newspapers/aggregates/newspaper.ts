@@ -16,13 +16,11 @@ type Dependencies = {
 };
 
 export class Newspaper {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<NewspaperEventType>({
     [Events.NEWSPAPER_SCHEDULED_EVENT]: Events.NewspaperScheduledEvent,
     [Events.NEWSPAPER_SENT_EVENT]: Events.NewspaperSentEvent,
     [Events.NEWSPAPER_FAILED_EVENT]: Events.NewspaperFailedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.NewspaperIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -128,7 +126,6 @@ export class Newspaper {
         break;
       }
 
-      // Stryker disable next-line ConditionalExpression: sent and failed are indistinguishable through every invariant
       case Events.NEWSPAPER_SENT_EVENT: {
         this.status = VO.NewspaperStatusEnum.sent;
         break;

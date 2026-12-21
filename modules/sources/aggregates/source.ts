@@ -15,12 +15,10 @@ type Dependencies = {
 };
 
 export class Source {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<SourceEventType>({
     [Events.SOURCE_ADDED_EVENT]: Events.SourceAddedEvent,
     [Events.SOURCE_REMOVED_EVENT]: Events.SourceRemovedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.SourceIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

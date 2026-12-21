@@ -8,7 +8,6 @@ export const ArticleTitle = v.pipe(
   v.trim(),
   v.minLength(ArticleTitleMin, ArticleTitleError.Invalid),
   v.maxLength(ArticleTitleMax, ArticleTitleError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ArticleTitle"),
 );
 

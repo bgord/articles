@@ -13,7 +13,6 @@ class ArticleBelongsToUserFactory extends bg.Invariant<ArticleBelongsToUserConfi
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.belongs.to.user";
   error = ArticleBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

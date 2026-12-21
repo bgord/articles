@@ -10,7 +10,6 @@ class NewspaperExistsFactory extends bg.Invariant<NewspaperExistsConfigType> {
     return config.status !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.exists";
   error = NewspaperExistsError;
   kind = bg.InvariantFailureKind.not_found;

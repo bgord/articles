@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { ArticleId } from "../value-objects/article-id";
 import { ArticleOpenTarget } from "../value-objects/article-open-target";
 
-// Stryker disable next-line StringLiteral
 export const ARTICLE_OPEN_COMMAND = "ARTICLE_OPEN_COMMAND";
 
 export const ArticleOpenCommand = v.object({

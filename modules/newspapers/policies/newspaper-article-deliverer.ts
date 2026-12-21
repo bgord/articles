@@ -11,11 +11,9 @@ type Dependencies = {
 };
 
 export class NewspaperArticleDeliverer {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(NEWSPAPER_SENT_EVENT, deps.EventHandler.handle(this.onNewspaperSentEvent.bind(this)));
   }
-  // Stryker restore all
 
   async onNewspaperSentEvent(event: NewspaperSentEventType) {
     for (const articleId of event.payload.articleIds) {

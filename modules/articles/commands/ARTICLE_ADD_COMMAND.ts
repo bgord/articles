@@ -6,7 +6,6 @@ import { ArticleSource } from "../value-objects/article-source";
 import { ArticleTitle } from "../value-objects/article-title";
 import { ArticleUrlValue } from "../value-objects/article-url-value";
 
-// Stryker disable next-line StringLiteral
 export const ARTICLE_ADD_COMMAND = "ARTICLE_ADD_COMMAND";
 
 export const ArticleAddCommand = v.object({

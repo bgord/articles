@@ -10,7 +10,6 @@ class NewspaperArticlesAreDistinctFactory extends bg.Invariant<NewspaperArticles
     return new Set(config.articleIds).size === config.articleIds.length;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.articles.are.distinct";
   error = NewspaperArticlesAreDistinctError;
   kind = bg.InvariantFailureKind.forbidden;

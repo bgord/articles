@@ -13,7 +13,6 @@ class SourceBelongsToUserFactory extends bg.Invariant<SourceBelongsToUserConfigT
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "source.belongs.to.user";
   error = SourceBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

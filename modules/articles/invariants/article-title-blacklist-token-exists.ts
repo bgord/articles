@@ -10,7 +10,6 @@ class ArticleTitleBlacklistTokenExistsFactory extends bg.Invariant<ArticleTitleB
     return config.count > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.title.blacklist.token.exists";
   error = ArticleTitleBlacklistTokenExistsError;
   kind = bg.InvariantFailureKind.not_found;

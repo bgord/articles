@@ -11,7 +11,6 @@ class NewspaperArticleCountFactory extends bg.Invariant<NewspaperArticleCountCon
     return config.count > 0 && config.count <= NewspaperArticleCountMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.article.count";
   error = NewspaperArticleCountError;
   kind = bg.InvariantFailureKind.forbidden;

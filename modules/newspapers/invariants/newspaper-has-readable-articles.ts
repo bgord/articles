@@ -10,7 +10,6 @@ class NewspaperHasReadableArticlesFactory extends bg.Invariant<NewspaperHasReada
     return config.count > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.has.readable.articles";
   error = NewspaperHasReadableArticlesError;
   kind = bg.InvariantFailureKind.precondition;

@@ -10,7 +10,6 @@ class NewspaperIsWithinReservationWindowFactory extends bg.Invariant<NewspaperIs
     return config.createdAt.isAfter(config.start);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.is.within.reservation.window";
   error = NewspaperIsWithinReservationWindowError;
   kind = bg.InvariantFailureKind.precondition;

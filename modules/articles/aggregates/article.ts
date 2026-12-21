@@ -20,7 +20,6 @@ type Dependencies = {
 };
 
 export class Article {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<ArticleEventType>({
     [Events.ARTICLE_ADDED_EVENT]: Events.ArticleAddedEvent,
     [Events.ARTICLE_READ_EVENT]: Events.ArticleReadEvent,
@@ -28,7 +27,6 @@ export class Article {
     [Events.ARTICLE_RESTORED_EVENT]: Events.ArticleRestoredEvent,
     [Events.ARTICLE_DELIVERED_EVENT]: Events.ArticleDeliveredEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ArticleIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -161,7 +159,6 @@ export class Article {
         break;
       }
 
-      // Stryker disable next-line ConditionalExpression: read and dismissed are indistinguishable through every invariant
       case Events.ARTICLE_READ_EVENT: {
         this.status = VO.ArticleStatusEnum.read;
         break;

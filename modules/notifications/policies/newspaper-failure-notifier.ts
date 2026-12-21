@@ -21,7 +21,6 @@ type Dependencies = {
 };
 
 export class NewspaperFailureNotifier {
-  // Stryker disable all
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
@@ -31,7 +30,6 @@ export class NewspaperFailureNotifier {
       deps.EventHandler.handle(this.onNewspaperFailedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onNewspaperFailedEvent(event: Newspapers.Events.NewspaperFailedEventType) {
     const contact = await this.deps.UserContactOHQ.getPrimary(event.payload.userId);

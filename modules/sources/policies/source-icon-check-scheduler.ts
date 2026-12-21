@@ -19,7 +19,6 @@ type Dependencies = {
 export class SourceIconCheckScheduler {
   static readonly REFRESH_AFTER = tools.Duration.Days(7);
 
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       bg.System.Events.HOUR_HAS_PASSED_EVENT,
@@ -27,7 +26,6 @@ export class SourceIconCheckScheduler {
     );
     deps.EventBus.on(SOURCE_ADDED_EVENT, deps.EventHandler.handle(this.onSourceAddedEvent.bind(this)));
   }
-  // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
     const refreshCutoff = this.deps.Clock.now().subtract(SourceIconCheckScheduler.REFRESH_AFTER).ms;

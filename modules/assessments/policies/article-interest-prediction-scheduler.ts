@@ -15,14 +15,12 @@ type Dependencies = {
 };
 
 export class ArticleInterestPredictionScheduler {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Articles.Events.ARTICLE_ADDED_EVENT,
       deps.EventHandler.handle(this.onArticleAddedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
     const job = bg.job(ArticleInterestPredictJobSchema, { articleId: event.payload.articleId }, this.deps);

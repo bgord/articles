@@ -18,14 +18,12 @@ type Dependencies = {
 };
 
 export class UnreadReminderScheduler {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       bg.System.Events.HOUR_HAS_PASSED_EVENT,
       deps.EventHandler.handle(this.onHourHasPassedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
     if (!UnreadReminderSchedule.passes({ timestamp: event.payload.timestamp })) return;

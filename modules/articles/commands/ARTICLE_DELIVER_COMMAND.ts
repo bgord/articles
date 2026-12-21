@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { ArticleId } from "../value-objects/article-id";
 
-// Stryker disable next-line StringLiteral
 export const ARTICLE_DELIVER_COMMAND = "ARTICLE_DELIVER_COMMAND";
 
 export const ArticleDeliverCommand = v.object({

@@ -9,7 +9,6 @@ export const SourceHost = v.pipe(
   v.transform((host) => host.replace(/^www\./, "")),
   v.nonEmpty(SourceHostError.Invalid),
   v.maxLength(SourceHostMax, SourceHostError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("SourceHost"),
 );
 

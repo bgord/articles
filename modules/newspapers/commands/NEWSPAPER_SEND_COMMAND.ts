@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { ArticleId } from "+articles/value-objects";
 import { NewspaperId } from "../value-objects/newspaper-id";
 
-// Stryker disable next-line StringLiteral
 export const NEWSPAPER_SEND_COMMAND = "NEWSPAPER_SEND_COMMAND";
 
 export const NewspaperSendCommand = v.object({

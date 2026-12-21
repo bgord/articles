@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { ArticleId } from "../value-objects/article-id";
 
-// Stryker disable next-line StringLiteral
 export const ARTICLE_DISMISS_COMMAND = "ARTICLE_DISMISS_COMMAND";
 
 export const ArticleDismissCommand = v.object({

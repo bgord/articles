@@ -18,14 +18,12 @@ type Dependencies = {
 };
 
 export class SourceFeedProbeScheduler {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Articles.Events.ARTICLE_ADDED_EVENT,
       deps.EventHandler.handle(this.onArticleAddedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onArticleAddedEvent(event: Articles.Events.ArticleAddedEventType) {
     const url = v.parse(VO.SourceUrlValue, Articles.VO.ArticleUrl.fromValue(event.payload.url).origin());

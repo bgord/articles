@@ -10,7 +10,6 @@ class SourceIsActiveFactory extends bg.Invariant<SourceIsActiveConfigType> {
     return config.status === VO.SourceStatusEnum.active;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "source.is.active";
   error = SourceIsActiveError;
   kind = bg.InvariantFailureKind.forbidden;

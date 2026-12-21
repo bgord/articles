@@ -14,7 +14,6 @@ const AtomTitle = v.union([
 const AtomDocument = v.object({
   feed: v.object({
     title: v.fallback(v.optional(v.pipe(AtomTitle, VO.SourceTitle)), undefined),
-    // Stryker disable next-line ArrayDeclaration: non-object entries are dropped by AtomEntry, so the default is unobservable
     entry: v.optional(v.array(v.unknown()), []),
   }),
 });

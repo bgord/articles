@@ -11,7 +11,6 @@ export const ArticleArchiveSearch = v.pipe(
   v.trim(),
   v.minLength(3, ArticleArchiveSearchError.Invalid),
   v.maxLength(ArticleUrlMax, ArticleArchiveSearchError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ArticleArchiveSearch"),
 );
 

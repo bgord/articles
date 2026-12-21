@@ -10,7 +10,6 @@ class ArticleExistsFactory extends bg.Invariant<ArticleExistsConfigType> {
     return config.status !== VO.ArticleStatusEnum.initial;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.exists";
   error = ArticleExistsError;
   kind = bg.InvariantFailureKind.not_found;

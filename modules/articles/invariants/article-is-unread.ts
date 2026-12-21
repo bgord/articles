@@ -10,7 +10,6 @@ class ArticleIsUnreadFactory extends bg.Invariant<ArticleIsUnreadConfigType> {
     return config.status === VO.ArticleStatusEnum.unread;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.is.unread";
   error = ArticleIsUnreadError;
   kind = bg.InvariantFailureKind.forbidden;

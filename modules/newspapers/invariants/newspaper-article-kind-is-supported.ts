@@ -10,7 +10,6 @@ class NewspaperArticleKindIsSupportedFactory extends bg.Invariant<NewspaperArtic
     return config.kind !== ArticlesVO.ArticleKindEnum.video;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.article.kind.is.supported";
   error = NewspaperArticleKindIsSupportedError;
   kind = bg.InvariantFailureKind.forbidden;

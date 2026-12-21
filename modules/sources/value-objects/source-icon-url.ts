@@ -5,7 +5,6 @@ export const SourceIconUrl = v.pipe(
   v.string(SourceUrlValueError.Type),
   v.trim(),
   v.check((url) => v.is(SourceUrlValue, url), SourceUrlValueError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("SourceIconUrl"),
 );
 

@@ -10,7 +10,6 @@ class ArticleHostBlacklistHostIsUniqueFactory extends bg.Invariant<ArticleHostBl
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.host.blacklist.host.is.unique";
   error = ArticleHostBlacklistHostIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;

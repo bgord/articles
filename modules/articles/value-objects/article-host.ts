@@ -9,7 +9,6 @@ export const ArticleHost = v.pipe(
   v.transform((host) => host.replace(/^www\./, "")),
   v.maxLength(ArticleHostMax, ArticleHostError.Invalid),
   v.regex(new RegExp(`^${ArticleHostPattern}$`), ArticleHostError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ArticleHost"),
 );
 

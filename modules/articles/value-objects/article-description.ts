@@ -11,7 +11,6 @@ export const ArticleDescription = v.pipe(
   v.trim(),
   v.minLength(ArticleDescriptionMin, ArticleDescriptionError.Invalid),
   v.maxLength(ArticleDescriptionMax, ArticleDescriptionError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ArticleDescription"),
 );
 

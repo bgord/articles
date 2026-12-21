@@ -10,7 +10,6 @@ class ArticleUrlIsUniqueFactory extends bg.Invariant<ArticleUrlIsUniqueConfigTyp
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.url.is.unique";
   error = ArticleUrlIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -10,7 +10,6 @@ class WeeklySummaryHasActivityFactory extends bg.Invariant<WeeklySummaryHasActiv
     return Object.values(config.statistics).some((counter) => counter > 0);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "weekly.summary.has.activity";
   error = WeeklySummaryHasActivityError;
   kind = bg.InvariantFailureKind.forbidden;

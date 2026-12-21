@@ -14,7 +14,6 @@ class NewspaperDeliveryEmailIsSetFactory extends bg.Invariant<
     return config.email !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newspaper.delivery.email.is.set";
   error = NewspaperDeliveryEmailIsSetError;
   kind = bg.InvariantFailureKind.forbidden;

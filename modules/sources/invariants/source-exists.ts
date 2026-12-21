@@ -10,7 +10,6 @@ class SourceExistsFactory extends bg.Invariant<SourceExistsConfigType> {
     return config.status !== VO.SourceStatusEnum.initial;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "source.exists";
   error = SourceExistsError;
   kind = bg.InvariantFailureKind.not_found;

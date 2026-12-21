@@ -12,7 +12,6 @@ class InterestModelIsAccurateFactory extends bg.Invariant<InterestModelIsAccurat
     return config.auc >= MIN_AUC;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "interest.model.is.accurate";
   error = InterestModelIsAccurateError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { SourceId } from "../value-objects/source-id";
 import { SourceUrlValue } from "../value-objects/source-url-value";
 
-// Stryker disable next-line StringLiteral
 export const SOURCE_ADD_COMMAND = "SOURCE_ADD_COMMAND";
 
 export const SourceAddCommand = v.object({

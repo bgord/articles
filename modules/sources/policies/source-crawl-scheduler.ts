@@ -16,7 +16,6 @@ type Dependencies = {
 };
 
 export class SourceCrawlScheduler {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       bg.System.Events.HOUR_HAS_PASSED_EVENT,
@@ -24,7 +23,6 @@ export class SourceCrawlScheduler {
     );
     deps.EventBus.on(SOURCE_ADDED_EVENT, deps.EventHandler.handle(this.onSourceAddedEvent.bind(this)));
   }
-  // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
     const sourceIds = await this.deps.ListActiveSourceIdsQuery.execute();

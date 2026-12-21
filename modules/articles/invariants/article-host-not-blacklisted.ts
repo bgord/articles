@@ -13,7 +13,6 @@ class ArticleHostNotBlacklistedFactory extends bg.Invariant<ArticleHostNotBlackl
     return !config.blacklist.some((host) => config.host === host || config.host.endsWith(`.${host}`));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.host.not.blacklisted";
   error = ArticleHostNotBlacklistedError;
   kind = bg.InvariantFailureKind.forbidden;

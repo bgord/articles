@@ -14,7 +14,6 @@ class ArticleIsRestorableFactory extends bg.Invariant<ArticleIsRestorableConfigT
     ].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.is.restorable";
   error = ArticleIsRestorableError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -12,7 +12,6 @@ class InterestModelTrainingScheduleFactory extends bg.Invariant<InterestModelTra
     return tools.Hour.fromTimestampValue(config.timestamp).equals(tools.Hour.fromNumber(3));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "interest.model.training.schedule";
   error = InterestModelTrainingScheduleError;
   kind = bg.InvariantFailureKind.forbidden;

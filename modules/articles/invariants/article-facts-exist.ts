@@ -14,7 +14,6 @@ class ArticleFactsExistFactory extends bg.Invariant<
     return config.article !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "article.exists";
   error = ArticleFactsExistError;
   kind = bg.InvariantFailureKind.not_found;

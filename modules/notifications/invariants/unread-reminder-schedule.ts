@@ -10,7 +10,6 @@ class UnreadReminderScheduleFactory extends bg.Invariant<UnreadReminderScheduleC
     return tools.Hour.fromTimestampValue(config.timestamp).equals(tools.Hour.fromNumber(7));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "unread.reminder.schedule";
   error = UnreadReminderScheduleError;
   kind = bg.InvariantFailureKind.forbidden;

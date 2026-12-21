@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { ArticleId } from "../value-objects/article-id";
 
-// Stryker disable next-line StringLiteral
 export const ARTICLE_FAVORITE_REMOVE_COMMAND = "ARTICLE_FAVORITE_REMOVE_COMMAND";
 
 export const ArticleFavoriteRemoveCommand = v.object({
