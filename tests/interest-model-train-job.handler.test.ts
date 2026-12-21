@@ -77,6 +77,21 @@ describe("InterestModelTrainJobHandler", async () => {
     );
   });
 
+  test("happy path - above threshold", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
+      .mockResolvedValue(mocks.interestTrainingArticles);
+    spies
+      .use(spyOn(di.Adapters.Assessments.InterestModel, "fit"))
+      .mockResolvedValue(mocks.interestModelCandidateAboveThreshold);
+    const activate = spies.use(spyOn(di.Adapters.Assessments.InterestModel, "activate"));
+
+    await handler(mocks.GenericInterestModelTrainJob);
+
+    expect(activate).toHaveBeenCalledWith(mocks.userId, mocks.interestModelCandidateAboveThreshold);
+  });
+
   test("happy path", async () => {
     using spies = new DisposableStack();
     spies

@@ -9,6 +9,12 @@ describe("InterestModelHasEnoughSamples", () => {
     expect(Assessments.Invariants.InterestModelHasEnoughSamples.passes(config)).toEqual(true);
   });
 
+  test("passes - above the minimum", () => {
+    const config = { positives: tools.Int.nonNegative(51), negatives: tools.Int.nonNegative(51) };
+
+    expect(Assessments.Invariants.InterestModelHasEnoughSamples.passes(config)).toEqual(true);
+  });
+
   test("fails - positives below the minimum", () => {
     const config = { positives: tools.Int.nonNegative(49), negatives: tools.Int.nonNegative(50) };
 

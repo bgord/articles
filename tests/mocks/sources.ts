@@ -480,6 +480,7 @@ export const sourceRecent = {
   daily: tools.Int.nonNegative(30),
   belowSeveralDaily: tools.Int.nonNegative(89),
   severalDaily: tools.Int.nonNegative(90),
+  aboveSeveralDaily: tools.Int.nonNegative(91),
 };
 
 export const sourceListItem = {

@@ -222,6 +222,11 @@ export const interestModelCandidate = {
   model: interestModelBagOfWords,
 } satisfies Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>;
 
+export const interestModelCandidateAboveThreshold = {
+  auc: v.parse(Assessments.VO.Probability, 0.66),
+  model: interestModelBagOfWords,
+} satisfies Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>;
+
 export const interestModelCandidateInaccurate = {
   auc: v.parse(Assessments.VO.Probability, 0.64),
   model: interestModelBagOfWords,

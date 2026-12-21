@@ -22,6 +22,12 @@ describe("SourceCadence", () => {
     expect(result).toEqual(Sources.VO.SourceCadenceEnum.several_daily);
   });
 
+  test("several_daily - above", () => {
+    const result = Sources.Services.SourceCadence.from(mocks.sourceRecent.aboveSeveralDaily, mocks.T0.ms);
+
+    expect(result).toEqual(Sources.VO.SourceCadenceEnum.several_daily);
+  });
+
   test("daily - below several_daily", () => {
     const result = Sources.Services.SourceCadence.from(mocks.sourceRecent.belowSeveralDaily, mocks.T0.ms);
 

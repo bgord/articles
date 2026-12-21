@@ -86,6 +86,29 @@ describe("UnreadReminderComposeJobHandler", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("happy path - above threshold", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Preferences.UnreadReminderOHQ, "get").mockResolvedValue(
+        Preferences.VO.UnreadReminderOptions.on,
+      ),
+    );
+    spies.use(spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(mocks.emailContact));
+    spies.use(spyOn(di.Adapters.Preferences.UserLanguageOHQ, "get").mockResolvedValue("en"));
+    spies.use(
+      spyOn(di.Adapters.Articles.GetUnreadArticleCountQuery, "execute").mockResolvedValue(
+        mocks.unreadArticleCountAboveThreshold,
+      ),
+    );
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      handler(mocks.GenericUnreadReminderComposeJob),
+    );
+
+    expect(enqueue).toHaveBeenCalledTimes(1);
+  });
+
   test("happy path", async () => {
     using spies = new DisposableStack();
     spies.use(

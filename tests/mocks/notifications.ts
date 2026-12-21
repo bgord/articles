@@ -52,6 +52,7 @@ export const GenericUnreadReminderComposeJob = {
 } satisfies Notifications.Jobs.UnreadReminderComposeJobType;
 
 export const unreadArticleCount = tools.Int.nonNegative(10);
+export const unreadArticleCountAboveThreshold = tools.Int.nonNegative(11);
 export const unreadArticleCountBelowThreshold = tools.Int.nonNegative(9);
 
 export const GenericUnreadReminderSentEvent = {
