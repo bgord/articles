@@ -199,7 +199,7 @@ describe("MetatagsScraperLinkedomAdapter", () => {
     const WebPageFetcher = new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 404 }));
     const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
 
-    expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.found");
+    await expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.found");
   });
 
   test("not html", async () => {
@@ -208,7 +208,7 @@ describe("MetatagsScraperLinkedomAdapter", () => {
     );
     const adapter = new MetatagsScraperLinkedomAdapter({ WebPageFetcher });
 
-    expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.html");
+    await expect(async () => adapter.scrape(mocks.articleUrl)).toThrow("article.not.html");
   });
 
   test("server error", async () => {

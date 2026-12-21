@@ -43,7 +43,7 @@ describe("SourceCrawlJobHandler", async () => {
     const record = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "record").mockResolvedValue());
     using loggerWarn = spyOn(di.Adapters.System.Logger, "warn");
 
-    expect(async () =>
+    await expect(async () =>
       bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob)),
     ).toThrow("source.feed.unreadable");
 
@@ -77,7 +77,7 @@ describe("SourceCrawlJobHandler", async () => {
     );
     const record = spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "record").mockResolvedValue());
 
-    expect(async () =>
+    await expect(async () =>
       bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob)),
     ).toThrow("source.feed.unreadable");
 

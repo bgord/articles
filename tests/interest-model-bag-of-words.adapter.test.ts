@@ -25,7 +25,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
   test("fit - holdout without positives", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    expect(async () => adapter.fit(mocks.interestModelSamplesHoldoutWithoutPositives)).toThrow(
+    await expect(async () => adapter.fit(mocks.interestModelSamplesHoldoutWithoutPositives)).toThrow(
       "Interest model holdout misses a label",
     );
   });

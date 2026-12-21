@@ -68,7 +68,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 304 })),
     });
 
-    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
   test("not a feed", async () => {
@@ -76,7 +76,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedHtml)),
     });
 
-    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
   test("malformed", async () => {
@@ -84,7 +84,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedMalformed)),
     });
 
-    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
   test("server error", async () => {
@@ -92,7 +92,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 })),
     });
 
-    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
   test("fetch error", async () => {
@@ -100,6 +100,6 @@ describe("FeedReaderFastXmlParserAdapter", () => {
     const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
     using _ = spyOn(WebPageFetcher, "fetch").mockRejectedValue(new Error("network"));
 
-    expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 });

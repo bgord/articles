@@ -35,7 +35,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("response rate limited", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 429 }));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
+    await expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
       "clickbait.assessor.rate.limited",
     );
   });
@@ -43,7 +43,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("response not ok", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 503 }));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
+    await expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
       "clickbait.assessor.unavailable",
     );
   });
@@ -51,7 +51,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("response not json", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response("<html></html>"));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
+    await expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
       "clickbait.assessor.response.invalid",
     );
   });
@@ -59,7 +59,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("answer not json", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.clickbaitCompletionNotJson));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
+    await expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
       "clickbait.assessor.response.invalid",
     );
   });
@@ -67,7 +67,7 @@ describe("ClickbaitAssessorGroqAdapter", () => {
   test("answer invalid", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(Response.json(mocks.clickbaitCompletionInvalidAnswer));
 
-    expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
+    await expect(async () => adapter.assess(mocks.articleAssessmentText.toString())).toThrow(
       "clickbait.assessor.response.invalid",
     );
   });
