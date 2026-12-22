@@ -123,7 +123,7 @@ export class StatisticsProjector {
   }
 
   async onAppOpenedEvent(event: Statistics.Events.AppOpenedEventType) {
-    await db.transaction(async (tx) => {
+    db.transaction((tx) => {
       const last = tx
         .select({ lastAppOpenedAt: Schema.statisticsLastAppOpen.lastAppOpenedAt })
         .from(Schema.statisticsLastAppOpen)
@@ -136,8 +136,7 @@ export class StatisticsProjector {
       );
 
       if (detector.startsVisit()) {
-        await tx
-          .insert(Schema.statisticsDailyVisits)
+        tx.insert(Schema.statisticsDailyVisits)
           .values({
             userId: event.payload.userId,
             day: tools.Day.fromTimestampValue(event.createdAt).toIsoId(),
@@ -146,16 +145,17 @@ export class StatisticsProjector {
           .onConflictDoUpdate({
             target: [Schema.statisticsDailyVisits.userId, Schema.statisticsDailyVisits.day],
             set: { visits: sql`${Schema.statisticsDailyVisits.visits} + 1` },
-          });
+          })
+          .run();
       }
 
-      await tx
-        .insert(Schema.statisticsLastAppOpen)
+      tx.insert(Schema.statisticsLastAppOpen)
         .values({ userId: event.payload.userId, lastAppOpenedAt: detector.nextLastAppOpenedAt().ms })
         .onConflictDoUpdate({
           target: Schema.statisticsLastAppOpen.userId,
           set: { lastAppOpenedAt: detector.nextLastAppOpenedAt().ms },
-        });
+        })
+        .run();
     });
   }
 
