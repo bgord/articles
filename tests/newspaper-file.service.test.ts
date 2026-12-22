@@ -25,6 +25,17 @@ describe("NewspaperFile", () => {
     expect(result).toEqual(mocks.newspaperFileHtmlWithoutReadingTime);
   });
 
+  test("happy path - without total reading time", async () => {
+    const file = new Newspapers.Services.NewspaperFile(
+      [mocks.anotherNewspaperFileArticleWithoutReadingTime],
+      mocks.T0,
+    );
+
+    const result = await file.create();
+
+    expect(result).toEqual(mocks.newspaperFileHtmlWithoutTotalReadingTime);
+  });
+
   test("filename", () => {
     const file = new Newspapers.Services.NewspaperFile([mocks.newspaperFileArticle], mocks.T0);
 

@@ -32,7 +32,7 @@ export class NewspaperComposer {
         continue;
       }
 
-      entries.push({ content, readingTime: article.readingTime });
+      entries.push({ content, url: article.url, readingTime: article.readingTime });
       articleIds.push(article.articleId);
     }
 

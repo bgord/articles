@@ -27,20 +27,25 @@ export const anotherReadableArticle = {
   html: "<div><p>Brief.</p></div>",
 } satisfies Newspapers.Ports.ReadableArticle;
 
+const anotherArticleUrl = v.parse(Articles.VO.ArticleUrlValue, "https://example.com/short-note");
+
 const readableArticleReadingTime = tools.Int.positive(3);
 
 export const newspaperFileArticle = {
   content: readableArticle,
+  url: articleUrl.get(),
   readingTime: readableArticleReadingTime,
 } satisfies Newspapers.Services.NewspaperFileArticle;
 
 export const anotherNewspaperFileArticle = {
   content: anotherReadableArticle,
+  url: anotherArticleUrl,
   readingTime: articleReadingTime,
 } satisfies Newspapers.Services.NewspaperFileArticle;
 
 export const anotherNewspaperFileArticleWithoutReadingTime = {
   content: anotherReadableArticle,
+  url: anotherArticleUrl,
   readingTime: null,
 } satisfies Newspapers.Services.NewspaperFileArticle;
 
@@ -48,14 +53,21 @@ export const newspaperFileHtml = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
   "<title>Articles - 2025/01/01 00:00</title>",
+  "<style>img { max-width: 100%; height: auto } pre { white-space: pre-wrap }</style>",
   "</head><body>",
-  "<p>Total reading time: 4 min</p>",
-  '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
-    '<li><a href="#article-2">Short note (1 min)</a></li></ul>',
-  '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
-    "<div><p>Autumn comfort.</p></div>" +
-    '<h2 id="article-2" style="page-break-before: always">Short note (1 min)</h2>' +
-    "<div><p>Brief.</p></div>",
+  "<header><h1>Articles - 2025/01/01</h1><p>Total reading time: 4 min</p></header>",
+  '<nav><h2>Contents</h2><ol><li><a href="#article-1">Cats &amp; dogs &lt;3</a> (3 min)</li>' +
+    '<li><a href="#article-2">Short note</a> (1 min)</li></ol></nav>',
+  '<article id="article-1" style="page-break-before: always">',
+  "<h1>Cats &amp; dogs &lt;3</h1>",
+  '<p><a href="https://example.com/autumn-comfort-cat-photos">example.com</a> · 3 min</p>',
+  "<div><p>Autumn comfort.</p></div>",
+  "</article>",
+  '<article id="article-2" style="page-break-before: always">',
+  "<h1>Short note</h1>",
+  '<p><a href="https://example.com/short-note">example.com</a> · 1 min</p>',
+  "<div><p>Brief.</p></div>",
+  "</article>",
   "</body></html>",
 ].join("\n");
 
@@ -63,14 +75,37 @@ export const newspaperFileHtmlWithoutReadingTime = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
   "<title>Articles - 2025/01/01 00:00</title>",
+  "<style>img { max-width: 100%; height: auto } pre { white-space: pre-wrap }</style>",
   "</head><body>",
-  "<p>Total reading time: 3 min</p>",
-  '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li>' +
-    '<li><a href="#article-2">Short note</a></li></ul>',
-  '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
-    "<div><p>Autumn comfort.</p></div>" +
-    '<h2 id="article-2" style="page-break-before: always">Short note</h2>' +
-    "<div><p>Brief.</p></div>",
+  "<header><h1>Articles - 2025/01/01</h1><p>Total reading time: 3 min</p></header>",
+  '<nav><h2>Contents</h2><ol><li><a href="#article-1">Cats &amp; dogs &lt;3</a> (3 min)</li>' +
+    '<li><a href="#article-2">Short note</a></li></ol></nav>',
+  '<article id="article-1" style="page-break-before: always">',
+  "<h1>Cats &amp; dogs &lt;3</h1>",
+  '<p><a href="https://example.com/autumn-comfort-cat-photos">example.com</a> · 3 min</p>',
+  "<div><p>Autumn comfort.</p></div>",
+  "</article>",
+  '<article id="article-2" style="page-break-before: always">',
+  "<h1>Short note</h1>",
+  '<p><a href="https://example.com/short-note">example.com</a></p>',
+  "<div><p>Brief.</p></div>",
+  "</article>",
+  "</body></html>",
+].join("\n");
+
+export const newspaperFileHtmlWithoutTotalReadingTime = [
+  "<!doctype html>",
+  '<html><head><meta charset="utf-8">',
+  "<title>Articles - 2025/01/01 00:00</title>",
+  "<style>img { max-width: 100%; height: auto } pre { white-space: pre-wrap }</style>",
+  "</head><body>",
+  "<header><h1>Articles - 2025/01/01</h1></header>",
+  '<nav><h2>Contents</h2><ol><li><a href="#article-1">Short note</a></li></ol></nav>',
+  '<article id="article-1" style="page-break-before: always">',
+  "<h1>Short note</h1>",
+  '<p><a href="https://example.com/short-note">example.com</a></p>',
+  "<div><p>Brief.</p></div>",
+  "</article>",
   "</body></html>",
 ].join("\n");
 
@@ -78,11 +113,15 @@ export const newspaperFileHtmlPartial = [
   "<!doctype html>",
   '<html><head><meta charset="utf-8">',
   "<title>Articles - 2025/01/01 00:00</title>",
+  "<style>img { max-width: 100%; height: auto } pre { white-space: pre-wrap }</style>",
   "</head><body>",
-  "<p>Total reading time: 3 min</p>",
-  '<h1>Contents</h1><ul><li><a href="#article-1">Cats &amp; dogs &lt;3 (3 min)</a></li></ul>',
-  '<h2 id="article-1" style="page-break-before: always">Cats &amp; dogs &lt;3 (3 min)</h2>' +
-    "<div><p>Autumn comfort.</p></div>",
+  "<header><h1>Articles - 2025/01/01</h1><p>Total reading time: 3 min</p></header>",
+  '<nav><h2>Contents</h2><ol><li><a href="#article-1">Cats &amp; dogs &lt;3</a> (3 min)</li></ol></nav>',
+  '<article id="article-1" style="page-break-before: always">',
+  "<h1>Cats &amp; dogs &lt;3</h1>",
+  '<p><a href="https://example.com/autumn-comfort-cat-photos">example.com</a> · 3 min</p>',
+  "<div><p>Autumn comfort.</p></div>",
+  "</article>",
   "</body></html>",
 ].join("\n");
 
@@ -132,8 +171,6 @@ export const articlePageReadable = {
 } satisfies Newspapers.Ports.ReadableArticle;
 
 const newspaperStream = Newspapers.VO.NewspaperStream.of(newspaperId);
-
-const anotherArticleUrl = v.parse(Articles.VO.ArticleUrlValue, "https://example.com/short-note");
 
 export const GenericArticleDeliveredEvent = {
   id: expectAnyId,
