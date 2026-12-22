@@ -39,28 +39,6 @@ export async function setWeeklySummary(
   await di.Tools.CommandBus.emit(command);
 }
 
-export async function setUnreadReminder(
-  di: BootstrapType,
-  userId: Auth.VO.UserIdType,
-  unreadReminder: Preferences.VO.UnreadReminderOptions,
-) {
-  const deps = { ...di.Adapters.System, ...di.Tools };
-
-  const command = bg.command(
-    bg.Preferences.Commands.SetPreferenceCommand,
-    {
-      payload: {
-        userId,
-        preference: Preferences.VO.UnreadReminderPreference.key,
-        value: v.parse(Preferences.VO.UnreadReminder, unreadReminder),
-      },
-    },
-    deps,
-  );
-
-  await di.Tools.CommandBus.emit(command);
-}
-
 export async function setNewspaperDeliveryEmail(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,

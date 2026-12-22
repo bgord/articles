@@ -17,18 +17,6 @@ test.describe("Profile - polyglot-mutation", () => {
     await expect(page.getByRole("combobox", { name: "Tygodniowe podsumowanie" })).toHaveValue("on");
   });
 
-  test("turns the unread reminder on", async ({ page }) => {
-    await page.goto("/profile");
-
-    const updated = page.waitForResponse("**/api/preferences/unread-reminder/update");
-    await page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" }).selectOption("on");
-    await updated;
-
-    await page.reload();
-
-    await expect(page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" })).toHaveValue("on");
-  });
-
   test("changes the newspaper delivery email", async ({ page }) => {
     await page.goto("/profile");
 

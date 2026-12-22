@@ -8,7 +8,6 @@ import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfileNewspaperDeliveryEmail } from "../sections/profile-newspaper-delivery-email";
 import { ProfilePasswordChange } from "../sections/profile-password-change";
 import { ProfileTitleBlacklist } from "../sections/profile-title-blacklist";
-import { ProfileUnreadReminder } from "../sections/profile-unread-reminder";
 import { ProfileWeeklySummary } from "../sections/profile-weekly-summary";
 
 export function Profile() {
@@ -31,8 +30,6 @@ export function Profile() {
       <ProfileNewspaperDeliveryEmail />
 
       <ProfileWeeklySummary />
-
-      <ProfileUnreadReminder />
 
       <ProfileAppBadge />
 

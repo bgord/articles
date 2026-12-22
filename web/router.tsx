@@ -100,18 +100,15 @@ export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ProfilePage,
   loader: async ({ context }) => {
-    const [{ weeklySummary }, { unreadReminder }, { newspaperDeliveryEmail }, titleBlacklist, hostBlacklist] =
-      await Promise.all([
-        Preferences.getWeeklySummary(context.request),
-        Preferences.getUnreadReminder(context.request),
-        Preferences.getNewspaperDeliveryEmail(context.request),
-        Articles.listTitleBlacklist(context.request),
-        Articles.listHostBlacklist(context.request),
-      ]);
+    const [{ weeklySummary }, { newspaperDeliveryEmail }, titleBlacklist, hostBlacklist] = await Promise.all([
+      Preferences.getWeeklySummary(context.request),
+      Preferences.getNewspaperDeliveryEmail(context.request),
+      Articles.listTitleBlacklist(context.request),
+      Articles.listHostBlacklist(context.request),
+    ]);
 
     return {
       weeklySummary,
-      unreadReminder,
       newspaperDeliveryEmail,
       titleBlacklist,
       hostBlacklist,

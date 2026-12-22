@@ -20,8 +20,6 @@ const templates = {
     ),
   "weekly-summary": () =>
     Emails.renderEmail(Emails.WeeklySummaryEmail, mocks.weeklySummaryNotificationContent),
-  "unread-reminder": () =>
-    Emails.renderEmail(Emails.CallToActionEmail, mocks.unreadReminderNotificationContent),
 };
 
 type TemplateName = keyof typeof templates;

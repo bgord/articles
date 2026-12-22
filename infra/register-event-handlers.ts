@@ -22,10 +22,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...deps,
     UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
   });
-  new Notifications.Policies.UnreadReminderScheduler({
-    ...deps,
-    UserDirectoryOHQ: Adapters.Auth.UserDirectoryOHQ,
-  });
   new Sources.Policies.SourceCrawlScheduler({
     ...deps,
     ListActiveSourceIdsQuery: Adapters.Sources.ListActiveSourceIdsQuery,

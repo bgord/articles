@@ -20,11 +20,7 @@ import type {
   NewspaperScheduledEventType,
   NewspaperSentEventType,
 } from "+newspapers/events";
-import type {
-  UnreadReminderSentEventType,
-  WeeklySummarySentEventType,
-  WeeklySummarySkippedEventType,
-} from "+notifications/events";
+import type { WeeklySummarySentEventType, WeeklySummarySkippedEventType } from "+notifications/events";
 import type { SourceEventType } from "+sources/aggregates";
 import type { AppOpenedEventType } from "+statistics/events";
 import { EventUpcaster } from "./event-upcaster";
@@ -56,7 +52,6 @@ export type AcceptedEventType =
   | NewspaperFailedEventType
   | WeeklySummarySentEventType
   | WeeklySummarySkippedEventType
-  | UnreadReminderSentEventType
   | AppOpenedEventType;
 
 export function createEventStore(

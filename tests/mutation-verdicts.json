@@ -192,16 +192,6 @@
       "note": "modules/newspapers/value-objects/newspaper-id.ts - v.brand string is a type-level label with no runtime effect"
     },
     {
-      "review_key": "ee217d6cc233e401",
-      "verdict": "equivalent",
-      "note": "modules/notifications/invariants/unread-reminder-schedule.ts - invariant is only used with .passes(), its message is never thrown or read"
-    },
-    {
-      "review_key": "b17e8a294b87f465",
-      "verdict": "equivalent",
-      "note": "modules/notifications/invariants/unread-reminder-threshold.ts - invariant is only used with .passes(), its message is never thrown or read"
-    },
-    {
       "review_key": "93aef7a9bddb596b",
       "verdict": "equivalent",
       "note": "modules/notifications/invariants/weekly-summary-has-activity.ts - invariant is only used with .passes(), its message is never thrown or read"

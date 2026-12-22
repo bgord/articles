@@ -12,7 +12,6 @@ test.describe("Profile - reader", () => {
     await expect(page.getByText(fixtures.reader.email, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Language" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Unread reminder" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "App badge" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Title blacklist" })).toBeVisible();
@@ -25,12 +24,6 @@ test.describe("Profile - reader", () => {
     await page.goto("/profile");
 
     await expect(page.getByRole("combobox", { name: "Weekly summary" })).toHaveValue("on");
-  });
-
-  test("keeps the unread reminder on by default", async ({ page }) => {
-    await page.goto("/profile");
-
-    await expect(page.getByRole("combobox", { name: "Unread reminder" })).toHaveValue("on");
   });
 
   test("offers enabling the app badge", async ({ page }) => {
@@ -371,19 +364,6 @@ test.describe("Profile - reader", () => {
     await expect(page.getByRole("combobox", { name: "Weekly summary" })).toHaveValue("on");
   });
 
-  test("shows the error when saving the unread reminder fails", async ({ page }) => {
-    await page.route("**/api/preferences/unread-reminder/update", (route) => route.fulfill({ status: 500 }));
-    await page.goto("/profile");
-
-    await page.getByRole("combobox", { name: "Unread reminder" }).selectOption("off");
-
-    await expect(page.getByText("Could not save", { exact: true })).toBeVisible();
-
-    await page.reload();
-
-    await expect(page.getByRole("combobox", { name: "Unread reminder" })).toHaveValue("on");
-  });
-
   test("shows the error when saving the newspaper delivery email fails", async ({ page }) => {
     await page.route("**/api/preferences/newspaper-delivery-email/update", (route) =>
       route.fulfill({ status: 500 }),
@@ -453,7 +433,6 @@ test.describe("Profile - polyglot", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
     await expect(page.getByRole("combobox", { name: "Język" })).toHaveValue("pl");
     await expect(page.getByRole("combobox", { name: "Tygodniowe podsumowanie" })).toHaveValue("off");
-    await expect(page.getByRole("combobox", { name: "Przypomnienie o nieprzeczytanych" })).toHaveValue("off");
     await expect(page.getByRole("textbox", { name: "E-mail do dostawy gazet" })).toHaveValue(
       fixtures.polyglot.newspaperDeliveryEmail,
     );

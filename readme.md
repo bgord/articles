@@ -55,7 +55,6 @@ graph LR
   newspapers --> articles
   newspapers --> auth
   newspapers --> preferences
-  notifications --> articles
   notifications --> auth
   notifications --> newspapers
   notifications --> preferences
@@ -285,51 +284,38 @@ modules/
 │       └── newspaper-stream.ts
 ├── notifications
 │   ├── events
-│   │   ├── UNREAD_REMINDER_SENT_EVENT.ts
 │   │   ├── WEEKLY_SUMMARY_SENT_EVENT.ts
 │   │   └── WEEKLY_SUMMARY_SKIPPED_EVENT.ts
 │   ├── invariants
-│   │   ├── unread-reminder-schedule.ts
-│   │   ├── unread-reminder-threshold.ts
 │   │   ├── weekly-summary-has-activity.ts
 │   │   └── weekly-summary-schedule.ts
 │   ├── job-handlers
-│   │   ├── unread-reminder-compose-job.handler.ts
 │   │   └── weekly-summary-compose-job.handler.ts
 │   ├── jobs
-│   │   ├── UNREAD_REMINDER_COMPOSE_JOB.ts
 │   │   └── WEEKLY_SUMMARY_COMPOSE_JOB.ts
 │   ├── policies
 │   │   ├── newspaper-failure-notifier.ts
-│   │   ├── unread-reminder-scheduler.ts
 │   │   └── weekly-summary-scheduler.ts
 │   ├── queries
 │   │   ├── get-weekly-summary-status.ts
 │   ├── services
 │   │   ├── newspaper-failure-notification-composer.ts
 │   │   ├── newspaper-failure-notification.ts
-│   │   ├── unread-reminder-notification-composer.ts
-│   │   ├── unread-reminder-notification.ts
 │   │   ├── weekly-summary-locales.ts
 │   │   ├── weekly-summary-notification.ts
 │   │   ├── weekly-summary-range.ts
 │   │   └── weekly-summary-tiles.ts
 │   └── value-objects
-│       ├── unread-reminder-stream.ts
 │       ├── weekly-summary-status.ts
 │       └── weekly-summary-stream.ts
 ├── preferences
 │   ├── open-host-queries
 │   │   ├── newspaper-delivery-email.ts
-│   │   ├── unread-reminder.ts
 │   │   └── weekly-summary.ts
 │   └── value-objects
 │       ├── newspaper-delivery-email.ts
 │       ├── newspaper-delivery-email.validation.ts
 │       ├── preference-definitions.ts
-│       ├── unread-reminder-options.ts
-│       ├── unread-reminder.ts
-│       ├── unread-reminder.validation.ts
 │       ├── weekly-summary-options.ts
 │       ├── weekly-summary.ts
 │       └── weekly-summary.validation.ts

@@ -20,17 +20,13 @@ type Dependencies = {
   Mailer: bg.MailerPort;
   TranslationsProvider: bg.TranslationsProviderPort;
   EventStore: bg.EventStorePort<
-    | Notifications.Events.WeeklySummarySentEventType
-    | Notifications.Events.WeeklySummarySkippedEventType
-    | Notifications.Events.UnreadReminderSentEventType
+    Notifications.Events.WeeklySummarySentEventType | Notifications.Events.WeeklySummarySkippedEventType
   >;
   GetWeeklySummaryStatusQuery: Notifications.Queries.GetWeeklySummaryStatus;
   WeeklySummaryOHQ: Preferences.OHQ.WeeklySummaryOHQ;
-  UnreadReminderOHQ: Preferences.OHQ.UnreadReminderOHQ;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
   UserLanguageOHQ: bg.Preferences.OHQ.UserLanguagePort<SupportedLanguage>;
   GetWeekStatisticsOHQ: Statistics.OHQ.GetWeekStatisticsOHQ;
-  GetUnreadArticleCountOHQ: Articles.OHQ.GetUnreadArticleCountOHQ;
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleAddCommandType>;
   Logger: bg.LoggerPort;
   FeedReader: Sources.Ports.FeedReaderPort;
@@ -58,7 +54,6 @@ type Dependencies = {
 type AcceptedJob =
   | bg.System.Jobs.SendEmailJobType
   | Notifications.Jobs.WeeklySummaryComposeJobType
-  | Notifications.Jobs.UnreadReminderComposeJobType
   | Sources.Jobs.SourceCrawlJobType
   | Sources.Jobs.SourceFeedProbeJobType
   | Sources.Jobs.SourceIconCheckJobType
@@ -74,10 +69,6 @@ const retry = new bg.JobRetryPolicyCompositeStrategy([
 
 const WeeklySummaryEmailRenderer: Notifications.Services.WeeklySummaryEmailRenderer = {
   render: (content) => Emails.renderEmail(Emails.WeeklySummaryEmail, content),
-};
-
-const UnreadReminderEmailRenderer: Notifications.Services.UnreadReminderEmailRenderer = {
-  render: (content) => Emails.renderEmail(Emails.CallToActionEmail, content),
 };
 
 export async function createJobQueue(
@@ -110,14 +101,6 @@ export async function createJobQueue(
       handler: Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
         { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
         { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
-      ),
-    },
-    [Notifications.Jobs.UNREAD_REMINDER_COMPOSE_JOB]: {
-      schema: Notifications.Jobs.UnreadReminderComposeJobSchema,
-      retry,
-      handler: Notifications.JobHandlers.UnreadReminderComposeJobHandler(
-        { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
-        { ...deps, JobDispatcher, UnreadReminderEmailRenderer },
       ),
     },
     [Sources.Jobs.SOURCE_CRAWL_JOB]: {
