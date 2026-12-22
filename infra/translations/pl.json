@@ -79,6 +79,7 @@
   "article.source_add.success": "Dodano do źródeł:",
   "article.status.delivered": "Dostarczony",
   "article.status.dismissed": "Odrzucony",
+  "article.status.initial": "Początkowy",
   "article.status.read": "Przeczytany",
   "article.status.unread": "Nieprzeczytany",
   "article.undo.cta": "Cofnij",

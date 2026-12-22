@@ -7,7 +7,7 @@ import { Plus } from "../icons";
 import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-const ArticleAddRejections: Record<string, string> = {
+const ArticleAddRejections: Record<string, bg.TranslationsKeyType> = {
   "article.url.is.unique.among.unread": "article.add.error.duplicate",
   "article.host.not.blacklisted": "article.add.error.host_blacklisted",
   "article.not.found": "article.add.error.not_found",

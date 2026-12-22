@@ -7,7 +7,7 @@ import { Plus } from "../icons";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-const SourceAddRejections: Record<string, string> = {
+const SourceAddRejections: Record<string, bg.TranslationsKeyType> = {
   "source.url.is.unique": "source.add.error.duplicate",
   "source.url.unresolvable": "source.add.error.unresolvable",
 };

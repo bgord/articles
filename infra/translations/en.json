@@ -79,6 +79,7 @@
   "article.source_add.success": "Added to sources:",
   "article.status.delivered": "Delivered",
   "article.status.dismissed": "Dismissed",
+  "article.status.initial": "Initial",
   "article.status.read": "Read",
   "article.status.unread": "Unread",
   "article.undo.cta": "Undo",
