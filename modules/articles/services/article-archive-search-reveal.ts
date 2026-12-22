@@ -15,7 +15,8 @@ export class ArticleArchiveSearchReveal {
 
     const query = search.toLowerCase();
 
-    if (facts.description?.toLowerCase().includes(query)) return VO.ArticleArchiveSearchRevealEnum.description;
+    if (facts.description?.toLowerCase().includes(query))
+      return VO.ArticleArchiveSearchRevealEnum.description;
 
     if (!facts.title || facts.title.toLowerCase().includes(query)) return null;
 

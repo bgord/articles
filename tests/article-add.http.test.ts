@@ -157,13 +157,11 @@ describe(`POST ${url}`, async () => {
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleHostBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleHostBlacklistResponse);
-    spies
-      .use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape"))
-      .mockResolvedValue({
-        title: mocks.articleTitle,
-        description: mocks.articleDescription,
-        kind: Articles.VO.ArticleKindEnum.article,
-      });
+    spies.use(spyOn(di.Adapters.Articles.MetatagsScraper, "scrape")).mockResolvedValue({
+      title: mocks.articleTitle,
+      description: mocks.articleDescription,
+      kind: Articles.VO.ArticleKindEnum.article,
+    });
     spies
       .use(spyOn(di.Adapters.Articles.ListArticleTitleBlacklistQuery, "execute"))
       .mockResolvedValue(mocks.articleTitleBlacklistMatchingResponse);

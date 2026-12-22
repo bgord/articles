@@ -14,9 +14,7 @@ describe("SourceCrawlSelectionNewestStrategy", () => {
   });
 
   test("happy path - end of today", () => {
-    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([
-      mocks.sourceCrawlItemEndOfToday,
-    ]);
+    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([mocks.sourceCrawlItemEndOfToday]);
   });
 
   test("happy path - newest first", () => {

@@ -5,8 +5,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 type AcceptedEvent =
-  | bg.Preferences.Events.UserLanguageSetEventType
-  | bg.Preferences.Events.PreferenceSetEventType;
+  bg.Preferences.Events.UserLanguageSetEventType | bg.Preferences.Events.PreferenceSetEventType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -45,5 +44,4 @@ export class PreferencesProjector {
         set: { value: event.payload.language, updatedAt: event.createdAt },
       });
   }
-
 }

@@ -12,14 +12,9 @@ export class Sources {
     request: Request | null,
     params: { sourceId: string },
   ): Promise<SourceGetHttpResponse | null> {
-    return bg.ApiClient.json<SourceGetHttpResponse | null>(
-      `/api/sources/${params.sourceId}`,
-      request,
-      null,
-      {
-        method: "QUERY",
-      },
-    );
+    return bg.ApiClient.json<SourceGetHttpResponse | null>(`/api/sources/${params.sourceId}`, request, null, {
+      method: "QUERY",
+    });
   }
 
   static async articlesPage(

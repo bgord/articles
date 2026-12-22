@@ -1,7 +1,7 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
-import { UnreadReminderDefault } from "./unread-reminder.validation";
 import { UnreadReminderOptions } from "./unread-reminder-options";
+import { UnreadReminderDefault } from "./unread-reminder.validation";
 
 export const UnreadReminderError = { invalid: "unread.reminder.invalid" };
 

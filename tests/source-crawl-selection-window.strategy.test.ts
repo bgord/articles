@@ -14,21 +14,15 @@ describe("SourceCrawlSelectionWindowStrategy", () => {
   });
 
   test("happy path - end of today", () => {
-    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([
-      mocks.sourceCrawlItemEndOfToday,
-    ]);
+    expect(strategy.select([mocks.sourceCrawlItemEndOfToday])).toEqual([mocks.sourceCrawlItemEndOfToday]);
   });
 
   test("happy path - within slack", () => {
-    expect(strategy.select([mocks.sourceCrawlItemWithinSlack])).toEqual([
-      mocks.sourceCrawlItemWithinSlack,
-    ]);
+    expect(strategy.select([mocks.sourceCrawlItemWithinSlack])).toEqual([mocks.sourceCrawlItemWithinSlack]);
   });
 
   test("happy path - oldest", () => {
-    expect(longAgoStrategy.select([mocks.sourceCrawlItemOldest])).toEqual([
-      mocks.sourceCrawlItemOldest,
-    ]);
+    expect(longAgoStrategy.select([mocks.sourceCrawlItemOldest])).toEqual([mocks.sourceCrawlItemOldest]);
   });
 
   test("before last added", () => {
