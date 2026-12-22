@@ -12,7 +12,7 @@ export class FeedReaderFastXmlParserAdapter implements Sources.Ports.FeedReaderP
 
   private readonly parser = new XMLParser({
     ignoreAttributes: false,
-    attributeNamePrefix: "",
+    attributeNamePrefix: "@",
     parseTagValue: false,
     htmlEntities: true,
     isArray: (name) => ["item", "entry", "link"].includes(name),

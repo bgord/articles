@@ -23,6 +23,19 @@ describe("FeedFormatAtomStrategy", () => {
     });
   });
 
+  test("happy path - single entry", () => {
+    expect(strategy.read(mocks.sourceFeedAtomDocumentSingleEntry)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        {
+          url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+      ],
+    });
+  });
+
   test("happy path - invalid entries", () => {
     expect(strategy.read(mocks.sourceFeedAtomDocumentInvalidEntries)).toEqual({
       title: mocks.sourceFeedTitle,

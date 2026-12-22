@@ -75,6 +75,20 @@ export const sourceFeedRssDocument = {
   },
 };
 
+export const sourceFeedRssDocumentSingleItem = {
+  rss: {
+    channel: {
+      title: "Example",
+      item: {
+        title: `\n  ${sourceFeedItemTitle}\n`,
+        link: `\n  ${sourceFeedItemUrl}\n`,
+        comments: `\n  ${sourceFeedItemCommentsUrl}\n`,
+        pubDate: "\n  Tue, 01 Oct 2024 10:00:00 GMT\n",
+      },
+    },
+  },
+};
+
 export const sourceFeedRssDocumentInvalidItems = {
   rss: {
     channel: {
@@ -82,8 +96,8 @@ export const sourceFeedRssDocumentInvalidItems = {
       item: [
         { title: "No link" },
         { title: "Empty link", link: [] },
-        { title: "Link with attributes", link: [{ href: sourceFeedItemAnotherUrl }] },
-        { link: [sourceFeedItemUrl], comments: { href: sourceFeedItemCommentsUrl }, pubDate: "yesterday" },
+        { title: "Link with attributes", link: [{ "@href": sourceFeedItemAnotherUrl }] },
+        { link: [sourceFeedItemUrl], comments: { "@href": sourceFeedItemCommentsUrl }, pubDate: "yesterday" },
       ],
     },
   },
@@ -106,18 +120,29 @@ export const sourceFeedAtomDocument = {
       {
         title: sourceFeedItemTitle,
         link: [
-          { rel: "replies", href: `${sourceFeedItemUrl}#comments` },
-          { rel: "alternate", href: sourceFeedItemUrl },
+          { "@rel": "replies", "@href": `${sourceFeedItemUrl}#comments` },
+          { "@rel": "alternate", "@href": sourceFeedItemUrl },
         ],
         published: "2024-10-01T10:00:00Z",
         updated: "2024-10-02T10:00:00Z",
       },
       {
-        title: { "#text": sourceFeedItemAnotherTitle, type: "html" },
-        link: [{ href: sourceFeedItemAnotherUrl }],
+        title: { "#text": sourceFeedItemAnotherTitle, "@type": "html" },
+        link: [{ "@href": sourceFeedItemAnotherUrl }],
         updated: "2024-10-02T10:00:00Z",
       },
     ],
+  },
+};
+
+export const sourceFeedAtomDocumentSingleEntry = {
+  feed: {
+    title: "Example",
+    entry: {
+      title: `\n  ${sourceFeedItemTitle}\n`,
+      link: { "@rel": " alternate ", "@href": ` ${sourceFeedItemUrl} ` },
+      published: "\n  2024-10-01T10:00:00Z\n",
+    },
   },
 };
 
@@ -126,19 +151,19 @@ export const sourceFeedAtomDocumentInvalidEntries = {
     title: "Example",
     entry: [
       { title: "No link" },
-      { link: [{ rel: "replies", href: `${sourceFeedItemUrl}#comments` }] },
-      { link: [{ href: sourceFeedItemUrl }], published: "yesterday" },
+      { link: [{ "@rel": "replies", "@href": `${sourceFeedItemUrl}#comments` }] },
+      { link: [{ "@href": sourceFeedItemUrl }], published: "yesterday" },
     ],
   },
 };
 
 export const sourceFeedAtomDocumentInvalidEntryTitle = {
-  feed: { title: "Example", entry: [{ title: { type: "html" }, link: [{ href: sourceFeedItemUrl }] }] },
+  feed: { title: "Example", entry: [{ title: { "@type": "html" }, link: [{ "@href": sourceFeedItemUrl }] }] },
 };
 
 export const sourceFeedAtomDocumentEmpty = { feed: { title: "Example" } };
 
-export const sourceFeedAtomDocumentHtmlTitle = { feed: { title: { "#text": "Example", type: "html" } } };
+export const sourceFeedAtomDocumentHtmlTitle = { feed: { title: { "#text": "Example", "@type": "html" } } };
 
 export const sourceFeedAtomDocumentUntitled = { feed: {} };
 

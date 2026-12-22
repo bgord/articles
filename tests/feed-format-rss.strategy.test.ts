@@ -24,6 +24,20 @@ describe("FeedFormatRssStrategy", () => {
     });
   });
 
+  test("happy path - single item", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentSingleItem)).toEqual({
+      title: mocks.sourceFeedTitle,
+      items: [
+        {
+          url: mocks.sourceFeedItemUrl,
+          title: mocks.sourceFeedItemTitle,
+          commentsUrl: mocks.sourceFeedItemCommentsUrl,
+          publishedAt: mocks.sourceFeedItemPublishedAt,
+        },
+      ],
+    });
+  });
+
   test("happy path - invalid items", () => {
     expect(strategy.read(mocks.sourceFeedRssDocumentInvalidItems)).toEqual({
       title: mocks.sourceFeedTitle,

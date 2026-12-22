@@ -2,20 +2,23 @@ import * as v from "valibot";
 import type * as Ports from "+sources/ports";
 import * as VO from "+sources/value-objects";
 import type { FeedFormatStrategy } from "./feed-format.strategy";
+import { FeedNodes } from "./feed-nodes";
+
+const RssText = v.pipe(v.string(), v.trim());
 
 const RssDocument = v.object({
   rss: v.object({
     channel: v.object({
       title: v.fallback(v.optional(VO.SourceTitle), undefined),
-      item: v.optional(v.array(v.unknown()), []),
+      item: v.optional(FeedNodes, []),
     }),
   }),
 });
 
 const RssItem = v.object({
-  link: v.array(v.string()),
-  title: v.fallback(v.optional(v.string()), undefined),
-  comments: v.fallback(v.optional(v.string()), undefined),
+  link: v.pipe(FeedNodes, v.array(RssText)),
+  title: v.fallback(v.optional(RssText), undefined),
+  comments: v.fallback(v.optional(RssText), undefined),
   pubDate: v.fallback(v.optional(VO.FeedItemPublishedAt), undefined),
 });
 
