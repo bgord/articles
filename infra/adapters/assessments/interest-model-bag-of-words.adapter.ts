@@ -141,7 +141,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
   private features(text: ArticleAssessmentText): InterestFeatures {
     const words =
       text.headline
-        .replace(/<[^>]*>/g, " ")
+        .replaceAll(/<[^>]*>/g, " ")
         .toLowerCase()
         .match(/[\p{L}\p{N}]+/gu) ?? [];
     const tokens = [`host:${text.host}`];
@@ -205,7 +205,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
         const step = (gradient[index] as number) / rows.length + L2 * weight;
 
         history[index] = (history[index] as number) + step ** 2;
-        weights[index] = weight - (LEARNING_RATE * step) / (Math.sqrt(history[index] as number) + EPSILON);
+        weights[index] = weight - (LEARNING_RATE * step) / (Math.sqrt(history[index]) + EPSILON);
       }
 
       const biasStep = errors / rows.length;

@@ -12,7 +12,7 @@ export class FeedReaderBunXmlAdapter implements Sources.Ports.FeedReaderPort {
   constructor(private readonly deps: Dependencies) {}
 
   async read(url: Sources.VO.SourceUrlValueType): Promise<Sources.Ports.FeedType> {
-    const response = await this.deps.WebPageFetcher.fetch(url).catch((error) => {
+    const response = await this.deps.WebPageFetcher.fetch(url).catch((error: unknown) => {
       throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: error });
     });
 

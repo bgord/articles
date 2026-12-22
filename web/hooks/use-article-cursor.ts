@@ -11,6 +11,7 @@ export function useArticleCursorState(ids: ReadonlyArray<ArticleId>) {
   const [selection, setSelection] = useState<Selection | null>(null);
 
   const found = selection ? ids.indexOf(selection.id) : -1;
+  // eslint-disable-next-line no-nested-ternary
   const index = !selection ? -1 : found >= 0 ? found : Math.min(selection.index, ids.length - 1);
 
   const moveTo = (target: number) => {
@@ -64,7 +65,7 @@ export function useArticleListShortcuts<Entry, Cursor>(
 
         const nearEnd = cursor.index >= list.entries.length - 3;
 
-        if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) list.more();
+        if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) void list.more();
       },
       [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
       [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,

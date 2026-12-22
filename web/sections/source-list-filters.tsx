@@ -44,20 +44,19 @@ export function SourceListFilters() {
           aria-label={t("source.list.sort.label")}
           id={SourceListFiltersForm.Form.sort.field.name}
           name={SourceListFiltersForm.Form.sort.field.name}
-          onChange={(event) =>
-            navigate({
+          onChange={(event) => {
+            const sort = event.currentTarget.value as SourceListFiltersForm.SourceListSortEnum;
+
+            void navigate({
               replace: true,
               resetScroll: false,
               search: {
                 ...search,
-                sort:
-                  event.currentTarget.value === SourceListFiltersForm.SourceListSortEnum.quality_lowest
-                    ? undefined
-                    : (event.currentTarget.value as SourceListFiltersForm.SourceListSortEnum),
+                sort: sort === SourceListFiltersForm.SourceListSortEnum.quality_lowest ? undefined : sort,
               },
               to: "/sources",
-            })
-          }
+            });
+          }}
           value={search.sort ?? SourceListFiltersForm.SourceListSortEnum.quality_lowest}
           {...bg.Autocomplete.off}
         >

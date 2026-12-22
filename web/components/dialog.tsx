@@ -24,6 +24,7 @@ export function Dialog(props: bg.DialogPropsType) {
   if (!hydrated) return null;
 
   const dialog = (
+    // eslint-disable-next-line react/jsx-no-constructed-context-values
     <DialogContext.Provider value={{ header, info, swipe }}>
       <bg.Dialog
         aria-describedby={info}

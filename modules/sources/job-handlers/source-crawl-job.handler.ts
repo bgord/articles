@@ -28,7 +28,7 @@ export const SourceCrawlJobHandler =
     const source = await deps.GetActiveSourceQuery.execute(job.payload.sourceId);
     if (!source) return;
 
-    const feed = await deps.FeedReader.read(source.url).catch(async (error) => {
+    const feed = await deps.FeedReader.read(source.url).catch(async (error: unknown) => {
       const failure = tools.ErrorNormalizer.normalize(error);
 
       await deps.SourceCrawlFailures.record(

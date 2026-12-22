@@ -124,7 +124,7 @@ export class StatisticsProjector {
 
   async onAppOpenedEvent(event: Statistics.Events.AppOpenedEventType) {
     await db.transaction(async (tx) => {
-      const last = await tx
+      const last = tx
         .select({ lastAppOpenedAt: Schema.statisticsLastAppOpen.lastAppOpenedAt })
         .from(Schema.statisticsLastAppOpen)
         .where(eq(Schema.statisticsLastAppOpen.userId, event.payload.userId))

@@ -14,6 +14,7 @@ export function SourceTiles() {
   const addedOn = bg.CalendarDay.fromInstant(createdAt, timeZone).toString();
 
   const cadenceContext =
+    // eslint-disable-next-line no-nested-ternary
     cadence.recent > 0
       ? t("source.tile.cadence.recent", { count: cadence.recent, days: cadence.window })
       : lastAddedAt === null

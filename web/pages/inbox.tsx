@@ -21,7 +21,7 @@ export function Inbox() {
 
   useEffect(() => {
     if ("setAppBadge" in navigator && "Notification" in window && Notification.permission === "granted") {
-      navigator.setAppBadge(articles.count);
+      void navigator.setAppBadge(articles.count);
     }
   }, [articles.count]);
 

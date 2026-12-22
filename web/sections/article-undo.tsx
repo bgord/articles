@@ -60,6 +60,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
       {...ui.Spacing.gutter}
     >
       <div data-mx="auto" {...bg.Rhythm(560).times(1).style.maxWidth}>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
         <section
           aria-label={t("article.undo.cta")}
           data-bc="alpha-soft"

@@ -114,7 +114,8 @@ export function createEventStore(
 
           return rows;
         } catch (error: any) {
-          if (error.code === "SQLITE_CONSTRAINT") throw new Error(tools.RevisionError.Mismatch);
+          if (error.code === "SQLITE_CONSTRAINT")
+            throw new Error(tools.RevisionError.Mismatch, { cause: error });
           throw error;
         }
       });

@@ -63,7 +63,7 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
   private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
     if (value === undefined) return undefined;
 
-    const result = v.safeParse(schema, value.replace(/\s+/g, " ").trim().slice(0, max));
+    const result = v.safeParse(schema, value.replaceAll(/\s+/g, " ").trim().slice(0, max));
 
     return result.success ? result.output : undefined;
   }

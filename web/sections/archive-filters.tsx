@@ -35,7 +35,7 @@ export function ArchiveFilters() {
         onChange={(event) => {
           const value = event.currentTarget.value || undefined;
 
-          navigate({
+          void navigate({
             replace: true,
             resetScroll: false,
             search: (prev) => ({ ...prev, query: value }),

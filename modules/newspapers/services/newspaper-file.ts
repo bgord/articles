@@ -18,7 +18,7 @@ export class NewspaperFile extends bg.FileDraft {
     const datetime = tools.DateFormatter.datetime(scheduledAt);
 
     super(
-      v.parse(tools.Basename, `articles-${datetime.replace(/[/ ]/g, "-").replace(":", "")}`),
+      v.parse(tools.Basename, `articles-${datetime.replaceAll(/[/ ]/g, "-").replace(":", "")}`),
       tools.Mimes.html.extension,
       tools.Mimes.html.mime,
     );
