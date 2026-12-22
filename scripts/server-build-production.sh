@@ -42,7 +42,7 @@ step_end "Migrations copy"
 ./bgord-scripts/web-build-bun.sh
 
 step_start "App compile"
-bun build index.ts --outdir "$OUTPUT_DIRECTORY" --target bun --production --minify --sourcemap --metafile
+bun compile ./index.ts --outfile "$OUTPUT_DIRECTORY/server"
 step_end "App compile"
 
 ./bgord-scripts/css-purge.sh
