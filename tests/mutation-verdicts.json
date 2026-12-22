@@ -62,66 +62,6 @@
       "note": "modules/articles/value-objects/article-url-value.ts - v.url already reports unparsable input with the same message, so the check only adds a duplicate issue"
     },
     {
-      "review_key": "d8fb0c340b6cd4ae",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_ADD_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "53871bf22599646a",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_DELIVER_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "2f894fdb125440ce",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_DISMISS_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "07f477602f9bb662",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_FAVORITE_ADD_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "0977f5308dfc1b42",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_FAVORITE_REMOVE_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "2c47248edbc03607",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_HOST_BLACKLIST_HOST_ADD_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "15c5822d38e2ee36",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_HOST_BLACKLIST_HOST_REMOVE_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "c4d16df7e56990e9",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_OPEN_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "2d2c8c352cfcae8a",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_READ_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "429cfc8454109b41",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_RESTORE_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "dff6f4db5dcb06a1",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_TITLE_BLACKLIST_TOKEN_ADD_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "f8c3169db06b6a79",
-      "verdict": "equivalent",
-      "note": "modules/articles/commands/ARTICLE_TITLE_BLACKLIST_TOKEN_REMOVE_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
       "review_key": "e7c0521711c1c6ae",
       "verdict": "equivalent",
       "note": "modules/assessments/invariants/interest-model-has-enough-samples.ts - invariant is only used with .passes(), its message is never thrown or read"
@@ -137,11 +77,6 @@
       "note": "modules/assessments/invariants/interest-model-training-schedule.ts - invariant is only used with .passes(), its message is never thrown or read"
     },
     {
-      "review_key": "7f9c8d086a4416f0",
-      "verdict": "equivalent",
-      "note": "modules/newspapers/commands/NEWSPAPER_SEND_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
       "review_key": "93aef7a9bddb596b",
       "verdict": "equivalent",
       "note": "modules/notifications/invariants/weekly-summary-has-activity.ts - invariant is only used with .passes(), its message is never thrown or read"
@@ -150,21 +85,6 @@
       "review_key": "0633bbbf030d09be",
       "verdict": "equivalent",
       "note": "modules/notifications/invariants/weekly-summary-schedule.ts - invariant is only used with .passes(), its message is never thrown or read"
-    },
-    {
-      "review_key": "096a8bbd7187abe8",
-      "verdict": "equivalent",
-      "note": "modules/sources/commands/SOURCE_ADD_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "308a435ac873b731",
-      "verdict": "equivalent",
-      "note": "modules/sources/commands/SOURCE_REMOVE_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
-    },
-    {
-      "review_key": "c45e44dd0088620e",
-      "verdict": "equivalent",
-      "note": "modules/statistics/commands/APP_OPEN_COMMAND.ts - command name constant is only referenced through the constant (schema literal and bus registration), never as a string"
     }
   ]
 }
