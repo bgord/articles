@@ -24,7 +24,6 @@
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
-    "fast-xml-parser": "5.12.1",
     "linkedom": "0.18.15",
     "lucide-react": "1.94.0",
     "nodemailer": "10.6.7",
