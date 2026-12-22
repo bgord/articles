@@ -58,6 +58,8 @@ export const sourceFeedTitleEncoded = v.parse(Sources.VO.SourceTitle, "Example's
 
 export const sourceFeedRssEncodedTitle = `<?xml version="1.0"?><rss version="2.0"><channel><title>Example&#39;s &lt;&#x2F;&gt; blog</title></channel></rss>`;
 
+export const sourceFeedRssUndeclaredEntity = `<?xml version="1.0"?><rss version="2.0"><channel><title>Example&nbsp;blog</title></channel></rss>`;
+
 export const sourceFeedRssDocument = {
   rss: {
     channel: {

@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as Sources from "+sources";
 import { createWebPageFetcher } from "+infra/adapters/system/web-page-fetcher.adapter";
 import type { EnvironmentResultType } from "+infra/env";
-import { FeedReaderFastXmlParserAdapter } from "./feed-reader-fast-xml-parser.adapter";
+import { FeedReaderBunXmlAdapter } from "./feed-reader-bun-xml.adapter";
 import { FeedReaderNoopAdapter } from "./feed-reader-noop.adapter";
 import { WebPageFetcherWithConditionalCacheAdapter } from "./web-page-fetcher-with-conditional-cache.adapter";
 
@@ -17,7 +17,7 @@ export function createFeedReader(
     [bg.NodeEnvironmentEnum.local]: new FeedReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.test]: new FeedReaderNoopAdapter(),
     [bg.NodeEnvironmentEnum.staging]: new FeedReaderNoopAdapter(),
-    [bg.NodeEnvironmentEnum.production]: new FeedReaderFastXmlParserAdapter({
+    [bg.NodeEnvironmentEnum.production]: new FeedReaderBunXmlAdapter({
       WebPageFetcher: new WebPageFetcherWithConditionalCacheAdapter({
         inner: createWebPageFetcher({ max: tools.Size.fromMB(20) }, deps),
       }),

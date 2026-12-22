@@ -1,11 +1,11 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import { FeedReaderFastXmlParserAdapter } from "+infra/adapters/sources/feed-reader-fast-xml-parser.adapter";
+import { FeedReaderBunXmlAdapter } from "+infra/adapters/sources/feed-reader-bun-xml.adapter";
 import * as mocks from "./mocks";
 
-describe("FeedReaderFastXmlParserAdapter", () => {
+describe("FeedReaderBunXmlAdapter", () => {
   test("happy path - rss", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRss)),
     });
 
@@ -30,7 +30,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
   });
 
   test("happy path - encoded title", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRssEncodedTitle)),
     });
 
@@ -40,7 +40,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
   });
 
   test("happy path - atom", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedAtom)),
     });
 
@@ -64,7 +64,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
   });
 
   test("not modified", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 304 })),
     });
 
@@ -72,7 +72,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
   });
 
   test("not a feed", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedHtml)),
     });
 
@@ -80,15 +80,23 @@ describe("FeedReaderFastXmlParserAdapter", () => {
   });
 
   test("malformed", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedMalformed)),
     });
 
     await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
   });
 
+  test("undeclared entity", async () => {
+    const adapter = new FeedReaderBunXmlAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(mocks.sourceFeedRssUndeclaredEntity)),
+    });
+
+    await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");
+  });
+
   test("server error", async () => {
-    const adapter = new FeedReaderFastXmlParserAdapter({
+    const adapter = new FeedReaderBunXmlAdapter({
       WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(null, { status: 500 })),
     });
 
@@ -97,7 +105,7 @@ describe("FeedReaderFastXmlParserAdapter", () => {
 
   test("fetch error", async () => {
     const WebPageFetcher = new bg.WebPageFetcherBareAdapter();
-    const adapter = new FeedReaderFastXmlParserAdapter({ WebPageFetcher });
+    const adapter = new FeedReaderBunXmlAdapter({ WebPageFetcher });
     using _ = spyOn(WebPageFetcher, "fetch").mockRejectedValue(new Error("network"));
 
     await expect(async () => adapter.read(mocks.sourceUrl)).toThrow("source.feed.unreadable");

@@ -388,6 +388,7 @@ modules/
 │   │   ├── feed-format-atom.strategy.ts
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
+│   │   ├── feed-nodes.ts
 │   │   ├── source-add-availability.ts
 │   │   ├── source-alarm-clickbait-heavy.ts
 │   │   ├── source-alarm-failing.ts
@@ -551,7 +552,7 @@ infra/
 │   │   ├── feed-link-discoverer-noop.adapter.ts
 │   │   ├── feed-link-discoverer-youtube.adapter.ts
 │   │   ├── feed-link-discoverer.adapter.ts
-│   │   ├── feed-reader-fast-xml-parser.adapter.ts
+│   │   ├── feed-reader-bun-xml.adapter.ts
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── get-active-source.adapter.ts
