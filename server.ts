@@ -33,6 +33,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
             skip: [
               "/api/translations",
               "/api/auth/get-session",
+              new URLPattern({ pathname: "/api/auth/reset-password/:token" }),
               new URLPattern({ pathname: "/api/sources/:sourceId/icon" }),
             ],
           },
