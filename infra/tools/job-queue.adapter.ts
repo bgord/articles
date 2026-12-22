@@ -93,14 +93,16 @@ export async function createJobQueue(
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
-      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
+      handler: JobHandler.handle(bg.System.JobHandlers.SendEmailJobHandler(deps)),
     },
     [Notifications.Jobs.WEEKLY_SUMMARY_COMPOSE_JOB]: {
       schema: Notifications.Jobs.WeeklySummaryComposeJobSchema,
       retry,
-      handler: Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
-        { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
-        { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
+      handler: JobHandler.handle(
+        Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
+          { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
+          { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
+        ),
       ),
     },
     [Sources.Jobs.SOURCE_CRAWL_JOB]: {
