@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { languages } from "+languages";
+import { ClickbaitAssessorGroqAdapter } from "+infra/adapters/assessments/clickbait-assessor-groq.adapter";
 import { hostname } from "+infra/config";
 import { sqlite } from "+infra/db";
 import { BackupLastSuccessPath, type EnvironmentResultType, MasterKeyPath, SecretsPath } from "+infra/env";
@@ -216,6 +217,16 @@ export function createPrerequisites(
             withTimeout,
           ],
         },
+      ),
+      new bg.Prerequisite(
+        "clickbait-assessor",
+        new bg.PrerequisiteVerifierExternalApiAdapter({
+          request: () =>
+            fetch(`https://api.groq.com/openai/v1/models/${ClickbaitAssessorGroqAdapter.MODEL}`, {
+              headers: { Authorization: `Bearer ${Env.GROQ_API_KEY}` },
+            }),
+        }),
+        { enabled: production, decorators: [withRetry, withTimeout] },
       ),
     ],
   };
