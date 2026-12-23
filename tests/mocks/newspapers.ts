@@ -212,7 +212,7 @@ export const newspaperMailMessage = {
 
 export const newspaperMailAttachment = {
   filename: newspaperFileFilename,
-  content: newspaperFileHtml,
+  content: Buffer.from(newspaperFileHtml),
   contentType: "text/html",
 };
 
