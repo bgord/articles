@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as Articles from "+articles";
+import type * as Sources from "+sources";
 import type { EnvironmentResultType } from "+infra/env";
 import { GetArticleContentQuery } from "./get-article-content.adapter";
 import { GetArticleFactsQuery } from "./get-article-facts.adapter";
@@ -20,6 +21,7 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Aggregates.ArticleEventType>;
   WebPageFetcher: bg.WebPageFetcherPort;
+  SourceAddAvailabilityReaderOHQ: Sources.OHQ.SourceAddAvailabilityReaderOHQ;
 };
 
 export function createArticlesAdapters(Env: EnvironmentResultType, deps: Dependencies) {

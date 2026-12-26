@@ -4,6 +4,7 @@ import type { EnvironmentResultType } from "+infra/env";
 import { createFeedLinkDiscoverer } from "./feed-link-discoverer.adapter";
 import { createFeedReader } from "./feed-reader.adapter";
 import { GetActiveSourceQuery } from "./get-active-source.adapter";
+import { GetSourceAddFactsQuery } from "./get-source-add-facts.adapter";
 import { GetSourceIconQuery } from "./get-source-icon.adapter";
 import { GetSourceUrlForUserCountQuery } from "./get-source-url-for-user-count.adapter";
 import { createGetSourceQuery } from "./get-source.adapter";
@@ -37,6 +38,7 @@ export function createSourcesAdapters(Env: EnvironmentResultType, deps: Dependen
     FeedReader: createFeedReader(Env, deps),
     GetActiveSourceQuery,
     GetSourceQuery: createGetSourceQuery({ SourceListItems }),
+    GetSourceAddFactsQuery,
     GetSourceIconQuery,
     GetSourceUrlForUserCountQuery,
     ListActiveSourceIdsQuery,

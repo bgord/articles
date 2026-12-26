@@ -12,6 +12,7 @@ import { createTools } from "+infra/tools";
 import { createJobQueue } from "+infra/tools/job-queue.adapter";
 import { createPrerequisites } from "+infra/tools/prerequisites";
 import { createShieldAuth } from "+infra/tools/shield-auth.strategy";
+import { SourceAddAvailabilityReader } from "+sources/services/source-add-availability-reader";
 
 export async function bootstrap() {
   const EnvironmentLoader = await createEnvironmentLoader();
@@ -22,14 +23,18 @@ export async function bootstrap() {
 
   const Auth = createAuthAdapters();
   const Preferences = createPreferencesAdapters();
-  const Articles = createArticlesAdapters(Env, { ...System, ...Tools });
+  const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
+  const Articles = createArticlesAdapters(Env, {
+    ...System,
+    ...Tools,
+    SourceAddAvailabilityReaderOHQ: new SourceAddAvailabilityReader(Sources),
+  });
   const Statistics = createStatisticsAdapters({
     ...System,
     GetUnreadArticleCountOHQ: Articles.GetUnreadArticleCountQuery,
     GetFavoriteArticleCountOHQ: Articles.GetFavoriteArticleCountQuery,
   });
   const Notifications = createNotificationsAdapters();
-  const Sources = createSourcesAdapters(Env, { ...System, ...Tools });
   const Newspapers = createNewspapersAdapters(Env, { ...System, ...Tools });
   const Assessments = createAssessmentsAdapters(Env, System);
 

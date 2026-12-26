@@ -1,19 +1,14 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import type * as Articles from "+articles";
+import type * as Queries from "+sources/queries";
 import * as VO from "+sources/value-objects";
 
-type SourceAddAvailabilityFacts = {
-  host: Articles.VO.ArticleHostType;
-  sourceUrls: ReadonlyArray<VO.SourceUrlValueType>;
-  hostsWithoutFeed: ReadonlyArray<VO.SourceHostType>;
-};
-
 export class SourceAddAvailability {
-  constructor(private readonly facts: SourceAddAvailabilityFacts) {}
+  constructor(private readonly facts: Queries.SourceAddFacts) {}
 
-  calculate(): bg.ActionState {
-    const host = v.parse(VO.SourceHost, this.facts.host);
+  for(articleHost: Articles.VO.ArticleHostType): bg.ActionState {
+    const host = v.parse(VO.SourceHost, articleHost);
 
     const fromFollowedHost = this.facts.sourceUrls.some(
       (sourceUrl) => VO.SourceUrl.fromValue(sourceUrl).host() === host,

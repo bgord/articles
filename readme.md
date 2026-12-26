@@ -346,6 +346,7 @@ modules/
 │   │   ├── SOURCE_FEED_PROBE_JOB.ts
 │   │   └── SOURCE_ICON_CHECK_JOB.ts
 │   ├── open-host-queries
+│   │   ├── source-add-availability-reader.ts
 │   │   └── source-rare-reader.ts
 │   ├── policies
 │   │   ├── source-crawl-scheduler.ts
@@ -364,6 +365,7 @@ modules/
 │   │   └── source-repository.ts
 │   ├── queries
 │   │   ├── get-active-source.ts
+│   │   ├── get-source-add-facts.ts
 │   │   ├── get-source-icon.ts
 │   │   ├── get-source-url-for-user-count.ts
 │   │   ├── get-source.ts
@@ -376,6 +378,7 @@ modules/
 │   │   ├── feed-format-rss.strategy.ts
 │   │   ├── feed-format.strategy.ts
 │   │   ├── feed-nodes.ts
+│   │   ├── source-add-availability-reader.ts
 │   │   ├── source-add-availability.ts
 │   │   ├── source-alarm-clickbait-heavy.ts
 │   │   ├── source-alarm-failing.ts
@@ -543,6 +546,7 @@ infra/
 │   │   ├── feed-reader-noop.adapter.ts
 │   │   ├── feed-reader.adapter.ts
 │   │   ├── get-active-source.adapter.ts
+│   │   ├── get-source-add-facts.adapter.ts
 │   │   ├── get-source-icon.adapter.ts
 │   │   ├── get-source-url-for-user-count.adapter.ts
 │   │   ├── get-source.adapter.ts

@@ -1,15 +1,18 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { and, desc, eq, isNull, lte, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, lte, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import * as Newspapers from "+newspapers";
-import * as Sources from "+sources";
+import type * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 import { type ArticleListSource, ArticleListSourceMapper } from "./article-list-source.mapper";
 
-type Dependencies = { Clock: bg.ClockPort };
+type Dependencies = {
+  Clock: bg.ClockPort;
+  SourceAddAvailabilityReaderOHQ: Sources.OHQ.SourceAddAvailabilityReaderOHQ;
+};
 
 class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArticles<ArticleListSource> {
   constructor(private readonly deps: Dependencies) {}
@@ -52,22 +55,10 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
 
     const count = await db.$count(Schema.articles, where);
 
-    const sources = await db
-      .select({ url: Schema.sources.url })
-      .from(Schema.sources)
-      .where(
-        and(
-          eq(Schema.sources.userId, userId),
-          ne(Schema.sources.status, Sources.VO.SourceStatusEnum.removed),
-        ),
-      );
-    const sourceUrls = sources.map((source) => source.url);
-
-    const probes = await db
-      .select({ host: Schema.sourceFeedProbes.host })
-      .from(Schema.sourceFeedProbes)
-      .where(isNull(Schema.sourceFeedProbes.feedUrl));
-    const hostsWithoutFeed = probes.map((probe) => probe.host);
+    const sourceAdd = await this.deps.SourceAddAvailabilityReaderOHQ.read(
+      userId,
+      articles.map((article) => Articles.VO.ArticleUrl.fromValue(article.url).host()),
+    );
 
     const entries = articles.map(
       ({ rssSource, commentsUrl, ...article }): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
@@ -79,11 +70,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
           open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
           source: ArticleListSourceMapper.from(rssSource),
           actions: {
-            sourceAdd: new Sources.Services.SourceAddAvailability({
-              host: url.host(),
-              sourceUrls,
-              hostsWithoutFeed,
-            }).calculate(),
+            sourceAdd: sourceAdd.for(url.host()),
             newspaperAdd: bg.ActionState.of(
               Newspapers.Invariants.NewspaperArticleKindIsSupported.passes({ kind: article.kind }),
             ),

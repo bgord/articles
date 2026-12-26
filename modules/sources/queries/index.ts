@@ -1,5 +1,6 @@
 export * from "./get-active-source";
 export * from "./get-source";
+export * from "./get-source-add-facts";
 export * from "./get-source-icon";
 export * from "./get-source-url-for-user-count";
 export * from "./list-active-source-ids";
