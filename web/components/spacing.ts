@@ -1,23 +1,16 @@
 import { Gap } from "./gap";
 
 export const Spacing = {
-  // Viewport side padding: Main, NavigationDesktop inner, NavigationMobileDrawer, Shortcuts overlay
+  // Viewport side padding: Main, NavigationDesktop inner, NavigationMobileDrawer, NewspaperFooter, ArticleUndo
   gutter: { "data-md-px": "2", "data-px": "3" },
-  // EmptyState, ExerciseCategoryManage empty list
+  // EmptyState
   empty: { ...Gap.inline, "data-px": "4", "data-py": "8" },
-  // Top-level hairline rows: WorkoutExerciseRow, ExerciseHistory row, PlanSectionItem,
-  // PlanSectionList add block, WorkoutExerciseAdd
+  // Main list rows: ArticleRow, ArticleRowSelect, SourceRow
   row: { ...Gap.cluster, "data-py": "4" },
-  // Nested hairline rows: WorkoutSetRow, WorkoutSetLog, ExerciseHistory sets,
-  // PlanSectionExerciseInstructionRow/Add/Edit, ExerciseCategoryRow, BodyWeightMeasurementRow,
-  // ExercisePicker options, PlanCategoryCoverage rows
+  // Dense article rows: ArchiveArticleRow, SourceArticleRow
   rowCompact: { ...Gap.related, "data-py": "2" },
-  // Nested content under a row header: WorkoutExerciseRow description, target and set list,
-  // PlanSectionItem instructions, ExerciseHistory sets
-  inset: { "data-md-pl": "0", "data-pl": "12" },
-  // Cards and panels: profile cards, RowLink, Tile, DashboardCompleted list, drop zones
-  // (ExerciseAdd, BodyWeightMeasurementImport, BodyPartMeasurementImport), ExercisePicker empty option
+  // Card
   surface: { "data-p": "4" },
-  // Dense cards: ExerciseCard, WorkoutCreate section option, OnlineStatusBar, StatusPanel
+  // Dense cards: AlarmCard, Tile, ArticleUndo
   surfaceCompact: { "data-p": "3" },
 } as const;

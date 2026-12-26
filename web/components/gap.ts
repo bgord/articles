@@ -1,32 +1,20 @@
 export const Gap = {
-  // Text lines in a row body (RowBody, exercise name + sets/reps, StatusPanel label + description),
-  // icon + text badges (EyebrowLink, WeightDelta, RirBadge, SetDots, TextLink),
-  // icon-button groups (measurement row, workout exercise row controls),
-  // input + button inline forms (rename, note, description, category add), plan name → description,
-  // workout section → plan name
+  // Text lines in a row or header (ArticleRail, SourceRow, SourceHeader), xs icon + text (ArticleReadingTime,
+  // ArticleSource), input + button inline forms (profile blacklists, newspaper delivery email), Tile content
   inline: { "data-gap": "1" },
-  // Label + control inside a form field (PlanCreate, ExerciseAdd, WorkoutCreate, ProfileAccountDelete),
-  // log panel rail tiles
+  // Label + control inside a form field (SourceAdd, ProfileAccountDelete)
   field: { "data-gap": "1-5" },
-  // Chip lists (categories, ExerciseCard), card lists (PlanCard, WorkoutHistory), toolbars
-  // (filters, search + counter), eyebrow → content (dashboard tiles), sm icon + text
-  // (ActionHint, Logo, profile card headings, DialogStatus/DialogError), inline form → Output,
-  // StatusPanel dot → text, StatusPanelAction buttons, DialogFooter buttons
+  // Filter toolbars (ArchiveFilters, SourceListFilters), sm icon + text (CardHeader, AlarmCard, DialogStatus,
+  // DialogError), chip lists (profile blacklists), Tiles, avatar + text (SourceRow), DialogFooter buttons
   cluster: { "data-gap": "2" },
-  // Row items (index + image + body + controls), header bars (ButtonBack + title + Menu),
-  // StatusPanel summary → action, h2 → content, card content (profile cards, ExerciseCard),
-  // stats tiles (BodyWeightStats, ExerciseStats), dialog info + status, chart header,
-  // DateTile → workout names, workout identity → reschedule form
+  // Card content, DialogBody, heading → content (SourceArticles, RouteError, SourceNotFound),
+  // profile title + Logout
   related: { "data-gap": "3" },
-  // Toolbar → list (WorkoutHistory, ExerciseCatalog, BodyWeightMeasurementList),
-  // ExerciseCatalog card grid, exercise page sidebar, shortcuts overlay card, history row metrics,
-  // plan header (bar + description → StatusPanel),
-  // workout header (identity bar → StatusPanel → note → reorder strip)
+  // Filters → list (ArchiveArticles, SourceList), article row metadata (ArchiveArticleRow, ArticleRowBody,
+  // SourceArticleRow), avatar + score (SourceScore)
   block: { "data-gap": "4" },
-  // Main page sections (Exercise, Measurements), desktop nav links
+  // Main page sections, NavigationDesktop links
   section: { "data-gap": "6" },
-  // Dialog blocks (header → body → form), dialog form fields (PlanCreate, ExerciseAdd, WorkoutCreate,
-  // BodyWeightMeasurementImport, BodyPartMeasurementImport, exercise instruction add/edit, WorkoutExerciseAdd),
-  // error → footer in confirmation forms
+  // Dialog blocks (header → body → form), dialog form content (SourceAdd, SourceRemove, ProfileAccountDelete)
   stack: { "data-gap": "5" },
 } as const;
