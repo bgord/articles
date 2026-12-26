@@ -98,17 +98,24 @@ export class SourceListItemsReader {
       .orderBy(desc(Schema.sources.createdAt));
 
     return sources.map((source) => {
-      const quality = new Sources.Services.SourceQuality({
-        total: tools.Int.nonNegative(source.total),
-        unread: tools.Int.nonNegative(source.unread),
-        read: tools.Int.nonNegative(source.read),
-        delivered: tools.Int.nonNegative(source.delivered),
-      });
-
-      const clickbait = new Sources.Services.SourceClickbait({
-        assessed: tools.Int.nonNegative(source.assessed),
-        clickbait: tools.Int.nonNegative(source.clickbait),
-      });
+      const health = new Sources.Services.SourceHealth(
+        {
+          articles: {
+            total: tools.Int.nonNegative(source.total),
+            unread: tools.Int.nonNegative(source.unread),
+            read: tools.Int.nonNegative(source.read),
+            delivered: tools.Int.nonNegative(source.delivered),
+          },
+          clickbait: {
+            assessed: tools.Int.nonNegative(source.assessed),
+            clickbait: tools.Int.nonNegative(source.clickbait),
+          },
+          recent: tools.Int.nonNegative(source.recent),
+          lastAddedAt: source.lastAddedAt,
+          failure: source.failure,
+        },
+        now,
+      );
 
       return {
         id: source.id,
@@ -117,17 +124,7 @@ export class SourceListItemsReader {
         iconUrl: SourceIconPath.of(source.id, source.iconContentType),
         revision: source.revision,
         createdAt: source.createdAt,
-        quality: quality.view(),
-        cadence: Sources.Services.SourceCadence.view(
-          tools.Int.nonNegative(source.recent),
-          source.lastAddedAt,
-        ),
-        clickbait: clickbait.view(),
-        alarms: Sources.Services.SourceAlarms.from([
-          new Sources.Services.SourceAlarmFailingRule(now, source.failure),
-          new Sources.Services.SourceAlarmUnkeptRule(quality),
-          new Sources.Services.SourceAlarmClickbaitHeavyRule(clickbait),
-        ]),
+        ...health.view(),
         lastAddedAt: source.lastAddedAt,
       };
     });

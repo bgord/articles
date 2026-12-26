@@ -395,6 +395,7 @@ modules/
 │   │   ├── source-crawl-selection.strategy.ts
 │   │   ├── source-crawl-selection.ts
 │   │   ├── source-crawl-summary.ts
+│   │   ├── source-health.ts
 │   │   ├── source-icon-candidates.ts
 │   │   ├── source-icon-resolver.ts
 │   │   ├── source-quality.ts
