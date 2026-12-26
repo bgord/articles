@@ -1,13 +1,12 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
+import type * as Articles from "+articles";
 import type * as Auth from "+auth";
-import type * as ArticlesQueries from "+articles/queries";
-import type * as ArticlesVO from "+articles/value-objects";
 import type { SourceListItem } from "+sources/queries/list-sources";
 import type * as VO from "+sources/value-objects";
 
-export type SourceArticle<Source> = ArticlesQueries.ArticleListItem<Source> & {
-  status: ArticlesVO.ArticleStatusEnum;
+export type SourceArticle<Source> = Articles.OHQ.ArticleListItem<Source> & {
+  status: Articles.VO.ArticleStatusEnum;
 };
 
 export type SourceArticlePage<Source> = bg.Page<SourceArticle<Source>, VO.SourceArticleCursorType>;
