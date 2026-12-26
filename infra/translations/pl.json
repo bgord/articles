@@ -70,6 +70,8 @@
   "article.shortcuts.last": "Ostatni artykuł",
   "article.shortcuts.next": "Następny artykuł",
   "article.shortcuts.open": "Otwórz artykuł",
+  "article.shortcuts.open_comments_read": "Otwórz komentarze i oznacz jako przeczytany",
+  "article.shortcuts.open_read": "Otwórz artykuł i oznacz jako przeczytany",
   "article.shortcuts.previous": "Poprzedni artykuł",
   "article.shortcuts.source": "Otwórz źródło",
   "article.shortcuts.source_add": "Dodaj źródło",

@@ -70,6 +70,8 @@
   "article.shortcuts.last": "Last article",
   "article.shortcuts.next": "Next article",
   "article.shortcuts.open": "Open article",
+  "article.shortcuts.open_comments_read": "Open comments and mark as read",
+  "article.shortcuts.open_read": "Open article and mark as read",
   "article.shortcuts.previous": "Previous article",
   "article.shortcuts.source": "Open source",
   "article.shortcuts.source_add": "Add source",

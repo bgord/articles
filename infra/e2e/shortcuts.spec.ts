@@ -26,6 +26,10 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("G", { exact: true })).toBeVisible();
     await expect(help.getByText("Esc", { exact: true })).toBeVisible();
     await expect(help.getByText("o", { exact: true })).toBeVisible();
+    await expect(help.getByText("O", { exact: true })).toBeVisible();
+    await expect(help.getByText("Open article and mark as read", { exact: true })).toBeVisible();
+    await expect(help.getByText("C", { exact: true })).toBeVisible();
+    await expect(help.getByText("Open comments and mark as read", { exact: true })).toBeVisible();
     await expect(help.getByText("h", { exact: true })).toBeVisible();
     await expect(help.getByText("c", { exact: true })).toBeVisible();
     await expect(help.getByText("y", { exact: true })).toBeVisible();

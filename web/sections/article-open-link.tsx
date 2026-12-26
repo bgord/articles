@@ -1,5 +1,6 @@
 import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
+import { Articles } from "../api";
 import * as ui from "../components";
 
 export function ArticleOpenLink(
@@ -10,17 +11,5 @@ export function ArticleOpenLink(
 ) {
   const { articleId, open, ...rest } = props;
 
-  return (
-    <ui.ExternalLink
-      onClick={() =>
-        fetch(`/api/articles/${articleId}/open`, {
-          method: "POST",
-          credentials: "include",
-          keepalive: true,
-          body: JSON.stringify({ target: open }),
-        })
-      }
-      {...rest}
-    />
-  );
+  return <ui.ExternalLink onClick={() => Articles.open(articleId, open)} {...rest} />;
 }

@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import * as ui from "../components";
 import { useArticleDismiss } from "../hooks/use-article-dismiss";
+import { useArticleOpenRead } from "../hooks/use-article-open-read";
 import { useArticleRead } from "../hooks/use-article-read";
 import { ArticleDismiss } from "./article-dismiss";
 import { ArticleRead } from "./article-read";
@@ -13,6 +14,11 @@ export function ArticleRow(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
   const read = useArticleRead(props);
   const dismiss = useArticleDismiss(props);
+
+  // A settled row stays on the list until the inbox reloads
+  const decided = [read, dismiss].some((mutation) => mutation.isLoading || mutation.isDone);
+
+  useArticleOpenRead(props, read, { enabled: !decided });
 
   return (
     <ArticleRowItem article={props} data-cross="stretch" {...ui.Spacing.row}>

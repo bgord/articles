@@ -4,6 +4,38 @@ test.describe("Inbox - procrastinator-mutation", () => {
   test.use({ storageState: ".auth/procrastinator-mutation.json" });
   test.describe.configure({ mode: "serial" });
 
+  test("opens the comments, marks the article as read and undoes it with the keyboard", async ({
+    context,
+    page,
+  }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const undo = page.getByRole("region", { name: "Undo" });
+
+    await context.route("https://lobste.rs/**", (route) => route.fulfill({ body: "" }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    const open = page.waitForResponse("**/api/articles/*/open");
+    await page.keyboard.press("Shift+C");
+
+    await expect(await popup).toHaveURL("https://lobste.rs/s/x1y2z3/vector_search_in_sqlite");
+    expect((await open).status()).toEqual(200);
+    expect((await open).request().postDataJSON()).toEqual({ target: "comments" });
+    await expect(row).toBeHidden();
+    await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 9", exact: true })).toBeVisible();
+
+    await page.keyboard.press("u");
+
+    await expect(undo).toBeHidden();
+    await expect(row).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+  });
+
   test("marks an article as read", async ({ page }) => {
     const row = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",
@@ -303,5 +335,31 @@ test.describe("Inbox - procrastinator-mutation", () => {
       "https://xxcancel.com/jack/status/20",
     );
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute("href", "https://x.com");
+  });
+
+  test("opens an article and marks it as read with the keyboard", async ({ context, page }) => {
+    const row = page.getByRole("listitem", { name: "https://x.com/jack/status/20", exact: true });
+
+    await context.route("https://xxcancel.com/**", (route) => route.fulfill({ body: "" }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    const open = page.waitForResponse("**/api/articles/*/open");
+    await page.keyboard.press("Shift+O");
+
+    await expect(await popup).toHaveURL("https://xxcancel.com/jack/status/20");
+    expect((await open).status()).toEqual(200);
+    expect((await open).request().postDataJSON()).toEqual({ target: "article" });
+    await expect(row).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("listitem", { name: "https://danluu.com/slow-websites-2026/", exact: true }),
+    ).toHaveAttribute("aria-current", "true");
+
+    await page.reload();
+
+    await expect(row).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox 5", exact: true })).toBeVisible();
   });
 });

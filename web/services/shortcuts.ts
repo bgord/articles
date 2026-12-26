@@ -39,8 +39,18 @@ export const DeselectArticle: ShortcutType = {
   label: "article.shortcuts.deselect",
 };
 export const OpenArticle: ShortcutType = { keys: "o", trigger: "o", label: "article.shortcuts.open" };
+export const OpenArticleRead: ShortcutType = {
+  keys: "O",
+  trigger: "Shift+o",
+  label: "article.shortcuts.open_read",
+};
 export const OpenHomepage: ShortcutType = { keys: "h", trigger: "h", label: "article.homepage.cta" };
 export const OpenComments: ShortcutType = { keys: "c", trigger: "c", label: "article.comments.cta" };
+export const OpenCommentsRead: ShortcutType = {
+  keys: "C",
+  trigger: "Shift+c",
+  label: "article.shortcuts.open_comments_read",
+};
 export const ReadArticle: ShortcutType = { keys: "y", trigger: "y", label: "article.read.cta" };
 export const DismissArticle: ShortcutType = { keys: "n", trigger: "n", label: "article.dismiss.cta" };
 export const UndoArticle: ShortcutType = { keys: "u", trigger: "u", label: "article.undo.cta" };
@@ -91,8 +101,10 @@ export const InboxGroup: Array<ShortcutType> = [
   LastArticle,
   DeselectArticle,
   OpenArticle,
+  OpenArticleRead,
   OpenHomepage,
   OpenComments,
+  OpenCommentsRead,
   ReadArticle,
   DismissArticle,
   UndoArticle,

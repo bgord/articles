@@ -449,6 +449,78 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByRole("button", { name: "Mark as read" })).toBeVisible();
   });
 
+  test("opens an article with an error when it cannot be marked as read", async ({ context, page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+
+    await context.route("https://simonwillison.net/**", (route) => route.fulfill({ body: "" }));
+    await page.route("**/api/articles/*/open", (route) => route.fulfill({ status: 200 }));
+    await page.route("**/api/articles/*/read", (route) => route.fulfill({ status: 412 }));
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    await page.keyboard.press("Shift+O");
+
+    await expect(await popup).toHaveURL("https://simonwillison.net/2026/Oct/22/sqlite-vectors/");
+    await expect(row.getByText("Could not mark the article as read", { exact: true })).toBeVisible();
+    await expect(row).toHaveAttribute("aria-current", "true");
+  });
+
+  test("opens an article once while it is being marked as read", async ({ context, page }) => {
+    const row = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+
+    await context.route("https://simonwillison.net/**", (route) => route.fulfill({ body: "" }));
+    await page.route("**/api/articles/*/open", (route) => route.fulfill({ status: 200 }));
+    await page.route("**/api/articles/*/read", () => {});
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    const popup = page.waitForEvent("popup");
+    await page.keyboard.press("Shift+O");
+    await popup;
+
+    await expect(row.getByRole("button", { name: "Mark as read" })).toBeDisabled();
+
+    await page.keyboard.press("Shift+O");
+    await page.keyboard.press("j");
+
+    await expect(row).not.toHaveAttribute("aria-current");
+    expect(context.pages()).toHaveLength(2);
+  });
+
+  test("does not mark an article without comments as read when opening comments", async ({
+    context,
+    page,
+  }) => {
+    const row = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
+    const decisions: Array<string> = [];
+
+    await page.route("**/api/articles/*/{open,read}", (route) => {
+      decisions.push(route.request().url());
+      return route.fulfill({ status: 412 });
+    });
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("j");
+    await page.keyboard.press("Shift+C");
+    await page.keyboard.press("k");
+
+    await expect(row).not.toHaveAttribute("aria-current");
+    await expect(row).toBeVisible();
+    expect(decisions).toEqual([]);
+    expect(context.pages()).toHaveLength(1);
+  });
+
   test("shows an error when an article cannot be dismissed", async ({ page }) => {
     const row = page.getByRole("listitem", {
       name: "Apple cuts the Vision Pro price again as sales stall",

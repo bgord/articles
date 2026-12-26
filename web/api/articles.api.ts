@@ -5,6 +5,8 @@ import type { ArticleUnreadResponse } from "../../app/http/articles/article-list
 import type { ArticleArchivePageConfig } from "../../modules/articles/queries/list-archived-articles";
 import type { ArticleHostBlacklistResponse } from "../../modules/articles/queries/list-article-host-blacklist";
 import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queries/list-article-title-blacklist";
+import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
+import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import type { ArticleUnreadCursorType } from "../../modules/articles/value-objects/article-unread-cursor";
 
 export class Articles {
@@ -36,6 +38,15 @@ export class Articles {
     );
 
     return response?.data ?? null;
+  }
+
+  static async open(articleId: ArticleIdType, target: ArticleOpenTargetOptions): Promise<Response> {
+    return fetch(`/api/articles/${articleId}/open`, {
+      method: "POST",
+      credentials: "include",
+      keepalive: true,
+      body: JSON.stringify({ target }),
+    });
   }
 
   static async listArchive(
