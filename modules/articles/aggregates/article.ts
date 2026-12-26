@@ -123,7 +123,7 @@ export class Article {
 
   deliver(requesterId: Auth.VO.UserIdType) {
     Invariants.ArticleBelongsToUser.enforce({ userId: this.userId, requesterId });
-    if (this.status !== VO.ArticleStatusEnum.unread) return;
+    if (!Invariants.ArticleIsUnread.passes({ status: this.status })) return;
 
     const event = bg.event(
       Events.ArticleDeliveredEvent,

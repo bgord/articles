@@ -7,11 +7,7 @@ type ArticleIsRestorableConfigType = { status: VO.ArticleStatusEnum };
 
 class ArticleIsRestorableFactory extends bg.Invariant<ArticleIsRestorableConfigType> {
   passes(config: ArticleIsRestorableConfigType) {
-    return [
-      VO.ArticleStatusEnum.read,
-      VO.ArticleStatusEnum.dismissed,
-      VO.ArticleStatusEnum.delivered,
-    ].includes(config.status);
+    return VO.ArticleArchiveStatusOptions.some((status) => status === config.status);
   }
 
   message = "article.is.restorable";
