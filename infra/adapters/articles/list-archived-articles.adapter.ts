@@ -5,7 +5,8 @@ import * as Articles from "+articles";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { type ArticleListSource, ArticleListSourceMapper } from "./article-list-source.mapper";
+import { ArticleListItemMapper } from "./article-list-item.mapper";
+import type { ArticleListSource } from "./article-list-source.mapper";
 
 class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedArticles<ArticleListSource> {
   async execute(
@@ -34,23 +35,8 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
     );
 
     const articles = await db.query.articles.findMany({
-      columns: {
-        id: true,
-        url: true,
-        commentsUrl: true,
-        title: true,
-        description: true,
-        readingTime: true,
-        kind: true,
-        status: true,
-        revision: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-      with: {
-        rssSource: ArticleListSourceMapper.RSS_SOURCE,
-        favorite: { columns: { articleId: true } },
-      },
+      columns: { ...ArticleListItemMapper.COLUMNS, status: true, updatedAt: true },
+      with: { ...ArticleListItemMapper.WITH, favorite: { columns: { articleId: true } } },
       where: and(
         where,
         config.cursor
@@ -78,36 +64,28 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
         ),
       );
 
-    const entries = articles.map(
-      ({
-        rssSource,
-        favorite,
-        commentsUrl,
-        ...article
-      }): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
-        const url = Articles.VO.ArticleUrl.fromValue(article.url);
-        const equivalents = url.equivalents();
-        const facts = {
-          status: article.status,
-          unreadUrlCount: tools.Int.nonNegative(
-            unread.filter((entry) => equivalents.includes(entry.url)).length,
-          ),
-        };
+    const entries = articles.map((article): Articles.Queries.ArticleArchiveItem<ArticleListSource> => {
+      const url = Articles.VO.ArticleUrl.fromValue(article.url);
+      const equivalents = url.equivalents();
+      const facts = {
+        status: article.status,
+        unreadUrlCount: tools.Int.nonNegative(
+          unread.filter((entry) => equivalents.includes(entry.url)).length,
+        ),
+      };
 
-        return {
-          ...article,
-          url: url.parts(),
-          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
-          source: ArticleListSourceMapper.from(rssSource),
-          favorite: favorite !== null,
-          searchReveal: Articles.Services.ArticleArchiveSearchReveal.from(
-            { title: article.title, description: article.description, url },
-            config.search,
-          ),
-          actions: new Articles.Services.ArticleListArchiveActions(facts).calculate(),
-        };
-      },
-    );
+      return {
+        ...ArticleListItemMapper.from(article),
+        status: article.status,
+        favorite: article.favorite !== null,
+        updatedAt: article.updatedAt,
+        searchReveal: Articles.Services.ArticleArchiveSearchReveal.from(
+          { title: article.title, description: article.description, url },
+          config.search,
+        ),
+        actions: new Articles.Services.ArticleListArchiveActions(facts).calculate(),
+      };
+    });
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ updatedAt: entry.updatedAt, id: entry.id })),

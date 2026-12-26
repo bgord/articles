@@ -490,6 +490,7 @@ app/
 infra/
 ├── adapters
 │   ├── articles
+│   │   ├── article-list-item.mapper.ts
 │   │   ├── article-list-source.mapper.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-facts.adapter.ts

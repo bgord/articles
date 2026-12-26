@@ -7,7 +7,8 @@ import * as Newspapers from "+newspapers";
 import type * as Sources from "+sources";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { type ArticleListSource, ArticleListSourceMapper } from "./article-list-source.mapper";
+import { ArticleListItemMapper } from "./article-list-item.mapper";
+import type { ArticleListSource } from "./article-list-source.mapper";
 
 type Dependencies = {
   Clock: bg.ClockPort;
@@ -30,18 +31,8 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
     );
 
     const articles = await db.query.articles.findMany({
-      columns: {
-        id: true,
-        url: true,
-        commentsUrl: true,
-        title: true,
-        description: true,
-        readingTime: true,
-        kind: true,
-        revision: true,
-        createdAt: true,
-      },
-      with: { rssSource: ArticleListSourceMapper.RSS_SOURCE },
+      columns: ArticleListItemMapper.COLUMNS,
+      with: ArticleListItemMapper.WITH,
       where: and(
         where,
         config.cursor
@@ -60,24 +51,19 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       articles.map((article) => Articles.VO.ArticleUrl.fromValue(article.url).host()),
     );
 
-    const entries = articles.map(
-      ({ rssSource, commentsUrl, ...article }): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
-        const url = Articles.VO.ArticleUrl.fromValue(article.url);
+    const entries = articles.map((article): Articles.Queries.ArticleUnreadListItem<ArticleListSource> => {
+      const item = ArticleListItemMapper.from(article);
 
-        return {
-          ...article,
-          url: url.parts(),
-          open: Articles.Services.ArticleOpenUrls.for(url, commentsUrl),
-          source: ArticleListSourceMapper.from(rssSource),
-          actions: {
-            sourceAdd: sourceAdd.for(url.host()),
-            newspaperAdd: bg.ActionState.of(
-              Newspapers.Invariants.NewspaperArticleKindIsSupported.passes({ kind: article.kind }),
-            ),
-          },
-        };
-      },
-    );
+      return {
+        ...item,
+        actions: {
+          sourceAdd: sourceAdd.for(item.url.host),
+          newspaperAdd: bg.ActionState.of(
+            Newspapers.Invariants.NewspaperArticleKindIsSupported.passes({ kind: item.kind }),
+          ),
+        },
+      };
+    });
 
     return {
       data: bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id })),
