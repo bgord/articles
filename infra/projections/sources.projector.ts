@@ -1,6 +1,6 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import * as Auth from "+auth";
 import * as Sources from "+sources";
 import { db } from "+infra/db";
@@ -55,9 +55,20 @@ export class SourcesProjector {
       );
 
     await db.delete(Schema.sourceIcons).where(eq(Schema.sourceIcons.sourceId, event.payload.sourceId));
+    await db
+      .delete(Schema.sourceCrawlFailures)
+      .where(eq(Schema.sourceCrawlFailures.sourceId, event.payload.sourceId));
   }
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
+    const sourceIds = db
+      .select({ id: Schema.sources.id })
+      .from(Schema.sources)
+      .where(eq(Schema.sources.userId, event.payload.userId));
+
+    await db
+      .delete(Schema.sourceCrawlFailures)
+      .where(inArray(Schema.sourceCrawlFailures.sourceId, sourceIds));
     await db.delete(Schema.sources).where(eq(Schema.sources.userId, event.payload.userId));
   }
 }
