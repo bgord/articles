@@ -63,10 +63,10 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     const rows: Array<{ features: InterestFeatures; positive: boolean; holdout: boolean }> = [];
 
     for (const [index, sample] of samples.entries()) {
-      const hash = (await this.HashContent.hash(sample.text.toString())).get();
+      const hash = (await this.HashContent.hash(sample.article.text.toString())).get();
 
       rows.push({
-        features: this.features(sample.text),
+        features: this.features(sample.article.text),
         positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
         holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
       });
@@ -117,7 +117,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
 
   async predict(
     userId: Auth.VO.UserIdType,
-    text: ArticleAssessmentText,
+    article: Assessments.Ports.InterestArticle,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     const model = this.db
       .query<InterestModelRow, [string]>(
@@ -128,7 +128,7 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     if (!model) return null;
 
     const weights = new Float32Array(model.weights.slice().buffer);
-    const score = this.score({ weights, bias: model.bias }, this.features(text));
+    const score = this.score({ weights, bias: model.bias }, this.features(article.text));
 
     return {
       version: v.parse(Assessments.VO.InterestModelVersion, model.version),

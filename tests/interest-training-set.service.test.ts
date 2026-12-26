@@ -26,4 +26,17 @@ describe("InterestTrainingSet", () => {
     expect(set.samples).toEqual([]);
     expect(set.counts()).toEqual(mocks.interestTrainingCountsEmpty);
   });
+
+  test("drops articles from before the history", () => {
+    const set = new Assessments.Services.InterestTrainingSet([
+      mocks.interestTrainingArticleRead,
+      mocks.interestTrainingArticleHistoryStart,
+      mocks.interestTrainingArticleBeforeHistory,
+    ]);
+
+    expect(set.samples.map((sample) => sample.addedAt)).toEqual([
+      mocks.interestTrainingArticleRead.addedAt,
+      mocks.interestTrainingArticleHistoryStart.addedAt,
+    ]);
+  });
 });

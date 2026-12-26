@@ -33,7 +33,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
   test("predict - no active model", async () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
 
-    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentText);
+    const result = await adapter.predict(mocks.userId, mocks.interestArticle);
 
     expect(result).toEqual(null);
   });
@@ -42,7 +42,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
+    const result = await adapter.predict(mocks.userId, mocks.interestArticlePositive);
 
     expect(result?.version).toEqual(mocks.interestModelVersion);
     expect(result?.probability).toBeGreaterThan(0.5);
@@ -52,7 +52,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextNegative);
+    const result = await adapter.predict(mocks.userId, mocks.interestArticleNegative);
 
     expect(result?.probability).toBeLessThan(0.5);
   });
@@ -62,7 +62,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
     await adapter.activate(mocks.userId, await adapter.fit(mocks.interestModelSamples));
 
-    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
+    const result = await adapter.predict(mocks.userId, mocks.interestArticlePositive);
 
     expect(result?.version).toEqual(mocks.interestModelVersionSecond);
   });
@@ -71,7 +71,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
     const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
     await adapter.fit(mocks.interestModelSamples);
 
-    const result = await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive);
+    const result = await adapter.predict(mocks.userId, mocks.interestArticlePositive);
 
     expect(result).toEqual(null);
   });
@@ -85,7 +85,7 @@ describe("InterestModelBagOfWordsAdapter", () => {
 
     await adapter.forget(mocks.userId);
 
-    expect(await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive)).toEqual(null);
-    expect(await adapter.predict(mocks.anotherUserId, mocks.articleAssessmentTextPositive)).not.toEqual(null);
+    expect(await adapter.predict(mocks.userId, mocks.interestArticlePositive)).toEqual(null);
+    expect(await adapter.predict(mocks.anotherUserId, mocks.interestArticlePositive)).not.toEqual(null);
   });
 });

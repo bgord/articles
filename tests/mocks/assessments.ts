@@ -10,6 +10,8 @@ import {
   articleArchiveItem,
   articleDescription,
   articleId,
+  articleSourceRss,
+  articleSourceWeb,
   articleTitle,
   articleUnreadListItem,
   articleUnreadListItemRss,
@@ -117,6 +119,11 @@ export const articleAssessmentText = new Assessments.Services.ArticleAssessmentT
   `Autumn comfort cat photos. ${articleDescription}`,
 );
 
+export const interestArticle = {
+  text: articleAssessmentText,
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
+
 export const articleInterestPrediction = {
   version: interestModelVersion,
   probability: articleInterest,
@@ -157,7 +164,10 @@ export const interestTrainingArticleRead = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
+  source: articleSourceRss,
   opened: false,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleDismissed = {
@@ -165,7 +175,10 @@ export const interestTrainingArticleDismissed = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.dismissed,
+  source: articleSourceRss,
   opened: false,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleUnread = {
@@ -173,7 +186,10 @@ export const interestTrainingArticleUnread = {
   title: articleTitle,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.unread,
+  source: articleSourceRss,
   opened: false,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticleWithoutTitle = {
@@ -181,7 +197,20 @@ export const interestTrainingArticleWithoutTitle = {
   title: null,
   description: articleDescription,
   status: Articles.VO.ArticleStatusEnum.read,
+  source: articleSourceRss,
   opened: false,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
+} satisfies Assessments.Queries.InterestTrainingArticle;
+
+export const interestTrainingArticleHistoryStart = {
+  ...interestTrainingArticleRead,
+  addedAt: T0.subtract(tools.Duration.Days(720)).add(tools.Duration.Ms(1)).ms,
+} satisfies Assessments.Queries.InterestTrainingArticle;
+
+export const interestTrainingArticleBeforeHistory = {
+  ...interestTrainingArticleRead,
+  addedAt: T0.subtract(tools.Duration.Days(720)).ms,
 } satisfies Assessments.Queries.InterestTrainingArticle;
 
 export const interestTrainingArticles = [
@@ -196,13 +225,17 @@ export const interestTrainingArticlesNotEnough = [
 ];
 
 export const interestTrainingSamplePositive = {
-  text: articleAssessmentText,
+  article: interestArticle,
   label: Assessments.VO.InterestLabelEnum.positive,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
 export const interestTrainingSampleNegative = {
-  text: articleAssessmentText,
+  article: interestArticle,
   label: Assessments.VO.InterestLabelEnum.negative,
+  addedAt: T0.ms,
+  decidedAt: T0.ms,
 } satisfies Assessments.Ports.InterestTrainingSample;
 
 export const interestTrainingSamples = [
@@ -260,14 +293,28 @@ export const GenericHourHasPassedEventSundayThreeAM = {
 
 export const interestModelBagOfWordsConfig = { database: ":memory:" };
 
+// One sample a day, so the last seven of each label make the holdout week.
+const interestModelSampleTimes = (index: number) => ({
+  addedAt: T0.add(tools.Duration.Days(index)).ms,
+  decidedAt: T0.add(tools.Duration.Days(index)).add(tools.Duration.Hours(1)).ms,
+});
+
 const interestModelPositiveSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: new Assessments.Services.ArticleAssessmentText("example.com", `positive ${index}`),
+  article: {
+    text: new Assessments.Services.ArticleAssessmentText("example.com", `positive ${index}`),
+    source: articleSourceRss,
+  },
   label: Assessments.VO.InterestLabelEnum.positive,
+  ...interestModelSampleTimes(index),
 }));
 
 const interestModelNegativeSamples = Array.from({ length: 16 }, (_, index) => ({
-  text: new Assessments.Services.ArticleAssessmentText("example.com", `negative ${index}`),
+  article: {
+    text: new Assessments.Services.ArticleAssessmentText("example.com", `negative ${index}`),
+    source: articleSourceWeb,
+  },
   label: Assessments.VO.InterestLabelEnum.negative,
+  ...interestModelSampleTimes(index),
 }));
 
 export const interestModelSamples = [...interestModelPositiveSamples, ...interestModelNegativeSamples];
@@ -285,15 +332,55 @@ export const interestModelSamplesHoldoutWithoutPositives = [
   ...interestModelNegativeSamples,
 ];
 
-export const articleAssessmentTextPositive = new Assessments.Services.ArticleAssessmentText(
-  "example.com",
-  "positive 100",
-);
+// The taste flipped a year ago: the same headlines used to be picked, and are dismissed now.
+export const interestModelSamplesTasteChanged = [
+  ...interestModelSamples,
+  ...interestModelSamples.map((sample) => ({
+    ...sample,
+    label:
+      sample.label === Assessments.VO.InterestLabelEnum.positive
+        ? Assessments.VO.InterestLabelEnum.negative
+        : Assessments.VO.InterestLabelEnum.positive,
+    addedAt: tools.Timestamp.fromNumber(sample.addedAt).subtract(tools.Duration.Days(360)).ms,
+    decidedAt: tools.Timestamp.fromNumber(sample.decidedAt).subtract(tools.Duration.Days(360)).ms,
+  })),
+];
 
-export const articleAssessmentTextNegative = new Assessments.Services.ArticleAssessmentText(
-  "example.com",
-  "negative 100",
-);
+// Contradicting samples from before the newest week, decided only during it: validation must not learn from them.
+export const interestModelSamplesDecidedLate = [
+  ...interestModelSamples,
+  ...Array.from({ length: 4 }, () => interestModelSamples)
+    .flat()
+    .map((sample) => ({
+      ...sample,
+      label:
+        sample.label === Assessments.VO.InterestLabelEnum.positive
+          ? Assessments.VO.InterestLabelEnum.negative
+          : Assessments.VO.InterestLabelEnum.positive,
+      addedAt: T0.ms,
+      decidedAt: T0.add(tools.Duration.Days(15)).ms,
+    })),
+];
+
+export const interestArticlePositive = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "positive 100"),
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
+
+export const interestArticleNegative = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "negative 100"),
+  source: articleSourceWeb,
+} satisfies Assessments.Ports.InterestArticle;
+
+export const interestArticleUnseenRss = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "unseen"),
+  source: articleSourceRss,
+} satisfies Assessments.Ports.InterestArticle;
+
+export const interestArticleUnseenWeb = {
+  text: new Assessments.Services.ArticleAssessmentText("example.com", "unseen"),
+  source: articleSourceWeb,
+} satisfies Assessments.Ports.InterestArticle;
 
 export const interestModelAuc = v.parse(Assessments.VO.Probability, 1);
 

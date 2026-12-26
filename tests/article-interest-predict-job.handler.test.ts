@@ -59,7 +59,7 @@ describe("ArticleInterestPredictJobHandler", async () => {
 
     await handler(mocks.GenericArticleInterestPredictJob);
 
-    expect(predict).toHaveBeenCalledWith(mocks.userId, mocks.articleAssessmentText);
+    expect(predict).toHaveBeenCalledWith(mocks.userId, mocks.interestArticle);
     expect(save).toHaveBeenCalledWith({
       articleId: mocks.articleId,
       userId: mocks.userId,
