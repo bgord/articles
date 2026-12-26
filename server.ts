@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import { Hono } from "hono";
 import { HTTP } from "+app";
+import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import type * as infra from "+infra";
 import { languages } from "+languages";
@@ -127,6 +128,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   // Articles ====================
   const articles = new Hono<infra.Config>();
+  const OwnedArticleFacts = new Articles.Services.OwnedArticleFacts(Adapters.Articles);
   const ArticleAssessmentsReader = new Assessments.Services.ArticleAssessmentsReader(Adapters.Assessments);
   const SourceRareReader = new Sources.Services.SourceRareReader(Adapters.Sources);
 
@@ -258,7 +260,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(
       HTTP.Newspapers.NewspaperDownload({
         ...deps,
-        GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
+        OwnedArticleFactsOHQ: OwnedArticleFacts,
         GetNewspaperArticlesQuery: Adapters.Newspapers.GetNewspaperArticlesQuery,
         ArticleContentReader: Adapters.Newspapers.ArticleContentReader,
       }),

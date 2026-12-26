@@ -1,8 +1,6 @@
 import * as bg from "@bgord/bun";
 import type * as Articles from "+articles";
 import { ArticleOpenedEvent } from "../events/ARTICLE_OPENED_EVENT";
-import { ArticleBelongsToUser } from "../invariants/article-belongs-to-user";
-import { ArticleFactsExist } from "../invariants/article-facts-exist";
 import { ArticleSignalsStream } from "../value-objects/article-signals-stream";
 
 type Dependencies = {
@@ -10,15 +8,12 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Articles.Events.ArticleOpenedEventType>;
-  GetArticleFactsQuery: Articles.Queries.GetArticleFacts;
+  OwnedArticleFacts: Articles.Services.OwnedArticleFacts;
 };
 
 export const handleArticleOpenCommand =
   (deps: Dependencies) => async (command: Articles.Commands.ArticleOpenCommandType) => {
-    const { article } = ArticleFactsExist.enforce({
-      article: await deps.GetArticleFactsQuery.execute(command.payload.articleId),
-    });
-    ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: command.payload.requesterId });
+    await deps.OwnedArticleFacts.get(command.payload.articleId, command.payload.requesterId);
 
     const event = bg.event(
       ArticleOpenedEvent,

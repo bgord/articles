@@ -6,7 +6,7 @@ import * as Newspapers from "+newspapers";
 
 type Dependencies = {
   Clock: bg.ClockPort;
-  GetArticleFactsOHQ: Articles.OHQ.GetArticleFactsOHQ;
+  OwnedArticleFactsOHQ: Articles.OHQ.OwnedArticleFactsOHQ;
   GetNewspaperArticlesQuery: Newspapers.Queries.GetNewspaperArticles;
   ArticleContentReader: Newspapers.Ports.ArticleContentReaderPort;
 };
@@ -22,10 +22,7 @@ export const NewspaperDownload = (deps: Dependencies): bg.EndpointPort => {
     Newspapers.Invariants.NewspaperArticlesAreDistinct.enforce({ articleIds });
 
     for (const articleId of articleIds) {
-      const { article } = Articles.Invariants.ArticleFactsExist.enforce({
-        article: await deps.GetArticleFactsOHQ.execute(articleId),
-      });
-      Articles.Invariants.ArticleBelongsToUser.enforce({ userId: article.userId, requesterId: userId });
+      const article = await deps.OwnedArticleFactsOHQ.get(articleId, userId);
       Newspapers.Invariants.NewspaperArticleKindIsSupported.enforce({ kind: article.kind });
     }
 

@@ -15,6 +15,7 @@ import * as StatisticsCommands from "+statistics/commands";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
+  const OwnedArticleFacts = new ArticlesServices.OwnedArticleFacts(Adapters.Articles);
 
   // Preferences ============================================================
   Tools.CommandBus.on(
@@ -51,7 +52,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_OPEN_COMMAND,
     ArticlesCommandHandlers.handleArticleOpenCommand({
       ...deps,
-      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
+      OwnedArticleFacts,
     }),
   );
 
@@ -59,7 +60,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_FAVORITE_ADD_COMMAND,
     ArticlesCommandHandlers.handleArticleFavoriteAddCommand({
       ...deps,
-      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
+      OwnedArticleFacts,
     }),
   );
 
@@ -67,7 +68,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     ArticlesCommands.ARTICLE_FAVORITE_REMOVE_COMMAND,
     ArticlesCommandHandlers.handleArticleFavoriteRemoveCommand({
       ...deps,
-      GetArticleFactsQuery: Adapters.Articles.GetArticleFactsQuery,
+      OwnedArticleFacts,
     }),
   );
 
@@ -154,7 +155,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     NewspapersCommands.NEWSPAPER_SEND_COMMAND,
     NewspapersCommandHandlers.handleNewspaperSendCommand({
       ...deps,
-      GetArticleFactsOHQ: Adapters.Articles.GetArticleFactsQuery,
+      OwnedArticleFactsOHQ: OwnedArticleFacts,
       GetReservedArticleCountQuery: Adapters.Newspapers.GetReservedArticleCountQuery,
       NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
       repo: Adapters.Newspapers.NewspaperRepository,

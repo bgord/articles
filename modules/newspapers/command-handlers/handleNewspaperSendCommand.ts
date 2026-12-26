@@ -15,7 +15,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   JobDispatcher: bg.JobDispatcherPort<Newspapers.Jobs.NewspaperSendJobType>;
-  GetArticleFactsOHQ: Articles.OHQ.GetArticleFactsOHQ;
+  OwnedArticleFactsOHQ: Articles.OHQ.OwnedArticleFactsOHQ;
   GetReservedArticleCountQuery: Newspapers.Queries.GetReservedArticleCount;
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
   repo: Newspapers.Ports.NewspaperRepositoryPort;
@@ -31,13 +31,7 @@ export const handleNewspaperSendCommand =
     );
 
     for (const articleId of command.payload.articleIds) {
-      const { article } = ArticlesInvariants.ArticleFactsExist.enforce({
-        article: await deps.GetArticleFactsOHQ.execute(articleId),
-      });
-      ArticlesInvariants.ArticleBelongsToUser.enforce({
-        userId: article.userId,
-        requesterId: command.payload.userId,
-      });
+      const article = await deps.OwnedArticleFactsOHQ.get(articleId, command.payload.userId);
       ArticlesInvariants.ArticleIsUnread.enforce({ status: article.status });
       NewspaperArticleKindIsSupported.enforce({ kind: article.kind });
     }
