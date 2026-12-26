@@ -1,10 +1,12 @@
 import * as bg from "@bgord/ui";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
 import { ArticleArchiveSearchRevealEnum } from "../../modules/articles/value-objects/article-archive-search-reveal";
+import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleFavorite } from "./article-favorite";
 import { ArticleMarkers } from "./article-markers";
+import { ArticleOpenLink } from "./article-open-link";
 import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleRestore } from "./article-restore";
@@ -39,17 +41,19 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         )}
 
         {props.searchReveal === ArticleArchiveSearchRevealEnum.url && (
-          <ui.ExternalLink
+          <ArticleOpenLink
+            articleId={props.id}
             data-color="neutral-600"
             data-fs="xs"
             data-hover-color="neutral-200"
             data-minw="0"
             data-transform="truncate"
             href={props.open.article}
+            open={ArticleOpenTargetOptions.article}
             title={props.url.full}
           >
             {props.url.full}
-          </ui.ExternalLink>
+          </ArticleOpenLink>
         )}
 
         <div

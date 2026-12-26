@@ -3,11 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import type { SourceAddResponse } from "../../app/http/sources/source-add";
+import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
 import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleMarkers } from "./article-markers";
+import { ArticleOpenLink } from "./article-open-link";
 import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleSource } from "./article-source";
@@ -76,17 +78,19 @@ export function ArticleRowBody(
           <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
             <ArticleHomepage {...article} />
 
-            <ui.ExternalLink
+            <ArticleOpenLink
+              articleId={article.id}
               data-color="neutral-600"
               data-fs="xs"
               data-hover-color="neutral-200"
               data-minw="0"
               data-transform="truncate"
               href={article.open.article}
+              open={ArticleOpenTargetOptions.article}
               title={article.url.full}
             >
               {article.url.full}
-            </ui.ExternalLink>
+            </ArticleOpenLink>
 
             {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
           </div>
