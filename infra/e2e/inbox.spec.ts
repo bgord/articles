@@ -226,11 +226,11 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await expect(likely).toHaveAttribute("title", "Likely interesting (91%)");
-    await expect(likelyThreshold).toHaveAttribute("title", "Likely interesting (25%)");
-    await expect(maybe).toHaveAttribute("title", "Maybe interesting (18%)");
-    await expect(maybeThreshold).toHaveAttribute("title", "Maybe interesting (10%)");
+    await expect(likelyThreshold).toHaveAttribute("title", "Likely interesting (50%)");
+    await expect(maybe).toHaveAttribute("title", "Maybe interesting (36%)");
+    await expect(maybeThreshold).toHaveAttribute("title", "Maybe interesting (25%)");
     await expect(unlikely).toHaveAttribute("title", "Likely not interesting (4%)");
-    await expect(belowMaybe).toHaveAttribute("title", "Likely not interesting (9%)");
+    await expect(belowMaybe).toHaveAttribute("title", "Likely not interesting (24%)");
     await expect(unscored).toHaveAttribute("title", "Not scored");
   });
 
