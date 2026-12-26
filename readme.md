@@ -518,8 +518,10 @@ infra/
 │   │   ├── clickbait-assessor-groq.adapter.ts
 │   │   ├── clickbait-assessor-noop.adapter.ts
 │   │   ├── clickbait-assessor.adapter.ts
+│   │   ├── interest-features.ts
 │   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
+│   │   ├── interest-model-trainer.ts
 │   │   ├── interest-model.adapter.ts
 │   │   ├── interest-pick-rates.ts
 │   │   ├── list-article-clickbaits.adapter.ts

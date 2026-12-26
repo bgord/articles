@@ -4,7 +4,7 @@ import * as v from "valibot";
 import * as Articles from "+articles";
 import * as Assessments from "+assessments";
 import { ArticleMarkerEnum } from "+app/services/article-cues";
-import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-bag-of-words.adapter";
+import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-trainer";
 import {
   articleArchiveCursor,
   articleArchiveItem,
@@ -246,6 +246,7 @@ export const interestTrainingSamples = [
 const interestModelBagOfWords = {
   weights: new Float32Array(0),
   bias: 0,
+  pickRates: { at: T0.ms, tallies: [] },
   positives: 50,
   negatives: 50,
 } satisfies InterestModelBagOfWords;

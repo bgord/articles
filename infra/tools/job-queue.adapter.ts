@@ -9,7 +9,7 @@ import type * as Preferences from "+preferences";
 import * as Sources from "+sources";
 import type * as Statistics from "+statistics";
 import type { SupportedLanguage } from "+supported-languages";
-import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-bag-of-words.adapter";
+import type { InterestModelBagOfWords } from "+infra/adapters/assessments/interest-model-trainer";
 import * as Emails from "+infra/emails";
 import type { EnvironmentResultType } from "+infra/env";
 

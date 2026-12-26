@@ -33,7 +33,7 @@ describe("InterestModelTrainJobHandler", async () => {
     );
   });
 
-  test("model unavailable", async () => {
+  test("no candidate", async () => {
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Assessments.ListInterestTrainingArticlesQuery, "execute"))
@@ -45,7 +45,7 @@ describe("InterestModelTrainJobHandler", async () => {
 
     expect(loggerInfo).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: "Interest model training skipped: model unavailable",
+        message: "Interest model training skipped: no candidate",
         component: "assessments",
         operation: "interest_model_train_job_handler",
         metadata: { userId: mocks.userId },

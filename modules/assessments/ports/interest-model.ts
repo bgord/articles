@@ -18,6 +18,7 @@ export type InterestModelCandidate<Model> = { auc: VO.ProbabilityType; model: Mo
 export type InterestPrediction = { version: VO.InterestModelVersionType; probability: VO.ProbabilityType };
 
 export interface InterestModelPort<Model> {
+  // Null when the samples give no measurable candidate.
   fit(samples: ReadonlyArray<InterestTrainingSample>): Promise<InterestModelCandidate<Model> | null>;
   activate(userId: Auth.VO.UserIdType, candidate: InterestModelCandidate<Model>): Promise<void>;
   predict(userId: Auth.VO.UserIdType, article: InterestArticle): Promise<InterestPrediction | null>;

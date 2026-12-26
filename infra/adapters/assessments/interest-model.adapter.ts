@@ -1,11 +1,9 @@
 import * as bg from "@bgord/bun";
 import type * as Assessments from "+assessments";
 import type { EnvironmentResultType } from "+infra/env";
-import {
-  type InterestModelBagOfWords,
-  InterestModelBagOfWordsAdapter,
-} from "./interest-model-bag-of-words.adapter";
+import { InterestModelBagOfWordsAdapter } from "./interest-model-bag-of-words.adapter";
 import { InterestModelNoopAdapter } from "./interest-model-noop.adapter";
+import type { InterestModelBagOfWords } from "./interest-model-trainer";
 
 const config = { database: "interest-model.db" };
 
