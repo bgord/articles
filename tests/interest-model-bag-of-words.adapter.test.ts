@@ -75,4 +75,17 @@ describe("InterestModelBagOfWordsAdapter", () => {
 
     expect(result).toEqual(null);
   });
+
+  test("forget", async () => {
+    const adapter = new InterestModelBagOfWordsAdapter(mocks.interestModelBagOfWordsConfig, deps);
+    const candidate = await adapter.fit(mocks.interestModelSamples);
+    await adapter.activate(mocks.userId, candidate);
+    await adapter.activate(mocks.userId, candidate);
+    await adapter.activate(mocks.anotherUserId, candidate);
+
+    await adapter.forget(mocks.userId);
+
+    expect(await adapter.predict(mocks.userId, mocks.articleAssessmentTextPositive)).toEqual(null);
+    expect(await adapter.predict(mocks.anotherUserId, mocks.articleAssessmentTextPositive)).not.toEqual(null);
+  });
 });

@@ -12,4 +12,5 @@ export interface InterestModelPort<Model> {
   fit(samples: ReadonlyArray<InterestTrainingSample>): Promise<InterestModelCandidate<Model> | null>;
   activate(userId: Auth.VO.UserIdType, candidate: InterestModelCandidate<Model>): Promise<void>;
   predict(userId: Auth.VO.UserIdType, text: ArticleAssessmentText): Promise<InterestPrediction | null>;
+  forget(userId: Auth.VO.UserIdType): Promise<void>;
 }

@@ -20,4 +20,6 @@ export class InterestModelNoopAdapter<Model> implements Assessments.Ports.Intere
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     return null;
   }
+
+  async forget(_userId: Auth.VO.UserIdType): Promise<void> {}
 }

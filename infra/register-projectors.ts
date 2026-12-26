@@ -12,5 +12,5 @@ export function registerProjectors({ Adapters, Tools }: Pick<BootstrapType, "Ada
   new Projections.NewspaperReservationsProjector(deps);
   new Projections.StatisticsProjector(deps);
   new Projections.WeeklySummariesProjector(deps);
-  new Projections.AssessmentsProjector(deps);
+  new Projections.AssessmentsProjector({ ...deps, InterestModel: Adapters.Assessments.InterestModel });
 }

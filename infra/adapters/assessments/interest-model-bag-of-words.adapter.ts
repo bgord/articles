@@ -136,6 +136,10 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     };
   }
 
+  async forget(userId: Auth.VO.UserIdType): Promise<void> {
+    this.db.query("DELETE FROM interest_models WHERE userId = ?").run(userId);
+  }
+
   // Tokens: the host, lowercase headline words and adjacent word pairs, HTML tags stripped.
   // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalized binary value.
   private features(text: ArticleAssessmentText): InterestFeatures {
