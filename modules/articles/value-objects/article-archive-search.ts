@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { ArticleArchiveSearchMin } from "./article-archive-search.validation";
 import { ArticleUrlMax } from "./article-url.validation";
 
 export const ArticleArchiveSearchError = {
@@ -9,7 +10,7 @@ export const ArticleArchiveSearchError = {
 export const ArticleArchiveSearch = v.pipe(
   v.string(ArticleArchiveSearchError.Type),
   v.trim(),
-  v.minLength(3, ArticleArchiveSearchError.Invalid),
+  v.minLength(ArticleArchiveSearchMin, ArticleArchiveSearchError.Invalid),
   v.maxLength(ArticleUrlMax, ArticleArchiveSearchError.Invalid),
   v.brand("ArticleArchiveSearch"),
 );

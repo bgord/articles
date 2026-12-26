@@ -160,6 +160,7 @@ modules/
 │       ├── article-archive-page-limit.ts
 │       ├── article-archive-search-reveal.ts
 │       ├── article-archive-search.ts
+│       ├── article-archive-search.validation.ts
 │       ├── article-archive-status.ts
 │       ├── article-archive-status.validation.ts
 │       ├── article-description.ts
