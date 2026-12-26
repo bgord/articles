@@ -31,7 +31,7 @@ export const InterestModelTrainJobHandler =
 
     if (!candidate) {
       deps.Logger.info({
-        message: "Interest model training skipped: model unavailable",
+        message: "Interest model training skipped: no candidate",
         component: "assessments",
         operation: "interest_model_train_job_handler",
         metadata: { userId },

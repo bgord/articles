@@ -1,38 +1,23 @@
 import { Database } from "bun:sqlite";
-import * as bg from "@bgord/bun";
+import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Assessments from "+assessments";
 import type * as Auth from "+auth";
-import type { ArticleAssessmentText } from "+assessments/services/article-assessment-text";
+import { InterestFeatures } from "./interest-features";
+import { type InterestModelBagOfWords, InterestModelTrainer } from "./interest-model-trainer";
+import { InterestPickRates } from "./interest-pick-rates";
 
 export type InterestModelBagOfWordsAdapterConfig = { database: string };
 
 type Dependencies = { Clock: bg.ClockPort };
 
-export type InterestModelBagOfWords = {
-  weights: Float32Array;
-  bias: number;
-  positives: number;
-  negatives: number;
-};
-
-type InterestModelRow = { version: number; weights: Uint8Array; bias: number };
-
-type InterestFeatures = { indexes: Int32Array; value: number };
-
-const BUCKETS = 2 ** 18;
-const HOLDOUT_EVERY = 5;
-const EPOCHS = 200;
-const LEARNING_RATE = 1;
-const L2 = 0.00001;
-const EPSILON = 1e-8;
-const YIELD_EVERY = 2000;
+type InterestModelRow = { version: number; weights: Uint8Array; bias: number; pickRates: string };
 
 export class InterestModelBagOfWordsAdapter implements Assessments.Ports
   .InterestModelPort<InterestModelBagOfWords> {
   private readonly db: Database;
 
-  private readonly HashContent = new bg.HashContentSha256Strategy();
+  private readonly trainer = new InterestModelTrainer();
 
   constructor(
     config: InterestModelBagOfWordsAdapterConfig,
@@ -55,38 +40,13 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
         PRIMARY KEY (userId, version)
       )
     `);
+    this.addPickRates();
   }
 
   async fit(
     samples: ReadonlyArray<Assessments.Ports.InterestTrainingSample>,
-  ): Promise<Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords>> {
-    const rows: Array<{ features: InterestFeatures; positive: boolean; holdout: boolean }> = [];
-
-    for (const [index, sample] of samples.entries()) {
-      const hash = (await this.HashContent.hash(sample.text.toString())).get();
-
-      rows.push({
-        features: this.features(sample.text),
-        positive: sample.label === Assessments.VO.InterestLabelEnum.positive,
-        holdout: Number.parseInt(hash.slice(0, 8), 16) % HOLDOUT_EVERY === 0,
-      });
-
-      if (index % YIELD_EVERY === 0) await Bun.sleep(0);
-    }
-
-    const model = await this.descend(rows.filter((row) => !row.holdout));
-    const auc = v.parse(
-      Assessments.VO.Probability,
-      this.auc(
-        rows
-          .filter((row) => row.holdout)
-          .map((row) => ({ positive: row.positive, score: this.score(model, row.features) })),
-      ),
-    );
-
-    const positives = rows.filter((row) => row.positive).length;
-
-    return { auc, model: { ...model, positives, negatives: rows.length - positives } };
+  ): Promise<Assessments.Ports.InterestModelCandidate<InterestModelBagOfWords> | null> {
+    return this.trainer.train(samples);
   }
 
   async activate(
@@ -101,12 +61,17 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
         .get(userId);
 
       this.db
-        .query("INSERT INTO interest_models VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+        .query(
+          `INSERT INTO interest_models
+           (userId, version, weights, bias, pickRates, auc, positives, negatives, trainedAt)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
         .run(
           userId,
           (latest?.version ?? 0) + 1,
           new Uint8Array(candidate.model.weights.buffer),
           candidate.model.bias,
+          JSON.stringify(candidate.model.pickRates),
           candidate.auc,
           candidate.model.positives,
           candidate.model.negatives,
@@ -117,22 +82,24 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
 
   async predict(
     userId: Auth.VO.UserIdType,
-    text: ArticleAssessmentText,
+    article: Assessments.Ports.InterestArticle,
   ): Promise<Assessments.Ports.InterestPrediction | null> {
     const model = this.db
       .query<InterestModelRow, [string]>(
-        "SELECT version, weights, bias FROM interest_models WHERE userId = ? ORDER BY version DESC LIMIT 1",
+        `SELECT version, weights, bias, pickRates FROM interest_models
+         WHERE userId = ? AND pickRates IS NOT NULL ORDER BY version DESC LIMIT 1`,
       )
       .get(userId);
 
     if (!model) return null;
 
     const weights = new Float32Array(model.weights.slice().buffer);
-    const score = this.score({ weights, bias: model.bias }, this.features(text));
+    const pickRates = new InterestPickRates(JSON.parse(model.pickRates));
+    const features = InterestFeatures.from(article, pickRates);
 
     return {
       version: v.parse(Assessments.VO.InterestModelVersion, model.version),
-      probability: v.parse(Assessments.VO.Probability, 1 / (1 + Math.exp(-score))),
+      probability: v.parse(Assessments.VO.Probability, features.probability({ weights, bias: model.bias })),
     };
   }
 
@@ -140,114 +107,11 @@ export class InterestModelBagOfWordsAdapter implements Assessments.Ports
     this.db.query("DELETE FROM interest_models WHERE userId = ?").run(userId);
   }
 
-  // Tokens: the host, lowercase headline words and adjacent word pairs, HTML tags stripped.
-  // Each token is hashed into a bucket; the row is the set of buckets with an L2-normalized binary value.
-  private features(text: ArticleAssessmentText): InterestFeatures {
-    const words =
-      text.headline
-        .replaceAll(/<[^>]*>/g, " ")
-        .toLowerCase()
-        .match(/[\p{L}\p{N}]+/gu) ?? [];
-    const tokens = [`host:${text.host}`];
+  // Models trained before pick rates stay in the table without them, and are never used to predict.
+  private addPickRates(): void {
+    const columns = this.db.query<{ name: string }, []>("PRAGMA table_info(interest_models)").all();
+    if (columns.some((column) => column.name === "pickRates")) return;
 
-    for (const [index, word] of words.entries()) {
-      tokens.push(`word:${word}`);
-      if (index + 1 < words.length) tokens.push(`pair:${word} ${words[index + 1]}`);
-    }
-
-    const indexes = Int32Array.from(new Set(tokens.map((token) => Bun.hash.crc32(token) % BUCKETS)));
-
-    return { indexes, value: 1 / Math.sqrt(indexes.length) };
-  }
-
-  private score(
-    model: { weights: Float32Array | Float64Array; bias: number },
-    features: InterestFeatures,
-  ): number {
-    let score = model.bias;
-
-    for (const index of features.indexes) score += (model.weights[index] as number) * features.value;
-
-    return score;
-  }
-
-  // Logistic regression, full-batch gradient descent with Adagrad step sizes: each bucket's step shrinks with its
-  // own gradient history, so rare tokens still move while frequent ones settle. Buckets no training row touches
-  // keep a zero gradient and a zero weight, so only the touched ones are updated.
-  private async descend(
-    rows: ReadonlyArray<{ features: InterestFeatures; positive: boolean }>,
-  ): Promise<{ weights: Float32Array; bias: number }> {
-    const weights = new Float64Array(BUCKETS);
-    const gradient = new Float64Array(BUCKETS);
-    const history = new Float64Array(BUCKETS);
-    const marked = new Uint8Array(BUCKETS);
-    let bias = 0;
-    let biasHistory = 0;
-
-    for (const row of rows) for (const index of row.features.indexes) marked[index] = 1;
-
-    const touched: Array<number> = [];
-
-    for (let index = 0; index < BUCKETS; index++) if (marked[index] === 1) touched.push(index);
-
-    for (let epoch = 0; epoch < EPOCHS; epoch++) {
-      for (const index of touched) gradient[index] = 0;
-      let errors = 0;
-
-      for (const row of rows) {
-        const error =
-          1 / (1 + Math.exp(-this.score({ weights, bias }, row.features))) - (row.positive ? 1 : 0);
-
-        errors += error;
-        for (const index of row.features.indexes) {
-          gradient[index] = (gradient[index] as number) + error * row.features.value;
-        }
-      }
-
-      for (const index of touched) {
-        const weight = weights[index] as number;
-        const step = (gradient[index] as number) / rows.length + L2 * weight;
-
-        history[index] = (history[index] as number) + step ** 2;
-        weights[index] = weight - (LEARNING_RATE * step) / (Math.sqrt(history[index]) + EPSILON);
-      }
-
-      const biasStep = errors / rows.length;
-
-      biasHistory += biasStep ** 2;
-      bias -= (LEARNING_RATE * biasStep) / (Math.sqrt(biasHistory) + EPSILON);
-
-      await Bun.sleep(0);
-    }
-
-    return { weights: Float32Array.from(weights), bias };
-  }
-
-  // Mann-Whitney U: rank the scores, tied scores share their average rank (a tie counts as 0.5).
-  private auc(scored: ReadonlyArray<{ positive: boolean; score: number }>): number {
-    const groups = new Map<number, { count: number; positives: number }>();
-
-    for (const item of scored.toSorted((a, b) => a.score - b.score)) {
-      const group = groups.get(item.score) ?? { count: 0, positives: 0 };
-
-      group.count += 1;
-      group.positives += item.positive ? 1 : 0;
-      groups.set(item.score, group);
-    }
-
-    const positives = scored.filter((item) => item.positive).length;
-    const negatives = scored.length - positives;
-
-    if (positives === 0 || negatives === 0) throw new Error("Interest model holdout misses a label");
-
-    let rank = 0;
-    let positiveRanks = 0;
-
-    for (const group of groups.values()) {
-      positiveRanks += (rank + (group.count + 1) / 2) * group.positives;
-      rank += group.count;
-    }
-
-    return (positiveRanks - (positives * (positives + 1)) / 2) / (positives * negatives);
+    this.db.run("ALTER TABLE interest_models ADD COLUMN pickRates TEXT");
   }
 }

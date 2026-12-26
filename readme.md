@@ -494,6 +494,7 @@ infra/
 │   ├── articles
 │   │   ├── article-list-item.mapper.ts
 │   │   ├── article-list-source.mapper.ts
+│   │   ├── article-source.mapper.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts
@@ -517,9 +518,12 @@ infra/
 │   │   ├── clickbait-assessor-groq.adapter.ts
 │   │   ├── clickbait-assessor-noop.adapter.ts
 │   │   ├── clickbait-assessor.adapter.ts
+│   │   ├── interest-features.ts
 │   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
+│   │   ├── interest-model-trainer.ts
 │   │   ├── interest-model.adapter.ts
+│   │   ├── interest-pick-rates.ts
 │   │   ├── list-article-clickbaits.adapter.ts
 │   │   ├── list-article-interests.adapter.ts
 │   │   └── list-interest-training-articles.adapter.ts

@@ -4,6 +4,7 @@ import type * as Assessments from "+assessments";
 import type * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { ArticleSourceMapper } from "../articles/article-source.mapper";
 
 class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.ListInterestTrainingArticles {
   async execute(
@@ -15,6 +16,9 @@ class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.Li
         title: Schema.articles.title,
         description: Schema.articles.description,
         status: Schema.articles.status,
+        sourceId: Schema.articles.sourceId,
+        addedAt: Schema.articles.createdAt,
+        decidedAt: Schema.articles.updatedAt,
         firstOpenedAt: Schema.articleOpens.firstOpenedAt,
       })
       .from(Schema.articles)
@@ -26,7 +30,11 @@ class ListInterestTrainingArticlesQueryDrizzle implements Assessments.Queries.Li
         ),
       );
 
-    return rows.map(({ firstOpenedAt, ...article }) => ({ ...article, opened: firstOpenedAt !== null }));
+    return rows.map(({ firstOpenedAt, sourceId, ...article }) => ({
+      ...article,
+      source: ArticleSourceMapper.from(sourceId),
+      opened: firstOpenedAt !== null,
+    }));
   }
 }
 
