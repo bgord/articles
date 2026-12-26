@@ -521,6 +521,7 @@ infra/
 │   │   ├── interest-model-bag-of-words.adapter.ts
 │   │   ├── interest-model-noop.adapter.ts
 │   │   ├── interest-model.adapter.ts
+│   │   ├── interest-pick-rates.ts
 │   │   ├── list-article-clickbaits.adapter.ts
 │   │   ├── list-article-interests.adapter.ts
 │   │   └── list-interest-training-articles.adapter.ts
