@@ -494,6 +494,7 @@ infra/
 │   ├── articles
 │   │   ├── article-list-item.mapper.ts
 │   │   ├── article-list-source.mapper.ts
+│   │   ├── article-source.mapper.ts
 │   │   ├── get-article-content.adapter.ts
 │   │   ├── get-article-facts.adapter.ts
 │   │   ├── get-article-host-blacklist-host-count.adapter.ts

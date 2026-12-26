@@ -247,6 +247,7 @@ export const articleContent = {
   url: articleUrl.get(),
   title: articleTitle,
   description: articleDescription,
+  source: articleSourceRss,
 } satisfies Articles.Queries.ArticleContent;
 
 export const articleContentWithoutTitle = {

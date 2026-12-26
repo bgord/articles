@@ -2,15 +2,20 @@ import { eq } from "drizzle-orm";
 import type * as Articles from "+articles";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
+import { ArticleSourceMapper } from "./article-source.mapper";
 
 class GetArticleContentQueryDrizzle implements Articles.Queries.GetArticleContent {
   async execute(articleId: Articles.VO.ArticleIdType): Promise<Articles.Queries.ArticleContent | null> {
     const article = await db.query.articles.findFirst({
-      columns: { userId: true, url: true, title: true, description: true },
+      columns: { userId: true, url: true, title: true, description: true, sourceId: true },
       where: eq(Schema.articles.id, articleId),
     });
 
-    return article ?? null;
+    if (!article) return null;
+
+    const { sourceId, ...content } = article;
+
+    return { ...content, source: ArticleSourceMapper.from(sourceId) };
   }
 }
 
