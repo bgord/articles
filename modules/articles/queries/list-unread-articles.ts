@@ -28,11 +28,6 @@ export type ArticleUnreadPageConfig = {
   limit: tools.IntegerPositiveType;
 };
 
-export type ArticleListResponse<Source> = {
-  data: ArticleUnreadPage<Source>;
-  count: tools.IntegerNonNegativeType;
-};
-
 export interface ListUnreadArticles<Source> {
-  execute(userId: Auth.VO.UserIdType, config: ArticleUnreadPageConfig): Promise<ArticleListResponse<Source>>;
+  execute(userId: Auth.VO.UserIdType, config: ArticleUnreadPageConfig): Promise<ArticleUnreadPage<Source>>;
 }

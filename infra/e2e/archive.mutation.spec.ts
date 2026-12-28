@@ -25,7 +25,7 @@ test.describe("Archive - reader-archive-mutation", () => {
     await page.goto("/");
 
     await expect(row).toBeVisible();
-    await expect(page).toHaveTitle("[1] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(1);
   });
 
   test("restores a read article to the inbox", async ({ page }) => {
@@ -49,7 +49,7 @@ test.describe("Archive - reader-archive-mutation", () => {
     await page.goto("/");
 
     await expect(row).toBeVisible();
-    await expect(page).toHaveTitle("[2] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(2);
   });
 
   test("restores an article to the inbox with the keyboard", async ({ page }) => {
@@ -66,6 +66,6 @@ test.describe("Archive - reader-archive-mutation", () => {
 
     await page.goto("/");
 
-    await expect(page).toHaveTitle("[3] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(3);
   });
 });

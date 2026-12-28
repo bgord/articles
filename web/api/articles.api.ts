@@ -16,7 +16,6 @@ export class Articles {
       request,
       {
         data: { entries: [], next: null },
-        count: 0 as tools.IntegerNonNegativeType,
         actions: { newspaperSend: { available: false, enabled: false, hints: [] } },
       },
       { method: "QUERY" },

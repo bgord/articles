@@ -27,13 +27,13 @@ test.describe("Inbox - procrastinator-mutation", () => {
     expect((await open).request().postDataJSON()).toEqual({ target: "comments" });
     await expect(row).toBeHidden();
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
 
     await page.keyboard.press("u");
 
     await expect(undo).toBeHidden();
     await expect(row).toHaveAttribute("aria-current", "true");
-    await expect(page).toHaveTitle("[10] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(10);
   });
 
   test("marks an article as read", async ({ page }) => {
@@ -47,12 +47,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await row.getByRole("button", { name: "Mark as read" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("dismisses an article", async ({ page }) => {
@@ -66,12 +66,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await row.getByRole("button", { name: "Dismiss" }).click();
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[8] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(8);
 
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[8] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(8);
   });
 
   test("adds an article", async ({ page }) => {
@@ -86,13 +86,13 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("main").getByRole("listitem").first()).toHaveAccessibleName(
       "https://example.com/inbox-article",
     );
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
 
     await page.reload();
 
     await expect(row).toBeVisible();
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("rejects adding an article already in the inbox", async ({ page }) => {
@@ -111,7 +111,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.reload();
 
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("rejects adding an equivalent of an article already in the inbox", async ({ page }) => {
@@ -126,7 +126,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await page.reload();
 
-    await expect(page).toHaveTitle("[9] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("adds the site of an article to sources", async ({ page }) => {
@@ -204,7 +204,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByText("Newspaper scheduled", { exact: true })).toBeVisible();
     await expect(first).toBeHidden();
     await expect(second).toBeHidden();
-    await expect(page).toHaveTitle("[7] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(7);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
 
     await page.getByRole("button", { name: "Close" }).click();
@@ -241,7 +241,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.keyboard.press("y");
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[6] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(6);
     await expect(
       page.getByRole("listitem", {
         name: "Apple cuts the Vision Pro price again as sales stall",
@@ -262,7 +262,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.keyboard.press("n");
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
     await expect(
       page.getByRole("listitem", {
         name: "https://danluu.com/slow-websites-2026/",
@@ -282,7 +282,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(row).toBeHidden();
     await expect(undo.getByText("Marked as read", { exact: true })).toBeVisible();
     await expect(undo.getByText("Why I stopped using ORMs", { exact: true })).toBeVisible();
-    await expect(page).toHaveTitle("[4] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(4);
 
     await undo.getByRole("button", { name: "Undo" }).click();
 
@@ -290,12 +290,12 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(page.getByRole("main").getByRole("listitem").nth(1)).toHaveAccessibleName(
       "Why I stopped using ORMs",
     );
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
 
     await page.reload();
 
     await expect(row).toBeVisible();
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
   });
 
   test("undoes dismissing an article with the keyboard", async ({ page }) => {
@@ -319,7 +319,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(undo).toBeHidden();
     await expect(row).toHaveAttribute("aria-current", "true");
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
   });
 
   test("adds an article with a mirrored link", async ({ page }) => {
@@ -352,7 +352,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     expect((await open).status()).toEqual(200);
     expect((await open).request().postDataJSON()).toEqual({ target: "article" });
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
     await expect(
       page.getByRole("listitem", { name: "https://danluu.com/slow-websites-2026/", exact: true }),
     ).toHaveAttribute("aria-current", "true");
@@ -360,6 +360,6 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.reload();
 
     await expect(row).toBeHidden();
-    await expect(page).toHaveTitle("[5] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
   });
 });

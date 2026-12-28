@@ -2,7 +2,6 @@ import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { rootRoute } from "../router";
 import { ProfileAccountDelete } from "../sections/profile-account-delete";
-import { ProfileAppBadge } from "../sections/profile-app-badge";
 import { ProfileHostBlacklist } from "../sections/profile-host-blacklist";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfileNewspaperDeliveryEmail } from "../sections/profile-newspaper-delivery-email";
@@ -30,8 +29,6 @@ export function Profile() {
       <ProfileNewspaperDeliveryEmail />
 
       <ProfileWeeklySummary />
-
-      <ProfileAppBadge />
 
       <ProfileLanguageSelector />
 

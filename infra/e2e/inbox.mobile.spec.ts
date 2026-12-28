@@ -98,12 +98,15 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 200 });
 
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("shows the page error when the refresh fails offline", async ({ page, swipe }) => {
@@ -119,7 +122,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.unroute("**/api/articles/unread");
     await page.getByRole("button", { name: "Try again", exact: true }).tap();
 
-    await expect(page).toHaveTitle("[10] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(10);
   });
 
   test("keeps the page error when the retry fails offline", async ({ page, swipe }) => {
@@ -139,12 +142,15 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 60 });
 
-    await expect(page).toHaveTitle("[10] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(10);
   });
 
   test("reveals the full description on the first tap", async ({ page }) => {

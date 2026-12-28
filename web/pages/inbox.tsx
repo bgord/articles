@@ -15,15 +15,15 @@ export function Inbox() {
   const router = useRouter();
   const newspaper = useNewspaperState();
   const undo = useArticleUndoState();
-  const { articles } = inboxRoute.useLoaderData();
 
   bg.useOnVisible(() => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id }));
 
+  // Badges set by earlier versions stay on the installed app icon until cleared
   useEffect(() => {
-    if ("setAppBadge" in navigator && "Notification" in window && Notification.permission === "granted") {
-      void navigator.setAppBadge(articles.count);
+    if ("clearAppBadge" in navigator && "Notification" in window && Notification.permission === "granted") {
+      void navigator.clearAppBadge();
     }
-  }, [articles.count]);
+  }, []);
 
   return (
     <NewspaperContext.Provider value={newspaper}>

@@ -100,10 +100,10 @@ test.describe("Inbox - empty", () => {
 test.describe("Inbox - procrastinator", () => {
   test.use({ storageState: ".auth/procrastinator.json" });
 
-  test("shows the unread count in the page title", async ({ page }) => {
+  test("shows the unread articles", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle("[10] Inbox - Articles");
+    await expect(page).toHaveTitle("Inbox - Articles");
     await expect(page.getByRole("heading", { level: 1, name: "Inbox", exact: true })).toBeVisible();
     await expect(page.getByText("Inbox is empty", { exact: true })).toBeHidden();
   });
@@ -113,12 +113,15 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
 
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("refreshes the inbox on refresh click", async ({ page }) => {
@@ -126,59 +129,30 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await page.getByRole("button", { name: "Refresh inbox", exact: true }).click();
 
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
     await expect(page.getByRole("button", { name: "Inbox refreshed", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Refresh inbox", exact: true })).toBeVisible();
   });
 
-  test("sets the app badge to the unread count", async ({ page }) => {
+  test("clears the app badge set by earlier versions", async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(Notification, "permission", { get: () => "granted" });
-      navigator.setAppBadge = async (count) => {
-        document.documentElement.dataset["badge"] = String(count);
+      navigator.clearAppBadge = async () => {
+        document.documentElement.dataset["badge"] = "cleared";
       };
     });
 
     await page.goto("/");
 
-    await expect(page.locator("html")).toHaveAttribute("data-badge", "10");
-  });
-
-  test("updates the app badge when the unread count changes", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(Notification, "permission", { get: () => "granted" });
-      navigator.setAppBadge = async (count) => {
-        document.documentElement.dataset["badge"] = String(count);
-      };
-    });
-    await page.goto("/");
-    await page.route("**/api/articles/unread", async (route) => {
-      const response = await route.fetch();
-
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
-    });
-
-    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-
-    await expect(page.locator("html")).toHaveAttribute("data-badge", "11");
-  });
-
-  test("skips the app badge without the notification permission", async ({ page }) => {
-    await page.addInitScript(() => {
-      navigator.setAppBadge = async (count) => {
-        document.documentElement.dataset["badge"] = String(count);
-      };
-    });
-
-    await page.goto("/");
-
-    await expect(page).toHaveTitle("[10] Inbox - Articles");
-    await expect(page.locator("html")).not.toHaveAttribute("data-badge");
+    await expect(page.locator("html")).toHaveAttribute("data-badge", "cleared");
   });
 
   test("lists the unread articles by the newest first", async ({ page }) => {
@@ -439,13 +413,16 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await row.getByRole("button", { name: "Mark as read" }).click();
 
     await expect(row.getByText("Could not mark the article as read", { exact: true })).toBeVisible();
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
     await expect(row.getByRole("button", { name: "Mark as read" })).toBeVisible();
   });
 
@@ -532,13 +509,16 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
 
     await row.getByRole("button", { name: "Dismiss" }).click();
 
     await expect(row.getByText("Could not dismiss the article", { exact: true })).toBeVisible();
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
   });
 
@@ -560,12 +540,15 @@ test.describe("Inbox - procrastinator", () => {
     await page.route("**/api/articles/unread", async (route) => {
       const response = await route.fetch();
 
-      await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
+      const json = await response.json();
+      const entries = json.data.entries.slice(0, -1);
+
+      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
     });
     await undo.getByRole("button", { name: "Undo" }).click();
 
     await expect(undo.getByText("Could not restore the article", { exact: true })).toBeVisible();
-    await expect(page).toHaveTitle("[11] Inbox - Articles");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
@@ -962,7 +945,6 @@ test.describe("Inbox - hoarder", () => {
   test("shows the first page of unread articles", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle("[25] Inbox - Articles");
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
     await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
   });
@@ -976,7 +958,6 @@ test.describe("Inbox - hoarder", () => {
     await expect(page.getByRole("main").getByRole("listitem").nth(20)).toHaveAccessibleName(
       "https://martinfowler.com/posts/21",
     );
-    await expect(page).toHaveTitle("[25] Inbox - Articles");
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 

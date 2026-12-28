@@ -4,7 +4,6 @@ export { default as ArchiveRestore } from "lucide-react/icons/archive-restore";
 export { default as ArrowLeftRight } from "lucide-react/icons/arrow-left-right";
 export { default as ArrowRight } from "lucide-react/icons/arrow-right";
 export { default as Ban } from "lucide-react/icons/ban";
-export { default as BellDot } from "lucide-react/icons/bell-dot";
 export { default as ChartNoAxesColumn } from "lucide-react/icons/chart-no-axes-column";
 export { default as Check } from "lucide-react/icons/check";
 export { default as ChevronLeft } from "lucide-react/icons/chevron-left";

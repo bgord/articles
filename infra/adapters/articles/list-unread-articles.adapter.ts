@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import { and, desc, eq, isNull, lte, or, sql } from "drizzle-orm";
 import * as Articles from "+articles";
 import type * as Auth from "+auth";
@@ -21,7 +20,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
   async execute(
     userId: Auth.VO.UserIdType,
     config: Articles.Queries.ArticleUnreadPageConfig,
-  ): Promise<Articles.Queries.ArticleListResponse<ArticleListSource>> {
+  ): Promise<Articles.Queries.ArticleUnreadPage<ArticleListSource>> {
     const since = new Newspapers.Services.NewspaperReservationWindow(this.deps.Clock.now()).start();
 
     const where = and(
@@ -44,8 +43,6 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       limit: bg.Page.take(config.limit),
     });
 
-    const count = await db.$count(Schema.articles, where);
-
     const sourceAdd = await this.deps.SourceAddAvailabilityReaderOHQ.read(
       userId,
       articles.map((article) => Articles.VO.ArticleUrl.fromValue(article.url).host()),
@@ -65,10 +62,7 @@ class ListUnreadArticlesQueryDrizzle implements Articles.Queries.ListUnreadArtic
       };
     });
 
-    return {
-      data: bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id })),
-      count: tools.Int.nonNegative(count),
-    };
+    return bg.Page.of(entries, config.limit, (entry) => ({ createdAt: entry.createdAt, id: entry.id }));
   }
 }
 

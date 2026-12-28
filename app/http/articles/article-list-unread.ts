@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Assessments from "+assessments";
@@ -15,7 +14,6 @@ export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleLi
 
 export type ArticleUnreadResponse = {
   data: bg.Page<ArticleUnreadItem, Articles.VO.ArticleUnreadCursorType>;
-  count: tools.IntegerNonNegativeType;
   actions: { newspaperSend: bg.ActionState };
 };
 
@@ -38,14 +36,14 @@ export const ArticleListUnread =
       cursor,
       limit: Articles.VO.ArticleUnreadPageLimit,
     });
-    const ids = articles.data.entries.map((article) => article.id);
+    const ids = articles.entries.map((article) => article.id);
     const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, ids);
-    const sourceIds = articles.data.entries.flatMap((article) =>
+    const sourceIds = articles.entries.flatMap((article) =>
       article.source.type === Articles.VO.ArticleSourceTypeEnum.rss ? [article.source.sourceId] : [],
     );
     const rareSources = await deps.SourceRareReaderOHQ.read(userId, sourceIds);
 
-    const entries = articles.data.entries.map((article) => ({
+    const entries = articles.entries.map((article) => ({
       ...article,
       cues: ArticleCues.for({
         source: article.source,
@@ -57,8 +55,7 @@ export const ArticleListUnread =
     const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 
     return Response.json({
-      data: { ...articles.data, entries },
-      count: articles.count,
+      data: { ...articles, entries },
       actions: {
         newspaperSend: bg.ActionState.of(Newspapers.Invariants.NewspaperDeliveryEmailIsSet.passes({ email })),
       },

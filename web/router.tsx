@@ -63,15 +63,7 @@ export const inboxRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: InboxPage,
   loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.articles.count
-          ? `[${loaderData.articles.count}] Inbox - Articles`
-          : "Inbox - Articles",
-      },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "Inbox - Articles" }] }),
 });
 
 export const archiveRoute = createRoute({

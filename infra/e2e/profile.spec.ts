@@ -12,7 +12,6 @@ test.describe("Profile - reader", () => {
     await expect(page.getByText(fixtures.reader.email, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Language" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Weekly summary" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "App badge" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newspaper delivery email" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Title blacklist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Host blacklist" })).toBeVisible();
@@ -24,56 +23,6 @@ test.describe("Profile - reader", () => {
     await page.goto("/profile");
 
     await expect(page.getByRole("combobox", { name: "Weekly summary" })).toHaveValue("on");
-  });
-
-  test("offers enabling the app badge", async ({ page }) => {
-    await page.addInitScript(() =>
-      Object.defineProperty(Notification, "permission", { get: () => "default" }),
-    );
-    await page.goto("/profile");
-
-    await expect(page.getByText("Unread count on the app icon", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeVisible();
-  });
-
-  test("enables the app badge", async ({ page, context }) => {
-    await page.addInitScript(() =>
-      Object.defineProperty(Notification, "permission", { get: () => "default" }),
-    );
-    await context.grantPermissions(["notifications"]);
-    await page.goto("/profile");
-
-    await page.getByRole("button", { name: "Enable", exact: true }).click();
-
-    await expect(page.getByText("Shown on the app icon", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeHidden();
-  });
-
-  test("blocks the app badge when the notification permission is declined", async ({ page }) => {
-    await page.addInitScript(() =>
-      Object.defineProperty(Notification, "permission", { get: () => "default" }),
-    );
-    await page.goto("/profile");
-
-    await page.getByRole("button", { name: "Enable", exact: true }).click();
-
-    await expect(
-      page.getByText("Notifications blocked in system settings", {
-        exact: true,
-      }),
-    ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeHidden();
-  });
-
-  test("shows the app badge as blocked when notifications are denied", async ({ page }) => {
-    await page.goto("/profile");
-
-    await expect(
-      page.getByText("Notifications blocked in system settings", {
-        exact: true,
-      }),
-    ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enable", exact: true })).toBeHidden();
   });
 
   test("changes the language", async ({ page }) => {

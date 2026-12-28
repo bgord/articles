@@ -58,8 +58,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     const listUnreadArticles = spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItem], next: null },
-        count: tools.Int.nonNegative(1),
+        entries: [mocks.articleUnreadListItem],
+        next: null,
       }),
     );
     const interests = spies.use(
@@ -87,7 +87,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItem], next: null },
-      count: 1,
       actions: { newspaperSend: mocks.actionAvailable },
     });
     expect(listUnreadArticles).toHaveBeenCalledWith(mocks.userId, {
@@ -104,8 +103,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItem], next: null },
-        count: tools.Int.nonNegative(1),
+        entries: [mocks.articleUnreadListItem],
+        next: null,
       }),
     );
     spies.use(
@@ -129,7 +128,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItemWithoutInterest], next: null },
-      count: 1,
       actions: { newspaperSend: mocks.actionAvailable },
     });
   });
@@ -139,8 +137,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItem], next: null },
-        count: tools.Int.nonNegative(1),
+        entries: [mocks.articleUnreadListItem],
+        next: null,
       }),
     );
     spies.use(
@@ -164,7 +162,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItemWithoutClickbait], next: null },
-      count: 1,
       actions: { newspaperSend: mocks.actionAvailable },
     });
   });
@@ -174,8 +171,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItemRss], next: null },
-        count: tools.Int.nonNegative(1),
+        entries: [mocks.articleUnreadListItemRss],
+        next: null,
       }),
     );
     spies.use(
@@ -203,7 +200,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItemRareSource], next: null },
-      count: 1,
       actions: { newspaperSend: mocks.actionAvailable },
     });
     expect(sourceCadences).toHaveBeenCalledWith(mocks.userId, [mocks.sourceId]);
@@ -214,8 +210,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItem], next: null },
-        count: tools.Int.nonNegative(1),
+        entries: [mocks.articleUnreadListItem],
+        next: null,
       }),
     );
     spies.use(
@@ -239,7 +235,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItem], next: null },
-      count: 1,
       actions: { newspaperSend: mocks.actionUnavailable },
     });
     expect(email).toHaveBeenCalledWith(mocks.userId);
@@ -250,8 +245,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     const listUnreadArticles = spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [mocks.articleUnreadListItem], next: mocks.articleUnreadCursor },
-        count: tools.Int.nonNegative(21),
+        entries: [mocks.articleUnreadListItem],
+        next: mocks.articleUnreadCursor,
       }),
     );
     spies.use(
@@ -281,7 +276,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [mocks.articleUnreadItem], next: mocks.articleUnreadCursor },
-      count: 21,
       actions: { newspaperSend: mocks.actionAvailable },
     });
     expect(listUnreadArticles).toHaveBeenCalledWith(mocks.userId, {
@@ -295,8 +289,8 @@ describe(`QUERY ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Articles.ListUnreadArticlesQuery, "execute").mockResolvedValue({
-        data: { entries: [], next: null },
-        count: tools.Int.nonNegative(0),
+        entries: [],
+        next: null,
       }),
     );
     spies.use(
@@ -318,7 +312,6 @@ describe(`QUERY ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(json).toEqual({
       data: { entries: [], next: null },
-      count: 0,
       actions: { newspaperSend: mocks.actionAvailable },
     });
   });
