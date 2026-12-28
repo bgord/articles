@@ -100,11 +100,11 @@ test.describe("Inbox - empty", () => {
 test.describe("Inbox - procrastinator", () => {
   test.use({ storageState: ".auth/procrastinator.json" });
 
-  test("shows the unread count", async ({ page }) => {
+  test("shows the unread count in the page title", async ({ page }) => {
     await page.goto("/");
 
     await expect(page).toHaveTitle("[10] Inbox - Articles");
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Inbox", exact: true })).toBeVisible();
     await expect(page.getByText("Inbox is empty", { exact: true })).toBeHidden();
   });
 
@@ -118,7 +118,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
   });
 
   test("refreshes the inbox on refresh click", async ({ page }) => {
@@ -131,7 +131,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.getByRole("button", { name: "Refresh inbox", exact: true }).click();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
     await expect(page.getByRole("button", { name: "Inbox refreshed", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Refresh inbox", exact: true })).toBeVisible();
   });
@@ -445,7 +445,7 @@ test.describe("Inbox - procrastinator", () => {
     await row.getByRole("button", { name: "Mark as read" }).click();
 
     await expect(row.getByText("Could not mark the article as read", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
     await expect(row.getByRole("button", { name: "Mark as read" })).toBeVisible();
   });
 
@@ -538,7 +538,7 @@ test.describe("Inbox - procrastinator", () => {
     await row.getByRole("button", { name: "Dismiss" }).click();
 
     await expect(row.getByText("Could not dismiss the article", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
     await expect(row.getByRole("button", { name: "Dismiss" })).toBeVisible();
   });
 
@@ -565,7 +565,7 @@ test.describe("Inbox - procrastinator", () => {
     await undo.getByRole("button", { name: "Undo" }).click();
 
     await expect(undo.getByText("Could not restore the article", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
   });
 
   test("hides adding to sources for an article from the same site as its source", async ({ page }) => {
@@ -962,7 +962,7 @@ test.describe("Inbox - hoarder", () => {
   test("shows the first page of unread articles", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 25", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[25] Inbox - Articles");
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(20);
     await expect(page.getByRole("button", { name: "Load more" })).toBeVisible();
   });
@@ -976,7 +976,7 @@ test.describe("Inbox - hoarder", () => {
     await expect(page.getByRole("main").getByRole("listitem").nth(20)).toHaveAccessibleName(
       "https://martinfowler.com/posts/21",
     );
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 25", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[25] Inbox - Articles");
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 

@@ -101,16 +101,16 @@ test.describe("Inbox - procrastinator", () => {
       await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
     });
 
-    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 200 });
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 11", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[11] Inbox - Articles");
   });
 
   test("shows the page error when the refresh fails offline", async ({ page, swipe }) => {
     await page.goto("/");
     await page.route("**/api/articles/unread", (route) => route.abort("internetdisconnected"));
 
-    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 200 });
 
     await expect(
       page.getByRole("heading", { level: 1, name: "Could not load this page", exact: true }),
@@ -119,13 +119,13 @@ test.describe("Inbox - procrastinator", () => {
     await page.unroute("**/api/articles/unread");
     await page.getByRole("button", { name: "Try again", exact: true }).tap();
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[10] Inbox - Articles");
   });
 
   test("keeps the page error when the retry fails offline", async ({ page, swipe }) => {
     await page.goto("/");
     await page.route("**/api/**", (route) => route.abort("internetdisconnected"));
-    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 200 });
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 200 });
     const retry = page.waitForEvent("requestfailed");
 
     await page.getByRole("button", { name: "Try again", exact: true }).tap();
@@ -142,9 +142,9 @@ test.describe("Inbox - procrastinator", () => {
       await route.fulfill({ response, json: { ...(await response.json()), count: 11 } });
     });
 
-    await swipe(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true }), { y: 60 });
+    await swipe(page.getByRole("heading", { level: 1, name: "Inbox", exact: true }), { y: 60 });
 
-    await expect(page.getByRole("heading", { level: 1, name: "Inbox 10", exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("[10] Inbox - Articles");
   });
 
   test("reveals the full description on the first tap", async ({ page }) => {
