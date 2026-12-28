@@ -162,6 +162,26 @@ test.describe("Shortcuts - reader", () => {
     await expect(second).not.toHaveAttribute("aria-current");
   });
 
+  test("keeps moving between the archived articles while the key is held", async ({ page }) => {
+    const rows = page.getByRole("main").getByRole("listitem");
+
+    await page.goto("/archive");
+
+    await page.keyboard.down("j");
+    await page.keyboard.down("j");
+    await page.keyboard.down("j");
+    await page.keyboard.up("j");
+
+    await expect(rows.nth(2)).toHaveAttribute("aria-current", "true");
+
+    await page.keyboard.down("k");
+    await page.keyboard.down("k");
+    await page.keyboard.down("k");
+    await page.keyboard.up("k");
+
+    await expect(rows.first()).toHaveAttribute("aria-current", "true");
+  });
+
   test("moves the focus from a row control to the archived article", async ({ page }) => {
     const first = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
     const second = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });

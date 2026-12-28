@@ -68,6 +68,12 @@ export function useArticleListShortcuts<Entry, Cursor>(
         if (nearEnd && list.next !== null && list.state !== bg.LoadMoreState.loading) void list.more();
       },
       [ShortcutDefinitions.PreviousArticle.trigger]: cursor.previous,
+    },
+    { ...options, trigger: "hold" },
+  );
+
+  bg.useShortcuts(
+    {
       [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
       [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
       [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
