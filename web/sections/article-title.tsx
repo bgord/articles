@@ -1,7 +1,7 @@
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
-import { useArticleOpenShortcut } from "../hooks/use-article-cursor";
+import { useArticleShortcut } from "../hooks/use-article-cursor";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleOpenLink } from "./article-open-link";
 
@@ -18,7 +18,7 @@ const variants = {
 } as const;
 
 export function ArticleTitle(props: ArticleListItem<ArticleListSource> & { variant?: ArticleTitleVariant }) {
-  const shortcut = useArticleOpenShortcut(ShortcutDefinitions.OpenArticle, props.id);
+  const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenArticle, props.id);
 
   return (
     <ArticleOpenLink

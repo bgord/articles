@@ -1,7 +1,6 @@
 import * as bg from "@bgord/ui";
 import { createContext, useContext, useRef, useState } from "react";
 import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
-import { BackgroundTab } from "../services/background-tab";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 type ArticleId = ArticleIdType;
@@ -50,19 +49,6 @@ export function useArticleShortcut<T extends HTMLElement>(
   const active = useArticleCursorActive(id);
 
   bg.useShortcuts({ [shortcut.trigger]: () => ref.current?.click() }, { enabled: active });
-
-  return { ref };
-}
-
-export function useArticleOpenShortcut(shortcut: ShortcutDefinitions.ShortcutType, id: ArticleId) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const active = useArticleCursorActive(id);
-
-  const open = () => {
-    if (ref.current) BackgroundTab.follow(ref.current);
-  };
-
-  bg.useShortcuts({ [shortcut.trigger]: open }, { enabled: active });
 
   return { ref };
 }
