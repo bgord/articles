@@ -36,10 +36,10 @@ export function useNewspaperState() {
 
   return {
     articleIds: state.articles.map((article) => article.id),
-    readingTime: state.articles.reduce(
-      (total, article) => (article.readingTime === null ? total : total + article.readingTime),
-      0,
-    ),
+    readingTime: {
+      minutes: state.articles.reduce((total, article) => total + (article.readingTime ?? 0), 0),
+      unknown: state.articles.filter((article) => article.readingTime === null).length,
+    },
     active: state.mode === NewspaperMode.selecting,
     scheduled: state.mode === NewspaperMode.scheduled,
     full: state.articles.length >= NewspaperArticleCountMax,

@@ -90,9 +90,14 @@ export function NewspaperFooter() {
                   })}
                 </span>
 
-                {newspaper.readingTime > 0 && (
+                {newspaper.readingTime.minutes > 0 && (
                   <span data-color="neutral-500" data-fs="xs" data-transform="font-variant-numeric">
-                    {t("article.reading_time", { minutes: newspaper.readingTime })}
+                    {t(
+                      newspaper.readingTime.unknown > 0
+                        ? "article.reading_time.at_least"
+                        : "article.reading_time",
+                      { minutes: newspaper.readingTime.minutes },
+                    )}
                   </span>
                 )}
               </div>

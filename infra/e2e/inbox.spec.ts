@@ -639,12 +639,12 @@ test.describe("Inbox - procrastinator", () => {
       .check();
 
     await expect(page.getByText("3 of 5", { exact: true })).toBeVisible();
-    await expect(page.getByText("17 min", { exact: true })).toBeVisible();
+    await expect(page.getByText("17+ min", { exact: true })).toBeVisible();
 
     await dns.uncheck();
 
-    await expect(page.getByText("17 min", { exact: true })).toBeHidden();
-    await expect(page.getByText("6 min", { exact: true })).toHaveCount(2);
+    await expect(page.getByText("17+ min", { exact: true })).toBeHidden();
+    await expect(page.getByText("6+ min", { exact: true })).toBeVisible();
   });
 
   test("hides the newspaper selection for a video", async ({ page }) => {

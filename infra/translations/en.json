@@ -61,6 +61,7 @@
   "article.read.cta": "Mark as read",
   "article.read.error": "Could not mark the article as read",
   "article.reading_time": "{{minutes}} min",
+  "article.reading_time.at_least": "{{minutes}}+ min",
   "article.reading_time.unknown": "– min",
   "article.restore.cta": "Restore to inbox",
   "article.restore.error": "Could not restore the article",
