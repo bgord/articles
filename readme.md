@@ -614,6 +614,7 @@ infra/
 │   ├── inbox.mobile.spec.ts
 │   ├── inbox.mutation.spec.ts
 │   ├── inbox.spec.ts
+│   ├── login.spec.ts
 │   ├── not-found.spec.ts
 │   ├── password-recovery.spec.ts
 │   ├── playwright.config.ts
