@@ -1,17 +1,20 @@
 import * as bg from "@bgord/ui";
 import { Sources } from "../api";
 import * as ui from "../components";
+import { useHistoryEntry } from "../hooks/use-history-entry";
 import { sourceRoute } from "../router";
 import { SourceArticleRow } from "./source-article-row";
 
 export function SourceArticles() {
   const t = bg.useTranslations();
   const { source } = sourceRoute.useLoaderData();
+  const entry = useHistoryEntry();
 
   const list = bg.useLoadMore({
     key: source.data.id,
     first: source.articles,
     load: (cursor) => Sources.articlesPage(source.data.id, cursor),
+    memory: entry,
   });
 
   if (list.entries.length === 0) return null;

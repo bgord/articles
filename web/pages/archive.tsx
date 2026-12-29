@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { Articles } from "../api";
 import * as ui from "../components";
+import { useHistoryEntry } from "../hooks/use-history-entry";
 import { archiveRoute } from "../router";
 import { ArchiveArticles } from "../sections/archive-articles";
 import { ArchiveEmpty } from "../sections/archive-empty";
@@ -9,11 +10,13 @@ import { ArchiveStatistics } from "../sections/archive-statistics";
 export function Archive() {
   const t = bg.useTranslations();
   const { articles, filters } = archiveRoute.useLoaderData();
+  const entry = useHistoryEntry();
 
   const list = bg.useLoadMore({
     key: filters,
     first: articles.data,
     load: (cursor) => Articles.archivePage({ ...filters, cursor }),
+    memory: entry,
   });
 
   return (

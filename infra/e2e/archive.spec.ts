@@ -256,6 +256,38 @@ test.describe("Archive - reader", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Archive 131", exact: true })).toBeVisible();
   });
 
+  test("keeps the loaded articles and the position when going back", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("button", { name: "Load more" }).click();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+
+    await page.getByRole("main").getByRole("listitem").nth(35).scrollIntoViewIfNeeded();
+    const position = await page.evaluate(() => window.scrollY);
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('nav a[href="/profile"]')?.click());
+    await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
+    await page.goBack();
+
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toEqual(position);
+  });
+
+  test("keeps the loaded articles when going back to a filtered archive", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("combobox", { name: "Status" }).selectOption("read");
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 79", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Load more" }).click();
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('nav a[href="/profile"]')?.click());
+    await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
+    await page.goBack();
+
+    await expect(page).toHaveURL("/archive?status=read");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(40);
+  });
+
   test("shows the error when loading more articles fails", async ({ page }) => {
     await page.goto("/archive");
     await page.route("**/api/articles/archive", (route) => route.fulfill({ status: 500 }));

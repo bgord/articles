@@ -7,6 +7,7 @@ import {
   useArticleListShortcuts,
 } from "../hooks/use-article-cursor";
 import { useArticleUndo } from "../hooks/use-article-undo";
+import { useHistoryEntry } from "../hooks/use-history-entry";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import { ArticleRow } from "./article-row";
@@ -18,11 +19,13 @@ export function InboxArticles() {
   const { articles } = inboxRoute.useLoaderData();
   const newspaper = useNewspaper();
   const undo = useArticleUndo();
+  const entry = useHistoryEntry();
 
   const list = bg.useLoadMore({
     key: null,
     first: articles.data,
     load: (cursor) => Articles.unreadPage(cursor),
+    memory: entry,
   });
 
   const cursor = useArticleCursorState(list.entries.map((article) => article.id));
