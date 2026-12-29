@@ -1,4 +1,4 @@
-// fallow-ignore-file circular-dependencies
+// fallow-ignore-file circular-dependency
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, notFound, Router, redirect } from "@tanstack/react-router";
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
