@@ -28,7 +28,11 @@ test.describe("Profile - reader", () => {
   test("changes the language", async ({ page }) => {
     await page.goto("/profile");
 
+    const updated = page.waitForResponse("**/api/preferences/user-language/update");
     await page.getByRole("combobox", { name: "Language" }).selectOption("pl");
+    const response = await updated;
+    expect(response.ok()).toEqual(true);
+    expect(response.request().postDataJSON()).toEqual({ language: "pl" });
 
     await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
@@ -37,6 +41,17 @@ test.describe("Profile - reader", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: "Profil", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Profile" })).toBeHidden();
+  });
+
+  test("shows the error when changing the language fails", async ({ page }) => {
+    await page.route("**/api/preferences/user-language/update", (route) => route.fulfill({ status: 500 }));
+    await page.goto("/profile");
+
+    await page.getByRole("combobox", { name: "Language" }).selectOption("pl");
+
+    await expect(page.getByText("Could not change the language", { exact: true })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Language" })).toHaveValue("en");
+    await expect(page.getByRole("heading", { level: 1, name: "Profile", exact: true })).toBeVisible();
   });
 
   test("hides the newspaper delivery email actions until it changes", async ({ page }) => {

@@ -135,6 +135,7 @@
   "page.error.cta": "Try again",
   "page.error.hint": "Check your connection and try again",
   "profile.change_language.en.value": "English",
+  "profile.change_language.error": "Could not change the language",
   "profile.change_language.header": "Language",
   "profile.change_language.pl.value": "Polish",
   "profile.delete_account.challenge": "Type “delete” to confirm",
