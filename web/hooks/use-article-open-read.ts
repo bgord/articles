@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import { Articles } from "../api";
+import { BackgroundTab } from "../services/background-tab";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { useArticleCursorActive } from "./use-article-cursor";
 
@@ -15,7 +16,7 @@ export function useArticleOpenRead(
   const openRead = (target: ArticleOpenTargetOptions, url: string | null) => {
     if (!url) return;
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    BackgroundTab.open(url);
     void Articles.open(article.id, target);
     void read.mutate();
   };

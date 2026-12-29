@@ -2,14 +2,14 @@ import * as bg from "@bgord/ui";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
-import { useArticleShortcut } from "../hooks/use-article-cursor";
+import { useArticleOpenShortcut } from "../hooks/use-article-cursor";
 import { MessageSquare } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ArticleOpenLink } from "./article-open-link";
 
 export function ArticleComments(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();
-  const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenComments, props.id);
+  const shortcut = useArticleOpenShortcut(ShortcutDefinitions.OpenComments, props.id);
 
   if (!props.open.comments) return null;
 

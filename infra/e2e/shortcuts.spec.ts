@@ -429,7 +429,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     await page.keyboard.press("o");
 
     await expect(await popup).toHaveURL("https://simonwillison.net/2026/Oct/22/sqlite-vectors/");
@@ -453,7 +453,7 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     await page.keyboard.press("c");
 
     await expect(await popup).toHaveURL("https://lobste.rs/s/x1y2z3/vector_search_in_sqlite");

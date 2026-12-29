@@ -438,7 +438,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     await page.keyboard.press("Shift+O");
 
     await expect(await popup).toHaveURL("https://simonwillison.net/2026/Oct/22/sqlite-vectors/");
@@ -458,7 +458,7 @@ test.describe("Inbox - procrastinator", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     await page.keyboard.press("Shift+O");
     await popup;
 

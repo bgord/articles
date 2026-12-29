@@ -18,7 +18,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     const open = page.waitForResponse("**/api/articles/*/open");
     await page.keyboard.press("Shift+C");
 
@@ -348,7 +348,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await page.goto("/");
 
     await page.keyboard.press("j");
-    const popup = page.waitForEvent("popup");
+    const popup = context.waitForEvent("page");
     const open = page.waitForResponse("**/api/articles/*/open");
     await page.keyboard.press("Shift+O");
 
