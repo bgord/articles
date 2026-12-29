@@ -153,7 +153,8 @@ modules/
 │   │   ├── article-url-normalizer-marketing-params.strategy.ts
 │   │   ├── article-url-normalizer.strategy.ts
 │   │   ├── owned-article-facts.ts
-│   │   └── reading-time.ts
+│   │   ├── reading-time.ts
+│   │   └── text-clip.ts
 │   └── value-objects
 │       ├── article-archive-cursor.ts
 │       ├── article-archive-favorite.ts

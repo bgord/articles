@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Articles from "+articles";
 import type * as Sources from "+sources";
+import { ArticleTitleMax } from "+articles/value-objects/article-title.validation";
 import { SourceCrawlExclusions } from "../services/source-crawl-exclusions";
 import { SourceCrawlSelection } from "../services/source-crawl-selection";
 import { SourceCrawlSummary } from "../services/source-crawl-summary";
@@ -73,7 +74,7 @@ export const SourceCrawlJobHandler =
         continue;
       }
 
-      const title = v.safeParse(Articles.VO.ArticleTitle, item.title);
+      const title = Articles.Services.TextClip.to(Articles.VO.ArticleTitle, item.title, ArticleTitleMax);
       const commentsUrl = v.safeParse(Articles.VO.ArticleUrlValue, item.commentsUrl);
 
       const command = bg.command(
@@ -82,7 +83,7 @@ export const SourceCrawlJobHandler =
           payload: {
             articleId: v.parse(Articles.VO.ArticleId, deps.IdProvider.generate()),
             url: articleUrl.output,
-            title: title.success ? title.output : undefined,
+            title,
             commentsUrl: commentsUrl.success ? commentsUrl.output : undefined,
             source: { type: Articles.VO.ArticleSourceTypeEnum.rss, sourceId: job.payload.sourceId },
             userId: source.userId,

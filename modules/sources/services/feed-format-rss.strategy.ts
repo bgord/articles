@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import type * as Ports from "+sources/ports";
 import * as VO from "+sources/value-objects";
-import type { FeedFormatStrategy } from "./feed-format.strategy";
+import type { FeedFormatStrategy, FeedFormatType } from "./feed-format.strategy";
 import { FeedNodes } from "./feed-nodes";
 
 const RssText = v.pipe(v.string(), v.trim());
@@ -9,7 +9,7 @@ const RssText = v.pipe(v.string(), v.trim());
 const RssDocument = v.object({
   rss: v.object({
     channel: v.object({
-      title: v.fallback(v.optional(VO.SourceTitle), undefined),
+      title: v.fallback(v.optional(RssText), undefined),
       item: v.optional(FeedNodes, []),
     }),
   }),
@@ -23,7 +23,7 @@ const RssItem = v.object({
 });
 
 export class FeedFormatRssStrategy implements FeedFormatStrategy {
-  read(document: unknown): Ports.FeedType | null {
+  read(document: unknown): FeedFormatType | null {
     const rss = v.safeParse(RssDocument, document);
 
     if (!rss.success) return null;

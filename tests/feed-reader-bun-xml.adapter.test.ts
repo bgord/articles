@@ -1,5 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as v from "valibot";
+import * as Sources from "+sources";
 import { FeedReaderBunXmlAdapter } from "+infra/adapters/sources/feed-reader-bun-xml.adapter";
 import * as mocks from "./mocks";
 
@@ -37,6 +39,42 @@ describe("FeedReaderBunXmlAdapter", () => {
     const result = await adapter.read(mocks.sourceUrl);
 
     expect(result).toEqual({ title: mocks.sourceFeedTitleEncoded, items: [] });
+  });
+
+  test("happy path - html entities in titles", async () => {
+    const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>Q&amp;amp;A</title><item><link>${mocks.sourceFeedItemUrl}</link><title>Vec&lt;T&gt; &amp;#8211; it&amp;#x27;s R&amp;amp;D</title></item></channel></rss>`;
+    const adapter = new FeedReaderBunXmlAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(xml)),
+    });
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual({
+      title: v.parse(Sources.VO.SourceTitle, "Q&A"),
+      items: [{ url: mocks.sourceFeedItemUrl, title: "Vec<T> – it's R&D" }],
+    });
+  });
+
+  test("happy path - blank feed title", async () => {
+    const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title> </title></channel></rss>`;
+    const adapter = new FeedReaderBunXmlAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(xml)),
+    });
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual({ title: undefined, items: [] });
+  });
+
+  test("happy path - feed title over the limit", async () => {
+    const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>&amp;amp;${"a".repeat(300)}</title></channel></rss>`;
+    const adapter = new FeedReaderBunXmlAdapter({
+      WebPageFetcher: new bg.WebPageFetcherNoopAdapter(new Response(xml)),
+    });
+
+    const result = await adapter.read(mocks.sourceUrl);
+
+    expect(result).toEqual({ title: v.parse(Sources.VO.SourceTitle, `&${"a".repeat(255)}`), items: [] });
   });
 
   test("happy path - atom", async () => {

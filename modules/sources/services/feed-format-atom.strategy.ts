@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import type * as Ports from "+sources/ports";
 import * as VO from "+sources/value-objects";
-import type { FeedFormatStrategy } from "./feed-format.strategy";
+import type { FeedFormatStrategy, FeedFormatType } from "./feed-format.strategy";
 import { FeedNodes } from "./feed-nodes";
 
 const AtomText = v.pipe(v.string(), v.trim());
@@ -16,7 +16,7 @@ const AtomTitle = v.union([
 
 const AtomDocument = v.object({
   feed: v.object({
-    title: v.fallback(v.optional(v.pipe(AtomTitle, VO.SourceTitle)), undefined),
+    title: v.fallback(v.optional(AtomTitle), undefined),
     entry: v.optional(FeedNodes, []),
   }),
 });
@@ -29,7 +29,7 @@ const AtomEntry = v.object({
 });
 
 export class FeedFormatAtomStrategy implements FeedFormatStrategy {
-  read(document: unknown): Ports.FeedType | null {
+  read(document: unknown): FeedFormatType | null {
     const atom = v.safeParse(AtomDocument, document);
 
     if (!atom.success) return null;

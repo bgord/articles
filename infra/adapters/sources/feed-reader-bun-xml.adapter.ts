@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
+import { parseHTML } from "linkedom";
+import * as Articles from "+articles";
 import * as Sources from "+sources";
+import { SourceTitleMax } from "+sources/value-objects/source-title.validation";
 
 type Dependencies = { WebPageFetcher: bg.WebPageFetcherPort };
 
@@ -31,9 +34,23 @@ export class FeedReaderBunXmlAdapter implements Sources.Ports.FeedReaderPort {
     for (const format of this.formats) {
       const feed = format.read(document);
 
-      if (feed) return feed;
+      if (!feed) continue;
+
+      return {
+        title: Articles.Services.TextClip.to(Sources.VO.SourceTitle, this.decode(feed.title), SourceTitleMax),
+        items: feed.items.map((item) => ({ ...item, title: this.decode(item.title) })),
+      };
     }
 
     throw new Error(Sources.Ports.FeedReaderError.Unreadable, { cause: "Unknown feed format" });
+  }
+
+  // Feeds often encode titles as HTML inside XML, a literal "<" must not start a tag
+  private decode(title: string | undefined): string | undefined {
+    if (title === undefined) return undefined;
+
+    const { document } = parseHTML(`<p>${title.replaceAll("<", "&lt;")}</p>`);
+
+    return document.querySelector("p")?.textContent ?? undefined;
   }
 }

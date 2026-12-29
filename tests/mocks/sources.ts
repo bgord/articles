@@ -113,7 +113,7 @@ export const sourceFeedRssDocumentEmpty = { rss: { channel: { title: "Example" }
 
 export const sourceFeedRssDocumentUntitled = { rss: { channel: {} } };
 
-export const sourceFeedRssDocumentInvalidTitle = { rss: { channel: { title: "" } } };
+export const sourceFeedRssDocumentBlankTitle = { rss: { channel: { title: "" } } };
 
 export const sourceFeedAtomDocument = {
   feed: {
@@ -169,7 +169,7 @@ export const sourceFeedAtomDocumentHtmlTitle = { feed: { title: { "#text": "Exam
 
 export const sourceFeedAtomDocumentUntitled = { feed: {} };
 
-export const sourceFeedAtomDocumentInvalidTitle = { feed: { title: "" } };
+export const sourceFeedAtomDocumentBlankTitle = { feed: { title: "" } };
 
 export const sourceFeedHtmlDocument = { html: { head: { title: "Example" }, body: "" } };
 

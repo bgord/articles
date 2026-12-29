@@ -8,3 +8,4 @@ export * from "./article-url-normalizer.strategy";
 export * from "./article-url-normalizer-marketing-params.strategy";
 export * from "./owned-article-facts";
 export * from "./reading-time";
+export * from "./text-clip";

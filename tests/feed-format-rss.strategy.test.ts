@@ -63,8 +63,8 @@ describe("FeedFormatRssStrategy", () => {
     expect(strategy.read(mocks.sourceFeedRssDocumentUntitled)).toEqual({ title: undefined, items: [] });
   });
 
-  test("happy path - invalid title", () => {
-    expect(strategy.read(mocks.sourceFeedRssDocumentInvalidTitle)).toEqual({ title: undefined, items: [] });
+  test("happy path - blank title", () => {
+    expect(strategy.read(mocks.sourceFeedRssDocumentBlankTitle)).toEqual({ title: "", items: [] });
   });
 
   test("not rss - atom", () => {

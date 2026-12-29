@@ -763,6 +763,24 @@ describe("SourceCrawlJobHandler", async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleAddedFromRssWithFeedTitleEvent]);
   });
 
+  test("happy path - feed item title over the limit", async () => {
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Sources.GetActiveSourceQuery, "execute"))
+      .mockResolvedValue(mocks.activeSource);
+    spies
+      .use(spyOn(di.Adapters.Sources.FeedReader, "read"))
+      .mockResolvedValue({ items: [{ ...mocks.sourceCrawlItemTitled, title: "a".repeat(300) }] });
+    spies.use(spyOn(di.Adapters.Sources.SourceCrawlFailures, "clear")).mockResolvedValue();
+    const emit = spies.use(spyOn(di.Tools.CommandBus, "emit")).mockResolvedValue();
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => handler(mocks.GenericSourceCrawlJob));
+
+    expect(emit).toHaveBeenCalledWith(
+      expect.objectContaining({ payload: expect.objectContaining({ title: "a".repeat(256) }) }),
+    );
+  });
+
   test("happy path - invalid feed item title", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.articleId);

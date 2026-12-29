@@ -1,7 +1,6 @@
 import type * as bg from "@bgord/bun";
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
-import * as v from "valibot";
 import * as Articles from "+articles";
 import { ArticleDescriptionMax } from "+articles/value-objects/article-description.validation";
 import { ArticleTitleMax } from "+articles/value-objects/article-title.validation";
@@ -24,18 +23,18 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
     const { document } = parseHTML(await response.text());
 
     const title =
-      this.clip(
+      Articles.Services.TextClip.to(
         Articles.VO.ArticleTitle,
         document.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? undefined,
         ArticleTitleMax,
-      ) ?? this.clip(Articles.VO.ArticleTitle, document.title, ArticleTitleMax);
+      ) ?? Articles.Services.TextClip.to(Articles.VO.ArticleTitle, document.title, ArticleTitleMax);
     const description =
-      this.clip(
+      Articles.Services.TextClip.to(
         Articles.VO.ArticleDescription,
         document.querySelector('meta[property="og:description"]')?.getAttribute("content") ?? undefined,
         ArticleDescriptionMax,
       ) ??
-      this.clip(
+      Articles.Services.TextClip.to(
         Articles.VO.ArticleDescription,
         document.querySelector('meta[name="description"]')?.getAttribute("content") ?? undefined,
         ArticleDescriptionMax,
@@ -58,13 +57,5 @@ export class MetatagsScraperLinkedomAdapter implements Articles.Ports.MetatagsSc
         ? Articles.VO.ArticleKindEnum.video
         : Articles.VO.ArticleKindEnum.article,
     };
-  }
-
-  private clip<T>(schema: v.GenericSchema<string, T>, value: string | undefined, max: number): T | undefined {
-    if (value === undefined) return undefined;
-
-    const result = v.safeParse(schema, value.replaceAll(/\s+/g, " ").trim().slice(0, max));
-
-    return result.success ? result.output : undefined;
   }
 }
