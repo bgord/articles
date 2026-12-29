@@ -78,7 +78,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
               data-shrink="0"
               data-transform="font-variant-numeric"
               format="ago"
-              value={props.createdAt}
+              value={props.updatedAt}
             />
           </div>
 
@@ -90,7 +90,7 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
               data-shrink="0"
               data-transform="font-variant-numeric"
               format="ago"
-              value={props.createdAt}
+              value={props.updatedAt}
             />
           </div>
         </div>

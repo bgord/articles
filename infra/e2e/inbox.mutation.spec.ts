@@ -72,6 +72,10 @@ test.describe("Inbox - procrastinator-mutation", () => {
 
     await expect(row).toBeHidden();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(8);
+
+    await page.goto("/archive");
+
+    await expect(row.getByText("now", { exact: true }).filter({ visible: true })).toBeVisible();
   });
 
   test("adds an article", async ({ page }) => {
