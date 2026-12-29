@@ -47,7 +47,7 @@ export function ProfileNewspaperDeliveryEmail() {
 
         {field.changed && (
           <ui.InlineEditActions
-            disabled={mutation.isLoading}
+            disabled={field.empty || mutation.isLoading}
             onCancel={bg.exec([field.clear, mutation.reset])}
           />
         )}

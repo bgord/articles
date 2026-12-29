@@ -417,3 +417,16 @@ test.describe("Profile - polyglot", () => {
     await expect(page.getByRole("button", { name: "Anuluj", exact: true })).toBeHidden();
   });
 });
+
+test.describe("Profile - procrastinator", () => {
+  test.use({ storageState: ".auth/procrastinator.json" });
+
+  test("disables saving an empty newspaper delivery email", async ({ page }) => {
+    await page.goto("/profile");
+
+    await page.getByRole("textbox", { name: "Newspaper delivery email" }).fill("");
+
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeEnabled();
+  });
+});
