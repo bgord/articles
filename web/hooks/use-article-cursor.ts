@@ -76,10 +76,7 @@ export function useArticleListShortcuts<Entry, Cursor>(
     {
       [ShortcutDefinitions.FirstArticle.trigger]: cursor.first,
       [ShortcutDefinitions.LastArticle.trigger]: cursor.last,
-      [ShortcutDefinitions.DeselectArticle.trigger]: (event) => {
-        if (event.target instanceof Element && event.target.closest("dialog")) return;
-        cursor.clear();
-      },
+      [ShortcutDefinitions.DeselectArticle.trigger]: cursor.clear,
     },
     options,
   );

@@ -18,8 +18,7 @@ export function Shortcuts() {
     [ShortcutDefinitions.GoToArchive.trigger]: () => navigate({ to: "/archive" }),
     [ShortcutDefinitions.GoToSources.trigger]: () => navigate({ to: "/sources" }),
     [ShortcutDefinitions.GoToProfile.trigger]: () => navigate({ to: "/profile" }),
-    [ShortcutDefinitions.ToggleHelp.trigger]: shortcuts.toggle,
-    [ShortcutDefinitions.CloseHelp.trigger]: shortcuts.disable,
+    [ShortcutDefinitions.ShowHelp.trigger]: shortcuts.enable,
   });
 
   if (!width || width <= 768) return null;

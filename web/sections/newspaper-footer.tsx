@@ -31,11 +31,7 @@ export function NewspaperFooter() {
 
   bg.useShortcuts(
     {
-      [ShortcutDefinitions.CloseNewspaper.trigger]: (event) => {
-        if (event.target instanceof Element && event.target.closest("dialog")) return;
-        mutation.reset();
-        newspaper.close();
-      },
+      [ShortcutDefinitions.CloseNewspaper.trigger]: bg.exec([mutation.reset, newspaper.close]),
     },
     { enabled: newspaper.active },
   );

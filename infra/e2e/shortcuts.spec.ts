@@ -4,7 +4,7 @@ import { expect, test } from "./test";
 test.describe("Shortcuts - reader", () => {
   test.use({ storageState: ".auth/reader.json" });
 
-  test("toggles the shortcuts help", async ({ page }) => {
+  test("shows the shortcuts help", async ({ page }) => {
     await page.goto("/");
 
     await page.keyboard.press("Shift+?");
@@ -41,6 +41,30 @@ test.describe("Shortcuts - reader", () => {
     await page.keyboard.press("Escape");
 
     await expect(help).toBeHidden();
+  });
+
+  test("shows the shortcuts help from the top on a short screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+?");
+
+    await expect(
+      page
+        .getByRole("dialog", { name: "Keyboard shortcuts" })
+        .getByText("Keyboard shortcuts", { exact: true }),
+    ).toBeInViewport();
+  });
+
+  test("ignores the global shortcuts while the shortcuts help is open", async ({ page }) => {
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+?");
+    await page.keyboard.press("g");
+    await page.keyboard.press("a");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
+    await expect(page).toHaveURL("/");
   });
 
   test("opens the shortcuts help with the button", async ({ page }) => {
@@ -363,6 +387,24 @@ test.describe("Shortcuts - procrastinator", () => {
     await page.keyboard.press("Escape");
 
     await expect(row).not.toHaveAttribute("aria-current");
+  });
+
+  test("ignores the article shortcuts while the shortcuts help is open", async ({ page }) => {
+    const decisions: Array<string> = [];
+
+    await page.route("**/api/articles/*/dismiss", (route) => {
+      decisions.push(route.request().url());
+      return route.fulfill({ status: 412 });
+    });
+    await page.goto("/");
+
+    await page.keyboard.press("j");
+    await page.keyboard.press("Shift+?");
+    await page.keyboard.press("n");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeHidden();
+    expect(decisions).toEqual([]);
   });
 
   test("keeps the inbox article selected when closing the shortcuts help", async ({ page }) => {
