@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import * as v from "valibot";
 import * as Articles from "+articles";
 import * as mocks from "./mocks";
 
@@ -37,6 +38,33 @@ describe("ArticleArchiveSearchReveal", () => {
     );
 
     expect(result).toEqual(null);
+  });
+
+  test("words - title in any order", () => {
+    const result = Articles.Services.ArticleArchiveSearchReveal.from(
+      { title: mocks.articleTitle, description: mocks.articleDescription, url: mocks.articleUrl },
+      v.parse(Articles.VO.ArticleArchiveSearch, "photos autumn"),
+    );
+
+    expect(result).toEqual(null);
+  });
+
+  test("words - title and description", () => {
+    const result = Articles.Services.ArticleArchiveSearchReveal.from(
+      { title: mocks.articleTitle, description: mocks.articleDescription, url: mocks.articleUrl },
+      v.parse(Articles.VO.ArticleArchiveSearch, "iceland cat"),
+    );
+
+    expect(result).toEqual(Articles.VO.ArticleArchiveSearchRevealEnum.description);
+  });
+
+  test("words - title and url", () => {
+    const result = Articles.Services.ArticleArchiveSearchReveal.from(
+      { title: mocks.articleTitle, description: mocks.articleDescription, url: mocks.articleUrl },
+      v.parse(Articles.VO.ArticleArchiveSearch, "example.com cat"),
+    );
+
+    expect(result).toEqual(Articles.VO.ArticleArchiveSearchRevealEnum.url);
   });
 
   test("no match", () => {

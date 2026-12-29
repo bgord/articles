@@ -205,6 +205,17 @@ test.describe("Archive - reader", () => {
     ).toBeVisible();
   });
 
+  test("searches the archive by words in any order", async ({ page }) => {
+    await page.goto("/archive");
+
+    await page.getByRole("searchbox", { name: "Search archive" }).fill("raspberry simonwillison running");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Archive 1", exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Running a personal search engine on a Raspberry Pi for a year.", { exact: true }),
+    ).toBeVisible();
+  });
+
   test("searches the archive by url", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "Notes on SQLite query planning", exact: true });
 

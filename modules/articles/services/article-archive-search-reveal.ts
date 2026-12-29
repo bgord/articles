@@ -1,4 +1,5 @@
 import * as VO from "+articles/value-objects";
+import { ArticleArchiveSearchWords } from "./article-archive-search-words";
 
 type ArticleArchiveSearchRevealFacts = {
   title: VO.ArticleTitleType | null;
@@ -13,14 +14,21 @@ export class ArticleArchiveSearchReveal {
   ): VO.ArticleArchiveSearchRevealEnum | null {
     if (!search) return null;
 
-    const query = search.toLowerCase();
+    const words = ArticleArchiveSearchWords.from(search);
+    const url = facts.url.get().toLowerCase();
+    const description = facts.description?.toLowerCase() ?? "";
+    // The row shows the url in place of a missing title
+    const heading = facts.title?.toLowerCase() ?? url;
 
-    if (facts.description?.toLowerCase().includes(query))
+    const hidden = words.filter((word) => !heading.includes(word));
+
+    if (
+      words.every((word) => description.includes(word)) ||
+      hidden.some((word) => description.includes(word))
+    )
       return VO.ArticleArchiveSearchRevealEnum.description;
 
-    if (!facts.title || facts.title.toLowerCase().includes(query)) return null;
-
-    if (facts.url.get().toLowerCase().includes(query)) return VO.ArticleArchiveSearchRevealEnum.url;
+    if (hidden.some((word) => url.includes(word))) return VO.ArticleArchiveSearchRevealEnum.url;
 
     return null;
   }

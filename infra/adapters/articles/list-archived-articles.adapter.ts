@@ -26,12 +26,13 @@ class ListArchivedArticlesQueryDrizzle implements Articles.Queries.ListArchivedA
               .where(eq(Schema.articleFavorites.articleId, Schema.articles.id)),
           )
         : undefined,
-      config.search
-        ? sql`instr(
+      ...(config.search ? Articles.Services.ArticleArchiveSearchWords.from(config.search) : []).map(
+        (word) =>
+          sql`instr(
             lower(concat_ws(' ', ${Schema.articles.title}, ${Schema.articles.url}, ${Schema.articles.description})),
-            lower(${config.search})
-          ) > 0`
-        : undefined,
+            lower(${word})
+          ) > 0`,
+      ),
     );
 
     const articles = await db.query.articles.findMany({

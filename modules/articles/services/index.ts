@@ -1,5 +1,6 @@
 export * from "./article-add-rejections";
 export * from "./article-archive-search-reveal";
+export * from "./article-archive-search-words";
 export * from "./article-list-archive-actions";
 export * from "./article-open-urls";
 export * from "./article-title-tokenizer";

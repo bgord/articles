@@ -146,6 +146,7 @@ modules/
 │   ├── services
 │   │   ├── article-add-rejections.ts
 │   │   ├── article-archive-search-reveal.ts
+│   │   ├── article-archive-search-words.ts
 │   │   ├── article-list-archive-actions.ts
 │   │   ├── article-open-urls.ts
 │   │   ├── article-title-tokenizer.ts
