@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import * as ui from "../components";
 import { useArticleUndo } from "../hooks/use-article-undo";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { Newspaper } from "../icons";
@@ -26,14 +27,12 @@ export function NewspaperStart() {
   if (!available) return null;
 
   return (
-    <button
-      className="c-button"
-      data-variant="ghost"
+    <ui.IconButton
+      aria-label={t("inbox.newspaper.cta")}
       onClick={bg.exec([undo.clear, newspaper.open])}
-      type="button"
+      title={t("inbox.newspaper.cta")}
     >
       <Newspaper data-size="sm" />
-      {t("inbox.newspaper.cta")}
-    </button>
+    </ui.IconButton>
   );
 }
