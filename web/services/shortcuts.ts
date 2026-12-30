@@ -13,6 +13,11 @@ export const FocusArticleAdd: ShortcutType = {
   trigger: "Shift+a",
   label: "inbox.shortcuts.add",
 };
+export const PasteArticle: ShortcutType = {
+  keys: "Cmd+V",
+  trigger: "$mod+v",
+  label: "inbox.shortcuts.paste",
+};
 export const StartNewspaper: ShortcutType = {
   keys: "N",
   trigger: "Shift+n",
@@ -93,6 +98,7 @@ export const FocusHostBlacklist: ShortcutType = {
 
 export const InboxGroup: Array<ShortcutType> = [
   FocusArticleAdd,
+  PasteArticle,
   StartNewspaper,
   NextArticle,
   PreviousArticle,

@@ -14,10 +14,10 @@ test.describe("Inbox - empty", () => {
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(0);
   });
 
-  test("disables adding an article until the url is typed", async ({ page }) => {
+  test("shows adding an article once the url is typed", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Add", exact: true })).toBeHidden();
 
     await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
 
@@ -34,6 +34,58 @@ test.describe("Inbox - empty", () => {
 
     await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
     await expect(page.getByRole("button", { name: "Clear" })).toBeHidden();
+  });
+
+  test("clears the article url with the keyboard", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/articles/add", (route) =>
+      route.fulfill({ status: 400, json: { message: "article.not.found" } }),
+    );
+
+    await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByText("Article not found", { exact: true })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue(
+      "https://example.com/article",
+    );
+
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByText("Article not found", { exact: true })).toBeHidden();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
+    await expect(page.getByRole("textbox", { name: "Article URL" })).not.toBeFocused();
+  });
+
+  test("fills the article url on paste", async ({ page }) => {
+    await page.goto("/");
+
+    await page.evaluate(() => navigator.clipboard.writeText("https://example.com/first"));
+    await page.keyboard.press("ControlOrMeta+V");
+
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("https://example.com/first");
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toBeFocused();
+
+    await page.getByRole("heading", { level: 1 }).click();
+    await page.evaluate(() => navigator.clipboard.writeText("https://example.com/second"));
+    await page.keyboard.press("ControlOrMeta+V");
+
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue(
+      "https://example.com/second",
+    );
+  });
+
+  test("ignores pasting a url while a dialog is open", async ({ page }) => {
+    await page.goto("/");
+
+    await page.evaluate(() => navigator.clipboard.writeText("https://example.com/article"));
+    await page.keyboard.press("Shift+?");
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
+    await page.keyboard.press("ControlOrMeta+V");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeHidden();
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
   });
 
   test("rejects an invalid article url", async ({ page }) => {
@@ -700,6 +752,17 @@ test.describe("Inbox - procrastinator", () => {
 
     await expect(page.getByText("4 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("checkbox", { disabled: true })).toHaveCount(0);
+  });
+
+  test("ignores pasting a url during the newspaper selection", async ({ page }) => {
+    await page.goto("/");
+
+    await page.evaluate(() => navigator.clipboard.writeText("https://example.com/article"));
+    await page.getByRole("button", { name: "Newspaper", exact: true }).click();
+    await page.keyboard.press("ControlOrMeta+V");
+    await page.getByRole("button", { name: "Cancel" }).click();
+
+    await expect(page.getByRole("textbox", { name: "Article URL" })).toHaveValue("");
   });
 
   test("cancels the newspaper selection", async ({ page }) => {

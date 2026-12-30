@@ -15,6 +15,7 @@ test.describe("Shortcuts - reader", () => {
     await expect(help.getByText("Global", { exact: true })).toBeVisible();
     await expect(help.getByRole("heading", { name: "Inbox", exact: true })).toBeVisible();
     await expect(help.getByText("Shift+A", { exact: true })).toBeVisible();
+    await expect(help.getByText("Cmd+V", { exact: true })).toBeVisible();
     await expect(help.getByText("n", { exact: true })).toBeVisible();
     await expect(help.getByText("g i", { exact: true })).toBeVisible();
     await expect(help.getByText("g a", { exact: true })).toBeVisible();

@@ -12,6 +12,7 @@ export { default as CircleAlert } from "lucide-react/icons/circle-alert";
 export { default as CircleHelp } from "lucide-react/icons/circle-help";
 export { default as CircleUser } from "lucide-react/icons/circle-user";
 export { default as Clock } from "lucide-react/icons/clock";
+export { default as CornerDownLeft } from "lucide-react/icons/corner-down-left";
 export { default as Download } from "lucide-react/icons/download";
 export { default as Ellipsis } from "lucide-react/icons/ellipsis";
 export { default as ExternalLink } from "lucide-react/icons/external-link";

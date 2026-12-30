@@ -190,14 +190,14 @@ test.describe("Inbox - procrastinator", () => {
     await expect(undo.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
   });
 
-  test("shows the disabled clear button before the article url is typed", async ({ page }) => {
+  test("shows the clear button once the article url is typed", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("button", { name: "Clear" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Clear" })).toBeHidden();
 
     await page.getByRole("textbox", { name: "Article URL" }).fill("https://example.com/article");
 
-    await expect(page.getByRole("button", { name: "Clear" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Clear" })).toBeVisible();
   });
 
   test("keeps the newspaper footer within the viewport", async ({ page }) => {
