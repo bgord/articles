@@ -21,7 +21,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
   useArticleOpenRead(props, read, { enabled: !decided });
 
   return (
-    <ArticleRowItem article={props} data-cross="stretch" {...ui.Spacing.row}>
+    <ArticleRowItem article={props} data-cross="stretch" data-position="relative" {...ui.Spacing.row}>
       <ArticleSwipe dismiss={dismiss} read={read}>
         <ArticleRowBody {...props} variant={ArticleRowBodyVariant.interactive}>
           {read.isError && (
@@ -38,7 +38,14 @@ export function ArticleRow(props: ArticleUnreadItem) {
         </ArticleRowBody>
       </ArticleSwipe>
 
-      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x" data-visible="row-active">
+      <div
+        data-bottom="3"
+        data-md-bottom="4"
+        data-position="absolute"
+        data-right="0"
+        data-stack="x"
+        data-visible="row-active"
+      >
         <ArticleRead {...props} mutation={read} />
         <ArticleDismiss {...props} mutation={dismiss} />
       </div>

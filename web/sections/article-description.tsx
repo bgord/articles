@@ -5,7 +5,7 @@ export function ArticleDescription(props: { description: ArticleDescriptionType 
   return (
     <button
       aria-expanded={props.on}
-      data-color="neutral-500"
+      data-color="neutral-400"
       data-cursor="pointer"
       data-fs="sm"
       onClick={props.toggle}

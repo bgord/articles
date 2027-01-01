@@ -10,7 +10,7 @@ export function ArticleHost(props: ArticleUnreadItem) {
   return (
     <ArticleOpenLink
       articleId={props.id}
-      data-color="neutral-600"
+      data-color="neutral-500"
       data-fs="xs"
       data-hover-color="neutral-200"
       data-minw="0"
