@@ -22,7 +22,7 @@ export function ArticleSourceAdd(props: ArticleUnreadItem & { mutation: bg.UseMu
       data-hover-bg="neutral-900"
       data-hover-color="neutral-100"
       data-px="1"
-      data-py="1"
+      data-py="0-5"
       data-shrink="0"
       data-stack="x"
       disabled={mutation.isLoading}
