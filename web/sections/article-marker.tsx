@@ -25,7 +25,7 @@ export function ArticleMarker(props: {
 }) {
   const t = bg.useTranslations();
 
-  if (!props.cues.markers.includes(props.marker)) return null;
+  if (!props.cues.includes(props.marker)) return null;
 
   const { icon, label } = markers[props.marker];
 

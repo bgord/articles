@@ -1,7 +1,6 @@
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import { ArticleSourceTypeEnum } from "../../modules/articles/value-objects/article-source-type";
 import type { ArticleAssessmentsType } from "../../modules/assessments/services/article-assessments";
-import type { ProbabilityType } from "../../modules/assessments/value-objects/probability";
 import type { SourceIdType } from "../../modules/sources/value-objects/source-id";
 
 export enum ArticleMarkerEnum {
@@ -10,10 +9,7 @@ export enum ArticleMarkerEnum {
   rare_source = "rare_source",
 }
 
-export type ArticleCuesType = {
-  interest: ProbabilityType | null;
-  markers: Array<ArticleMarkerEnum>;
-};
+export type ArticleCuesType = Array<ArticleMarkerEnum>;
 
 type ArticleCuesInput = {
   source: ArticleListSource;
@@ -32,9 +28,6 @@ export class ArticleCues {
         ? [ArticleMarkerEnum.rare_source]
         : [];
 
-    return {
-      interest: input.assessments.interest,
-      markers: [...likelyInteresting, ...clickbait, ...rareSource],
-    };
+    return [...likelyInteresting, ...clickbait, ...rareSource];
   }
 }

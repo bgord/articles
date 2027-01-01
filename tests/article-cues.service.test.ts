@@ -10,7 +10,7 @@ describe("ArticleCues", () => {
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleCuesMissing);
+    expect(result).toEqual([]);
   });
 
   test("happy path - likely_interesting", () => {

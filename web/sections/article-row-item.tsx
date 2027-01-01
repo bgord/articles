@@ -1,16 +1,13 @@
-import * as bg from "@bgord/ui";
 import { useEffect, useRef } from "react";
-import type { ArticleCuesType } from "../../app/services/article-cues";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { useArticleCursorActive } from "../hooks/use-article-cursor";
 
 export function ArticleRowItem(
   props: React.JSX.IntrinsicElements["li"] & {
-    article: ArticleListItem<ArticleListSource> & { cues: ArticleCuesType };
+    article: ArticleListItem<ArticleListSource>;
   },
 ) {
-  const t = bg.useTranslations();
   const { article, ...rest } = props;
 
   const active = useArticleCursorActive(article.id);
@@ -40,11 +37,6 @@ export function ArticleRowItem(
       ref={item}
       style={{ outline: "none", scrollMarginTop: "-100px" }}
       tabIndex={-1}
-      title={
-        article.cues.interest === null
-          ? t("article.interest.not_scored")
-          : t("article.interest.scored", { percent: Math.round(article.cues.interest * 100) })
-      }
       {...rest}
     />
   );

@@ -35,7 +35,6 @@ export const articleInterests = new Map([[articleId, articleInterest]]);
 export const articleClickbaits = new Map([[articleId, true]]);
 
 export const articleAssessments = {
-  interest: articleInterest,
   likelyInteresting: true,
   clickbait: true,
 } satisfies Assessments.Services.ArticleAssessmentsType;
@@ -46,37 +45,23 @@ export const articleAssessmentsWithoutClickbait = {
 } satisfies Assessments.Services.ArticleAssessmentsType;
 
 export const articleAssessmentsMissing = {
-  interest: null,
   likelyInteresting: false,
   clickbait: null,
 } satisfies Assessments.Services.ArticleAssessmentsType;
 
-export const articleCues = {
-  interest: articleInterest,
-  markers: [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.clickbait],
-};
+export const articleCues = [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.clickbait];
 
-const articleCuesWithoutInterest = {
-  interest: null,
-  markers: [ArticleMarkerEnum.clickbait],
-};
+const articleCuesWithoutInterest = [ArticleMarkerEnum.clickbait];
 
-export const articleCuesMissing = { interest: null, markers: [] };
+export const articleCuesLikelyInteresting = [ArticleMarkerEnum.likely_interesting];
 
-export const articleCuesLikelyInteresting = {
-  ...articleCues,
-  markers: [ArticleMarkerEnum.likely_interesting],
-};
+export const articleCuesRareSource = [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.rare_source];
 
-export const articleCuesRareSource = {
-  ...articleCues,
-  markers: [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.rare_source],
-};
-
-export const articleCuesClickbaitRareSource = {
-  ...articleCues,
-  markers: [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
-};
+export const articleCuesClickbaitRareSource = [
+  ArticleMarkerEnum.likely_interesting,
+  ArticleMarkerEnum.clickbait,
+  ArticleMarkerEnum.rare_source,
+];
 
 export const articleUnreadItem = { ...articleUnreadListItem, cues: articleCues };
 

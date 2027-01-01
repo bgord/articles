@@ -52,8 +52,6 @@
   "article.favorite.error": "Nie udało się zmienić ulubionych",
   "article.homepage.cta": "Otwórz stronę główną",
   "article.kind.video": "Wideo",
-  "article.interest.not_scored": "Nieoceniony",
-  "article.interest.scored": "Zainteresowanie: {{percent}}%",
   "article.marker.clickbait": "Clickbait",
   "article.marker.likely_interesting": "Prawdopodobnie ciekawy",
   "article.marker.rare_source": "Rzadkie źródło",

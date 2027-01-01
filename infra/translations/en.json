@@ -52,8 +52,6 @@
   "article.favorite.error": "Could not update favorites",
   "article.homepage.cta": "Open homepage",
   "article.kind.video": "Video",
-  "article.interest.not_scored": "Not scored",
-  "article.interest.scored": "Interest: {{percent}}%",
   "article.marker.clickbait": "Clickbait",
   "article.marker.likely_interesting": "Likely interesting",
   "article.marker.rare_source": "Rare source",
