@@ -369,7 +369,7 @@ test.describe("Inbox - procrastinator", () => {
       "https://danluu.com",
     );
     await expect(row.getByRole("button", { name: "Add danluu.com to sources" })).toBeVisible();
-    await expect(row.getByText("– min", { exact: true })).toBeVisible();
+    await expect(row.getByText(/ min$/)).toBeHidden();
     await expect(row.getByRole("time")).toBeVisible();
   });
 
@@ -383,12 +383,13 @@ test.describe("Inbox - procrastinator", () => {
     await expect(row.getByText("14 min", { exact: true })).toBeVisible();
   });
 
-  test("shows an article without a reading time", async ({ page }) => {
+  test("hides an unknown reading time", async ({ page }) => {
     const row = page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true });
 
     await page.goto("/");
 
-    await expect(row.getByText("– min", { exact: true })).toBeVisible();
+    await expect(row.getByRole("time")).toBeVisible();
+    await expect(row.getByText(/ min$/)).toBeHidden();
   });
 
   test("shows a video", async ({ page }) => {

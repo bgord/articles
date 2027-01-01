@@ -62,7 +62,6 @@
   "article.read.error": "Nie udało się oznaczyć artykułu jako przeczytanego",
   "article.reading_time": "{{minutes}} min",
   "article.reading_time.at_least": "{{minutes}}+ min",
-  "article.reading_time.unknown": "– min",
   "article.restore.cta": "Przywróć do skrzynki",
   "article.restore.error": "Nie udało się przywrócić artykułu",
   "article.shortcuts.deselect": "Odznacz artykuł",

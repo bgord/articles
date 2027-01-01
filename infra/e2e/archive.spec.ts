@@ -70,7 +70,7 @@ test.describe("Archive - reader", () => {
       "https://lobste.rs/posts/1",
     );
     await expect(row.getByText("Read", { exact: true })).toBeVisible();
-    await expect(row.getByText("– min", { exact: true })).toBeVisible();
+    await expect(row.getByText(/ min$/)).toBeHidden();
     await expect(row.getByRole("time")).toBeVisible();
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeVisible();
   });

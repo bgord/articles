@@ -20,7 +20,6 @@ test.describe("Source - reader", () => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 
     await expect(row.getByText("Read", { exact: true })).toBeInViewport({ ratio: 1 });
-    await expect(row.getByText("– min", { exact: true })).toBeInViewport({ ratio: 1 });
     await expect(row.getByRole("time")).toBeInViewport({ ratio: 1 });
   });
 

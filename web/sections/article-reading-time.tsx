@@ -23,6 +23,8 @@ export function ArticleReadingTime(props: ArticleListItem<ArticleListSource>) {
     );
   }
 
+  if (props.readingTime === null) return null;
+
   return (
     <span
       data-color="neutral-400"
@@ -32,9 +34,7 @@ export function ArticleReadingTime(props: ArticleListItem<ArticleListSource>) {
       {...ui.Gap.inline}
     >
       <Clock data-size="xs" />
-      {props.readingTime === null
-        ? t("article.reading_time.unknown")
-        : t("article.reading_time", { minutes: props.readingTime })}
+      {t("article.reading_time", { minutes: props.readingTime })}
     </span>
   );
 }
