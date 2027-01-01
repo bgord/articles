@@ -57,7 +57,6 @@ export function ArticleRowBody(
     <ArticleRail
       band={article.cues.band}
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
-      {...ui.Gap.cluster}
       {...variants[variant]}
     >
       <div
@@ -88,6 +87,7 @@ export function ArticleRowBody(
         data-color="neutral-600"
         data-cross="center"
         data-fs="xs"
+        data-mt="1"
         data-stack="x"
         data-wrap="wrap"
         {...ui.Gap.cluster}

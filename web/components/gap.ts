@@ -7,7 +7,7 @@ export const Gap = {
   // Label + control inside a form field (SourceAdd, ProfileAccountDelete)
   field: { "data-gap": "1-5" },
   // Filter toolbars (ArchiveFilters, SourceListFilters), sm icon + text (CardHeader, AlarmCard, DialogStatus,
-  // DialogError), chip lists (profile blacklists), Tiles, inbox article lines (ArticleRowBody), avatar + text (SourceRow), DialogFooter buttons
+  // DialogError), chip lists (profile blacklists), Tiles, avatar + text (SourceRow), DialogFooter buttons
   cluster: { "data-gap": "2" },
   // Card content, DialogBody, heading → content (SourceArticles, RouteError, SourceNotFound),
   // profile title + Logout

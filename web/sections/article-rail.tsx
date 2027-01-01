@@ -17,9 +17,9 @@ export function ArticleRail(
       data-pl="3"
       data-position="relative"
       data-stack="y"
-      {...ui.Gap.inline}
       {...rest}
       {...ui.InterestRail[band]}
+      {...ui.Gap.inline}
     >
       {markers}
 
