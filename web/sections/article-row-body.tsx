@@ -11,7 +11,7 @@ import { ArticleHost } from "./article-host";
 import { ArticleMarkers } from "./article-markers";
 import { ArticleOpen } from "./article-open";
 import { ArticleRail } from "./article-rail";
-import { ArticleSource, ArticleSourceVariant } from "./article-source";
+import { ArticleSource } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
@@ -59,8 +59,15 @@ export function ArticleRowBody(
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
       {...variants[variant]}
     >
-      <div data-cross="center" data-fs="xs" data-minw="0" data-stack="x" {...ui.Gap.cluster}>
-        <ArticleSource {...article} variant={ArticleSourceVariant.byline} />
+      <div
+        data-color="neutral-600"
+        data-cross="center"
+        data-fs="xs"
+        data-minw="0"
+        data-stack="x"
+        {...ui.Gap.cluster}
+      >
+        <ArticleSource {...article} />
 
         {article.title ? <ArticleHost {...article} /> : <ArticleHomepage {...article} />}
 
@@ -75,7 +82,7 @@ export function ArticleRowBody(
       {article.description && <ArticleDescription description={article.description} {...expanded} />}
 
       <div
-        data-color="neutral-500"
+        data-color="neutral-600"
         data-cross="center"
         data-fs="xs"
         data-mt="2"

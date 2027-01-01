@@ -9,28 +9,13 @@ import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { Globe, Rss } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-export enum ArticleSourceVariant {
-  detail = "detail",
-  byline = "byline",
-}
-
-const byline = { "data-color": "neutral-300", "data-fw": "medium" } as const;
-
-const variants = {
-  [ArticleSourceVariant.detail]: { web: {}, rss: { "data-color": "neutral-500" } },
-  [ArticleSourceVariant.byline]: { web: byline, rss: byline },
-} as const;
-
-export function ArticleSource(
-  props: ArticleListItem<ArticleListSource> & { variant?: ArticleSourceVariant },
-) {
+export function ArticleSource(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();
-  const tone = variants[props.variant ?? ArticleSourceVariant.detail];
   const shortcut = useArticleShortcut<HTMLAnchorElement>(ShortcutDefinitions.OpenSource, props.id);
 
   if (props.source.type === ArticleSourceTypeEnum.web) {
     return (
-      <span data-cross="center" data-stack="x" {...tone.web} {...ui.Gap.inline}>
+      <span data-cross="center" data-stack="x" {...ui.Gap.inline}>
         <Globe data-size="xs" />
         {t("article.source.web")}
       </span>
@@ -39,7 +24,7 @@ export function ArticleSource(
 
   if (props.source.status === SourceStatusEnum.removed) {
     return (
-      <span data-cross="center" data-minw="0" data-stack="x" {...tone.rss} {...ui.Gap.inline}>
+      <span data-color="neutral-500" data-cross="center" data-minw="0" data-stack="x" {...ui.Gap.inline}>
         <Rss data-size="xs" />
         <span data-transform="truncate">{props.source.title ?? props.source.url.host}</span>
       </span>
@@ -48,6 +33,7 @@ export function ArticleSource(
 
   return (
     <Link
+      data-color="neutral-500"
       data-cross="center"
       data-hover-color="neutral-100"
       data-minw="0"
@@ -55,7 +41,6 @@ export function ArticleSource(
       params={{ sourceId: props.source.sourceId }}
       ref={shortcut.ref}
       to="/sources/$sourceId"
-      {...tone.rss}
       {...ui.Gap.inline}
     >
       {props.source.iconUrl === null ? (
