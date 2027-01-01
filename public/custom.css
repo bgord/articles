@@ -200,7 +200,6 @@ li:has([data-article-swipe-surface="committed"]) > * {
 }
 
 @media (hover: none) {
-  [data-visible="hover"]:not(:focus-within),
   [data-visible="row-active"]:not(:focus-within) {
     position: absolute;
     width: 1px;

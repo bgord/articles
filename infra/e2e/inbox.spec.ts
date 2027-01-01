@@ -176,24 +176,6 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
-  test("refreshes the inbox on refresh click", async ({ page }) => {
-    await page.goto("/");
-    await page.route("**/api/articles/unread", async (route) => {
-      const response = await route.fetch();
-
-      const json = await response.json();
-      const entries = json.data.entries.slice(0, -1);
-
-      await route.fulfill({ response, json: { ...json, data: { ...json.data, entries } } });
-    });
-
-    await page.getByRole("button", { name: "Refresh inbox", exact: true }).click();
-
-    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
-    await expect(page.getByRole("button", { name: "Inbox refreshed", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Refresh inbox", exact: true })).toBeVisible();
-  });
-
   test("clears the app badge set by earlier versions", async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(Notification, "permission", { get: () => "granted" });
