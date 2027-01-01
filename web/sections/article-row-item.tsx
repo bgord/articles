@@ -29,6 +29,7 @@ export function ArticleRowItem(
     <li
       aria-current={active ? "true" : undefined}
       aria-label={article.title ?? article.url.full}
+      data-article-row
       data-bcb="alpha-subtle"
       data-bg={active ? "alpha-subtle" : undefined}
       data-bsb="solid"
