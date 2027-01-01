@@ -2,38 +2,18 @@ import * as bg from "@bgord/ui";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
 import { ArticleKindEnum } from "../../modules/articles/value-objects/article-kind";
-import * as ui from "../components";
-import { Clock, Video } from "../icons";
 
 export function ArticleReadingTime(props: ArticleListItem<ArticleListSource>) {
   const t = bg.useTranslations();
 
   if (props.kind === ArticleKindEnum.video) {
-    return (
-      <span
-        aria-label={t("article.kind.video")}
-        data-color="neutral-400"
-        data-cross="center"
-        data-stack="x"
-        role="img"
-        {...ui.Gap.inline}
-      >
-        <Video data-size="xs" />
-      </span>
-    );
+    return <span data-color="neutral-400">{t("article.kind.video")}</span>;
   }
 
   if (props.readingTime === null) return null;
 
   return (
-    <span
-      data-color="neutral-400"
-      data-cross="center"
-      data-stack="x"
-      data-transform="font-variant-numeric"
-      {...ui.Gap.inline}
-    >
-      <Clock data-size="xs" />
+    <span data-color="neutral-400" data-transform="font-variant-numeric">
       {t("article.reading_time", { minutes: props.readingTime })}
     </span>
   );
