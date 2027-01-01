@@ -57,6 +57,7 @@ export function ArticleRowBody(
     <ArticleRail
       band={article.cues.band}
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
+      {...ui.Gap.cluster}
       {...variants[variant]}
     >
       <div
@@ -74,18 +75,19 @@ export function ArticleRowBody(
         {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
       </div>
 
-      <ArticleTitle
-        {...article}
-        variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
-      />
+      <div data-minw="0" data-stack="y" {...ui.Gap.text}>
+        <ArticleTitle
+          {...article}
+          variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
+        />
 
-      {article.description && <ArticleDescription description={article.description} {...expanded} />}
+        {article.description && <ArticleDescription description={article.description} {...expanded} />}
+      </div>
 
       <div
         data-color="neutral-600"
         data-cross="center"
         data-fs="xs"
-        data-mt="2"
         data-stack="x"
         data-wrap="wrap"
         {...ui.Gap.cluster}
