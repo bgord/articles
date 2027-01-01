@@ -226,7 +226,8 @@ li:has([data-article-swipe-surface="committed"]) > * {
   [data-visible="touch"] {
     display: none;
   }
-  li:not(:hover, [aria-current="true"], :has(:focus-visible)) > [data-visible="row-active"] {
+  li:not(:hover, [aria-current="true"], :has(:focus-visible)) > [data-visible="row-active"],
+  li:not(:hover, [aria-current="true"], :has(:focus-visible)) [data-visible="row-hover"] {
     opacity: 0;
   }
 }
