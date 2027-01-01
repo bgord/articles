@@ -1,10 +1,10 @@
 import * as bg from "@bgord/ui";
 import { type ArticleCuesType, ArticleMarkerEnum } from "../../app/services/article-cues";
-import { FishingHook, Gem } from "../icons";
+import { Asterisk, FishingHook, Gem } from "../icons";
 
 const markers = {
   [ArticleMarkerEnum.likely_interesting]: {
-    icon: <span data-bg="positive-400" data-br="pill" style={{ width: "6px", height: "6px" }} />,
+    icon: <Asterisk data-color="positive-400" data-size="xs" />,
     label: "article.marker.likely_interesting",
   },
   [ArticleMarkerEnum.clickbait]: {
