@@ -6,11 +6,21 @@ describe("ArticleCues", () => {
   test("happy path - none", () => {
     const result = ArticleCues.for({
       source: mocks.articleUnreadListItem.source,
+      assessments: mocks.articleAssessmentsMissing,
+      rareSources: mocks.rareSources,
+    });
+
+    expect(result).toEqual(mocks.articleCuesMissing);
+  });
+
+  test("happy path - likely_interesting", () => {
+    const result = ArticleCues.for({
+      source: mocks.articleUnreadListItem.source,
       assessments: mocks.articleAssessmentsWithoutClickbait,
       rareSources: mocks.rareSources,
     });
 
-    expect(result).toEqual(mocks.articleCuesWithoutMarkers);
+    expect(result).toEqual(mocks.articleCuesLikelyInteresting);
   });
 
   test("happy path - clickbait", () => {
@@ -40,10 +50,10 @@ describe("ArticleCues", () => {
       rareSources: new Set(),
     });
 
-    expect(result).toEqual(mocks.articleCuesWithoutMarkers);
+    expect(result).toEqual(mocks.articleCuesLikelyInteresting);
   });
 
-  test("happy path - both", () => {
+  test("happy path - all", () => {
     const result = ArticleCues.for({
       source: mocks.articleListSourceRss,
       assessments: mocks.articleAssessments,

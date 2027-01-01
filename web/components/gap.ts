@@ -1,7 +1,7 @@
 export const Gap = {
   // Title + description read as one block (ArticleRowBody)
   text: { "data-gap": "0-5" },
-  // Text lines in a row or header (ArticleRail, SourceRow, SourceHeader), xs icon + text
+  // Text lines in a row or header (ArticleRowContent, SourceRow, SourceHeader), xs icon + text
   // (ArticleSource), input + button inline forms (profile blacklists, newspaper delivery email), Tile content
   inline: { "data-gap": "1" },
   // Label + control inside a form field (SourceAdd, ProfileAccountDelete)

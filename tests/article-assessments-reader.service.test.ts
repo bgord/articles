@@ -36,10 +36,6 @@ describe("ArticleAssessmentsReader", async () => {
 
     const assessments = await reader.read(mocks.userId, [mocks.articleId]);
 
-    expect(assessments.for(mocks.articleId)).toEqual({
-      interest: null,
-      band: Assessments.VO.InterestBandEnum.unscored,
-      clickbait: null,
-    });
+    expect(assessments.for(mocks.articleId)).toEqual(mocks.articleAssessmentsMissing);
   });
 });

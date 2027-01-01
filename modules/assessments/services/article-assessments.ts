@@ -1,10 +1,10 @@
 import type * as Articles from "+articles";
 import type * as VO from "+assessments/value-objects";
-import { InterestBand } from "./interest-band";
+import { InterestLikelihood } from "./interest-likelihood";
 
 export type ArticleAssessmentsType = {
   interest: VO.ProbabilityType | null;
-  band: VO.InterestBandEnum;
+  likelyInteresting: boolean;
   clickbait: boolean | null;
 };
 
@@ -17,6 +17,10 @@ export class ArticleAssessments {
   for(articleId: Articles.VO.ArticleIdType): ArticleAssessmentsType {
     const interest = this.interests.get(articleId) ?? null;
 
-    return { interest, band: InterestBand.from(interest), clickbait: this.clickbaits.get(articleId) ?? null };
+    return {
+      interest,
+      likelyInteresting: InterestLikelihood.isLikely(interest),
+      clickbait: this.clickbaits.get(articleId) ?? null,
+    };
   }
 }

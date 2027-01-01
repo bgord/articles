@@ -13,7 +13,6 @@ export * from "./hairline";
 export * from "./heading-count";
 export * from "./icon-button";
 export * from "./inline-edit-actions";
-export * from "./interest-rail";
 export * from "./load-more";
 export * from "./logo";
 export * from "./logo-mark";

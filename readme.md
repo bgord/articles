@@ -221,11 +221,10 @@ modules/
 │   │   ├── article-assessment-text.ts
 │   │   ├── article-assessments-reader.ts
 │   │   ├── article-assessments.ts
-│   │   ├── interest-band.ts
 │   │   ├── interest-labeler.ts
+│   │   ├── interest-likelihood.ts
 │   │   └── interest-training-set.ts
 │   └── value-objects
-│       ├── interest-band.ts
 │       ├── interest-label.ts
 │       ├── interest-model-version.ts
 │       └── probability.ts

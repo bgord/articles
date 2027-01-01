@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import type { ArticleCuesType } from "../../app/services/article-cues";
 import type { ArticleListSource } from "../../infra/adapters/articles/article-list-source.mapper";
 import type { ArticleListItem } from "../../modules/articles/queries/list-unread-articles";
-import * as ui from "../components";
 import { useArticleCursorActive } from "../hooks/use-article-cursor";
 
 export function ArticleRowItem(
@@ -41,7 +40,11 @@ export function ArticleRowItem(
       ref={item}
       style={{ outline: "none", scrollMarginTop: "-100px" }}
       tabIndex={-1}
-      title={t(ui.InterestRailTitle[article.cues.band], ui.InterestRailVariables(article.cues.interest))}
+      title={
+        article.cues.interest === null
+          ? t("article.interest.not_scored")
+          : t("article.interest.scored", { percent: Math.round(article.cues.interest * 100) })
+      }
       {...rest}
     />
   );
