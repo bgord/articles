@@ -200,7 +200,8 @@ li:has([data-article-swipe-surface="committed"]) > * {
 }
 
 @media (hover: none) {
-  [data-visible="hover"]:not(:focus-within) {
+  [data-visible="hover"]:not(:focus-within),
+  [data-visible="row-active"]:not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -212,6 +213,9 @@ li:has([data-article-swipe-surface="committed"]) > * {
 @media (hover: hover) {
   [data-visible="touch"] {
     display: none;
+  }
+  li:not(:hover, [aria-current="true"], :has(:focus-visible)) > [data-visible="row-active"] {
+    opacity: 0;
   }
 }
 

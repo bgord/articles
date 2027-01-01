@@ -353,6 +353,45 @@ test.describe("Shortcuts - procrastinator", () => {
     await expect(second).not.toHaveAttribute("aria-current");
   });
 
+  test("shows the article actions on the active row only", async ({ page }) => {
+    const first = page.getByRole("listitem", {
+      name: "Vector search in SQLite is now good enough for most side projects",
+      exact: true,
+    });
+    const second = page.getByRole("listitem", {
+      name: "How DNS TTLs actually work (and why your change took 3 hours)",
+      exact: true,
+    });
+    const actions = page.locator('[data-visible="row-active"]');
+
+    await page.goto("/");
+
+    await expect(first.locator(actions)).toHaveCSS("opacity", "0");
+    await expect(second.locator(actions)).toHaveCSS("opacity", "0");
+
+    await first.hover();
+
+    await expect(first.locator(actions)).toHaveCSS("opacity", "1");
+    await expect(second.locator(actions)).toHaveCSS("opacity", "0");
+
+    await page.mouse.move(0, 0);
+
+    await expect(first.locator(actions)).toHaveCSS("opacity", "0");
+
+    await page.keyboard.press("j");
+
+    await expect(first.locator(actions)).toHaveCSS("opacity", "1");
+    await expect(second.locator(actions)).toHaveCSS("opacity", "0");
+
+    await page.keyboard.press("Escape");
+    await first.getByRole("button", { name: "Mark as read", exact: true }).focus();
+    await page.keyboard.press("Tab");
+
+    await expect(first.getByRole("button", { name: "Dismiss", exact: true })).toBeFocused();
+    await expect(first.locator(actions)).toHaveCSS("opacity", "1");
+    await expect(second.locator(actions)).toHaveCSS("opacity", "0");
+  });
+
   test("jumps to the first and last inbox articles", async ({ page }) => {
     const first = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",

@@ -38,7 +38,7 @@ export function ArticleRow(props: ArticleUnreadItem) {
         </ArticleRowBody>
       </ArticleSwipe>
 
-      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x" data-visible="hover">
+      <div data-md-stack="y" data-self="start" data-shrink="0" data-stack="x" data-visible="row-active">
         <ArticleRead {...props} mutation={read} />
         <ArticleDismiss {...props} mutation={dismiss} />
       </div>
