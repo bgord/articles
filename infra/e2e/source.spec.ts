@@ -87,6 +87,27 @@ test.describe("Source - reader", () => {
     await expect(page).toHaveURL(`/sources/${fixtures.reader.sources.healthy.id}`);
   });
 
+  test("shows the reading time of an article and the kind of a video", async ({ page }) => {
+    const article = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
+    const video = page.getByRole("listitem", { name: "https://lobste.rs/posts/2", exact: true });
+
+    await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
+    await page.route(`**/api/sources/${fixtures.reader.sources.mixed.id}`, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      const [first, second, ...rest] = json.articles.entries;
+      const entries = [{ ...first, readingTime: 6 }, { ...second, kind: "video", readingTime: 1 }, ...rest];
+      await route.fulfill({ response, json: { ...json, articles: { ...json.articles, entries } } });
+    });
+
+    await page.getByRole("button", { name: "More actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Refresh", exact: true }).click();
+
+    await expect(article.getByText("6 min", { exact: true })).toBeVisible();
+    await expect(video.getByText("Video", { exact: true })).toBeVisible();
+    await expect(video.getByText("1 min", { exact: true })).toBeHidden();
+  });
+
   test("shows the source quality", async ({ page }) => {
     await page.goto(`/sources/${fixtures.reader.sources.mixed.id}`);
 

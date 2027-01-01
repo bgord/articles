@@ -8,7 +8,6 @@ import { ArticleFavorite } from "./article-favorite";
 import { ArticleMarkers } from "./article-markers";
 import { ArticleOpenLink } from "./article-open-link";
 import { ArticleRail } from "./article-rail";
-import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleRestore } from "./article-restore";
 import { ArticleRowItem } from "./article-row-item";
 import { ArticleSource } from "./article-source";
@@ -69,8 +68,6 @@ export function ArchiveArticleRow(props: ArticleArchiveEntry) {
         >
           <div data-cross="center" data-shrink="0" data-stack="x" {...ui.Gap.block}>
             <ArticleStatusBadge {...props} />
-
-            <ArticleReadingTime {...props} />
 
             <bg.DateTime
               data-disp="none"

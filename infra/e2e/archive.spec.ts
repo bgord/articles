@@ -93,37 +93,6 @@ test.describe("Archive - reader", () => {
     await expect(unassessed.getByRole("img", { name: "Clickbait" })).toBeHidden();
   });
 
-  test("shows the reading time of an article and the kind of a video", async ({ page }) => {
-    const rows = page.getByRole("main").getByRole("listitem");
-
-    await page.goto("/");
-    await page.route("**/api/articles/archive", async (route) => {
-      const response = await route.fetch();
-      const json = await response.json();
-      const [article, video, ...entries] = json.data.entries;
-
-      await route.fulfill({
-        response,
-        json: {
-          ...json,
-          data: {
-            ...json.data,
-            entries: [
-              { ...article, readingTime: 6 },
-              { ...video, kind: "video", readingTime: 1 },
-              ...entries,
-            ],
-          },
-        },
-      });
-    });
-    await page.getByRole("navigation").getByRole("link", { name: "Archive" }).click();
-
-    await expect(rows.nth(0).getByText("6 min", { exact: true })).toBeVisible();
-    await expect(rows.nth(1).getByText("Video", { exact: true })).toBeVisible();
-    await expect(rows.nth(1).getByText("1 min", { exact: true })).toBeHidden();
-  });
-
   test("shows restore for a read or dismissed article", async ({ page }) => {
     const read = page.getByRole("listitem", { name: "https://lobste.rs/posts/1", exact: true });
     const dismissed = page.getByRole("listitem", { name: "https://www.theverge.com/posts/1", exact: true });
