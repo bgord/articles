@@ -2,9 +2,9 @@ import * as bg from "@bgord/ui";
 import type { SourceGetEntry } from "../../app/http/sources/source-get";
 import * as ui from "../components";
 import { ArticleComments } from "./article-comments";
-import { ArticleMarkers } from "./article-markers";
-import { ArticleRail } from "./article-rail";
+import { ArticleMarkerStack } from "./article-marker-stack";
 import { ArticleReadingTime } from "./article-reading-time";
+import { ArticleRowContent } from "./article-row-content";
 import { ArticleRowItem } from "./article-row-item";
 import { ArticleStatusBadge } from "./article-status-badge";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
@@ -12,10 +12,9 @@ import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 export function SourceArticleRow(props: SourceGetEntry) {
   return (
     <ArticleRowItem article={props} data-cross="center" {...ui.Spacing.rowCompact}>
-      <ArticleRail
-        band={props.cues.band}
-        markers={props.cues.markers.map((marker) => ArticleMarkers[marker])}
-      >
+      <ArticleRowContent>
+        <ArticleMarkerStack cues={props.cues} />
+
         <ArticleTitle {...props} variant={ArticleTitleVariant.compact} />
 
         <div
@@ -37,7 +36,7 @@ export function SourceArticleRow(props: SourceGetEntry) {
             value={props.createdAt}
           />
         </div>
-      </ArticleRail>
+      </ArticleRowContent>
     </ArticleRowItem>
   );
 }

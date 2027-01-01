@@ -3,14 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import type { SourceAddResponse } from "../../app/http/sources/source-add";
+import { ArticleMarkerEnum } from "../../app/services/article-cues";
 import * as ui from "../components";
 import { ArticleCommentsOpen } from "./article-comments-open";
 import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleHost } from "./article-host";
-import { ArticleMarkers } from "./article-markers";
+import { ArticleMarker } from "./article-marker";
 import { ArticleOpen } from "./article-open";
-import { ArticleRail } from "./article-rail";
+import { ArticleRowContent } from "./article-row-content";
 import { ArticleSource } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
@@ -54,20 +55,19 @@ export function ArticleRowBody(
   });
 
   return (
-    <ArticleRail
-      band={article.cues.band}
-      markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
-      {...variants[variant]}
-    >
+    <ArticleRowContent {...variants[variant]}>
       <div
         data-color="neutral-600"
         data-cross="center"
         data-fs="xs"
         data-mb="0-5"
         data-minw="0"
+        data-position="relative"
         data-stack="x"
         {...ui.Gap.cluster}
       >
+        <ArticleMarker cues={article.cues} marker={ArticleMarkerEnum.rare_source} slot="center" />
+
         <ArticleSource {...article} />
 
         {article.title ? <ArticleHost {...article} /> : <ArticleHomepage {...article} />}
@@ -75,7 +75,9 @@ export function ArticleRowBody(
         {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
       </div>
 
-      <div data-minw="0" data-stack="y" {...ui.Gap.text}>
+      <div data-minw="0" data-position="relative" data-stack="y" {...ui.Gap.text}>
+        <ArticleMarker cues={article.cues} marker={ArticleMarkerEnum.likely_interesting} slot="title" />
+
         <ArticleTitle
           {...article}
           variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
@@ -93,7 +95,10 @@ export function ArticleRowBody(
         data-wrap="wrap"
         {...ui.Gap.cluster}
       >
-        <ArticleOpen {...article} />
+        <div data-position="relative" data-stack="x">
+          <ArticleMarker cues={article.cues} marker={ArticleMarkerEnum.clickbait} slot="center" />
+          <ArticleOpen {...article} />
+        </div>
         <ArticleCommentsOpen {...article} />
         <bg.DateTime
           data-ml="1"
@@ -121,6 +126,6 @@ export function ArticleRowBody(
       )}
 
       {children}
-    </ArticleRail>
+    </ArticleRowContent>
   );
 }

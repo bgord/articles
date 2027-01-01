@@ -194,7 +194,7 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("button", { name: "Load more" })).toBeHidden();
   });
 
-  test("shows the interest of every article", async ({ page }) => {
+  test("shows the likely interesting marker", async ({ page }) => {
     const likely = page.getByRole("listitem", {
       name: "Vector search in SQLite is now good enough for most side projects",
       exact: true,
@@ -203,16 +203,10 @@ test.describe("Inbox - procrastinator", () => {
       name: "How DNS TTLs actually work (and why your change took 3 hours)",
       exact: true,
     });
-    const maybe = page.getByRole("listitem", {
+    const belowLikely = page.getByRole("listitem", {
       name: "Event sourcing in practice, a decade later: what we learned from running it in production across eleven teams",
       exact: true,
     });
-    const maybeThreshold = page.getByRole("listitem", { name: "Why I stopped using ORMs", exact: true });
-    const unlikely = page.getByRole("listitem", {
-      name: "Apple cuts the Vision Pro price again as sales stall",
-      exact: true,
-    });
-    const belowMaybe = page.getByRole("listitem", { name: "The euro zone's quiet recovery", exact: true });
     const unscored = page.getByRole("listitem", {
       name: "https://danluu.com/slow-websites-2026/",
       exact: true,
@@ -220,13 +214,10 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(likely).toHaveAttribute("title", "Likely interesting (91%)");
-    await expect(likelyThreshold).toHaveAttribute("title", "Likely interesting (50%)");
-    await expect(maybe).toHaveAttribute("title", "Maybe interesting (36%)");
-    await expect(maybeThreshold).toHaveAttribute("title", "Maybe interesting (25%)");
-    await expect(unlikely).toHaveAttribute("title", "Likely not interesting (4%)");
-    await expect(belowMaybe).toHaveAttribute("title", "Likely not interesting (24%)");
-    await expect(unscored).toHaveAttribute("title", "Not scored");
+    await expect(likely.getByRole("img", { name: "Likely interesting" })).toBeVisible();
+    await expect(likelyThreshold.getByRole("img", { name: "Likely interesting" })).toBeVisible();
+    await expect(belowLikely.getByRole("img", { name: "Likely interesting" })).toBeHidden();
+    await expect(unscored.getByRole("img", { name: "Likely interesting" })).toBeHidden();
   });
 
   test("shows the clickbait marker", async ({ page }) => {

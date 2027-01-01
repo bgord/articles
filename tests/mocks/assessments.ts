@@ -26,11 +26,8 @@ import { correlationId, expectAnyId, revision, T0 } from "./shared";
 export const articleInterest = v.parse(Assessments.VO.Probability, 0.8);
 
 export const interestProbability = {
-  unlikely: v.parse(Assessments.VO.Probability, 0),
-  belowMaybe: v.parse(Assessments.VO.Probability, 0.24),
-  maybe: v.parse(Assessments.VO.Probability, 0.25),
-  belowLikely: v.parse(Assessments.VO.Probability, 0.49),
-  likely: v.parse(Assessments.VO.Probability, 0.5),
+  belowLikely: v.parse(Assessments.VO.Probability, 0.39),
+  likely: v.parse(Assessments.VO.Probability, 0.4),
 };
 
 export const articleInterests = new Map([[articleId, articleInterest]]);
@@ -38,8 +35,7 @@ export const articleInterests = new Map([[articleId, articleInterest]]);
 export const articleClickbaits = new Map([[articleId, true]]);
 
 export const articleAssessments = {
-  interest: articleInterest,
-  band: Assessments.VO.InterestBandEnum.likely,
+  likelyInteresting: true,
   clickbait: true,
 } satisfies Assessments.Services.ArticleAssessmentsType;
 
@@ -48,26 +44,24 @@ export const articleAssessmentsWithoutClickbait = {
   clickbait: null,
 } satisfies Assessments.Services.ArticleAssessmentsType;
 
-export const articleCues = {
-  band: Assessments.VO.InterestBandEnum.likely,
-  interest: articleInterest,
-  markers: [ArticleMarkerEnum.clickbait],
-};
+export const articleAssessmentsMissing = {
+  likelyInteresting: false,
+  clickbait: null,
+} satisfies Assessments.Services.ArticleAssessmentsType;
 
-const articleCuesWithoutInterest = {
-  band: Assessments.VO.InterestBandEnum.unscored,
-  interest: null,
-  markers: [ArticleMarkerEnum.clickbait],
-};
+export const articleCues = [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.clickbait];
 
-export const articleCuesWithoutMarkers = { ...articleCues, markers: [] };
+const articleCuesWithoutInterest = [ArticleMarkerEnum.clickbait];
 
-export const articleCuesRareSource = { ...articleCues, markers: [ArticleMarkerEnum.rare_source] };
+export const articleCuesLikelyInteresting = [ArticleMarkerEnum.likely_interesting];
 
-export const articleCuesClickbaitRareSource = {
-  ...articleCues,
-  markers: [ArticleMarkerEnum.clickbait, ArticleMarkerEnum.rare_source],
-};
+export const articleCuesRareSource = [ArticleMarkerEnum.likely_interesting, ArticleMarkerEnum.rare_source];
+
+export const articleCuesClickbaitRareSource = [
+  ArticleMarkerEnum.likely_interesting,
+  ArticleMarkerEnum.clickbait,
+  ArticleMarkerEnum.rare_source,
+];
 
 export const articleUnreadItem = { ...articleUnreadListItem, cues: articleCues };
 
@@ -78,7 +72,7 @@ export const articleUnreadItemWithoutInterest = {
 
 export const articleUnreadItemWithoutClickbait = {
   ...articleUnreadListItem,
-  cues: articleCuesWithoutMarkers,
+  cues: articleCuesLikelyInteresting,
 };
 
 export const articleUnreadItemRareSource = {
@@ -101,7 +95,7 @@ export const articleArchiveWithoutInterestResponse = {
 
 export const articleArchiveWithoutClickbaitResponse = {
   data: {
-    entries: [{ ...articleArchiveItem, cues: articleCuesWithoutMarkers }],
+    entries: [{ ...articleArchiveItem, cues: articleCuesLikelyInteresting }],
     next: articleArchiveCursor,
   },
   count: 1,
