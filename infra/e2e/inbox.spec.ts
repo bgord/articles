@@ -286,11 +286,15 @@ test.describe("Inbox - procrastinator", () => {
         { exact: true },
       ),
     ).toBeVisible();
-    await expect(row.getByRole("link", { name: url, exact: true })).toHaveAttribute("href", url);
-    await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute(
+    await expect(row.getByRole("link", { name: "simonwillison.net", exact: true })).toHaveAttribute(
       "href",
       "https://simonwillison.net",
     );
+    await expect(row.getByRole("link", { name: "simonwillison.net", exact: true })).toHaveAttribute(
+      "title",
+      url,
+    );
+    await expect(row.getByRole("link", { name: "Open homepage" })).toHaveCount(0);
     await expect(row.getByText("6 min", { exact: true })).toBeVisible();
     await expect(row.getByRole("time")).toBeVisible();
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toHaveAttribute(
@@ -578,7 +582,9 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toBeVisible();
+    await expect(
+      row.getByRole("link", { name: "lobste.rs", exact: true }).and(page.locator('[href^="/sources/"]')),
+    ).toBeVisible();
     await expect(row.getByRole("button", { name: "Add lobste.rs to sources" })).toBeHidden();
   });
 

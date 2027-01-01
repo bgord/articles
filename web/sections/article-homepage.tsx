@@ -17,7 +17,7 @@ export function ArticleHomepage(props: ArticleUnreadItem) {
       data-color="neutral-500"
       data-cross="center"
       data-hover-color="neutral-100"
-      {...(!props.title && { "data-mt": "0-5" })}
+      data-mt="0-5"
       data-shrink="0"
       data-stack="x"
       href={props.open.homepage}

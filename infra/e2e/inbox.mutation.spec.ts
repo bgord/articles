@@ -231,7 +231,7 @@ test.describe("Inbox - procrastinator-mutation", () => {
     await expect(row.getByText("Added to sources: theverge.com", { exact: true })).toBeVisible();
     await expect(row.getByRole("button", { name: "Add theverge.com to sources" })).toBeHidden();
 
-    await row.getByRole("link", { name: "theverge.com", exact: true }).click();
+    await row.getByRole("status").getByRole("link", { name: "theverge.com", exact: true }).click();
 
     await expect(page).toHaveTitle("theverge.com - Articles");
   });
