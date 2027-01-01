@@ -162,8 +162,9 @@ a {
 }
 @media (width <= 768px) {
   .c-button[data-density="compact"] {
-    min-inline-size: 44px;
-    block-size: var(--size-2xl);
+    min-inline-size: 40px;
+    block-size: var(--size-xl);
+    padding-inline: var(--spacing-2-5);
   }
 }
 
