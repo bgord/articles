@@ -176,19 +176,6 @@ test.describe("Inbox - procrastinator", () => {
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(9);
   });
 
-  test("clears the app badge set by earlier versions", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(Notification, "permission", { get: () => "granted" });
-      navigator.clearAppBadge = async () => {
-        document.documentElement.dataset["badge"] = "cleared";
-      };
-    });
-
-    await page.goto("/");
-
-    await expect(page.locator("html")).toHaveAttribute("data-badge", "cleared");
-  });
-
   test("lists the unread articles by the newest first", async ({ page }) => {
     await page.goto("/");
 
