@@ -1,12 +1,11 @@
 import * as bg from "@bgord/ui";
-import { useRouter } from "@tanstack/react-router";
 import type { ArticleDismissResponse } from "../../app/http/articles/article-dismiss";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
-import { inboxRoute } from "../router";
 import { ArticleUndoKind, useArticleUndo } from "./use-article-undo";
+import { useInboxReload } from "./use-inbox-reload";
 
 export function useArticleDismiss(article: ArticleUnreadItem) {
-  const router = useRouter();
+  const reload = useInboxReload();
   const undo = useArticleUndo();
 
   return bg.useMutation({
@@ -25,8 +24,8 @@ export function useArticleDismiss(article: ArticleUnreadItem) {
         title: article.title,
         url: article.url,
       });
-      await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
+      await reload();
     },
-    onError: () => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true }),
+    onError: reload,
   });
 }

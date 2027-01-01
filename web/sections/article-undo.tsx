@@ -1,11 +1,10 @@
 import * as bg from "@bgord/ui";
-import { useRouter } from "@tanstack/react-router";
 import { useContext, useEffect } from "react";
 import * as ui from "../components";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
 import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
+import { useInboxReload } from "../hooks/use-inbox-reload";
 import { Undo2, X } from "../icons";
-import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 const ArticleUndoTimeoutMs = 5000;
@@ -17,7 +16,7 @@ const labels = {
 
 export function ArticleUndo(props: ArticleUndoEntry) {
   const t = bg.useTranslations();
-  const router = useRouter();
+  const reload = useInboxReload();
   const undo = useArticleUndo();
   const cursor = useContext(ArticleCursorContext);
   const paused = bg.useToggle({ name: "article-undo-paused" });
@@ -32,10 +31,10 @@ export function ArticleUndo(props: ArticleUndoEntry) {
       }),
     onSuccess: async () => {
       if (cursor?.active) cursor.select(props.id);
-      await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
+      await reload();
       undo.clear();
     },
-    onError: () => router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true }),
+    onError: reload,
   });
 
   bg.useShortcuts({ [ShortcutDefinitions.UndoArticle.trigger]: () => mutation.mutate() });

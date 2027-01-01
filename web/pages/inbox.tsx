@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import * as ui from "../components";
 import { ArticleUndoContext, useArticleUndoState } from "../hooks/use-article-undo";
+import { useInboxReload } from "../hooks/use-inbox-reload";
 import { NewspaperContext, useNewspaperState } from "../hooks/use-newspaper";
 import { inboxRoute } from "../router";
 import { ArticleAdd } from "../sections/article-add";
@@ -12,6 +13,7 @@ import { NewspaperFooter } from "../sections/newspaper-footer";
 
 export function Inbox() {
   const router = useRouter();
+  const reload = useInboxReload();
   const newspaper = useNewspaperState();
   const undo = useArticleUndoState();
 
@@ -20,11 +22,7 @@ export function Inbox() {
   return (
     <NewspaperContext.Provider value={newspaper}>
       <ArticleUndoContext.Provider value={undo}>
-        <ui.PullToRefresh
-          onRefresh={() =>
-            router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true })
-          }
-        >
+        <ui.PullToRefresh onRefresh={reload}>
           <ui.Main>
             <InboxHeader />
 

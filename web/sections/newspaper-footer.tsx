@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import { useRouter } from "@tanstack/react-router";
 import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects/newspaper-article-count";
 import * as ui from "../components";
+import { useInboxReload } from "../hooks/use-inbox-reload";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { Send, X } from "../icons";
 import { inboxRoute } from "../router";
@@ -12,7 +12,7 @@ const slots = Array.from({ length: NewspaperArticleCountMax }, (_, slot) => slot
 
 export function NewspaperFooter() {
   const t = bg.useTranslations();
-  const router = useRouter();
+  const reload = useInboxReload();
   const { articles } = inboxRoute.useLoaderData();
   const newspaper = useNewspaper();
 
@@ -24,7 +24,7 @@ export function NewspaperFooter() {
         body: JSON.stringify({ articleIds: newspaper.articleIds }),
       }),
     onSuccess: async () => {
-      await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
+      await reload();
       newspaper.schedule();
     },
   });

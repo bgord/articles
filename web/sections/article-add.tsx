@@ -1,10 +1,9 @@
 import * as bg from "@bgord/ui";
-import { useRouter } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
 import * as ui from "../components";
+import { useInboxReload } from "../hooks/use-inbox-reload";
 import { CornerDownLeft, Plus } from "../icons";
-import { inboxRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
 const ArticleAddRejections: Record<string, bg.TranslationsKeyType> = {
@@ -19,7 +18,7 @@ const action = { "data-br": "sm", "data-px": "0", ...bg.Rhythm(28).times(1).styl
 
 export function ArticleAdd() {
   const t = bg.useTranslations();
-  const router = useRouter();
+  const reload = useInboxReload();
 
   const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
@@ -40,7 +39,7 @@ export function ArticleAdd() {
       url.clear();
       context.form?.reset();
       input.current?.blur();
-      await router.invalidate({ filter: (match) => match.routeId === inboxRoute.id, sync: true });
+      await reload();
     },
   });
 
