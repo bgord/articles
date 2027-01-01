@@ -6,14 +6,18 @@ import { BookOpen, Play } from "../icons";
 import { ArticleButton } from "./article-button";
 
 const kinds = {
-  [ArticleKindEnum.article]: { Icon: BookOpen, label: "article.open.cta" },
-  [ArticleKindEnum.video]: { Icon: Play, label: "article.watch.cta" },
+  [ArticleKindEnum.article]: {
+    // The spine hangs below the pages, so the box center sits lower than the visual one
+    icon: <BookOpen data-mt="0-5" data-size="sm" />,
+    label: "article.open.cta",
+  },
+  [ArticleKindEnum.video]: { icon: <Play data-size="sm" />, label: "article.watch.cta" },
 } as const;
 
 export function ArticleOpen(props: ArticleUnreadItem) {
   const t = bg.useTranslations();
 
-  const { Icon, label } = kinds[props.kind];
+  const { icon, label } = kinds[props.kind];
   const readingTime =
     props.kind === ArticleKindEnum.video || props.readingTime === null
       ? null
@@ -28,7 +32,7 @@ export function ArticleOpen(props: ArticleUnreadItem) {
       open={ArticleOpenTargetOptions.article}
       title={t(label)}
     >
-      <Icon data-size="sm" />
+      {icon}
       {readingTime}
     </ArticleButton>
   );
