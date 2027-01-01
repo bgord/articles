@@ -34,6 +34,10 @@ export function ArticleMarker(props: {
       aria-label={t(label)}
       data-article-marker={props.slot}
       data-color="neutral-500"
+      data-main="center"
+      data-position="absolute"
+      data-size="xs"
+      data-stack="x"
       role="img"
       title={t(label)}
     >

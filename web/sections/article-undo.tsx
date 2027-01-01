@@ -52,13 +52,15 @@ export function ArticleUndo(props: ArticleUndoEntry) {
       data-bottom="0"
       data-fade="canvas"
       data-left="0"
+      data-pointer-events="none"
       data-position="fixed"
+      data-pt="12"
       data-right="0"
       data-safe-area="bottom"
       data-z="3"
       {...ui.Spacing.gutter}
     >
-      <div data-mx="auto" {...bg.Rhythm(560).times(1).style.maxWidth}>
+      <div data-mx="auto" data-pointer-events="auto" {...bg.Rhythm(560).times(1).style.maxWidth}>
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
         <section
           aria-label={t("article.undo.cta")}
@@ -158,6 +160,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
               data-countdown
               data-left="0"
               data-position="absolute"
+              data-width="100%"
               style={{ animationDuration: `${ArticleUndoTimeoutMs}ms` }}
             />
           )}
