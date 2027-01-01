@@ -11,7 +11,7 @@ import { ArticleHost } from "./article-host";
 import { ArticleMarkers } from "./article-markers";
 import { ArticleRail } from "./article-rail";
 import { ArticleReadingTime } from "./article-reading-time";
-import { ArticleSource } from "./article-source";
+import { ArticleSource, ArticleSourceVariant } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
 
@@ -59,28 +59,20 @@ export function ArticleRowBody(
       markers={article.cues.markers.map((marker) => ArticleMarkers[marker])}
       {...variants[variant]}
     >
-      <div data-minw="0" data-stack="y" {...ui.Gap.inline}>
-        <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-          {!article.title && <ArticleHomepage {...article} />}
+      <div data-cross="center" data-fs="xs" data-minw="0" data-stack="x" {...ui.Gap.cluster}>
+        <ArticleSource {...article} variant={ArticleSourceVariant.byline} />
 
-          <ArticleTitle
-            {...article}
-            variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
-          />
+        {article.title ? <ArticleHost {...article} /> : <ArticleHomepage {...article} />}
 
-          {!article.title && addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
-        </div>
-
-        {article.description && <ArticleDescription description={article.description} {...expanded} />}
-
-        {article.title && (
-          <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-            <ArticleHost {...article} />
-
-            {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
-          </div>
-        )}
+        {addedSourceId === null && <ArticleSourceAdd {...article} mutation={sourceAdd} />}
       </div>
+
+      <ArticleTitle
+        {...article}
+        variant={expanded.on ? ArticleTitleVariant.expanded : ArticleTitleVariant.full}
+      />
+
+      {article.description && <ArticleDescription description={article.description} {...expanded} />}
 
       <div
         data-color="neutral-600"
@@ -93,7 +85,6 @@ export function ArticleRowBody(
         {...ui.Gap.block}
       >
         <ArticleReadingTime {...article} />
-        <ArticleSource {...article} />
         <ArticleComments {...article} />
         <bg.DateTime data-transform="font-variant-numeric" format="ago" value={article.createdAt} />
       </div>

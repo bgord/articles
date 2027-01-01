@@ -11,10 +11,18 @@ export enum ArticleTitleVariant {
   expanded = "expanded",
 }
 
+const headline = {
+  "data-color": "neutral-100",
+  "data-fs": "base",
+  "data-fw": "semibold",
+  "data-lh": "snug",
+  "data-ls": "snug",
+} as const;
+
 const variants = {
-  [ArticleTitleVariant.full]: { "data-transform": "line-clamp" },
+  [ArticleTitleVariant.full]: { ...headline, "data-transform": "line-clamp" },
   [ArticleTitleVariant.compact]: { "data-fs": "sm", "data-transform": "truncate" },
-  [ArticleTitleVariant.expanded]: {},
+  [ArticleTitleVariant.expanded]: headline,
 } as const;
 
 export function ArticleTitle(props: ArticleListItem<ArticleListSource> & { variant?: ArticleTitleVariant }) {
