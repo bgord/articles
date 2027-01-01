@@ -31,6 +31,7 @@ export function ArticleFavorite(props: ArticleArchiveEntry & bg.UseToggleReturnT
       aria-busy={mutation.isLoading}
       aria-label={t("article.favorite.cta")}
       aria-pressed={article.favorite}
+      data-visible={article.favorite ? undefined : "row-hover"}
       disabled={mutation.isLoading}
       onClick={() => mutation.mutate()}
       ref={shortcut.ref}

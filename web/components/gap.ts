@@ -1,6 +1,6 @@
 export const Gap = {
-  // Text lines in a row or header (ArticleRail, SourceRow, SourceHeader), xs icon + text (ArticleReadingTime,
-  // ArticleSource), input + button inline forms (profile blacklists, newspaper delivery email), Tile content
+  // Text lines in a row or header (ArticleRail, SourceRow, SourceHeader), xs icon + text
+  // (ArticleSource), input + button inline forms (profile blacklists, newspaper delivery email), Tile content
   inline: { "data-gap": "1" },
   // Label + control inside a form field (SourceAdd, ProfileAccountDelete)
   field: { "data-gap": "1-5" },

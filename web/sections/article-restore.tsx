@@ -36,6 +36,7 @@ export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnTy
     <ui.IconButton
       aria-busy={mutation.isLoading}
       aria-label={t("article.restore.cta")}
+      data-visible="row-hover"
       disabled={mutation.isLoading}
       onClick={() => mutation.mutate()}
       ref={shortcut.ref}

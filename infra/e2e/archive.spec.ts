@@ -105,6 +105,25 @@ test.describe("Archive - reader", () => {
     await expect(read.getByRole("button", { name: "Restore to inbox" })).toBeVisible();
   });
 
+  test("shows the article actions on the active row only", async ({ page }) => {
+    const first = page.getByRole("main").getByRole("listitem").nth(0);
+    const second = page.getByRole("main").getByRole("listitem").nth(1);
+    const favorite = page.getByRole("button", { name: "Favorite", exact: true });
+    const restore = page.getByRole("button", { name: "Restore to inbox", exact: true });
+
+    await page.goto("/archive");
+
+    await expect(first.locator(favorite)).toHaveCSS("opacity", "0");
+    await expect(first.locator(restore)).toHaveCSS("opacity", "0");
+
+    await first.hover();
+
+    await expect(first.locator(favorite)).toHaveCSS("opacity", "1");
+    await expect(first.locator(restore)).toHaveCSS("opacity", "1");
+    await expect(second.locator(favorite)).toHaveCSS("opacity", "0");
+    await expect(second.locator(restore)).toHaveCSS("opacity", "0");
+  });
+
   test("shows restore for a delivered article", async ({ page }) => {
     const delivered = page.getByRole("listitem", { name: "https://lobste.rs/posts/51", exact: true });
 

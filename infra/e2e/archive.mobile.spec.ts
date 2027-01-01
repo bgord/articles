@@ -20,6 +20,8 @@ test.describe("Archive - reader", () => {
 
     await expect(row.getByRole("button", { name: "Favorite" })).toBeInViewport({ ratio: 1 });
     await expect(row.getByRole("button", { name: "Restore to inbox" })).toBeInViewport({ ratio: 1 });
+    await expect(row.getByRole("button", { name: "Favorite" })).toHaveCSS("opacity", "1");
+    await expect(row.getByRole("button", { name: "Restore to inbox" })).toHaveCSS("opacity", "1");
   });
 
   test("lays out every archived article at the same height", async ({ page }) => {

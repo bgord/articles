@@ -14,8 +14,10 @@ test.describe("Archive - reader-mutation", () => {
     await expect(row.getByRole("button", { name: "Favorite", pressed: true })).toBeVisible();
 
     await page.reload();
+    await page.mouse.move(0, 0);
 
-    await expect(row.getByRole("button", { name: "Favorite", pressed: true })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Favorite", pressed: true })).toHaveCSS("opacity", "1");
+    await expect(row.getByRole("button", { name: "Restore to inbox" })).toHaveCSS("opacity", "0");
   });
 
   test("filters the archive by the favorites", async ({ page }) => {

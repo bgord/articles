@@ -43,5 +43,4 @@ export { default as Trash2 } from "lucide-react/icons/trash-2";
 export { default as TriangleAlert } from "lucide-react/icons/triangle-alert";
 export { default as Undo2 } from "lucide-react/icons/undo-2";
 export { default as UserX } from "lucide-react/icons/user-x";
-export { default as Video } from "lucide-react/icons/video";
 export { default as X } from "lucide-react/icons/x";
