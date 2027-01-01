@@ -54,24 +54,6 @@ a {
   text-decoration: none;
 }
 
-[data-focus-within="ring"]:has(:focus-visible) {
-  outline: var(--border-width-thin) var(--border-style-solid) var(--focus-ring-brand);
-  outline-offset: var(--border-width-thin);
-}
-
-[data-focus-within="ring"][data-focus-ring-offset="inset"]:has(:focus-visible) {
-  outline-offset: calc(-1 * var(--border-width-thin));
-}
-
-[data-spin="none"] {
-  appearance: textfield;
-}
-[data-spin="none"]::-webkit-inner-spin-button,
-[data-spin="none"]::-webkit-outer-spin-button {
-  appearance: none;
-  margin: 0;
-}
-
 [data-dialog] {
   width: 600px;
   max-width: calc(100% - var(--spacing-4) * 2);
