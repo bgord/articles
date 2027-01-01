@@ -19,7 +19,7 @@ export function ArticleRowSelect(props: ArticleUnreadItem) {
       article={props}
       data-bg={selected ? "alpha-subtle" : undefined}
       data-cross="stretch"
-      {...ui.Spacing.row}
+      {...ui.Spacing.rowArticle}
     >
       <label
         data-cross="stretch"

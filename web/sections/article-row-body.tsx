@@ -65,6 +65,7 @@ export function ArticleRowBody(
         data-fs="xs"
         data-minw="0"
         data-stack="x"
+        data-mb="0-5"
         {...ui.Gap.cluster}
       >
         <ArticleSource {...article} />
@@ -87,7 +88,7 @@ export function ArticleRowBody(
         data-color="neutral-600"
         data-cross="center"
         data-fs="xs"
-        data-mt="1"
+        data-mt="1-5"
         data-stack="x"
         data-wrap="wrap"
         {...ui.Gap.cluster}

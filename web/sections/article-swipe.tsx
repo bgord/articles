@@ -40,7 +40,7 @@ export function ArticleSwipe(props: {
           data-position="absolute"
           data-px="3"
           data-stack="x"
-          style={{ inset: "calc(-1 * var(--spacing-4)) 0" }}
+          style={{ inset: "calc(-1 * var(--spacing-3)) 0" }}
           {...intents[swipe.direction][
             swipe.state.kind === bg.SwipeActionStateKind.pulling ? "pulling" : "armed"
           ]}
@@ -63,7 +63,7 @@ export function ArticleSwipe(props: {
           translate: `${swipe.translate} 0`,
           ...(swipe.direction && {
             backgroundColor: "var(--color-canvas)",
-            boxShadow: "0 0 0 var(--spacing-4) var(--color-canvas)",
+            boxShadow: "0 0 0 var(--spacing-3) var(--color-canvas)",
           }),
         }}
       >
