@@ -622,7 +622,6 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.getByRole("button", { name: "Newspaper", exact: true }).click();
 
-    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeVisible();
     await expect(page.getByText("0 of 5", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Newspaper", exact: true })).toBeHidden();
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeHidden();
@@ -760,7 +759,7 @@ test.describe("Inbox - procrastinator", () => {
       .check();
     await page.getByRole("button", { name: "Cancel" }).click();
 
-    await expect(page.getByText("Select up to 5 articles", { exact: true })).toBeHidden();
+    await expect(page.getByText("1 of 5", { exact: true })).toBeHidden();
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Article URL" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Mark as read" })).toHaveCount(10);

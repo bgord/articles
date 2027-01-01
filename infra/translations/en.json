@@ -99,7 +99,6 @@
   "inbox.newspaper.cta": "Newspaper",
   "inbox.newspaper.download.cta": "Download",
   "inbox.newspaper.download.error": "Could not download the newspaper",
-  "inbox.newspaper.hint": "Select up to {{max}} articles",
   "inbox.newspaper.scheduled": "Newspaper scheduled",
   "inbox.newspaper.select": "Add to newspaper: {{title}}",
   "inbox.newspaper.send.cta": "Send",

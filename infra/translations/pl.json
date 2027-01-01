@@ -99,7 +99,6 @@
   "inbox.newspaper.cta": "Gazeta",
   "inbox.newspaper.download.cta": "Pobierz",
   "inbox.newspaper.download.error": "Nie udało się pobrać gazety",
-  "inbox.newspaper.hint": "Wybierz do {{max}} artykułów",
   "inbox.newspaper.scheduled": "Gazeta zaplanowana do wysyłki",
   "inbox.newspaper.select": "Dodaj do gazety: {{title}}",
   "inbox.newspaper.send.cta": "Wyślij",
