@@ -295,7 +295,10 @@ test.describe("Inbox - procrastinator", () => {
       url,
     );
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveCount(0);
-    await expect(row.getByText("6 min", { exact: true })).toBeVisible();
+    await expect(row.getByRole("link", { name: "Open article, 6 min", exact: true })).toHaveAttribute(
+      "href",
+      url,
+    );
     await expect(row.getByRole("time")).toBeVisible();
     await expect(row.getByRole("link", { name: "lobste.rs", exact: true })).toHaveAttribute(
       "href",
@@ -354,7 +357,8 @@ test.describe("Inbox - procrastinator", () => {
     await expect(
       row.getByRole("link", { name: "danluu.com/slow-websites-2026/", exact: true }),
     ).toHaveAttribute("href", url);
-    await expect(row.getByRole("link")).toHaveCount(3);
+    await expect(row.getByRole("link")).toHaveCount(4);
+    await expect(row.getByRole("link", { name: "Open article", exact: true })).toHaveAttribute("href", url);
     await expect(row.getByRole("link", { name: "Open homepage" })).toHaveAttribute(
       "href",
       "https://danluu.com",
@@ -388,7 +392,7 @@ test.describe("Inbox - procrastinator", () => {
 
     await page.goto("/");
 
-    await expect(row.getByRole("img", { name: "Video", exact: true })).toBeVisible();
+    await expect(row.getByRole("link", { name: "Watch video", exact: true })).toBeVisible();
     await expect(row.getByText("1 min", { exact: true })).toBeHidden();
   });
 

@@ -4,13 +4,13 @@ import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import * as ui from "../components";
-import { ArticleComments } from "./article-comments";
+import { ArticleCommentsOpen } from "./article-comments-open";
 import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
 import { ArticleHost } from "./article-host";
 import { ArticleMarkers } from "./article-markers";
+import { ArticleOpen } from "./article-open";
 import { ArticleRail } from "./article-rail";
-import { ArticleReadingTime } from "./article-reading-time";
 import { ArticleSource, ArticleSourceVariant } from "./article-source";
 import { ArticleSourceAdd } from "./article-source-add";
 import { ArticleTitle, ArticleTitleVariant } from "./article-title";
@@ -75,18 +75,22 @@ export function ArticleRowBody(
       {article.description && <ArticleDescription description={article.description} {...expanded} />}
 
       <div
-        data-color="neutral-600"
+        data-color="neutral-500"
         data-cross="center"
         data-fs="xs"
-        data-mt="1"
+        data-mt="2"
         data-stack="x"
         data-wrap="wrap"
-        style={{ rowGap: "var(--spacing-1)" }}
-        {...ui.Gap.block}
+        {...ui.Gap.cluster}
       >
-        <ArticleReadingTime {...article} />
-        <ArticleComments {...article} />
-        <bg.DateTime data-transform="font-variant-numeric" format="ago" value={article.createdAt} />
+        <ArticleOpen {...article} />
+        <ArticleCommentsOpen {...article} />
+        <bg.DateTime
+          data-ml="1"
+          data-transform="font-variant-numeric"
+          format="ago"
+          value={article.createdAt}
+        />
       </div>
 
       {addedSourceId !== null && sourceAdd.isDone && (

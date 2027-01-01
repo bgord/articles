@@ -126,6 +126,19 @@ a {
   }
 }
 
+.c-button[data-density="compact"] {
+  min-inline-size: 36px;
+  block-size: 28px;
+  padding-inline: var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+@media (width <= 768px) {
+  .c-button[data-density="compact"] {
+    min-inline-size: 44px;
+    block-size: var(--size-2xl);
+  }
+}
+
 [data-countdown] {
   height: 2px;
   width: 100%;
