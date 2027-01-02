@@ -1,7 +1,7 @@
 import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
-import { Articles } from "../api";
 import * as ui from "../components";
+import { recordArticleOpen } from "../services/article-open";
 
 export function ArticleOpenLink(
   props: React.JSX.IntrinsicElements["a"] & {
@@ -11,5 +11,5 @@ export function ArticleOpenLink(
 ) {
   const { articleId, open, ...rest } = props;
 
-  return <ui.ExternalLink onClick={() => Articles.open(articleId, open)} {...rest} />;
+  return <ui.ExternalLink onClick={() => recordArticleOpen(articleId, open)} {...rest} />;
 }

@@ -31,6 +31,15 @@ test.describe("Errors - reader", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Source not found" })).toBeHidden();
   });
 
+  test("shows the error when a preference fails to load", async ({ page }) => {
+    await page.goto("/");
+    await page.route("**/api/preferences/weekly-summary/get", (route) => route.fulfill({ status: 500 }));
+
+    await page.getByRole("navigation").getByRole("link", { name: "Profile" }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: "Could not load this page" })).toBeVisible();
+  });
+
   test("goes to the login when the session is gone", async ({ page }) => {
     await page.goto("/");
     await page.route("**/api/sources", (route) => route.fulfill({ status: 401 }));

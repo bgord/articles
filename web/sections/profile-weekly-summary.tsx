@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { WeeklySummaryOptions } from "../../modules/preferences/value-objects/weekly-summary-options";
+import { api } from "../api";
 import * as ui from "../components";
+import { useApiCall } from "../hooks/use-api-call";
 import { Mail } from "../icons";
 import { profileRoute } from "../router";
 
@@ -17,12 +19,13 @@ export function ProfileWeeklySummary() {
     defaultValue: weeklySummary,
   });
 
-  const mutation = bg.useMutation({
+  const mutation = useApiCall({
     perform: () =>
-      fetch("/api/preferences/weekly-summary/update", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ weeklySummary: options.find((option) => option !== weeklySummary) }),
+      api.post("/preferences/weekly-summary/update", {
+        body: {
+          weeklySummary:
+            weeklySummary === WeeklySummaryOptions.on ? WeeklySummaryOptions.off : WeeklySummaryOptions.on,
+        },
       }),
     onSuccess: async () => {
       await router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true });

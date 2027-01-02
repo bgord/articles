@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
-import { Articles } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { Star } from "../icons";
 import { archiveRoute } from "../router";
@@ -15,9 +15,12 @@ export function ArticleFavorite(props: ArticleArchiveEntry & bg.UseToggleReturnT
   const { toggle: failure, rest: article } = bg.extractUseToggle(props);
   const shortcut = useArticleShortcut<HTMLButtonElement>(ShortcutDefinitions.FavoriteArticle, article.id);
 
-  const mutation = useApiMutation({
+  const mutation = useApiCall({
     perform: () =>
-      article.favorite ? Articles.removeFavorite(article.id) : Articles.addFavorite(article.id),
+      api.post(
+        article.favorite ? "/articles/:articleId/favorite/remove" : "/articles/:articleId/favorite/add",
+        { params: { articleId: article.id } },
+      ),
     onSuccess: async () => {
       failure.disable();
       await router.invalidate({ filter: (match) => match.routeId === archiveRoute.id, sync: true });

@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useContext, useEffect } from "react";
-import { Articles } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
 import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
 import { useInboxReload } from "../hooks/use-inbox-reload";
@@ -24,8 +24,12 @@ export function ArticleUndo(props: ArticleUndoEntry) {
   const paused = bg.useToggle({ name: "article-undo-paused" });
   const swipe = bg.useSwipeDismiss({ onDismiss: undo.clear });
 
-  const mutation = useApiMutation({
-    perform: () => Articles.restore(props),
+  const mutation = useApiCall({
+    perform: () =>
+      api.patch("/articles/:articleId/restore", {
+        params: { articleId: props.id },
+        revision: props.revision,
+      }),
     onSuccess: async () => {
       if (cursor?.active) cursor.select(props.id);
       await reload();

@@ -1,6 +1,6 @@
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
-import { Articles } from "../api";
-import { useApiMutation } from "./use-api-mutation";
+import { api } from "../api";
+import { useApiCall } from "./use-api-call";
 import { ArticleUndoKind, useArticleUndo } from "./use-article-undo";
 import { useInboxReload } from "./use-inbox-reload";
 
@@ -8,10 +8,13 @@ export function useArticleRead(article: ArticleUnreadItem) {
   const reload = useInboxReload();
   const undo = useArticleUndo();
 
-  return useApiMutation({
-    perform: () => Articles.read(article),
-    onSuccess: async (response) => {
-      const { revision } = await response.json();
+  return useApiCall({
+    perform: () =>
+      api.patch("/articles/:articleId/read", {
+        params: { articleId: article.id },
+        revision: article.revision,
+      }),
+    onSuccess: async ({ revision }) => {
       undo.set({
         id: article.id,
         revision,

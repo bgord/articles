@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { Articles } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
 import {
   ArticleCursorContext,
@@ -24,7 +24,7 @@ export function InboxArticles() {
   const list = bg.useLoadMore({
     key: null,
     first: articles.data,
-    load: (cursor) => Articles.unreadPage(cursor),
+    load: async (cursor) => (await api.query("/articles/unread", { body: { cursor } })).data,
     memory: entry,
   });
 

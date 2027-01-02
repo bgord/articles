@@ -5,10 +5,13 @@ import { isRedirect } from "@tanstack/react-router";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
+import { ArticleOpenTargetOptions } from "../modules/articles/value-objects/article-open-target-options";
+import { WeeklySummaryOptions } from "../modules/preferences/value-objects/weekly-summary-options";
 import { createServer } from "../server";
 import { api } from "../web/api";
 import type { ApiCall } from "../web/api/api-client";
 import { useApiCall } from "../web/hooks/use-api-call";
+import { recordArticleOpen } from "../web/services/article-open";
 import * as mocks from "./mocks";
 
 const failure = (call: Promise<unknown>) => call.catch((error: unknown) => error);
@@ -59,14 +62,15 @@ describe("api", async () => {
     expect(browser).toHaveBeenCalledWith(`/api/sources/${mocks.sourceId}/remove`, {
       method: "PATCH",
       credentials: "include",
-      headers: { "if-match": "W/1" },
+      keepalive: false,
+      headers: { "content-type": "application/json", "if-match": "W/1" },
     });
   });
 
   test("params are encoded", async () => {
     using browser = spyOn(globalThis, "fetch").mockResolvedValue(Response.json({}));
 
-    await api.query("/sources/:sourceId", { params: { sourceId: "../a?b" }, body: {} });
+    await api.query("/sources/:sourceId", { params: { sourceId: "../a?b" } });
 
     expect(browser.mock.calls[0]?.[0]).toEqual("/api/sources/..%2Fa%3Fb");
   });
@@ -75,14 +79,55 @@ describe("api", async () => {
     using getSession = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using browser = spyOn(globalThis, "fetch");
     using spies = new DisposableStack();
-    spies.use(spyOn(di.Adapters.Sources.ListSourcesQuery, "execute")).mockResolvedValue({ data: [] });
+    const list = spies
+      .use(spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute"))
+      .mockResolvedValue(mocks.articleArchiveResponse);
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute"))
+      .mockResolvedValue(mocks.articleInterests);
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute"))
+      .mockResolvedValue(mocks.articleClickbaits);
     ui.ApiClient.useServer((request) => server.fetch(request, mocks.ip));
 
-    const page = new Request("http://localhost:3000/sources", { headers: { cookie: "session=abc" } });
+    const page = new Request("http://localhost:3000/archive", { headers: { cookie: "session=abc" } });
+    const archive = await api
+      .from(page)
+      .query("/articles/archive", { body: { favorite: true, cursor: mocks.articleArchiveCursor } });
 
-    expect(await api.from(page).get("/sources")).toEqual({ data: [] });
+    expect<unknown>(archive).toEqual(mocks.articleArchiveInterestResponse);
+    expect(list).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      favorite: true,
+      search: undefined,
+      cursor: mocks.articleArchiveCursor,
+      limit: tools.Int.positive(20),
+    });
     expect(new Headers(getSession.mock.calls[0]?.[0]?.headers).get("cookie")).toEqual("session=abc");
     expect(browser).not.toHaveBeenCalled();
+  });
+
+  test("get - preference", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using spies = new DisposableStack();
+    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
+    spies.use(spyOn(di.Adapters.Preferences.PreferenceReader, "get")).mockResolvedValue(null);
+
+    const { weeklySummary } = await api.get("/preferences/weekly-summary/get");
+    const { newspaperDeliveryEmail } = await api.get("/preferences/newspaper-delivery-email/get");
+
+    expect(weeklySummary).toEqual(WeeklySummaryOptions.on);
+    expect(newspaperDeliveryEmail).toEqual(null);
+  });
+
+  test("article open - outlives the page and swallows a failure", async () => {
+    using browser = spyOn(globalThis, "fetch").mockResolvedValue(new Response(null, { status: 500 }));
+
+    recordArticleOpen(mocks.articleId, ArticleOpenTargetOptions.comments);
+    await Bun.sleep(0);
+
+    expect(browser.mock.calls[0]?.[0]).toEqual(`/api/articles/${mocks.articleId}/open`);
+    expect(browser.mock.calls[0]?.[1]).toMatchObject({ keepalive: true, body: '{"target":"comments"}' });
   });
 
   test("signed out", async () => {
@@ -100,8 +145,7 @@ describe("api", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
     const query = spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute"));
-    const get = (sourceId: string) =>
-      failure(api.query("/sources/:sourceId", { params: { sourceId }, body: {} }));
+    const get = (sourceId: string) => failure(api.query("/sources/:sourceId", { params: { sourceId } }));
 
     expect(await get("invalid")).toMatchObject({ status: 400, code: "uuid.type" });
 
@@ -136,6 +180,14 @@ describe("api", async () => {
       api.patch("/sources/:sourceId/remove", { revision: 1 }),
       // @ts-expect-error missing revision
       api.patch("/sources/:sourceId/remove", { params: { sourceId: "" } }),
+      // @ts-expect-error unknown status
+      api.query("/articles/archive", { body: { status: "unread" } }),
+      // @ts-expect-error missing preference
+      api.post("/preferences/weekly-summary/update", { body: {} }),
+      // @ts-expect-error unknown preference value
+      api.post("/preferences/weekly-summary/update", { body: { weeklySummary: "maybe" } }),
+      // @ts-expect-error a preference can be missing
+      async () => (await api.get("/preferences/newspaper-delivery-email/get")).newspaperDeliveryEmail.length,
       // @ts-expect-error id is not a number
       async () => (await add()).id satisfies number,
       // @ts-expect-error unknown field

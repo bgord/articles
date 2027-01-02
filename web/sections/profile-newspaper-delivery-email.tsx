@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/newspaper-delivery-email-form";
+import { api } from "../api";
 import * as ui from "../components";
+import { useApiCall } from "../hooks/use-api-call";
 import { Newspaper } from "../icons";
 import { profileRoute } from "../router";
 
@@ -12,12 +14,10 @@ export function ProfileNewspaperDeliveryEmail() {
 
   const field = bg.useTextField({ ...Form.email.field, defaultValue: newspaperDeliveryEmail ?? "" });
 
-  const mutation = bg.useMutation({
+  const mutation = useApiCall({
     perform: () =>
-      fetch("/api/preferences/newspaper-delivery-email/update", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ newspaperDeliveryEmail: field.value }),
+      api.post("/preferences/newspaper-delivery-email/update", {
+        body: { newspaperDeliveryEmail: field.value ?? "" },
       }),
     onSuccess: async () => {
       await router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true });

@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
-import { Articles } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { useInboxReload } from "../hooks/use-inbox-reload";
 import { CornerDownLeft, Plus } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -17,8 +17,8 @@ export function ArticleAdd() {
   const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
 
-  const mutation = useApiMutation({
-    perform: () => Articles.add(url.value ?? ""),
+  const mutation = useApiCall({
+    perform: () => api.post("/articles/add", { body: { url: url.value ?? "" } }),
     rejections: {
       "article.url.is.unique.among.unread": "article.add.error.duplicate",
       "article.host.not.blacklisted": "article.add.error.host_blacklisted",

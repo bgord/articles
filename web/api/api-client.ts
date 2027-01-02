@@ -37,11 +37,14 @@ type Operation<Api, V extends Verb, Path extends keyof Routes<Api>> = Routes<Api
 
 type Input<Op> = Op extends { input: infer Value } ? Value : never;
 
-type Options<Value> = (Value extends { param: infer Params } ? { params: Params } : unknown) &
-  (Value extends { json: infer Body } ? { body: Body } : unknown) &
+type Options<Value> = { keepalive?: boolean } & (Value extends { param: infer Params }
+  ? { params: Params }
+  : unknown) &
+  (Value extends { json: infer Body } ? (object extends Body ? { body?: Body } : { body: Body }) : unknown) &
   (Value extends { header: { "if-match": string } } ? { revision: number } : unknown);
 
-type Arguments<Op> = unknown extends Options<Input<Op>> ? [] : [options: Options<Input<Op>>];
+type Arguments<Op> =
+  object extends Options<Input<Op>> ? [options?: Options<Input<Op>>] : [options: Options<Input<Op>>];
 
 type Output<Op> = Op extends { status: 200; output: infer Value } ? Value : never;
 
@@ -69,7 +72,7 @@ type Call<Api, V extends Verb> = <Path extends Paths<Api, V>>(
 
 type Client<Api> = { [V in Verb]: Call<Api, V> };
 
-type RawOptions = { params?: Record<string, string>; body?: unknown; revision?: number };
+type RawOptions = { params?: Record<string, string>; body?: unknown; revision?: number; keepalive?: boolean };
 
 type Config = { onUnauthorized: () => never };
 
@@ -79,14 +82,15 @@ export function createApiClient<Api>(config: Config) {
     const send =
       (verb: Verb) =>
       async (path: string, options: RawOptions = {}): Promise<unknown> => {
-        const { params = {}, body, revision } = options;
+        const { params = {}, body, revision, keepalive = false } = options;
 
         const url = `/api${path.replaceAll(/:(\w+)/g, (_, name) => encodeURIComponent(params[name] ?? ""))}`;
         const response = await bg.ApiClient.fetch(url, request, {
           method: verb.toUpperCase(),
           credentials: "include",
+          keepalive,
           headers: {
-            ...(body !== undefined && { "content-type": "application/json" }),
+            "content-type": "application/json",
             ...(revision !== undefined && bg.WeakETag.fromRevision(revision)),
           },
           ...(body !== undefined && { body: JSON.stringify(body) }),
