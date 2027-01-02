@@ -46,4 +46,25 @@ describe("useApiMutation", () => {
     expect(onError).toHaveBeenCalledTimes(1);
     expect(onError.mock.calls[0]?.[1].form).toBe(form);
   });
+
+  test("rejection - passes the status and the code", async () => {
+    const response = Response.json(
+      { message: "source.url.is.unique" },
+      { status: 403 },
+    ) as unknown as ClientResponse<unknown>;
+    const onError = jest.fn();
+
+    await setup({ perform: async () => response, onError }).mutate();
+
+    expect(onError.mock.calls[0]?.[0]).toMatchObject({ status: 403, code: "source.url.is.unique" });
+  });
+
+  test("rejection - no body", async () => {
+    const response = new Response(null, { status: 500 }) as unknown as ClientResponse<unknown>;
+    const onError = jest.fn();
+
+    await setup({ perform: async () => response, onError }).mutate();
+
+    expect(onError.mock.calls[0]?.[0]).toMatchObject({ status: 500, code: null });
+  });
 });

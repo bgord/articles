@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { redirect } from "@tanstack/react-router";
 import { type ClientResponse, hc } from "hono/client";
+import type { UndeclaredRejection } from "../../app/http/endpoint";
 import type { Api } from "../../server";
 
 // During SSR the incoming request is forwarded in-process, in the browser there is none
@@ -16,9 +17,24 @@ export const api = apiFor(null);
 type Payload<Result> =
   Extract<Result, { ok: true }> extends { json(): Promise<infer Output> } ? Output : never;
 
+// The codes an endpoint declares in its contract
+export type Rejection<Result> =
+  Extract<Result, { ok: false }> extends { json(): Promise<{ message: infer Code extends string }> }
+    ? Exclude<Code, UndeclaredRejection>
+    : never;
+
 export class ApiError extends Error {
-  constructor(readonly status: number) {
+  private constructor(
+    readonly status: number,
+    readonly code: string | null,
+  ) {
     super(`api.error.${status}`);
+  }
+
+  static async from(response: Pick<Response, "status" | "json">): Promise<ApiError> {
+    const body = await response.json().catch(() => null);
+
+    return new ApiError(response.status, body?.message ?? null);
   }
 }
 
@@ -30,7 +46,7 @@ export async function jsonOrThrow<Result extends ClientResponse<unknown>>(
 
   if (response.ok) return response.json() as Promise<Payload<Result>>;
   if (response.status === 401) throw redirect({ href: "/public/login.html", reloadDocument: true });
-  throw new ApiError(response.status);
+  throw await ApiError.from(response);
 }
 
 // Only for data a page can do without

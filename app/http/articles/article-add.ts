@@ -10,24 +10,36 @@ type Dependencies = {
 };
 
 export const ArticleAdd = (deps: Dependencies) =>
-  endpoint({ body: { url: Articles.VO.ArticleUrlValue } }, async ({ body, identity }) => {
-    const userId = identity.authenticatedUserId();
-    const articleId = v.parse(Articles.VO.ArticleId, deps.IdProvider.generate());
+  endpoint(
+    {
+      body: { url: Articles.VO.ArticleUrlValue },
+      rejects: [
+        Articles.Invariants.ArticleUrlIsUniqueAmongUnread.message,
+        Articles.Invariants.ArticleHostNotBlacklisted.message,
+        Articles.Invariants.ArticleTitleNotBlacklisted.message,
+        Articles.Ports.MetatagsScraperError.NotFound,
+        Articles.Ports.MetatagsScraperError.NotHtml,
+      ],
+    },
+    async ({ body, identity }) => {
+      const userId = identity.authenticatedUserId();
+      const articleId = v.parse(Articles.VO.ArticleId, deps.IdProvider.generate());
 
-    const command = bg.command(
-      Articles.Commands.ArticleAddCommand,
-      {
-        payload: {
-          articleId,
-          url: body.url,
-          source: { type: Articles.VO.ArticleSourceTypeEnum.web },
-          userId,
+      const command = bg.command(
+        Articles.Commands.ArticleAddCommand,
+        {
+          payload: {
+            articleId,
+            url: body.url,
+            source: { type: Articles.VO.ArticleSourceTypeEnum.web },
+            userId,
+          },
         },
-      },
-      deps,
-    );
+        deps,
+      );
 
-    await deps.CommandBus.emit(command);
+      await deps.CommandBus.emit(command);
 
-    return respond({ id: articleId });
-  });
+      return respond({ id: articleId });
+    },
+  );

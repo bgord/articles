@@ -22,7 +22,17 @@ type EndpointContract = {
   params?: v.ObjectEntries;
   body?: v.ObjectEntries;
   revision?: Precondition<any, any>;
+  // Codes a client is expected to explain, any endpoint can be rejected with others
+  rejects?: ReadonlyArray<string>;
 };
+
+declare const undeclared: unique symbol;
+
+// A code outside of the contract, like a failed validation or a server error
+export type UndeclaredRejection = string & { readonly [undeclared]: true };
+
+type Rejection<Contract extends EndpointContract> =
+  (Contract["rejects"] extends ReadonlyArray<infer Code extends string> ? Code : never) | UndeclaredRejection;
 
 type Parsed<Fields> = Fields extends v.ObjectEntries
   ? v.InferOutput<v.ObjectSchema<Fields, undefined>>
@@ -101,11 +111,11 @@ type HonoInput<Contract extends EndpointContract> = (Contract["params"] extends 
     : BlankInput) &
   (Contract["revision"] extends Precondition<infer Header, any> ? { header: Header } : BlankInput);
 
-type HonoOutput<Output> =
+type HonoOutput<Contract extends EndpointContract, Output> =
   | ([Output] extends [void]
       ? TypedResponse<null, 200, "body">
       : TypedResponse<JSONParsed<Output>, 200, "json">)
-  | TypedResponse<{ message: string }, ClientErrorStatusCode | ServerErrorStatusCode, "json">;
+  | TypedResponse<{ message: Rejection<Contract> }, ClientErrorStatusCode | ServerErrorStatusCode, "json">;
 
 export class TypedEndpointHonoAdapter {
   static adapt<Contract extends EndpointContract, Output>(endpoint: Endpoint<Contract, Output>) {
@@ -113,7 +123,7 @@ export class TypedEndpointHonoAdapter {
       infra.Config,
       any,
       { in: HonoInput<Contract>; out: HonoInput<Contract> },
-      Promise<HonoOutput<Output>>
+      Promise<HonoOutput<Contract, Output>>
     >;
   }
 }

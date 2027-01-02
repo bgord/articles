@@ -8,11 +8,6 @@ import { Plus } from "../icons";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 
-const SourceAddRejections: Record<string, bg.TranslationsKeyType> = {
-  "source.url.is.unique": "source.add.error.duplicate",
-  "source.url.unresolvable": "source.add.error.unresolvable",
-};
-
 export function SourceAdd() {
   const t = bg.useTranslations();
   const navigate = sourcesRoute.useNavigate();
@@ -23,12 +18,10 @@ export function SourceAdd() {
   const input = useRef<HTMLInputElement>(null);
 
   const mutation = useApiMutation({
-    perform: async () => {
-      const response = await api.sources.add.$post({ json: { url: url.value ?? "" } });
-      if (response.ok) return response;
-
-      const { message } = await response.json();
-      throw new Error(message);
+    perform: () => api.sources.add.$post({ json: { url: url.value ?? "" } }),
+    rejections: {
+      "source.url.is.unique": "source.add.error.duplicate",
+      "source.url.unresolvable": "source.add.error.unresolvable",
     },
     onSuccess: async (response) => {
       const { id } = await response.json();
@@ -90,14 +83,7 @@ export function SourceAdd() {
             />
           </div>
 
-          {mutation.isError && (
-            <ui.DialogError>
-              {t(
-                (mutation.error instanceof Error && SourceAddRejections[mutation.error.message]) ||
-                  "source.add.error",
-              )}
-            </ui.DialogError>
-          )}
+          {mutation.isError && <ui.DialogError>{t(mutation.rejection ?? "source.add.error")}</ui.DialogError>}
 
           <ui.DialogFooter disabled={mutation.isLoading} onCancel={sourceAdd.disable}>
             <button

@@ -13,7 +13,7 @@ class ArticleHostNotBlacklistedFactory extends bg.Invariant<ArticleHostNotBlackl
     return !config.blacklist.some((host) => config.host === host || config.host.endsWith(`.${host}`));
   }
 
-  message = "article.host.not.blacklisted";
+  readonly message = "article.host.not.blacklisted";
   error = ArticleHostNotBlacklistedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

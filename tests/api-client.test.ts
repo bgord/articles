@@ -11,9 +11,11 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import { Articles } from "../web/api/articles.api";
-import { api } from "../web/api/client";
+import { api, type Rejection } from "../web/api/client";
 import { Sources } from "../web/api/sources.api";
 import * as mocks from "./mocks";
+
+type SourceAddRejection = Rejection<Awaited<ReturnType<typeof api.sources.add.$post>>>;
 
 describe("api client", async () => {
   const di = await bootstrap();
@@ -77,7 +79,7 @@ describe("api client", async () => {
     const { message } = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(message).toEqual("source.url.invalid");
+    expect<string>(message).toEqual("source.url.invalid");
   });
 
   test("article archive - server side", async () => {
@@ -200,6 +202,14 @@ describe("api client", async () => {
         // @ts-expect-error id is not a number
         if (response.ok) (await response.json()).id satisfies number;
       },
+      {
+        "source.url.is.unique": "",
+        "source.url.unresolvable": "",
+        // @ts-expect-error undeclared rejection
+        "source.url.uniqe": "",
+      } satisfies Record<SourceAddRejection, string>,
+      // @ts-expect-error missing rejection
+      { "source.url.is.unique": "" } satisfies Record<SourceAddRejection, string>,
       // @ts-expect-error plain Response carries no type
       HTTP.endpoint({}, async () => Response.json({ id: "" })),
       // @ts-expect-error field outside of the contract

@@ -10,17 +10,26 @@ type Dependencies = {
 };
 
 export const SourceAdd = (deps: Dependencies) =>
-  endpoint({ body: { url: Sources.VO.SourceUrlValue } }, async ({ body, identity }) => {
-    const userId = identity.authenticatedUserId();
-    const sourceId = v.parse(Sources.VO.SourceId, deps.IdProvider.generate());
+  endpoint(
+    {
+      body: { url: Sources.VO.SourceUrlValue },
+      rejects: [
+        Sources.Invariants.SourceUrlIsUnique.message,
+        Sources.Services.SourceUrlResolverError.Unresolvable,
+      ],
+    },
+    async ({ body, identity }) => {
+      const userId = identity.authenticatedUserId();
+      const sourceId = v.parse(Sources.VO.SourceId, deps.IdProvider.generate());
 
-    const command = bg.command(
-      Sources.Commands.SourceAddCommand,
-      { payload: { sourceId, url: body.url, userId } },
-      deps,
-    );
+      const command = bg.command(
+        Sources.Commands.SourceAddCommand,
+        { payload: { sourceId, url: body.url, userId } },
+        deps,
+      );
 
-    await deps.CommandBus.emit(command);
+      await deps.CommandBus.emit(command);
 
-    return respond({ id: sourceId });
-  });
+      return respond({ id: sourceId });
+    },
+  );
