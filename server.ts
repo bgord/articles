@@ -127,12 +127,18 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // =============================
 
   // Articles ====================
-  const articles = new Hono<infra.Config>();
   const OwnedArticleFacts = new Articles.Services.OwnedArticleFacts(Adapters.Articles);
   const ArticleAssessmentsReader = new Assessments.Services.ArticleAssessmentsReader(Adapters.Assessments);
   const SourceRareReader = new Sources.Services.SourceRareReader(Adapters.Sources);
 
-  articles.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  const articles = new Hono<infra.Config>()
+    .use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify)
+    .patch(
+      "/:articleId/read",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleRead(deps)),
+    );
+
   articles.query(
     "/unread",
     bg.EndpointHonoAdapter.adapt(
@@ -162,11 +168,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/:articleId/open",
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleOpen(deps)),
-  );
-  articles.patch(
-    "/:articleId/read",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleRead(deps)),
   );
   articles.patch(
     "/:articleId/dismiss",
@@ -217,13 +218,17 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistHostRemove(deps)),
   );
 
-  server.route("/articles", articles);
   // =============================
 
   // Sources =====================
-  const sources = new Hono<infra.Config>();
+  const sources = new Hono<infra.Config>()
+    .use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify)
+    .post(
+      "/add",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Sources.SourceAdd(deps)),
+    );
 
-  sources.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   sources.get("/", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceList(Adapters.Sources)));
   sources.query(
     "/:sourceId",
@@ -232,18 +237,14 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     ),
   );
   sources.get("/:sourceId/icon", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceIconGet(Adapters.Sources)));
-  sources.post(
-    "/add",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceAdd(deps)),
-  );
   sources.patch(
     "/:sourceId/remove",
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceRemove(deps)),
   );
 
-  server.route("/sources", sources);
+  // Hono accumulates route types only through chaining
+  const api = server.route("/articles", articles).route("/sources", sources);
   // =============================
 
   // Newspapers ==================
@@ -304,5 +305,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.onError(HTTP.ErrorHandler.handle(Adapters.System));
 
-  return server;
+  return api;
 }
+
+export type Api = ReturnType<typeof createServer>;

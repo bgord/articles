@@ -463,6 +463,7 @@ app/
 │   │   ├── article-title-blacklist-list.ts
 │   │   ├── article-title-blacklist-token-add.ts
 │   │   ├── article-title-blacklist-token-remove.ts
+│   ├── endpoint.ts
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   ├── newspaper-download.ts

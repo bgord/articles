@@ -2,9 +2,11 @@ import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
-import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import { ArticleMarkerEnum } from "../../app/services/article-cues";
+import type { SourceIdType } from "../../modules/sources/value-objects/source-id";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { ArticleCommentsOpen } from "./article-comments-open";
 import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
@@ -35,19 +37,14 @@ export function ArticleRowBody(
   const t = bg.useTranslations();
 
   const expanded = bg.useToggle({ name: `article-expanded-${article.id}` });
-  const [addedSourceId, setAddedSourceId] = useState<SourceAddResponse["id"] | null>(null);
+  const [addedSourceId, setAddedSourceId] = useState<SourceIdType | null>(null);
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
-  const sourceAdd = bg.useMutation({
-    perform: () =>
-      fetch("/api/sources/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ url: article.open.homepage }),
-      }),
+  const sourceAdd = useApiMutation({
+    perform: () => api.sources.add.$post({ json: { url: article.open.homepage } }),
     autoResetDelayMs: 5000,
     onSuccess: async (response) => {
-      const { id }: SourceAddResponse = await response.json();
+      const { id } = await response.json();
       sourceAddFailure.disable();
       setAddedSourceId(id);
     },

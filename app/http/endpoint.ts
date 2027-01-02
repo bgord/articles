@@ -1,0 +1,110 @@
+import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
+import type { Handler, TypedResponse } from "hono";
+import type { BlankInput } from "hono/types";
+import type { ClientErrorStatusCode, ServerErrorStatusCode } from "hono/utils/http-status";
+import type { JSONParsed } from "hono/utils/types";
+import * as v from "valibot";
+import type * as infra from "+infra";
+
+// Contract =====================
+type Precondition<Header, Revision> = {
+  // Phantom, the header a client has to send
+  readonly header?: Header;
+  read(context: bg.RequestContext): Revision;
+};
+
+export const WeakETag: Precondition<{ "if-match": string }, tools.Revision> = {
+  read: (context) => context.middleware.revision.fromWeakETag(),
+};
+
+type EndpointContract = {
+  params?: v.ObjectEntries;
+  body?: v.ObjectEntries;
+  revision?: Precondition<any, any>;
+};
+
+type Parsed<Fields> = Fields extends v.ObjectEntries
+  ? v.InferOutput<v.ObjectSchema<Fields, undefined>>
+  : unknown;
+
+type EndpointRequest<Contract extends EndpointContract> = {
+  readonly params: Parsed<Contract["params"]>;
+  readonly body: Parsed<Contract["body"]>;
+  readonly revision: Contract["revision"] extends Precondition<any, infer Revision> ? Revision : never;
+  readonly identity: bg.RequestContext["identity"];
+  readonly middleware: bg.RequestContext["middleware"];
+};
+// =============================
+
+// Response =====================
+declare const output: unique symbol;
+
+// A plain Response is not assignable, respond() is the only way to get one
+interface JsonResponse<Output> extends Response {
+  readonly [output]: Output;
+}
+
+export function respond<Output>(value: Output): JsonResponse<Output> {
+  return Response.json(value) as JsonResponse<Output>;
+}
+// =============================
+
+// Endpoint =====================
+declare const contract: unique symbol;
+
+interface Endpoint<Contract extends EndpointContract, Output> extends bg.EndpointPort {
+  readonly [contract]?: [Contract, Output];
+}
+
+// Parsing field by field keeps the error codes of value objects for missing fields
+function parse(fields: v.ObjectEntries, raw: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(fields).map(([name, schema]) => [name, v.parse(schema, raw[name])]),
+  );
+}
+
+export function endpoint<const Contract extends EndpointContract, Output>(
+  definition: Contract,
+  handle: (request: EndpointRequest<Contract>) => Promise<JsonResponse<Output>>,
+): Endpoint<Contract, Output> {
+  return async (context: bg.RequestContext) => {
+    const params = definition.params ? parse(definition.params, context.request.params()) : {};
+    const body = definition.body ? parse(definition.body, await context.request.json()) : {};
+    const revision = definition.revision?.read(context);
+
+    return handle({
+      params,
+      body,
+      revision,
+      identity: context.identity,
+      middleware: context.middleware,
+    } as EndpointRequest<Contract>);
+  };
+}
+// =============================
+
+// Hono =========================
+type HonoInput<Contract extends EndpointContract> = (Contract["params"] extends v.ObjectEntries
+  ? { param: { [Name in keyof Contract["params"]]: string } }
+  : BlankInput) &
+  (Contract["body"] extends v.ObjectEntries
+    ? { json: v.InferInput<v.ObjectSchema<Contract["body"], undefined>> }
+    : BlankInput) &
+  (Contract["revision"] extends Precondition<infer Header, any> ? { header: Header } : BlankInput);
+
+type HonoOutput<Output> =
+  | TypedResponse<JSONParsed<Output>, 200, "json">
+  | TypedResponse<{ message: string }, ClientErrorStatusCode | ServerErrorStatusCode, "json">;
+
+export class TypedEndpointHonoAdapter {
+  static adapt<Contract extends EndpointContract, Output>(endpoint: Endpoint<Contract, Output>) {
+    return bg.EndpointHonoAdapter.adapt(endpoint) as unknown as Handler<
+      infra.Config,
+      any,
+      { in: HonoInput<Contract>; out: HonoInput<Contract> },
+      Promise<HonoOutput<Output>>
+    >;
+  }
+}
+// =============================
