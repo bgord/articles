@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleHostBlacklistItem } from "../../modules/articles/queries/list-article-host-blacklist";
-import { api } from "../api/client";
+import { Articles } from "../api";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { X } from "../icons";
 import { profileRoute } from "../router";
@@ -12,7 +12,7 @@ export function ProfileHostBlacklistHostRemove(props: ArticleHostBlacklistItem &
   const { toggle: failure, rest: item } = bg.extractUseToggle(props);
 
   const mutation = useApiMutation({
-    perform: () => api.articles["host-blacklist"].remove.$post({ json: { host: item.host } }),
+    perform: () => Articles.removeHostBlacklistHost(item.host),
     onSuccess: bg.exec([
       failure.disable,
       () => router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true }),

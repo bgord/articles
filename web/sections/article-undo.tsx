@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useContext, useEffect } from "react";
-import { api } from "../api/client";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
@@ -25,11 +25,7 @@ export function ArticleUndo(props: ArticleUndoEntry) {
   const swipe = bg.useSwipeDismiss({ onDismiss: undo.clear });
 
   const mutation = useApiMutation({
-    perform: () =>
-      api.articles[":articleId"].restore.$patch({
-        param: { articleId: props.id },
-        header: bg.WeakETag.fromRevision(props.revision),
-      }),
+    perform: () => Articles.restore(props),
     onSuccess: async () => {
       if (cursor?.active) cursor.select(props.id);
       await reload();

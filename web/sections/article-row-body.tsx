@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleMarkerEnum } from "../../app/services/article-cues";
 import type { SourceIdType } from "../../modules/sources/value-objects/source-id";
-import { api } from "../api/client";
+import { Sources } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { ArticleCommentsOpen } from "./article-comments-open";
@@ -41,7 +41,7 @@ export function ArticleRowBody(
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
   const sourceAdd = useApiMutation({
-    perform: () => api.sources.add.$post({ json: { url: article.open.homepage } }),
+    perform: () => Sources.add(article.open.homepage),
     autoResetDelayMs: 5000,
     onSuccess: async (response) => {
       const { id } = await response.json();

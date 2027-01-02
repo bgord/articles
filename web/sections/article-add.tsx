@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
-import { api } from "../api/client";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { useInboxReload } from "../hooks/use-inbox-reload";
@@ -18,7 +18,7 @@ export function ArticleAdd() {
   const url = bg.useTextField(Form.url.field);
 
   const mutation = useApiMutation({
-    perform: () => api.articles.add.$post({ json: { url: url.value ?? "" } }),
+    perform: () => Articles.add(url.value ?? ""),
     rejections: {
       "article.url.is.unique.among.unread": "article.add.error.duplicate",
       "article.host.not.blacklisted": "article.add.error.host_blacklisted",

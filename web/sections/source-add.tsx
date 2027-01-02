@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useEffect, useRef } from "react";
 import { Form } from "../../app/services/source-add-form";
-import { api } from "../api/client";
+import { Sources } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { Plus } from "../icons";
@@ -18,7 +18,7 @@ export function SourceAdd() {
   const input = useRef<HTMLInputElement>(null);
 
   const mutation = useApiMutation({
-    perform: () => api.sources.add.$post({ json: { url: url.value ?? "" } }),
+    perform: () => Sources.add(url.value ?? ""),
     rejections: {
       "source.url.is.unique": "source.add.error.duplicate",
       "source.url.unresolvable": "source.add.error.unresolvable",

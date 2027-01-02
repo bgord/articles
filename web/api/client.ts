@@ -14,6 +14,8 @@ export const apiFor = (request: Request | null) =>
 
 export const api = apiFor(null);
 
+export type ApiResponse = ClientResponse<unknown>;
+
 type Payload<Result> =
   Extract<Result, { ok: true }> extends { json(): Promise<infer Output> } ? Output : never;
 
@@ -39,7 +41,7 @@ export class ApiError extends Error {
 }
 
 // A failure reaches the error component of a route instead of passing for an empty result
-export async function jsonOrThrow<Result extends ClientResponse<unknown>>(
+export async function jsonOrThrow<Result extends ApiResponse>(
   request: Promise<Result>,
 ): Promise<Payload<Result>> {
   const response = await request;
@@ -50,7 +52,7 @@ export async function jsonOrThrow<Result extends ClientResponse<unknown>>(
 }
 
 // Only for data a page can do without
-export async function jsonOr<Result extends ClientResponse<unknown>, Fallback>(
+export async function jsonOr<Result extends ApiResponse, Fallback>(
   request: Promise<Result>,
   fallback: Fallback,
 ): Promise<Payload<Result> | Fallback> {

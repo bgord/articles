@@ -1,5 +1,6 @@
+import * as bg from "@bgord/ui";
 import type { SourceGetHttpResponse } from "../../app/http/sources/source-get";
-import type { SourceListResponse } from "../../modules/sources/queries/list-sources";
+import type { SourceListItem, SourceListResponse } from "../../modules/sources/queries/list-sources";
 import type { SourceArticleCursorType } from "../../modules/sources/value-objects/source-article-cursor";
 import { ApiError, api, apiFor, jsonOrThrow } from "./client";
 
@@ -30,5 +31,16 @@ export class Sources {
     );
 
     return response.articles;
+  }
+
+  static async add(url: string) {
+    return api.sources.add.$post({ json: { url } });
+  }
+
+  static async remove(source: Pick<SourceListItem, "id" | "revision">) {
+    return api.sources[":sourceId"].remove.$patch({
+      param: { sourceId: source.id },
+      header: bg.WeakETag.fromRevision(source.revision),
+    });
   }
 }

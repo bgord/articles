@@ -1,6 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { ClientResponse } from "hono/client";
-import { ApiError, type Rejection } from "../api/client";
+import { ApiError, type ApiResponse, type Rejection } from "../api/client";
 
 type MutationOptions = Parameters<typeof bg.useMutation>[0];
 
@@ -12,7 +11,7 @@ type Options<Result> = Omit<MutationOptions, "perform" | "onSuccess"> & {
   rejections?: Record<Rejection<Result>, bg.TranslationsKeyType>;
 };
 
-export function useApiMutation<Result extends ClientResponse<unknown>>(options: Options<Result>) {
+export function useApiMutation<Result extends ApiResponse>(options: Options<Result>) {
   const { perform, onSuccess, rejections, ...rest } = options;
 
   const mutation = bg.useMutation({

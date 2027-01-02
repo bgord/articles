@@ -2,7 +2,7 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-title-blacklist-token-add-form";
-import { api } from "../api/client";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { Ban, Plus } from "../icons";
@@ -27,7 +27,7 @@ export function ProfileTitleBlacklist() {
   });
 
   const mutation = useApiMutation({
-    perform: () => api.articles["title-blacklist"].add.$post({ json: { token: field.value ?? "" } }),
+    perform: () => Articles.addTitleBlacklistToken(field.value ?? ""),
     onSuccess: async (_, context) => {
       await router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true });
       bg.Fields.clearAll([field]);

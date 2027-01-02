@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
-import { api } from "../api/client";
+import { Articles } from "../api";
 import * as ui from "../components";
 import { useApiMutation } from "../hooks/use-api-mutation";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
@@ -17,9 +17,7 @@ export function ArticleFavorite(props: ArticleArchiveEntry & bg.UseToggleReturnT
 
   const mutation = useApiMutation({
     perform: () =>
-      api.articles[":articleId"].favorite[article.favorite ? "remove" : "add"].$post({
-        param: { articleId: article.id },
-      }),
+      article.favorite ? Articles.removeFavorite(article.id) : Articles.addFavorite(article.id),
     onSuccess: async () => {
       failure.disable();
       await router.invalidate({ filter: (match) => match.routeId === archiveRoute.id, sync: true });
