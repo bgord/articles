@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { useInboxReload } from "../hooks/use-inbox-reload";
 import { CornerDownLeft, Plus } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -23,13 +25,9 @@ export function ArticleAdd() {
   const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
 
-  const mutation = bg.useMutation({
+  const mutation = useApiMutation({
     perform: async () => {
-      const response = await fetch("/api/articles/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ url: url.value }),
-      });
+      const response = await api.articles.add.$post({ json: { url: url.value ?? "" } });
       if (response.ok) return response;
 
       const { message } = await response.json();

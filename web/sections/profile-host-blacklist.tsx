@@ -2,7 +2,9 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-host-blacklist-host-add-form";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { Globe, Plus } from "../icons";
 import { profileRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -24,13 +26,8 @@ export function ProfileHostBlacklist() {
     },
   });
 
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/articles/host-blacklist/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ host: field.value }),
-      }),
+  const mutation = useApiMutation({
+    perform: () => api.articles["host-blacklist"].add.$post({ json: { host: field.value ?? "" } }),
     onSuccess: async (_, context) => {
       await router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true });
       bg.Fields.clearAll([field]);

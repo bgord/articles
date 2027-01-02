@@ -1,6 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useContext, useEffect } from "react";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { ArticleCursorContext } from "../hooks/use-article-cursor";
 import { type ArticleUndoEntry, ArticleUndoKind, useArticleUndo } from "../hooks/use-article-undo";
 import { useInboxReload } from "../hooks/use-inbox-reload";
@@ -22,12 +24,11 @@ export function ArticleUndo(props: ArticleUndoEntry) {
   const paused = bg.useToggle({ name: "article-undo-paused" });
   const swipe = bg.useSwipeDismiss({ onDismiss: undo.clear });
 
-  const mutation = bg.useMutation({
+  const mutation = useApiMutation({
     perform: () =>
-      fetch(`/api/articles/${props.id}/restore`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: bg.WeakETag.fromRevision(props.revision),
+      api.articles[":articleId"].restore.$patch({
+        param: { articleId: props.id },
+        header: bg.WeakETag.fromRevision(props.revision),
       }),
     onSuccess: async () => {
       if (cursor?.active) cursor.select(props.id);

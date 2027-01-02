@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Articles from "+articles";
+import { acknowledge, endpoint } from "../endpoint";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -8,21 +8,17 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleFavoriteRemoveCommandType>;
 };
 
-export const ArticleFavoriteRemove =
-  (deps: Dependencies): bg.EndpointPort =>
-  async (context) => {
-    const params = context.request.params();
-
-    const requesterId = context.identity.authenticatedUserId();
-    const articleId = v.parse(Articles.VO.ArticleId, params["articleId"]);
+export const ArticleFavoriteRemove = (deps: Dependencies) =>
+  endpoint({ params: { articleId: Articles.VO.ArticleId } }, async ({ params, identity }) => {
+    const requesterId = identity.authenticatedUserId();
 
     const command = bg.command(
       Articles.Commands.ArticleFavoriteRemoveCommand,
-      { payload: { articleId, requesterId } },
+      { payload: { articleId: params.articleId, requesterId } },
       deps,
     );
 
     await deps.CommandBus.emit(command);
 
-    return new Response();
-  };
+    return acknowledge();
+  });

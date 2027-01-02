@@ -40,13 +40,21 @@ type EndpointRequest<Contract extends EndpointContract> = {
 // Response =====================
 declare const output: unique symbol;
 
-// A plain Response is not assignable, respond() is the only way to get one
-interface JsonResponse<Output> extends Response {
+// A plain Response is not assignable, the functions below are the only way to get one
+interface EndpointResponse<Output> extends Response {
   readonly [output]: Output;
 }
 
-export function respond<Output>(value: Output): JsonResponse<Output> {
-  return Response.json(value) as JsonResponse<Output>;
+export function respond<Output>(value: Output): EndpointResponse<Output> {
+  return Response.json(value) as EndpointResponse<Output>;
+}
+
+export function acknowledge(): EndpointResponse<void> {
+  return new Response() as EndpointResponse<void>;
+}
+
+export function notFound(): EndpointResponse<never> {
+  return new Response(null, { status: 404 }) as EndpointResponse<never>;
 }
 // =============================
 
@@ -66,7 +74,7 @@ function parse(fields: v.ObjectEntries, raw: Record<string, unknown>) {
 
 export function endpoint<const Contract extends EndpointContract, Output>(
   definition: Contract,
-  handle: (request: EndpointRequest<Contract>) => Promise<JsonResponse<Output>>,
+  handle: (request: EndpointRequest<Contract>) => Promise<EndpointResponse<Output>>,
 ): Endpoint<Contract, Output> {
   return async (context: bg.RequestContext) => {
     const params = definition.params ? parse(definition.params, context.request.params()) : {};
@@ -94,7 +102,9 @@ type HonoInput<Contract extends EndpointContract> = (Contract["params"] extends 
   (Contract["revision"] extends Precondition<infer Header, any> ? { header: Header } : BlankInput);
 
 type HonoOutput<Output> =
-  | TypedResponse<JSONParsed<Output>, 200, "json">
+  | ([Output] extends [void]
+      ? TypedResponse<null, 200, "body">
+      : TypedResponse<JSONParsed<Output>, 200, "json">)
   | TypedResponse<{ message: string }, ClientErrorStatusCode | ServerErrorStatusCode, "json">;
 
 export class TypedEndpointHonoAdapter {

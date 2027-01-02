@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { Star } from "../icons";
 import { archiveRoute } from "../router";
@@ -13,11 +15,10 @@ export function ArticleFavorite(props: ArticleArchiveEntry & bg.UseToggleReturnT
   const { toggle: failure, rest: article } = bg.extractUseToggle(props);
   const shortcut = useArticleShortcut<HTMLButtonElement>(ShortcutDefinitions.FavoriteArticle, article.id);
 
-  const mutation = bg.useMutation({
+  const mutation = useApiMutation({
     perform: () =>
-      fetch(`/api/articles/${article.id}/favorite/${article.favorite ? "remove" : "add"}`, {
-        method: "POST",
-        credentials: "include",
+      api.articles[":articleId"].favorite[article.favorite ? "remove" : "add"].$post({
+        param: { articleId: article.id },
       }),
     onSuccess: async () => {
       failure.disable();

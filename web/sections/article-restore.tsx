@@ -1,7 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleArchiveEntry } from "../../app/http/articles/article-list-archive";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { useArticleShortcut } from "../hooks/use-article-cursor";
 import { ArchiveRestore } from "../icons";
 import { archiveRoute } from "../router";
@@ -13,12 +15,11 @@ export function ArticleRestore(props: ArticleArchiveEntry & bg.UseToggleReturnTy
   const { toggle: failure, rest: article } = bg.extractUseToggle(props);
   const shortcut = useArticleShortcut<HTMLButtonElement>(ShortcutDefinitions.RestoreArticle, article.id);
 
-  const mutation = bg.useMutation({
+  const mutation = useApiMutation({
     perform: () =>
-      fetch(`/api/articles/${article.id}/restore`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: bg.WeakETag.fromRevision(article.revision),
+      api.articles[":articleId"].restore.$patch({
+        param: { articleId: article.id },
+        header: bg.WeakETag.fromRevision(article.revision),
       }),
     onSuccess: async () => {
       failure.disable();

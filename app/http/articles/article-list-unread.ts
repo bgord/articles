@@ -7,6 +7,7 @@ import type * as Preferences from "+preferences";
 import type * as Sources from "+sources";
 import { ArticleCues, type ArticleCuesType } from "+app/services/article-cues";
 import type { ArticleListSource } from "+infra/adapters/articles/article-list-source.mapper";
+import { endpoint, respond } from "../endpoint";
 
 export type ArticleUnreadItem = Articles.Queries.ArticleUnreadListItem<ArticleListSource> & {
   cues: ArticleCuesType;
@@ -24,16 +25,12 @@ type Dependencies = {
   NewspaperDeliveryEmailOHQ: Preferences.OHQ.NewspaperDeliveryEmailOHQ;
 };
 
-export const ArticleListUnread =
-  (deps: Dependencies): bg.EndpointPort =>
-  async (context) => {
-    const body = await context.request.json();
-
-    const userId = context.identity.authenticatedUserId();
-    const cursor = v.parse(v.optional(Articles.VO.ArticleUnreadCursor), body["cursor"]);
+export const ArticleListUnread = (deps: Dependencies) =>
+  endpoint({ body: { cursor: v.optional(Articles.VO.ArticleUnreadCursor) } }, async ({ body, identity }) => {
+    const userId = identity.authenticatedUserId();
 
     const articles = await deps.ListUnreadArticlesQuery.execute(userId, {
-      cursor,
+      cursor: body.cursor,
       limit: Articles.VO.ArticleUnreadPageLimit,
     });
     const ids = articles.entries.map((article) => article.id);
@@ -54,10 +51,10 @@ export const ArticleListUnread =
 
     const email = await deps.NewspaperDeliveryEmailOHQ.get(userId);
 
-    return Response.json({
+    return respond<ArticleUnreadResponse>({
       data: { ...articles, entries },
       actions: {
         newspaperSend: bg.ActionState.of(Newspapers.Invariants.NewspaperDeliveryEmailIsSet.passes({ email })),
       },
     });
-  };
+  });

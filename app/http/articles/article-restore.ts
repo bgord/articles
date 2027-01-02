@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Articles from "+articles";
+import { acknowledge, endpoint, WeakETag } from "../endpoint";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -8,21 +8,20 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleRestoreCommandType>;
 };
 
-export const ArticleRestore =
-  (deps: Dependencies): bg.EndpointPort =>
-  async (context) => {
-    const params = context.request.params();
+export const ArticleRestore = (deps: Dependencies) =>
+  endpoint(
+    { params: { articleId: Articles.VO.ArticleId }, revision: WeakETag },
+    async ({ params, revision, identity }) => {
+      const requesterId = identity.authenticatedUserId();
 
-    const requesterId = context.identity.authenticatedUserId();
-    const articleId = v.parse(Articles.VO.ArticleId, params["articleId"]);
+      const command = bg.command(
+        Articles.Commands.ArticleRestoreCommand,
+        { revision, payload: { articleId: params.articleId, requesterId } },
+        deps,
+      );
 
-    const command = bg.command(
-      Articles.Commands.ArticleRestoreCommand,
-      { revision: context.middleware.revision.fromWeakETag(), payload: { articleId, requesterId } },
-      deps,
-    );
+      await deps.CommandBus.emit(command);
 
-    await deps.CommandBus.emit(command);
-
-    return new Response();
-  };
+      return acknowledge();
+    },
+  );

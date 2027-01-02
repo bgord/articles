@@ -1,6 +1,8 @@
 import * as bg from "@bgord/ui";
 import { NewspaperArticleCountMax } from "../../modules/newspapers/value-objects/newspaper-article-count";
+import { api } from "../api/client";
 import * as ui from "../components";
+import { useApiMutation } from "../hooks/use-api-mutation";
 import { useInboxReload } from "../hooks/use-inbox-reload";
 import { useNewspaper } from "../hooks/use-newspaper";
 import { Send, X } from "../icons";
@@ -16,13 +18,8 @@ export function NewspaperFooter() {
   const { articles } = inboxRoute.useLoaderData();
   const newspaper = useNewspaper();
 
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/newspapers/send", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ articleIds: newspaper.articleIds }),
-      }),
+  const mutation = useApiMutation({
+    perform: () => api.newspapers.send.$post({ json: { articleIds: newspaper.articleIds } }),
     onSuccess: async () => {
       await reload();
       newspaper.schedule();

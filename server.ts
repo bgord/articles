@@ -146,78 +146,76 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
           ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
         }),
       ),
+    )
+    .query(
+      "/unread",
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Articles.ArticleListUnread({
+          ...Adapters.Articles,
+          ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
+          SourceRareReaderOHQ: SourceRareReader,
+          NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
+        }),
+      ),
+    )
+    .post(
+      "/add",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleAdd(deps)),
+    )
+    .post(
+      "/:articleId/open",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleOpen(deps)),
+    )
+    .patch(
+      "/:articleId/dismiss",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleDismiss(deps)),
+    )
+    .patch(
+      "/:articleId/restore",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleRestore(deps)),
+    )
+    .post(
+      "/:articleId/favorite/add",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteAdd(deps)),
+    )
+    .post(
+      "/:articleId/favorite/remove",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteRemove(deps)),
+    )
+    .get(
+      "/title-blacklist",
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistList(Adapters.Articles)),
+    )
+    .post(
+      "/title-blacklist/add",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistTokenAdd(deps)),
+    )
+    .post(
+      "/title-blacklist/remove",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistTokenRemove(deps)),
+    )
+    .get(
+      "/host-blacklist",
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistList(Adapters.Articles)),
+    )
+    .post(
+      "/host-blacklist/add",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistHostAdd(deps)),
+    )
+    .post(
+      "/host-blacklist/remove",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistHostRemove(deps)),
     );
-
-  articles.query(
-    "/unread",
-    bg.EndpointHonoAdapter.adapt(
-      HTTP.Articles.ArticleListUnread({
-        ...Adapters.Articles,
-        ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
-        SourceRareReaderOHQ: SourceRareReader,
-        NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
-      }),
-    ),
-  );
-  articles.post(
-    "/add",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleAdd(deps)),
-  );
-  articles.post(
-    "/:articleId/open",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleOpen(deps)),
-  );
-  articles.patch(
-    "/:articleId/dismiss",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleDismiss(deps)),
-  );
-  articles.patch(
-    "/:articleId/restore",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleRestore(deps)),
-  );
-  articles.post(
-    "/:articleId/favorite/add",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteAdd(deps)),
-  );
-  articles.post(
-    "/:articleId/favorite/remove",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleFavoriteRemove(deps)),
-  );
-  articles.get(
-    "/title-blacklist",
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistList(Adapters.Articles)),
-  );
-  articles.post(
-    "/title-blacklist/add",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistTokenAdd(deps)),
-  );
-  articles.post(
-    "/title-blacklist/remove",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleTitleBlacklistTokenRemove(deps)),
-  );
-  articles.get(
-    "/host-blacklist",
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistList(Adapters.Articles)),
-  );
-  articles.post(
-    "/host-blacklist/add",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistHostAdd(deps)),
-  );
-  articles.post(
-    "/host-blacklist/remove",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Articles.ArticleHostBlacklistHostRemove(deps)),
-  );
-
   // =============================
 
   // Sources =====================
@@ -227,35 +225,35 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       "/add",
       Tools.ShieldCaptcha.handle(),
       HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Sources.SourceAdd(deps)),
+    )
+    .get("/", HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Sources.SourceList(Adapters.Sources)))
+    .query(
+      "/:sourceId",
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Sources.SourceGet({
+          ...Adapters.Sources,
+          ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
+        }),
+      ),
+    )
+    .patch(
+      "/:sourceId/remove",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Sources.SourceRemove(deps)),
     );
 
-  sources.get("/", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceList(Adapters.Sources)));
-  sources.query(
-    "/:sourceId",
-    bg.EndpointHonoAdapter.adapt(
-      HTTP.Sources.SourceGet({ ...Adapters.Sources, ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader }),
-    ),
-  );
   sources.get("/:sourceId/icon", bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceIconGet(Adapters.Sources)));
-  sources.patch(
-    "/:sourceId/remove",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Sources.SourceRemove(deps)),
-  );
-
-  // Hono accumulates route types only through chaining
-  const api = server.route("/articles", articles).route("/sources", sources);
   // =============================
 
   // Newspapers ==================
-  const newspapers = new Hono<infra.Config>();
+  const newspapers = new Hono<infra.Config>()
+    .use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify)
+    .post(
+      "/send",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperSend(deps)),
+    );
 
-  newspapers.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
-  newspapers.post(
-    "/send",
-    Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Newspapers.NewspaperSend(deps)),
-  );
   newspapers.get(
     "/file",
     bg.EndpointHonoAdapter.adapt(
@@ -267,24 +265,27 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       }),
     ),
   );
-
-  server.route("/newspapers", newspapers);
   // =============================
 
-  // Statistics ==================
-  server.get(
-    "/statistics",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsGet(Adapters.Statistics)),
-  );
-  server.post(
-    "/statistics/app-open",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    Tools.ShieldRateLimit.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsAppOpen(deps)),
-  );
+  // Statistics, composition ======
+  // Hono accumulates route types only through chaining
+  const api = server
+    .route("/articles", articles)
+    .route("/sources", sources)
+    .route("/newspapers", newspapers)
+    .get(
+      "/statistics",
+      Tools.Auth.ShieldAuth.attach,
+      Tools.Auth.ShieldAuth.verify,
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsGet(Adapters.Statistics)),
+    )
+    .post(
+      "/statistics/app-open",
+      Tools.Auth.ShieldAuth.attach,
+      Tools.Auth.ShieldAuth.verify,
+      Tools.ShieldRateLimit.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsAppOpen(deps)),
+    );
   // =============================
 
   // Auth ========================
