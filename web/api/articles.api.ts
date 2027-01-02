@@ -8,6 +8,7 @@ import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queri
 import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import type { ArticleUnreadCursorType } from "../../modules/articles/value-objects/article-unread-cursor";
+import { api, apiFor } from "./client";
 
 export class Articles {
   static async listUnread(request: Request | null): Promise<ArticleUnreadResponse> {
@@ -52,25 +53,19 @@ export class Articles {
     request: Request | null,
     filters: Pick<ArticleArchivePageConfig, "status" | "favorite" | "search" | "cursor">,
   ): Promise<ArticleArchiveListResponse> {
-    return bg.ApiClient.json<ArticleArchiveListResponse>(
-      "/api/articles/archive",
-      request,
-      { data: { entries: [], next: null }, count: 0 as tools.IntegerNonNegativeType },
-      { method: "QUERY", body: JSON.stringify(filters) },
-    );
+    const response = await apiFor(request).articles.archive.$query({ json: filters });
+
+    if (response.ok) return response.json();
+    return { data: { entries: [], next: null }, count: 0 as tools.IntegerNonNegativeType };
   }
 
   static async archivePage(
     filters: Pick<ArticleArchivePageConfig, "status" | "favorite" | "search" | "cursor">,
   ): Promise<ArticleArchiveListResponse["data"] | null> {
-    const response = await bg.ApiClient.json<ArticleArchiveListResponse | null>(
-      "/api/articles/archive",
-      null,
-      null,
-      { method: "QUERY", credentials: "include", body: JSON.stringify(filters) },
-    );
+    const response = await api.articles.archive.$query({ json: filters });
 
-    return response?.data ?? null;
+    if (!response.ok) return null;
+    return (await response.json()).data;
   }
 
   static async listTitleBlacklist(request: Request | null): Promise<ArticleTitleBlacklistResponse> {

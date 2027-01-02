@@ -1,10 +1,12 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import * as ui from "@bgord/ui";
 import { HTTP } from "+app";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
+import { Articles } from "../web/api/articles.api";
 import { api } from "../web/api/client";
 import * as mocks from "./mocks";
 
@@ -73,6 +75,48 @@ describe("api client", async () => {
     expect(message).toEqual("source.url.invalid");
   });
 
+  test("article archive - server side", async () => {
+    using getSession = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using browser = spyOn(globalThis, "fetch");
+    using spies = new DisposableStack();
+    const list = spies
+      .use(spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute"))
+      .mockResolvedValue(mocks.articleArchiveResponse);
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListArticleInterestsQuery, "execute"))
+      .mockResolvedValue(mocks.articleInterests);
+    spies
+      .use(spyOn(di.Adapters.Assessments.ListArticleClickbaitsQuery, "execute"))
+      .mockResolvedValue(mocks.articleClickbaits);
+    ui.ApiClient.useServer((request) => server.fetch(request, mocks.ip));
+
+    const page = new Request("http://localhost:3000/archive", { headers: { cookie: "session=abc" } });
+    const archive = await Articles.listArchive(page, { favorite: true, cursor: mocks.articleArchiveCursor });
+
+    expect<unknown>(archive).toEqual(mocks.articleArchiveInterestResponse);
+    expect(list).toHaveBeenCalledWith(mocks.userId, {
+      status: undefined,
+      favorite: true,
+      search: undefined,
+      cursor: mocks.articleArchiveCursor,
+      limit: tools.Int.positive(20),
+    });
+    expect(new Headers(getSession.mock.calls[0]?.[0]?.headers).get("cookie")).toEqual("session=abc");
+    expect(browser).not.toHaveBeenCalled();
+  });
+
+  test("article archive - rejection", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(null);
+    using spies = new DisposableStack();
+    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
+
+    expect<unknown>(await Articles.listArchive(null, {})).toEqual({
+      data: { entries: [], next: null },
+      count: 0,
+    });
+    expect(await Articles.archivePage({})).toEqual(null);
+  });
+
   // Never called, the typecheck is the assertion
   test("contract", () => {
     const violations = () => [
@@ -84,6 +128,13 @@ describe("api client", async () => {
       api.sources.add.$post(),
       // @ts-expect-error unknown body field
       api.sources.add.$post({ json: { uri: "" } }),
+      async () => {
+        const response = await api.articles.archive.$query({ json: {} });
+        // @ts-expect-error unknown entry field
+        if (response.ok) (await response.json()).data.entries[0]?.unknown satisfies string;
+      },
+      // @ts-expect-error unknown status
+      api.articles.archive.$query({ json: { status: "unread" } }),
       // @ts-expect-error missing param
       api.articles[":articleId"].read.$patch({ header: { "if-match": "" } }),
       // @ts-expect-error missing revision

@@ -137,6 +137,15 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       "/:articleId/read",
       Tools.ShieldCaptcha.handle(),
       HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Articles.ArticleRead(deps)),
+    )
+    .query(
+      "/archive",
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Articles.ArticleListArchive({
+          ...Adapters.Articles,
+          ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
+        }),
+      ),
     );
 
   articles.query(
@@ -147,15 +156,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
         ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
         SourceRareReaderOHQ: SourceRareReader,
         NewspaperDeliveryEmailOHQ: Adapters.Preferences.NewspaperDeliveryEmailOHQ,
-      }),
-    ),
-  );
-  articles.query(
-    "/archive",
-    bg.EndpointHonoAdapter.adapt(
-      HTTP.Articles.ArticleListArchive({
-        ...Adapters.Articles,
-        ArticleAssessmentsReaderOHQ: ArticleAssessmentsReader,
       }),
     ),
   );
