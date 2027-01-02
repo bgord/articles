@@ -68,7 +68,7 @@ describe("QUERY /api/sources/:sourceId", async () => {
 
     const response = await server.request(url, { method: "QUERY" }, mocks.ip);
 
-    expect(response.status).toEqual(404);
+    await testcases.assertErrorResponse(response, 404, "source.not.found");
   });
 
   test("happy path", async () => {

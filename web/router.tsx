@@ -4,7 +4,7 @@ import { createRootRouteWithContext, createRoute, notFound, Router, redirect } f
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import type { ArticleArchivePageConfig } from "../modules/articles/queries/list-archived-articles";
-import { Articles, I18N, Preferences, Session, Sources, Statistics } from "./api";
+import { ApiError, api, I18N, Session } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
@@ -46,7 +46,12 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
     const [session, i18n] = await Promise.all([
       Session.get(context.request),
       I18N.get(context.request),
-      context.request && Statistics.appOpen(context.request),
+      // A lost app open must not take the page down
+      context.request &&
+        api
+          .from(context.request)
+          .post("/statistics/app-open")
+          .catch(() => null),
     ]);
     const timeZone = bg.TimeZone.get(context.request);
 
@@ -62,7 +67,7 @@ export const inboxRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
   component: InboxPage,
-  loader: async ({ context }) => ({ articles: await Articles.listUnread(context.request) }),
+  loader: async ({ context }) => ({ articles: await api.from(context.request).query("/articles/unread") }),
   head: () => ({ meta: [{ title: "Inbox - Articles" }] }),
 });
 
@@ -77,9 +82,11 @@ export const archiveRoute = createRoute({
     search: ArticleArchiveFiltersForm.Form.query.search(search.query?.trim()),
   }),
   loader: async ({ context, deps }) => {
+    const server = api.from(context.request);
     const [articles, statistics] = await Promise.all([
-      Articles.listArchive(context.request, deps),
-      Statistics.get(context.request),
+      server.query("/articles/archive", { body: deps }),
+      // The archive can do without the statistics
+      server.get("/statistics").catch(() => null),
     ]);
 
     return { articles, statistics, filters: deps };
@@ -92,11 +99,12 @@ export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: ProfilePage,
   loader: async ({ context }) => {
+    const server = api.from(context.request);
     const [{ weeklySummary }, { newspaperDeliveryEmail }, titleBlacklist, hostBlacklist] = await Promise.all([
-      Preferences.getWeeklySummary(context.request),
-      Preferences.getNewspaperDeliveryEmail(context.request),
-      Articles.listTitleBlacklist(context.request),
-      Articles.listHostBlacklist(context.request),
+      server.get("/preferences/weekly-summary/get"),
+      server.get("/preferences/newspaper-delivery-email/get"),
+      server.get("/articles/title-blacklist"),
+      server.get("/articles/host-blacklist"),
     ]);
 
     return {
@@ -114,7 +122,7 @@ export const sourcesRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: SourcesPage,
   validateSearch: SourceListFiltersForm.Form.validate,
-  loader: async ({ context }) => ({ sources: await Sources.list(context.request) }),
+  loader: async ({ context }) => ({ sources: await api.from(context.request).get("/sources") }),
   head: () => ({ meta: [{ title: "Sources - Articles" }] }),
 });
 
@@ -124,11 +132,15 @@ export const sourceRoute = createRoute({
   component: SourcePage,
   notFoundComponent: SourceNotFound,
   loader: async ({ context, params }) => {
-    const source = await Sources.get(context.request, params);
-
-    if (!source) throw notFound();
-
-    return { source };
+    try {
+      return {
+        source: await api.from(context.request).query("/sources/:sourceId", { params }),
+      };
+    } catch (error) {
+      // A malformed id is rejected with 400, no source can have it
+      if (error instanceof ApiError && [400, 404].includes(error.status)) throw notFound();
+      throw error;
+    }
   },
   head: ({ loaderData }) => ({
     meta: [

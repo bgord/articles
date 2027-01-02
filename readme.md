@@ -463,10 +463,15 @@ app/
 │   │   ├── article-title-blacklist-list.ts
 │   │   ├── article-title-blacklist-token-add.ts
 │   │   ├── article-title-blacklist-token-remove.ts
+│   ├── endpoint.ts
 │   ├── error-handler.ts
 │   ├── newspapers
 │   │   ├── newspaper-download.ts
 │   │   └── newspaper-send.ts
+│   ├── preferences
+│   │   ├── preference-get.ts
+│   │   ├── preference-update.ts
+│   │   └── user-language-update.ts
 │   ├── sources
 │   │   ├── source-add.ts
 │   │   ├── source-get.ts

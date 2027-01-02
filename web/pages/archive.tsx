@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { Articles } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
 import { useHistoryEntry } from "../hooks/use-history-entry";
 import { archiveRoute } from "../router";
@@ -15,7 +15,7 @@ export function Archive() {
   const list = bg.useLoadMore({
     key: filters,
     first: articles.data,
-    load: (cursor) => Articles.archivePage({ ...filters, cursor }),
+    load: async (cursor) => (await api.query("/articles/archive", { body: { ...filters, cursor } })).data,
     memory: entry,
   });
 

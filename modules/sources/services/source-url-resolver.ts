@@ -2,7 +2,7 @@ import type * as Ports from "+sources/ports";
 import type * as VO from "+sources/value-objects";
 import { SourceUrlCandidates } from "./source-url-candidates";
 
-export const SourceUrlResolverError = { Unresolvable: "source.url.unresolvable" };
+export const SourceUrlResolverError = { Unresolvable: "source.url.unresolvable" } as const;
 
 type Dependencies = {
   FeedReader: Ports.FeedReaderPort;

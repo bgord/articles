@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Articles from "+articles";
+import { acknowledge, endpoint } from "../endpoint";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -8,23 +8,20 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Articles.Commands.ArticleOpenCommandType>;
 };
 
-export const ArticleOpen =
-  (deps: Dependencies): bg.EndpointPort =>
-  async (context) => {
-    const params = context.request.params();
-    const body = await context.request.json();
+export const ArticleOpen = (deps: Dependencies) =>
+  endpoint(
+    { params: { articleId: Articles.VO.ArticleId }, body: { target: Articles.VO.ArticleOpenTarget } },
+    async ({ params, body, identity }) => {
+      const requesterId = identity.authenticatedUserId();
 
-    const requesterId = context.identity.authenticatedUserId();
-    const articleId = v.parse(Articles.VO.ArticleId, params["articleId"]);
-    const target = v.parse(Articles.VO.ArticleOpenTarget, body["target"]);
+      const command = bg.command(
+        Articles.Commands.ArticleOpenCommand,
+        { payload: { articleId: params.articleId, target: body.target, requesterId } },
+        deps,
+      );
 
-    const command = bg.command(
-      Articles.Commands.ArticleOpenCommand,
-      { payload: { articleId, target, requesterId } },
-      deps,
-    );
+      await deps.CommandBus.emit(command);
 
-    await deps.CommandBus.emit(command);
-
-    return new Response();
-  };
+      return acknowledge();
+    },
+  );

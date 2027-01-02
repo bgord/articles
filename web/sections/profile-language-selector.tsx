@@ -2,7 +2,9 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useRef } from "react";
 import { SupportedLanguages } from "../../modules/supported-languages";
+import { api } from "../api";
 import * as ui from "../components";
+import { useApiCall } from "../hooks/use-api-call";
 import { Languages } from "../icons";
 import { rootRoute } from "../router";
 
@@ -14,12 +16,10 @@ export function ProfileLanguageSelector() {
   const select = useRef<HTMLSelectElement>(null);
   const field = bg.useTextField({ name: "language", defaultValue: language });
 
-  const mutation = bg.useMutation({
+  const mutation = useApiCall({
     perform: () =>
-      fetch("/api/preferences/user-language/update", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ language: select.current?.value }),
+      api.post("/preferences/user-language/update", {
+        body: { language: select.current?.value ?? language },
       }),
     onSuccess: async () => {
       if (select.current) bg.Cookies.set("language", select.current.value);

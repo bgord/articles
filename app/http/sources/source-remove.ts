@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Sources from "+sources";
+import { acknowledge, endpoint, WeakETag } from "../endpoint";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -8,21 +8,20 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Sources.Commands.SourceRemoveCommandType>;
 };
 
-export const SourceRemove =
-  (deps: Dependencies): bg.EndpointPort =>
-  async (context) => {
-    const params = context.request.params();
+export const SourceRemove = (deps: Dependencies) =>
+  endpoint(
+    { params: { sourceId: Sources.VO.SourceId }, revision: WeakETag },
+    async ({ params, revision, identity }) => {
+      const requesterId = identity.authenticatedUserId();
 
-    const requesterId = context.identity.authenticatedUserId();
-    const sourceId = v.parse(Sources.VO.SourceId, params["sourceId"]);
+      const command = bg.command(
+        Sources.Commands.SourceRemoveCommand,
+        { revision, payload: { sourceId: params.sourceId, requesterId } },
+        deps,
+      );
 
-    const command = bg.command(
-      Sources.Commands.SourceRemoveCommand,
-      { revision: context.middleware.revision.fromWeakETag(), payload: { sourceId, requesterId } },
-      deps,
-    );
+      await deps.CommandBus.emit(command);
 
-    await deps.CommandBus.emit(command);
-
-    return new Response();
-  };
+      return acknowledge();
+    },
+  );

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import { Sources } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
 import { useHistoryEntry } from "../hooks/use-history-entry";
 import { sourceRoute } from "../router";
@@ -13,7 +13,14 @@ export function SourceArticles() {
   const list = bg.useLoadMore({
     key: source.data.id,
     first: source.articles,
-    load: (cursor) => Sources.articlesPage(source.data.id, cursor),
+    load: async (cursor) => {
+      const page = await api.query("/sources/:sourceId", {
+        params: { sourceId: source.data.id },
+        body: { cursor },
+      });
+
+      return page.articles;
+    },
     memory: entry,
   });
 

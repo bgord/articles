@@ -1,16 +1,12 @@
 import * as bg from "@bgord/ui";
 import { useEffect, useRef } from "react";
-import type { SourceAddResponse } from "../../app/http/sources/source-add";
 import { Form } from "../../app/services/source-add-form";
+import { api } from "../api";
 import * as ui from "../components";
+import { useApiCall } from "../hooks/use-api-call";
 import { Plus } from "../icons";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
-
-const SourceAddRejections: Record<string, bg.TranslationsKeyType> = {
-  "source.url.is.unique": "source.add.error.duplicate",
-  "source.url.unresolvable": "source.add.error.unresolvable",
-};
 
 export function SourceAdd() {
   const t = bg.useTranslations();
@@ -21,20 +17,13 @@ export function SourceAdd() {
   const url = bg.useTextField(Form.url.field);
   const input = useRef<HTMLInputElement>(null);
 
-  const mutation = bg.useMutation({
-    perform: async () => {
-      const response = await fetch("/api/sources/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ url: url.value }),
-      });
-      if (response.ok) return response;
-
-      const { message } = await response.json();
-      throw new Error(message);
+  const mutation = useApiCall({
+    perform: () => api.post("/sources/add", { body: { url: url.value ?? "" } }),
+    rejections: {
+      "source.url.is.unique": "source.add.error.duplicate",
+      "source.url.unresolvable": "source.add.error.unresolvable",
     },
-    onSuccess: async (response) => {
-      const { id }: SourceAddResponse = await response.json();
+    onSuccess: async ({ id }) => {
       await navigate({ to: "/sources/$sourceId", params: { sourceId: id } });
     },
   });
@@ -93,14 +82,7 @@ export function SourceAdd() {
             />
           </div>
 
-          {mutation.isError && (
-            <ui.DialogError>
-              {t(
-                (mutation.error instanceof Error && SourceAddRejections[mutation.error.message]) ||
-                  "source.add.error",
-              )}
-            </ui.DialogError>
-          )}
+          {mutation.isError && <ui.DialogError>{t(mutation.rejection ?? "source.add.error")}</ui.DialogError>}
 
           <ui.DialogFooter disabled={mutation.isLoading} onCancel={sourceAdd.disable}>
             <button

@@ -10,7 +10,7 @@ class ArticleUrlIsUniqueAmongUnreadFactory extends bg.Invariant<ArticleUrlIsUniq
     return config.count === 0;
   }
 
-  message = "article.url.is.unique.among.unread";
+  readonly message = "article.url.is.unique.among.unread";
   error = ArticleUrlIsUniqueAmongUnreadError;
   kind = bg.InvariantFailureKind.forbidden;
 }

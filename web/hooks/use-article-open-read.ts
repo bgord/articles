@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
-import { Articles } from "../api";
+import { recordArticleOpen } from "../services/article-open";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { useArticleCursorActive } from "./use-article-cursor";
 
@@ -16,7 +16,7 @@ export function useArticleOpenRead(
     if (!url) return;
 
     window.open(url, "_blank", "noopener,noreferrer");
-    void Articles.open(article.id, target);
+    recordArticleOpen(article.id, target);
     void read.mutate();
   };
 

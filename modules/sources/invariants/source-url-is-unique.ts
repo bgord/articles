@@ -10,7 +10,7 @@ class SourceUrlIsUniqueFactory extends bg.Invariant<SourceUrlIsUniqueConfigType>
     return config.count === 0;
   }
 
-  message = "source.url.is.unique";
+  readonly message = "source.url.is.unique";
   error = SourceUrlIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;
 }

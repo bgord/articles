@@ -13,7 +13,7 @@ class ArticleTitleNotBlacklistedFactory extends bg.Invariant<ArticleTitleNotBlac
     return !config.tokens.some((token) => config.blacklist.includes(token));
   }
 
-  message = "article.title.not.blacklisted";
+  readonly message = "article.title.not.blacklisted";
   error = ArticleTitleNotBlacklistedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

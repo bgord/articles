@@ -1,18 +1,12 @@
 import * as bg from "@bgord/ui";
 import { useRef } from "react";
 import { Form } from "../../app/services/article-add-form";
+import { api } from "../api";
 import * as ui from "../components";
+import { useApiCall } from "../hooks/use-api-call";
 import { useInboxReload } from "../hooks/use-inbox-reload";
 import { CornerDownLeft, Plus } from "../icons";
 import * as ShortcutDefinitions from "../services/shortcuts";
-
-const ArticleAddRejections: Record<string, bg.TranslationsKeyType> = {
-  "article.url.is.unique.among.unread": "article.add.error.duplicate",
-  "article.host.not.blacklisted": "article.add.error.host_blacklisted",
-  "article.not.found": "article.add.error.not_found",
-  "article.not.html": "article.add.error.not_html",
-  "article.title.not.blacklisted": "article.add.error.title_blacklisted",
-};
 
 const action = { "data-br": "sm", "data-px": "0", ...bg.Rhythm(28).times(1).style.square } as const;
 
@@ -23,17 +17,14 @@ export function ArticleAdd() {
   const input = useRef<HTMLInputElement>(null);
   const url = bg.useTextField(Form.url.field);
 
-  const mutation = bg.useMutation({
-    perform: async () => {
-      const response = await fetch("/api/articles/add", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ url: url.value }),
-      });
-      if (response.ok) return response;
-
-      const { message } = await response.json();
-      throw new Error(message);
+  const mutation = useApiCall({
+    perform: () => api.post("/articles/add", { body: { url: url.value ?? "" } }),
+    rejections: {
+      "article.url.is.unique.among.unread": "article.add.error.duplicate",
+      "article.host.not.blacklisted": "article.add.error.host_blacklisted",
+      "article.not.found": "article.add.error.not_found",
+      "article.not.html": "article.add.error.not_html",
+      "article.title.not.blacklisted": "article.add.error.title_blacklisted",
     },
     onSuccess: async (_, context) => {
       url.clear();
@@ -114,10 +105,7 @@ export function ArticleAdd() {
 
       {mutation.isError && (
         <output aria-live="assertive" data-tone="danger">
-          {t(
-            (mutation.error instanceof Error && ArticleAddRejections[mutation.error.message]) ||
-              "article.add.error",
-          )}
+          {t(mutation.rejection ?? "article.add.error")}
         </output>
       )}
     </form>

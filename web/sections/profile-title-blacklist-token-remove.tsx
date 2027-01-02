@@ -1,6 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ArticleTitleBlacklistItem } from "../../modules/articles/queries/list-article-title-blacklist";
+import { api } from "../api";
+import { useApiCall } from "../hooks/use-api-call";
 import { X } from "../icons";
 import { profileRoute } from "../router";
 
@@ -9,13 +11,8 @@ export function ProfileTitleBlacklistTokenRemove(props: ArticleTitleBlacklistIte
   const router = useRouter();
   const { toggle: failure, rest: item } = bg.extractUseToggle(props);
 
-  const mutation = bg.useMutation({
-    perform: () =>
-      fetch("/api/articles/title-blacklist/remove", {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify({ token: item.token }),
-      }),
+  const mutation = useApiCall({
+    perform: () => api.post("/articles/title-blacklist/remove", { body: { token: item.token } }),
     onSuccess: bg.exec([
       failure.disable,
       () => router.invalidate({ filter: (match) => match.routeId === profileRoute.id, sync: true }),

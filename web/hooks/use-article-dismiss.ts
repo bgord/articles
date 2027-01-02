@@ -1,6 +1,6 @@
-import * as bg from "@bgord/ui";
-import type { ArticleDismissResponse } from "../../app/http/articles/article-dismiss";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
+import { api } from "../api";
+import { useApiCall } from "./use-api-call";
 import { ArticleUndoKind, useArticleUndo } from "./use-article-undo";
 import { useInboxReload } from "./use-inbox-reload";
 
@@ -8,15 +8,13 @@ export function useArticleDismiss(article: ArticleUnreadItem) {
   const reload = useInboxReload();
   const undo = useArticleUndo();
 
-  return bg.useMutation({
+  return useApiCall({
     perform: () =>
-      fetch(`/api/articles/${article.id}/dismiss`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: bg.WeakETag.fromRevision(article.revision),
+      api.patch("/articles/:articleId/dismiss", {
+        params: { articleId: article.id },
+        revision: article.revision,
       }),
-    onSuccess: async (response) => {
-      const { revision }: ArticleDismissResponse = await response.json();
+    onSuccess: async ({ revision }) => {
       undo.set({
         id: article.id,
         revision,
