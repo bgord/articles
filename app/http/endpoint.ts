@@ -53,8 +53,8 @@ export function acknowledge(): EndpointResponse<void> {
   return new Response() as EndpointResponse<void>;
 }
 
-export function notFound(): EndpointResponse<never> {
-  return new Response(null, { status: 404 }) as EndpointResponse<never>;
+export function notFound(message: string): EndpointResponse<never> {
+  return Response.json({ message }, { status: 404 }) as EndpointResponse<never>;
 }
 // =============================
 

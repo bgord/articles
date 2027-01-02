@@ -267,25 +267,24 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   // =============================
 
-  // Statistics, composition ======
+  // Statistics ==================
+  const statistics = new Hono<infra.Config>()
+    .use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify)
+    .get("/", HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsGet(Adapters.Statistics)))
+    .post(
+      "/app-open",
+      Tools.ShieldRateLimit.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsAppOpen(deps)),
+    );
+  // =============================
+
+  // API =========================
   // Hono accumulates route types only through chaining
   const api = server
     .route("/articles", articles)
     .route("/sources", sources)
     .route("/newspapers", newspapers)
-    .get(
-      "/statistics",
-      Tools.Auth.ShieldAuth.attach,
-      Tools.Auth.ShieldAuth.verify,
-      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsGet(Adapters.Statistics)),
-    )
-    .post(
-      "/statistics/app-open",
-      Tools.Auth.ShieldAuth.attach,
-      Tools.Auth.ShieldAuth.verify,
-      Tools.ShieldRateLimit.handle(),
-      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Statistics.StatisticsAppOpen(deps)),
-    );
+    .route("/statistics", statistics);
   // =============================
 
   // Auth ========================

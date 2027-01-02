@@ -31,7 +31,7 @@ export const SourceGet = (deps: Dependencies) =>
         limit: Sources.VO.SourceArticlePageLimit,
       });
 
-      if (!source) return notFound();
+      if (!source) return notFound("source.not.found");
 
       const articleIds = source.articles.entries.map((article) => article.id);
       const assessments = await deps.ArticleAssessmentsReaderOHQ.read(userId, articleIds);
