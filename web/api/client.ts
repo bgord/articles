@@ -3,6 +3,7 @@ import { redirect } from "@tanstack/react-router";
 import { type ClientResponse, hc } from "hono/client";
 import type { UndeclaredRejection } from "../../app/http/endpoint";
 import type { Api } from "../../server";
+import { ApiError } from "./api-client";
 
 // During SSR the incoming request is forwarded in-process, in the browser there is none
 export const apiFor = (request: Request | null) =>
@@ -24,21 +25,6 @@ export type Rejection<Result> =
   Extract<Result, { ok: false }> extends { json(): Promise<{ message: infer Code extends string }> }
     ? Exclude<Code, UndeclaredRejection>
     : never;
-
-export class ApiError extends Error {
-  private constructor(
-    readonly status: number,
-    readonly code: string | null,
-  ) {
-    super(`api.error.${status}`);
-  }
-
-  static async from(response: Pick<Response, "status" | "json">): Promise<ApiError> {
-    const body = await response.json().catch(() => null);
-
-    return new ApiError(response.status, body?.message ?? null);
-  }
-}
 
 // A failure reaches the error component of a route instead of passing for an empty result
 export async function jsonOrThrow<Result extends ApiResponse>(

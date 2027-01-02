@@ -4,9 +4,9 @@ import { useState } from "react";
 import type { ArticleUnreadItem } from "../../app/http/articles/article-list-unread";
 import { ArticleMarkerEnum } from "../../app/services/article-cues";
 import type { SourceIdType } from "../../modules/sources/value-objects/source-id";
-import { Sources } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { ArticleCommentsOpen } from "./article-comments-open";
 import { ArticleDescription } from "./article-description";
 import { ArticleHomepage } from "./article-homepage";
@@ -40,11 +40,10 @@ export function ArticleRowBody(
   const [addedSourceId, setAddedSourceId] = useState<SourceIdType | null>(null);
   const sourceAddFailure = bg.useToggle({ name: `article-source-add-failure-${article.id}` });
 
-  const sourceAdd = useApiMutation({
-    perform: () => Sources.add(article.open.homepage),
+  const sourceAdd = useApiCall({
+    perform: () => api.post("/sources/add", { body: { url: article.open.homepage } }),
     autoResetDelayMs: 5000,
-    onSuccess: async (response) => {
-      const { id } = await response.json();
+    onSuccess: ({ id }) => {
       sourceAddFailure.disable();
       setAddedSourceId(id);
     },

@@ -4,7 +4,7 @@ import { createRootRouteWithContext, createRoute, notFound, Router, redirect } f
 import * as ArticleArchiveFiltersForm from "../app/services/article-archive-filters-form";
 import * as SourceListFiltersForm from "../app/services/source-list-filters-form";
 import type { ArticleArchivePageConfig } from "../modules/articles/queries/list-archived-articles";
-import { Articles, I18N, Preferences, Session, Sources, Statistics } from "./api";
+import { ApiError, api, Articles, I18N, Preferences, Session, Statistics } from "./api";
 import { NotFound } from "./not-found";
 import { Archive as ArchivePage } from "./pages/archive";
 import { Inbox as InboxPage } from "./pages/inbox";
@@ -114,7 +114,7 @@ export const sourcesRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: SourcesPage,
   validateSearch: SourceListFiltersForm.Form.validate,
-  loader: async ({ context }) => ({ sources: await Sources.list(context.request) }),
+  loader: async ({ context }) => ({ sources: await api.from(context.request).get("/sources") }),
   head: () => ({ meta: [{ title: "Sources - Articles" }] }),
 });
 
@@ -124,11 +124,15 @@ export const sourceRoute = createRoute({
   component: SourcePage,
   notFoundComponent: SourceNotFound,
   loader: async ({ context, params }) => {
-    const source = await Sources.get(context.request, params);
-
-    if (!source) throw notFound();
-
-    return { source };
+    try {
+      return {
+        source: await api.from(context.request).query("/sources/:sourceId", { params, body: {} }),
+      };
+    } catch (error) {
+      // A malformed id is rejected with 400, no source can have it
+      if (error instanceof ApiError && [400, 404].includes(error.status)) throw notFound();
+      throw error;
+    }
   },
   head: ({ loaderData }) => ({
     meta: [

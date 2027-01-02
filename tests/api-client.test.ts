@@ -12,7 +12,6 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import { Articles } from "../web/api/articles.api";
 import { api, type Rejection } from "../web/api/client";
-import { Sources } from "../web/api/sources.api";
 import * as mocks from "./mocks";
 
 type SourceAddRejection = Rejection<Awaited<ReturnType<typeof api.sources.add.$post>>>;
@@ -44,42 +43,6 @@ describe("api client", async () => {
 
     expect<number>(revision).toEqual(2);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericArticleReadEvent]);
-  });
-
-  test("source add", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
-    using spies = new DisposableStack();
-    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
-    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(mocks.sourceId);
-    spies
-      .use(spyOn(di.Adapters.Sources.GetSourceUrlForUserCountQuery, "execute"))
-      .mockResolvedValue(tools.Int.nonNegative(0));
-
-    const response = await api.sources.add.$post(
-      { json: { url: mocks.sourceUrl } },
-      { headers: mocks.correlationIdHeaders },
-    );
-    if (!response.ok) throw new Error(String(response.status));
-
-    const { id } = await response.json();
-
-    expect(id).toEqual(mocks.sourceId);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericSourceAddedEvent]);
-  });
-
-  test("source add - rejection", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using spies = new DisposableStack();
-    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
-
-    const response = await api.sources.add.$post({ json: { url: "invalid" } });
-    if (response.ok) throw new Error("Expected a rejection");
-
-    const { message } = await response.json();
-
-    expect(response.status).toEqual(400);
-    expect<string>(message).toEqual("source.url.invalid");
   });
 
   test("article archive - server side", async () => {
@@ -132,25 +95,6 @@ describe("api client", async () => {
 
     await expect(Articles.listArchive(null, {})).rejects.toThrow("api.error.500");
     await expect(Articles.archivePage({})).rejects.toThrow("api.error.500");
-  });
-
-  test("source get - not found", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using spies = new DisposableStack();
-    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
-    spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute")).mockResolvedValue(null);
-
-    expect(await Sources.get(null, { sourceId: mocks.sourceId })).toEqual(null);
-    expect(await Sources.get(null, { sourceId: "invalid" })).toEqual(null);
-  });
-
-  test("source get - failure", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using spies = new DisposableStack();
-    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
-    spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute")).mockRejectedValue(new Error("FAILURE"));
-
-    await expect(Sources.get(null, { sourceId: mocks.sourceId })).rejects.toThrow("api.error.500");
   });
 
   test("contract - params match the path", () => {

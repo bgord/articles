@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { SourceListItem } from "../../modules/sources/queries/list-sources";
-import { Sources } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { Trash2 } from "../icons";
 import { sourcesRoute } from "../router";
 
@@ -56,8 +56,9 @@ function SourceRemoveDialog(props: SourceRemoveProps & bg.UseToggleReturnType) {
 
   const { toggle: sourceRemove, rest: source } = bg.extractUseToggle(props);
 
-  const mutation = useApiMutation({
-    perform: () => Sources.remove(source),
+  const mutation = useApiCall({
+    perform: () =>
+      api.patch("/sources/:sourceId/remove", { params: { sourceId: source.id }, revision: source.revision }),
     onSuccess: async () => {
       sourceRemove.disable();
       await source.onRemoved?.();

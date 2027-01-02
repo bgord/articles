@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
-import { ApiError, type ApiResponse, type Rejection } from "../api/client";
+import { ApiError } from "../api/api-client";
+import type { ApiResponse, Rejection } from "../api/client";
 
 type MutationOptions = Parameters<typeof bg.useMutation>[0];
 

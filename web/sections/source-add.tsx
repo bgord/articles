@@ -1,9 +1,9 @@
 import * as bg from "@bgord/ui";
 import { useEffect, useRef } from "react";
 import { Form } from "../../app/services/source-add-form";
-import { Sources } from "../api";
+import { api } from "../api";
 import * as ui from "../components";
-import { useApiMutation } from "../hooks/use-api-mutation";
+import { useApiCall } from "../hooks/use-api-call";
 import { Plus } from "../icons";
 import { sourcesRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
@@ -17,14 +17,13 @@ export function SourceAdd() {
   const url = bg.useTextField(Form.url.field);
   const input = useRef<HTMLInputElement>(null);
 
-  const mutation = useApiMutation({
-    perform: () => Sources.add(url.value ?? ""),
+  const mutation = useApiCall({
+    perform: () => api.post("/sources/add", { body: { url: url.value ?? "" } }),
     rejections: {
       "source.url.is.unique": "source.add.error.duplicate",
       "source.url.unresolvable": "source.add.error.unresolvable",
     },
-    onSuccess: async (response) => {
-      const { id } = await response.json();
+    onSuccess: async ({ id }) => {
       await navigate({ to: "/sources/$sourceId", params: { sourceId: id } });
     },
   });
