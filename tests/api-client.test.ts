@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as ui from "@bgord/ui";
+import { isRedirect } from "@tanstack/react-router";
 import { HTTP } from "+app";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -8,6 +9,7 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import { Articles } from "../web/api/articles.api";
 import { api } from "../web/api/client";
+import { Sources } from "../web/api/sources.api";
 import * as mocks from "./mocks";
 
 describe("api client", async () => {
@@ -105,16 +107,45 @@ describe("api client", async () => {
     expect(browser).not.toHaveBeenCalled();
   });
 
-  test("article archive - rejection", async () => {
+  test("article archive - signed out", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(null);
     using spies = new DisposableStack();
     spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
 
-    expect<unknown>(await Articles.listArchive(null, {})).toEqual({
-      data: { entries: [], next: null },
-      count: 0,
-    });
-    expect(await Articles.archivePage({})).toEqual(null);
+    const redirection = await Articles.listArchive(null, {}).catch((error: unknown) => error);
+
+    expect(isRedirect(redirection) && redirection.options.href).toEqual("/public/login.html");
+  });
+
+  test("article archive - failure", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using spies = new DisposableStack();
+    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
+    spies
+      .use(spyOn(di.Adapters.Articles.ListArchivedArticlesQuery, "execute"))
+      .mockRejectedValue(new Error("FAILURE"));
+
+    await expect(Articles.listArchive(null, {})).rejects.toThrow("api.error.500");
+    await expect(Articles.archivePage({})).rejects.toThrow("api.error.500");
+  });
+
+  test("source get - not found", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using spies = new DisposableStack();
+    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
+    spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute")).mockResolvedValue(null);
+
+    expect(await Sources.get(null, { sourceId: mocks.sourceId })).toEqual(null);
+    expect(await Sources.get(null, { sourceId: "invalid" })).toEqual(null);
+  });
+
+  test("source get - failure", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using spies = new DisposableStack();
+    spies.use(spyOn(globalThis, "fetch")).mockImplementation(serve);
+    spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute")).mockRejectedValue(new Error("FAILURE"));
+
+    await expect(Sources.get(null, { sourceId: mocks.sourceId })).rejects.toThrow("api.error.500");
   });
 
   // Never called, the typecheck is the assertion

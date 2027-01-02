@@ -1,4 +1,3 @@
-import type * as tools from "@bgord/tools";
 import type { ArticleArchiveListResponse } from "../../app/http/articles/article-list-archive";
 import type { ArticleUnreadResponse } from "../../app/http/articles/article-list-unread";
 import type { ArticleArchivePageConfig } from "../../modules/articles/queries/list-archived-articles";
@@ -7,24 +6,21 @@ import type { ArticleTitleBlacklistResponse } from "../../modules/articles/queri
 import type { ArticleIdType } from "../../modules/articles/value-objects/article-id";
 import type { ArticleOpenTargetOptions } from "../../modules/articles/value-objects/article-open-target-options";
 import type { ArticleUnreadCursorType } from "../../modules/articles/value-objects/article-unread-cursor";
-import { api, apiFor, jsonOr } from "./client";
+import { api, apiFor, jsonOrThrow } from "./client";
 
 type ArchiveFilters = Pick<ArticleArchivePageConfig, "status" | "favorite" | "search" | "cursor">;
 
 export class Articles {
   static async listUnread(request: Request | null): Promise<ArticleUnreadResponse> {
-    return jsonOr(apiFor(request).articles.unread.$query({ json: {} }), {
-      data: { entries: [], next: null },
-      actions: { newspaperSend: { available: false, enabled: false, hints: [] } },
-    });
+    return jsonOrThrow(apiFor(request).articles.unread.$query({ json: {} }));
   }
 
   static async unreadPage(
     cursor: ArticleUnreadCursorType | undefined,
-  ): Promise<ArticleUnreadResponse["data"] | null> {
-    const response = await jsonOr(api.articles.unread.$query({ json: { cursor } }), null);
+  ): Promise<ArticleUnreadResponse["data"]> {
+    const response = await jsonOrThrow(api.articles.unread.$query({ json: { cursor } }));
 
-    return response?.data ?? null;
+    return response.data;
   }
 
   static async open(articleId: ArticleIdType, target: ArticleOpenTargetOptions) {
@@ -38,23 +34,20 @@ export class Articles {
     request: Request | null,
     filters: ArchiveFilters,
   ): Promise<ArticleArchiveListResponse> {
-    return jsonOr(apiFor(request).articles.archive.$query({ json: filters }), {
-      data: { entries: [], next: null },
-      count: 0 as tools.IntegerNonNegativeType,
-    });
+    return jsonOrThrow(apiFor(request).articles.archive.$query({ json: filters }));
   }
 
-  static async archivePage(filters: ArchiveFilters): Promise<ArticleArchiveListResponse["data"] | null> {
-    const response = await jsonOr(api.articles.archive.$query({ json: filters }), null);
+  static async archivePage(filters: ArchiveFilters): Promise<ArticleArchiveListResponse["data"]> {
+    const response = await jsonOrThrow(api.articles.archive.$query({ json: filters }));
 
-    return response?.data ?? null;
+    return response.data;
   }
 
   static async listTitleBlacklist(request: Request | null): Promise<ArticleTitleBlacklistResponse> {
-    return jsonOr(apiFor(request).articles["title-blacklist"].$get(), { data: [] });
+    return jsonOrThrow(apiFor(request).articles["title-blacklist"].$get());
   }
 
   static async listHostBlacklist(request: Request | null): Promise<ArticleHostBlacklistResponse> {
-    return jsonOr(apiFor(request).articles["host-blacklist"].$get(), { data: [] });
+    return jsonOrThrow(apiFor(request).articles["host-blacklist"].$get());
   }
 }

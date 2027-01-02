@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import { redirect } from "@tanstack/react-router";
 import { type ClientResponse, hc } from "hono/client";
 import type { Api } from "../../server";
 
@@ -15,6 +16,24 @@ export const api = apiFor(null);
 type Payload<Result> =
   Extract<Result, { ok: true }> extends { json(): Promise<infer Output> } ? Output : never;
 
+export class ApiError extends Error {
+  constructor(readonly status: number) {
+    super(`api.error.${status}`);
+  }
+}
+
+// A failure reaches the error component of a route instead of passing for an empty result
+export async function jsonOrThrow<Result extends ClientResponse<unknown>>(
+  request: Promise<Result>,
+): Promise<Payload<Result>> {
+  const response = await request;
+
+  if (response.ok) return response.json() as Promise<Payload<Result>>;
+  if (response.status === 401) throw redirect({ href: "/public/login.html", reloadDocument: true });
+  throw new ApiError(response.status);
+}
+
+// Only for data a page can do without
 export async function jsonOr<Result extends ClientResponse<unknown>, Fallback>(
   request: Promise<Result>,
   fallback: Fallback,

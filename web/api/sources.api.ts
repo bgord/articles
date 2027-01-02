@@ -1,29 +1,34 @@
 import type { SourceGetHttpResponse } from "../../app/http/sources/source-get";
 import type { SourceListResponse } from "../../modules/sources/queries/list-sources";
 import type { SourceArticleCursorType } from "../../modules/sources/value-objects/source-article-cursor";
-import { api, apiFor, jsonOr } from "./client";
+import { ApiError, api, apiFor, jsonOrThrow } from "./client";
 
 export class Sources {
   static async list(request: Request | null): Promise<SourceListResponse> {
-    return jsonOr(apiFor(request).sources.$get(), { data: [] });
+    return jsonOrThrow(apiFor(request).sources.$get());
   }
 
   static async get(
     request: Request | null,
     params: { sourceId: string },
   ): Promise<SourceGetHttpResponse | null> {
-    return jsonOr(apiFor(request).sources[":sourceId"].$query({ param: params, json: {} }), null);
+    try {
+      return await jsonOrThrow(apiFor(request).sources[":sourceId"].$query({ param: params, json: {} }));
+    } catch (error) {
+      // A malformed id is rejected with 400, no source can have it
+      if (error instanceof ApiError && [400, 404].includes(error.status)) return null;
+      throw error;
+    }
   }
 
   static async articlesPage(
     sourceId: string,
     cursor: SourceArticleCursorType | undefined,
-  ): Promise<SourceGetHttpResponse["articles"] | null> {
-    const response = await jsonOr(
+  ): Promise<SourceGetHttpResponse["articles"]> {
+    const response = await jsonOrThrow(
       api.sources[":sourceId"].$query({ param: { sourceId }, json: { cursor } }),
-      null,
     );
 
-    return response?.articles ?? null;
+    return response.articles;
   }
 }
