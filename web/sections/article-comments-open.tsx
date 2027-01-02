@@ -21,7 +21,7 @@ export function ArticleCommentsOpen(props: ArticleUnreadItem) {
       ref={shortcut.ref}
       title={t("article.comments.cta")}
     >
-      <MessageSquare data-size="sm" />
+      <MessageSquare data-size="xs" />
     </ArticleButton>
   );
 }

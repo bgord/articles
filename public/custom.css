@@ -132,17 +132,9 @@ a {
 }
 
 .c-button[data-density="compact"] {
-  min-inline-size: 36px;
-  block-size: 28px;
-  padding-inline: var(--spacing-3);
+  block-size: var(--size-lg);
+  padding-inline: var(--spacing-2-5);
   font-size: var(--font-size-xs);
-}
-@media (width <= 768px) {
-  .c-button[data-density="compact"] {
-    min-inline-size: 40px;
-    block-size: var(--size-xl);
-    padding-inline: var(--spacing-2-5);
-  }
 }
 
 [data-countdown] {

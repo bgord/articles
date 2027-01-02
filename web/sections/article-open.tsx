@@ -8,10 +8,10 @@ import { ArticleButton } from "./article-button";
 const kinds = {
   [ArticleKindEnum.article]: {
     // The spine hangs below the pages, so the box center sits lower than the visual one
-    icon: <BookOpen data-mt="0-5" data-size="sm" />,
+    icon: <BookOpen data-mt="0-5" data-size="xs" />,
     label: "article.open.cta",
   },
-  [ArticleKindEnum.video]: { icon: <Play data-size="sm" />, label: "article.watch.cta" },
+  [ArticleKindEnum.video]: { icon: <Play data-size="xs" />, label: "article.watch.cta" },
 } as const;
 
 export function ArticleOpen(props: ArticleUnreadItem) {
