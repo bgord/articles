@@ -468,6 +468,10 @@ app/
 │   ├── newspapers
 │   │   ├── newspaper-download.ts
 │   │   └── newspaper-send.ts
+│   ├── preferences
+│   │   ├── preference-get.ts
+│   │   ├── preference-update.ts
+│   │   └── user-language-update.ts
 │   ├── sources
 │   │   ├── source-add.ts
 │   │   ├── source-get.ts

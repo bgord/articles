@@ -18,7 +18,7 @@ export const WeakETag: Precondition<{ "if-match": string }, tools.Revision> = {
   read: (context) => context.middleware.revision.fromWeakETag(),
 };
 
-type EndpointContract = {
+export type EndpointContract = {
   params?: v.ObjectEntries;
   body?: v.ObjectEntries;
   revision?: Precondition<any, any>;
@@ -71,7 +71,7 @@ export function notFound(message: string): EndpointResponse<never> {
 // Endpoint =====================
 declare const contract: unique symbol;
 
-interface Endpoint<Contract extends EndpointContract, Output> extends bg.EndpointPort {
+export interface TypedEndpoint<Contract extends EndpointContract, Output> extends bg.EndpointPort {
   readonly [contract]?: [Contract, Output];
 }
 
@@ -85,7 +85,7 @@ function parse(fields: v.ObjectEntries, raw: Record<string, unknown>) {
 export function endpoint<const Contract extends EndpointContract, Output>(
   definition: Contract,
   handle: (request: EndpointRequest<Contract>) => Promise<EndpointResponse<Output>>,
-): Endpoint<Contract, Output> {
+): TypedEndpoint<Contract, Output> {
   return async (context: bg.RequestContext) => {
     const params = definition.params ? parse(definition.params, context.request.params()) : {};
     const body = definition.body ? parse(definition.body, await context.request.json()) : {};
@@ -118,7 +118,7 @@ type HonoOutput<Contract extends EndpointContract, Output> =
   | TypedResponse<{ message: Rejection<Contract> }, ClientErrorStatusCode | ServerErrorStatusCode, "json">;
 
 export class TypedEndpointHonoAdapter {
-  static adapt<Contract extends EndpointContract, Output>(endpoint: Endpoint<Contract, Output>) {
+  static adapt<Contract extends EndpointContract, Output>(endpoint: TypedEndpoint<Contract, Output>) {
     return bg.EndpointHonoAdapter.adapt(endpoint) as unknown as Handler<
       infra.Config,
       any,

@@ -79,51 +79,40 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.get("/translations", ...new bg.TranslationsHonoHandler(languages, Tools).handle());
   // =============================
 
-  //Preferences =================
-  server.post(
-    "/preferences/user-language/update",
-    Tools.ShieldCaptcha.handle(),
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(bg.Preferences.HTTP.UpdateUserLanguage(deps)),
-  );
-  server.get(
-    "/preferences/weekly-summary/get",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(
-      bg.Preferences.HTTP.GetPreference(Preferences.VO.WeeklySummaryPreference, Adapters.Preferences),
-    ),
-  );
-  server.post(
-    "/preferences/weekly-summary/update",
-    Tools.ShieldCaptcha.handle(),
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(
-      bg.Preferences.HTTP.UpdatePreference(Preferences.VO.WeeklySummaryPreference, deps),
-    ),
-  );
-  server.get(
-    "/preferences/newspaper-delivery-email/get",
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(
-      bg.Preferences.HTTP.GetPreference(
-        Preferences.VO.NewspaperDeliveryEmailPreference,
-        Adapters.Preferences,
+  // Preferences =================
+  const preferences = new Hono<infra.Config>()
+    .use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify)
+    .post(
+      "/user-language/update",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(HTTP.Preferences.UserLanguageUpdate(deps)),
+    )
+    .get(
+      "/weekly-summary/get",
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Preferences.PreferenceGet(Preferences.VO.WeeklySummaryPreference, Adapters.Preferences),
       ),
-    ),
-  );
-  server.post(
-    "/preferences/newspaper-delivery-email/update",
-    Tools.ShieldCaptcha.handle(),
-    Tools.Auth.ShieldAuth.attach,
-    Tools.Auth.ShieldAuth.verify,
-    bg.EndpointHonoAdapter.adapt(
-      bg.Preferences.HTTP.UpdatePreference(Preferences.VO.NewspaperDeliveryEmailPreference, deps),
-    ),
-  );
+    )
+    .post(
+      "/weekly-summary/update",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Preferences.PreferenceUpdate(Preferences.VO.WeeklySummaryPreference, deps),
+      ),
+    )
+    .get(
+      "/newspaper-delivery-email/get",
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Preferences.PreferenceGet(Preferences.VO.NewspaperDeliveryEmailPreference, Adapters.Preferences),
+      ),
+    )
+    .post(
+      "/newspaper-delivery-email/update",
+      Tools.ShieldCaptcha.handle(),
+      HTTP.TypedEndpointHonoAdapter.adapt(
+        HTTP.Preferences.PreferenceUpdate(Preferences.VO.NewspaperDeliveryEmailPreference, deps),
+      ),
+    );
   // =============================
 
   // Articles ====================
@@ -281,6 +270,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // API =========================
   // Hono accumulates route types only through chaining
   const api = server
+    .route("/preferences", preferences)
     .route("/articles", articles)
     .route("/sources", sources)
     .route("/newspapers", newspapers)
