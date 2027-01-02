@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type { Handler, TypedResponse } from "hono";
-import type { BlankInput } from "hono/types";
+import type { BlankInput, ExtractSchema, ParamKeys } from "hono/types";
 import type { ClientErrorStatusCode, ServerErrorStatusCode } from "hono/utils/http-status";
 import type { JSONParsed } from "hono/utils/types";
 import * as v from "valibot";
@@ -117,4 +117,27 @@ export class TypedEndpointHonoAdapter {
     >;
   }
 }
+
+type ParamsDiffer<Path, Input> = Input extends { param: infer Params }
+  ? [Exclude<keyof Params, ParamKeys<Path>> | Exclude<ParamKeys<Path>, keyof Params>] extends [never]
+    ? false
+    : true
+  : false;
+
+type MismatchedPaths<Schema> = {
+  [Path in keyof Schema]: true extends {
+    [Method in keyof Schema[Path]]: Schema[Path][Method] extends { input: infer Input }
+      ? ParamsDiffer<Path, Input>
+      : false;
+  }[keyof Schema[Path]]
+    ? Path
+    : never;
+}[keyof Schema];
+
+type Consistent<Server> = [MismatchedPaths<ExtractSchema<Server>>] extends [never]
+  ? unknown
+  : { mismatch: MismatchedPaths<ExtractSchema<Server>> };
+
+// An endpoint mounted under a path with other params than its contract fails here, the error names the path
+export type ApiContract<Server extends Consistent<Server>> = Server;
 // =============================

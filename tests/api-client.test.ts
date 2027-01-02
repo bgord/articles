@@ -2,7 +2,10 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as ui from "@bgord/ui";
 import { isRedirect } from "@tanstack/react-router";
+import { Hono } from "hono";
+import * as v from "valibot";
 import { HTTP } from "+app";
+import type * as infra from "+infra";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -146,6 +149,26 @@ describe("api client", async () => {
     spies.use(spyOn(di.Adapters.Sources.GetSourceQuery, "execute")).mockRejectedValue(new Error("FAILURE"));
 
     await expect(Sources.get(null, { sourceId: mocks.sourceId })).rejects.toThrow("api.error.500");
+  });
+
+  test("contract - params match the path", () => {
+    const article = HTTP.TypedEndpointHonoAdapter.adapt(
+      HTTP.endpoint({ params: { articleId: v.string() } }, async () => HTTP.acknowledge()),
+    );
+    const matching = new Hono<infra.Config>().get("/:articleId/read", article);
+    const different = new Hono<infra.Config>().get("/:sourceId/read", article);
+    const missing = new Hono<infra.Config>().get("/read", article);
+
+    // The typecheck is the assertion
+    const contracts = [
+      matching satisfies HTTP.ApiContract<typeof matching>,
+      // @ts-expect-error different param
+      different satisfies HTTP.ApiContract<typeof different>,
+      // @ts-expect-error missing param
+      missing satisfies HTTP.ApiContract<typeof missing>,
+    ];
+
+    expect(contracts.length).toEqual(3);
   });
 
   // Never called, the typecheck is the assertion

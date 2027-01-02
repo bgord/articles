@@ -308,4 +308,4 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   return api;
 }
 
-export type Api = ReturnType<typeof createServer>;
+export type Api = HTTP.ApiContract<ReturnType<typeof createServer>>;
